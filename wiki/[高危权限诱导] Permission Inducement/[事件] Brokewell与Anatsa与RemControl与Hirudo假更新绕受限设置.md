@@ -12,9 +12,15 @@
 | **2. 会话式安装器绕过 Android 13–15 受限设置** | 调用 `PackageInstaller.SessionParams` 分步会话释放二阶段加密载荷，天然绕过系统对侧载 APK 的无障碍灰色锁定；RemControl 先开空洞 VPN 断网 `com.android.vending` 屏蔽 Play Protect | — |
 | **3. 权限劫持或直接替换正版银行 App** | 诱导开启无障碍并拦截设置/卸载/恢复出厂页面自动触发返回键；Hirudo 进一步以“应用内更新”诱导直接用植入 Hook 引擎的篡改版银行 App 替换正版，从内部致盲签名与无障碍检测 | — |
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `com.mehrafraz.sysupdate` | `81b414149ac1dc0e...` | 高危权限: `QUERY_ALL_PACKAGES`, `READ_CONTACTS`, `READ_SMS`, `RECEIVE_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20UnknownFamily_com.mehrafraz.sysupdate_81b41414.md) |
+| `com.r9nkvx.qw2mpl` | `b2270c29b3d0a49a...` | 高危权限: `BIND_ACCESSIBILITY_SERVICE`, `CAMERA`, `FOREGROUND_SERVICE`, `READ_SMS`, `RECEIVE_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20UnknownFamily_com.r9nkvx.qw2mpl_b2270c29.md) |
+
 ### 汇聚信源与样本
 * [ThreatFabric: Brokewell Banking Malware (2024-04-25)](https://www.threatfabric.com/blogs/brokewell-do-not-go-broke-by-new-banking-malware)
 * [ThreatFabric: Hirudo From Fake Updates to Patched Banking Apps (2026-10-14)](https://www.threatfabric.com/blogs/hirudo-from-fake-updates-to-patched-banking-apps)
 * [Group-IB: RemControl Android Banking Trojan (2026-09-23)](https://www.group-ib.com/blog/remcontrol-android-banking-trojan/)
 * [NCC Group: Android Malware Vultur (2024-03-28)](https://www.nccgroup.com/research/android-malware-vultur-expands-its-wingspan/)
-* 关联样本剖析：`wiki/[样本逆向报告] Sample Analysis/[sample] UnknownFamily_jcwAz.EpLIq.vcAZiUGZpK_d8070709.md`、`[sample] UnknownFamily_com.clnvyokcv.bgvpowkic_262e1c40.md`、`[sample] UnknownFamily_com.lnhxmagod.jjnflpctz_4760b9a4.md`

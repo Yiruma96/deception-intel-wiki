@@ -13,6 +13,19 @@
 | **3. 端内强迫交互** | 冷启动后立即阻断正常页面流转，反复弹出系统无障碍服务（Accessibility Service）请求页，诱导授予无障碍及设备管理器/悬浮窗权限；授权后木马自动静默点击同意短信、通话记录、录屏（MediaProjection）等其余敏感权限。 | **【安全防护核验 / 系统更新阻断】**<br>以「需开启无障碍权限以启动安全扫描/完成系统软件更新」为由强制引导授权。 |
 | **4. 盗刷/收割** | • **设备端实时 VNC 控屏（ODF）**：通过无障碍节点遍历与实时屏幕流，攻击者在受害者手机黑屏或假更新遮罩下直接发起网银转账；<br>• **反取证自毁擦除**：BingoMod 在完成银行资金转移后，调用设备管理器权限强制恢复出厂设置（Factory Reset）以销毁本地证据。 | — |
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `AhMyth` / `ahmyth.mine.king.ahmyth` | `881668984b395f28...` | 高危权限: `CAMERA`, `FOREGROUND_SERVICE`, `READ_CONTACTS`, `READ_SMS`, `RECORD_AUDIO` | [查看完整逆向](./samples/%5Bsample%5D%20AhMyth_ahmyth.mine.king.ahmyth_88166898.md) |
+| `CraxsRAT` / `com.uisy.cache.installertest` | `5f94e59c132a7ed0...` | 高危权限: `REQUEST_INSTALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20CraxsRAT_com.uisy.cache.installertest_5f94e59c.md) |
+| `DogeRAT` / `willi.fiend` | `5df2b81fbb3c4412...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_CONTACTS`, `READ_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20DogeRAT_willi.fiend_5df2b81f.md) |
+| `SpyNote` / `com.tencent.mm` | `19cbb79dabd98b89...` | 高危权限: `CALL_PHONE`, `CAMERA`, `FOREGROUND_SERVICE`, `NFC`, `PROCESS_OUTGOING_CALLS` | [查看完整逆向](./samples/%5Bsample%5D%20SpyNote_com.tencent.mm_19cbb79d.md) |
+| `SpyNote` / `com.tencent.mm` | `28ffffe619b6ad1f...` | 高危权限: `CALL_PHONE`, `CAMERA`, `FOREGROUND_SERVICE`, `READ_CONTACTS`, `READ_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20SpyNote_com.tencent.mm_28ffffe6.md) |
+| `SpyNote` / `com.tencent.mm` | `a5839c587d77a4be...` | 高危权限: `CALL_PHONE`, `CAMERA`, `FOREGROUND_SERVICE`, `NFC`, `PROCESS_OUTGOING_CALLS` | [查看完整逆向](./samples/%5Bsample%5D%20SpyNote_com.tencent.mm_a5839c58.md) |
+| `SpyNote` / `com.tencent.mm` | `e3f34ef496279c2f...` | 高危权限: `CALL_PHONE`, `CAMERA`, `FOREGROUND_SERVICE`, `READ_CONTACTS`, `READ_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20SpyNote_com.tencent.mm_e3f34ef4.md) |
+| `SpyNote` / `produces.amber.ultra` | `94a3b1fc83032323...` | 高危权限: `CALL_PHONE`, `CAMERA`, `FOREGROUND_SERVICE`, `READ_CONTACTS`, `READ_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20SpyNote_produces.amber.ultra_94a3b1fc.md) |
+
 ### 汇聚信源与样本
 * [Cleafy: Medusa Reborn — A New Compact Variant Discovered (2024)](https://www.cleafy.com/cleafy-labs/medusa-reborn-a-new-compact-variant-discovered)
 * [Cleafy: BingoMod — The New Android RAT That Steals Money and Wipes Data (2024)](https://www.cleafy.com/cleafy-labs/bingomod-the-new-android-rat-that-steals-money-and-wipes-data)

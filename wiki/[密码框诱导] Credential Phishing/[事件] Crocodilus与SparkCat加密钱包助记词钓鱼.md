@@ -12,6 +12,12 @@
 | **2. 12 小时清零恐吓覆盖层 / 相册 OCR** | Crocodilus 监测加密钱包打开后弹出全屏恐吓覆盖层，迫使用户自行进入钱包设置打开「显示助记词」页面，无障碍日志器同步抓取明文；SparkCat 在后台用端侧 OCR 扫描相册中的助记词截图 | **【故障/清零恐吓】**<br>Crocodilus 覆盖层原话：「Back up your wallet key in the settings within 12 hours. Otherwise, the app will be reset, and you may lose access to your wallet.」 |
 | **3. 链下盲签资产清零** | 伴随 DApp 钓鱼页诱导在钱包原生弹窗点击确认 `Permit / Permit2 MAX_UINT256` 或 `EIP-7702` 离线委托签名，一键划空多链代币 | — |
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `Crocodilus` / `nuttiness.pamperer.cosmetics` | `6d55d90d021b0980...` | 高危权限: `CALL_PHONE`, `CAMERA`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_CONTACTS` | [查看完整逆向](./samples/%5Bsample%5D%20Crocodilus_nuttiness.pamperer.cosmetics_6d55d90d.md) |
+
 ### 汇聚信源与样本
 * [ThreatFabric: Exposing Crocodilus (2025-03-28)](https://www.threatfabric.com/blogs/exposing-crocodilus-new-device-takeover-malware-targeting-android-devices)
 * [Kaspersky: SparkCat First OCR Stealer in App Store (2025-02-07)](https://www.kaspersky.com/blog/ios-android-ocr-stealer-sparkcat/52980/)

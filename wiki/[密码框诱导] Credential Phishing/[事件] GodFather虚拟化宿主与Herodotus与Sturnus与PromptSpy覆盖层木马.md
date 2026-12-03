@@ -12,6 +12,19 @@
 | **2. 覆盖层或虚拟化宿主拦截凭据** | 监听目标银行启动后弹出动态 HTML 覆盖层，或如 GodFather 在宿主虚拟化框架内直接运行真实银行 App 副本拦截全部输入；Bazuka 截屏桌面/锁屏作为伪装遮罩 | — |
 | **3. 仿人延时输入与 AI 防清理** | Herodotus 引入拟人随机击键延时对抗银行行为风控；PromptSpy 实时调用 Gemini 解析屏幕 UI 并将自身锁定在多任务列表防清理；Sturnus 同步读取 WhatsApp/Telegram/Signal 解密明文 | — |
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `GodFather` / `com.alphainventor.filemanager` | `75cc07a1af57d9d2...` | 高危权限: `BIND_ACCESSIBILITY_SERVICE`, `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_CONTACTS` | [查看完整逆向](./samples/%5Bsample%5D%20GodFather_com.alphainventor.filemanager_75cc07a1.md) |
+| `GodFather` / `com.motivities.grubroot` | `a6ed100ae42e4fda...` | 高危权限: `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | [查看完整逆向](./samples/%5Bsample%5D%20GodFather_com.motivities.grubroot_a6ed100a.md) |
+| `GodFather` / `com.parcellize.unmatrimonial` | `c2bccfc8b3bdf2da...` | 高危权限: `QUERY_ALL_PACKAGES`, `REQUEST_INSTALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20GodFather_com.parcellize.unmatrimonial_c2bccfc8.md) |
+| `GodFather` / `com.snaperfect.inframe1` | `3d4f63fc88ec8a4d...` | 高危权限: `BIND_ACCESSIBILITY_SERVICE`, `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_CONTACTS` | [查看完整逆向](./samples/%5Bsample%5D%20GodFather_com.snaperfect.inframe1_3d4f63fc.md) |
+| `GodFather` / `com.sulphatase.wordman` | `58d335b2fd86126a...` | 高危权限: `QUERY_ALL_PACKAGES`, `REQUEST_INSTALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20GodFather_com.sulphatase.wordman_58d335b2.md) |
+| `Hook` / `com.gayiwefahilumo.zufi` | `4f181b3a42657a4c...` | 高危权限: `CALL_PHONE`, `CAMERA`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_CONTACTS` | [查看完整逆向](./samples/%5Bsample%5D%20Hook_com.gayiwefahilumo.zufi_4f181b3a.md) |
+| `Hook` / `com.half.powder` | `6ca691c97ab0028c...` | 高危权限: `REQUEST_INSTALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20Hook_com.half.powder_6ca691c9.md) |
+| `Hook` / `p31e2586d.p0e6e1473.pca88ca83` | `2b332adf4e52168c...` | 高危权限: `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_SMS`, `RECEIVE_SMS`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | [查看完整逆向](./samples/%5Bsample%5D%20Hook_p31e2586d.p0e6e1473.pca88ca83_2b332adf.md) |
+
 ### 汇聚信源与样本
 * [Zimperium: GodFather Virtualization Dark Side (2025-06-18)](https://zimperium.com/blog/your-mobile-app-their-playground-the-dark-side-of-the-virtualization)
 * [ThreatFabric: Herodotus Mimics Human Behaviour (2025-10-28)](https://www.threatfabric.com/blogs/new-android-malware-herodotus-mimics-human-behaviour-to-evade-detection)
@@ -19,4 +32,3 @@
 * [ESET: PromptSpy Android Threat Using GenAI (2026-02-19)](https://www.welivesecurity.com/en/eset-research/promptspy-ushers-in-era-of-android-threats-using-genai/)
 * [ThreatFabric: Bazuka Fraud Framework (2026-11-18)](https://www.threatfabric.com/blogs/bazuka-the-fraud-framework-that-can-do-it-all)
 * [Cleafy: Klopatra Banking Trojan (2025-09-30)](https://www.cleafy.com/cleafy-labs/klopatra-exposing-a-new-android-banking-trojan-operation-with-roots-in-turkey)
-* 关联样本剖析：`wiki/[样本逆向报告] Sample Analysis/[sample] UnknownFamily_com.uvxuthoq.noscjahae_0cf970d2.md`、`[sample] GodFather_com.motivities.grubroot_...`、`[sample] Hook_com.half.powder_...`

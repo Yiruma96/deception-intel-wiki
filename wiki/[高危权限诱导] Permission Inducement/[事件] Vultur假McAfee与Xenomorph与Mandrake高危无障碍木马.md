@@ -13,6 +13,22 @@
 | **3. 端内强迫交互** | • **伪装官方 TalkBack 无障碍组件**：Vultur 将无障碍服务名称伪装成官方 `Android Accessibility Suite` 并弹窗恐吓系统不安全，强迫开启无障碍；<br>• **厂商定制防杀与阻断**：Xenomorph 针对三星 One UI 与小米 MIUI 定制自动化脚本关闭省电策略、禁用 Play Protect 并开启 `antisleep` 常亮保活；当受害者试图打开特定安全或设置应用时，Vultur 自动模拟返回键并弹出不可用提示。 | **【安全防护恐吓 / 应用阻断话术】**<br>「Your system not safe, service McAfee Master Protection turned off. For using full device protection turn it on.」<br>阻断目标应用时显示：「Temporarily Unavailable」 |
 | **4. 盗刷/收割** | Vultur 通过 AlphaVNC + ngrok 录屏流与 FCM 远控手势直接操作网银；Xenomorph 与 Mandrake 窃取 Google Authenticator 动态口令、会话 Cookie 及银行覆盖层凭据完成自动转账（ATS）。 | — |
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `Hydra` / `com.ombththz.ufqsuqx` | `d300e348a236c6fc...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `READ_CONTACTS`, `READ_SMS`, `RECEIVE_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Hydra_com.ombththz.ufqsuqx_d300e348.md) |
+| `Hydra` / `com.pkuanumwk.vxoygooio` | `810926f89430144f...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_CONTACTS`, `READ_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Hydra_com.pkuanumwk.vxoygooio_810926f8.md) |
+| `Hydra` / `kind.collect.action` | `003d2fd8ef8fc9d4...` | 高危权限: `CALL_PHONE`, `READ_SMS`, `RECEIVE_SMS`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, `REQUEST_INSTALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20Hydra_kind.collect.action_003d2fd8.md) |
+| `SharkBot` / `com.ltdevelopergroups.litecleaner.m` | `72512e7de8099e66...` | 高危权限: `CAMERA`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `REQUEST_INSTALL_PACKAGES`, `SYSTEM_ALERT_WINDOW` | [查看完整逆向](./samples/%5Bsample%5D%20SharkBot_com.ltdevelopergroups.litecleaner.m_72512e7d.md) |
+| `SharkBot` / `com.ltdevelopergroups.litecleaner.m` | `fa7947933a3561b7...` | 高危权限: `CAMERA`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `REQUEST_INSTALL_PACKAGES`, `SYSTEM_ALERT_WINDOW` | [查看完整逆向](./samples/%5Bsample%5D%20SharkBot_com.ltdevelopergroups.litecleaner.m_fa794793.md) |
+| `SharkBot` / `com.pagnotto28.sellsourcecode.alpha` | `71c78101f7792fe8...` | 高危权限: `CAMERA`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `REQUEST_INSTALL_PACKAGES`, `SYSTEM_ALERT_WINDOW` | [查看完整逆向](./samples/%5Bsample%5D%20SharkBot_com.pagnotto28.sellsourcecode.alpha_71c78101.md) |
+| `SharkBot` / `com.sidalistudio.developer.app` | `6f1eb9c21b026eec...` | 高危权限: `CAMERA`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `REQUEST_INSTALL_PACKAGES`, `SYSTEM_ALERT_WINDOW` | [查看完整逆向](./samples/%5Bsample%5D%20SharkBot_com.sidalistudio.developer.app_6f1eb9c2.md) |
+| `Vultur` / `com.appsmastersafey` | `f4d7e9ec4eda034c...` | 高危权限: `FOREGROUND_SERVICE`, `RECORD_AUDIO`, `SYSTEM_ALERT_WINDOW` | [查看完整逆向](./samples/%5Bsample%5D%20Vultur_com.appsmastersafey_f4d7e9ec.md) |
+| `Vultur` / `com.newpack.test1.baltex` | `ef04b246dc6c3ba6...` | 高危权限: `QUERY_ALL_PACKAGES`, `REQUEST_INSTALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20Vultur_com.newpack.test1.baltex_ef04b246.md) |
+| `Vultur` / `com.wsandroid.suite` | `14f8c7b4b5cca8e0...` | 高危权限: `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `REQUEST_INSTALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20Vultur_com.wsandroid.suite_14f8c7b4.md) |
+| `Vultur` / `com.wsandroid.suite` | `26f9e19c2a82d2ed...` | 高危权限: `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `REQUEST_INSTALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20Vultur_com.wsandroid.suite_26f9e19c.md) |
+
 ### 汇聚信源与样本
 * [NCC Group / Fox-IT: Android Malware Vultur Expands Its Wingspan (2024-03-28)](https://www.nccgroup.com/research/android-malware-vultur-expands-its-wingspan/)
 * [ThreatFabric: Xenomorph Malware Strikes Again — Over 30+ US Banks Targeted (2023-09-25)](https://www.threatfabric.com/blogs/xenomorph)

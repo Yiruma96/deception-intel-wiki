@@ -1,19 +1,14 @@
 # 端侧诱骗攻击情报 Wiki（Deception Intelligence Wiki）
 
-> **在线可检索网页版（支持全文搜索、悬浮预览与双向链接图谱）**：  
+> **在线可浏览网页版（支持全文检索、悬浮卡片预览与知识关系图谱）**：  
 > 👉 **[https://yiruma96.github.io/deception-intel-wiki/](https://yiruma96.github.io/deception-intel-wiki/)**
 
-本仓库仅托管经安全脱敏白名单过滤后的纯文本 Markdown 知识层（`wiki/`），所有在野二进制样本与抓取配置均已在离线环境物理隔离。
+本仓库托管经安全白名单脱敏的纯文本诱骗情报知识库（`wiki/`、`AGENTS.md`、`SCHEMA.md`）。在野样本静态逆向结论均已**直接挂载于对应 `[事件] *.md` 页面内部**，不再单列样本分类文件夹；所有二进制原包均已在离线环境物理隔离。
 
-## 目录导航
+## 四大攻击面目录（共 93 篇真实事件档案）
 
-- **[总索引（85 篇真实事件档案 + 89 份样本静态剖析报告）](./wiki/index.md)**
-- **四大核心诱骗攻击面**：
-  - `wiki/[金融欺诈] Financial Fraud/`（24 篇多源汇聚事件）
-  - `wiki/[高危权限诱导] Permission Inducement/`（32 篇多源汇聚事件）
-  - `wiki/[密码框诱导] Credential Phishing/`（20 篇多源汇聚事件）
-  - `wiki/[ClickFix命令诱导] ClickFix Inducement/`（9 篇多源汇聚事件）
-- **跨事件模式与信源导航**：
-  - `wiki/[攻击模式与套路] Attack Patterns/`
-  - `wiki/[样本逆向报告] Sample Analysis/`
-  - `wiki/[情报信源测绘地图] Intelligence Source Map.md`
+- **[总索引（点击查看全量目录）](./wiki/index.md)** · **[自治测绘宪章（AGENTS.md）](./AGENTS.md)** · **[事件模板规范（SCHEMA.md）](./SCHEMA.md)**
+- **`wiki/[金融欺诈] Financial Fraud/`**（27 篇 · 全链路通收：涵盖小红书/微博/抖音/闲鱼公域引流 → 客服聊天洗脑 → 侧载软件/代付收银台/远程锁机/寄黄金等跨平台长链及单应用闭环）
+- **`wiki/[高危权限诱导] Permission Inducement/`**（32 篇 · 无障碍/受限设置绕过、屏幕共享、桌面远控与 IDE/MCP/扩展权限劫持）
+- **`wiki/[密码框诱导] Credential Phishing/`**（23 篇 · 银行与钱包覆盖层、BitB 伪弹窗、Passkey 降级、NFC 中继与 eSIM/CVV2 钓鱼）
+- **`wiki/[ClickFix命令诱导] ClickFix Inducement/`**（11 篇 · FakeCAPTCHA、GlitchFix/FileFix/CrashFix、TDS 跨端命令诱导与虚假面试）

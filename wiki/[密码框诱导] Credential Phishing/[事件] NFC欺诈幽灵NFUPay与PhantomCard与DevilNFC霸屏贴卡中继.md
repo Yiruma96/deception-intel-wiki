@@ -13,6 +13,12 @@
 | **3. 端内强迫交互** | • **贴卡保持 + 密码框套取 PIN**：界面展示高仿银联/银行卡核验页，要求受害者开启手机 NFC 功能，将实体银行卡紧贴手机背部保持数分钟「验证冲正」，并弹出密码框强制输入银行卡交易 PIN 码；<br>• **Kiosk 霸屏锁死（DevilNFC）**：DevilNFC 利用 Android **Kiosk Mode（屏幕固定/霸屏模式）**将受害者强行锁死在伪造银行界面内，在中继交易完成前禁止按主页键或返回键退出。 | **【伪装官方冲正与卡片保护验证】**<br>诱导将实体银行卡贴近手机背部完成「卡片安全核验 / 解除自动扣费」并输入卡片密码。 |
 | **4. 盗刷/收割** | 木马通过 NFC HCE 读取实体卡芯片数据，经 WebSocket（如 `www.zjshare[.]xyz`）毫秒级实时转发 APDU 指令至异地同伙持有的 POS 机或 ATM 旁 Root 手机（卡模拟端），结合窃取的卡片 PIN 码直接完成异地无卡大额刷卡或 ATM 取现。 | — |
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `PhantomCard` / `com.nfupay.s145` | `a78ab0c38fc97406...` | 高危权限: `FOREGROUND_SERVICE`, `NFC` | [查看完整逆向](./samples/%5Bsample%5D%20PhantomCard_com.nfupay.s145_a78ab0c3.md) |
+
 ### 汇聚信源与样本
 * [启明星辰 ADLab（安全内参）：警惕“NFC 欺诈幽灵”——针对中国区用户的 NFC 中继攻击及恶意软件深度分析 (2026-01-23)](https://www.secrss.com/articles/87289)
 * [ThreatFabric: PhantomCard — New NFC-Driven Android Malware Emerging in Brazil (2025-08-14)](https://www.threatfabric.com/blogs/phantomcard-new-nfc-driven-android-malware-emerging-in-brazil)

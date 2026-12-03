@@ -13,6 +13,12 @@
 | **3. 本地 SPAKE2 自配对 ADB 拿 Shell** | 自动点击「使用配对码配对设备」抓取 6 位配对码与端口，内置 `libspake2.so` 通过回环地址与本机 ADB daemon 自配对获取 `UID 2000 (shell)` 权限                                                                                 | —                                                                        |
 | **4. 绕过 FLAG_SECURE 窃密与卸载自愈**    | TZRat 静默授予 `WRITE_SECURE_SETTINGS` 并跑 `scrcpy` 无录屏图标静默推流（播 1% 音量 `ka_silence.wav` 保活）；RatHat 读 `/dev/input/*` 硬件触控坐标绕过 `FLAG_SECURE` 窃密，主 App 被卸载后守护进程自动 `pm install -r -g` 重装 | —                                                                        |
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `tzrat_stageB_b.apk` | `feaa6fc6fffee78c...` | 静态解包与代码/载荷逆向实证 | [查看完整逆向](./samples/%5Bsample%5D%20UnknownFamily_tzrat_stageB_b.apk_feaa6fc6.md) |
+
 ### 汇聚信源与样本
 * [ESET Research: Silent takeover - TZRat (2026-12-01)](https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/)
 * [Zimperium zLabs: RatHat AI-Powered Mobile Threat (2026-09-16)](https://zimperium.com/blog/rathat-ai-powered-mobile-threat-is-here-for-your-credentials-bank-accounts)

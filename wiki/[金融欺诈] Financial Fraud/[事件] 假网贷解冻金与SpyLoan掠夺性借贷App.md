@@ -17,4 +17,3 @@
 * [McAfee Labs: SpyLoan 15款共享C2涉诈网贷逆向 (2024-11-25)](https://www.mcafee.com/blogs/other-blogs/mcafee-labs/spyloan-a-global-threat-exploiting-social-engineering/)
 * [Zimperium: MoneyMonger Moves to Flutter](https://zimperium.com/blog/moneymonger-predatory-loan-scam-campaigns-move-to-flutter)
 * [央视新闻/公安部：十大高发电诈与假网贷解冻金案例 (2024-06-25)](https://news.cctv.com/2024/06/25/ARTIYMSbCr7WFiBRmFcUYka3240625.shtml)
-* 关联样本剖析：`wiki/[样本逆向报告] Sample Analysis/[sample] 在野涉诈APK代码级逆向实证_FeiQQ与NHNCapital.md`

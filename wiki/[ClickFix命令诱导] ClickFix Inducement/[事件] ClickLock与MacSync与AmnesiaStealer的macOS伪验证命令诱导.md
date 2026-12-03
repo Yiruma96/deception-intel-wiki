@@ -17,4 +17,3 @@
 * [Group-IB: ClickLock Stealer - Paste Once, Lose Everything (2026-07-16)](https://www.group-ib.com/blog/clicklock-stealer-macos-malware/)
 * [Jamf Threat Labs: AmnesiaStealer macOS ClickFix (2026-08-13)](https://www.jamf.com/blog/amnesia-stealer-macos-infostealer-clickfix/)
 * [Check Point: Banshee macOS Stealer (2025-01-09)](https://research.checkpoint.com/2025/banshee-macos-stealer-that-stole-code-from-macos-xprotect/)
-* 关联样本剖析：`wiki/[样本逆向报告] Sample Analysis/[sample] UnknownFamily__de5748aa.md`（AmnesiaStealer）及 `[sample] macOS五类诱骗行为样本分析与鸿蒙PC迁移指南.md`

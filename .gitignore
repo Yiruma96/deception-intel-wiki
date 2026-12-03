@@ -1,20 +1,21 @@
-# 默认全仓拦截（物理阻断 corpus/samples 在野木马原包、playbooks 脚本密钥与 logs 缓存入仓）
+# 默认全仓拦截
 *
 
-# 放行根级说明与 GitHub Pages 自动编译配置
+# 放行根级宪章、规范与自动编译配置
 !.gitignore
 !README.md
+!AGENTS.md
 !SCHEMA.md
 !.github/
 !.github/workflows/
 !.github/workflows/deploy.yml
 
-# 递归放行 wiki/ 下全部子目录与纯文本 Markdown 档案（避免方括号被 gitignore 当作正则字符组漏匹配）
+# 递归放行 wiki/ 下四大攻击类别与附属样本子目录
 !wiki/
 !wiki/**/
 !wiki/**/*.md
 
-# 二次硬拦截任何二进制载荷、压缩包或密钥文件
+# 硬拦截二进制载荷、压缩包或敏感配置
 *.apk
 *.dex
 *.so

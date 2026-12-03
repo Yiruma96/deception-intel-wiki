@@ -13,6 +13,14 @@
 | **3. 端内强迫交互** | 冷启动阻断流程，反复诱导授予「无障碍服务（Accessibility Service）」与「悬浮窗（SYSTEM_ALERT_WINDOW）」权限；权限获取后自动监听前台运行应用包名列表。 | **【安全防护核验 / 权限阻断】**<br>以「完成设备安全验证/启用功能」为由强迫开启无障碍与悬浮窗权限。 |
 | **4. 盗刷/收割** | • **ERMAC V3 覆盖层窃密**：当受害者打开目标列表中的 700+ 银行或加密钱包 App 时，木马即时弹出与真 App 一致的 HTML 伪造登录密码框（Overlay Injection），窃取账号、登录密码、交易 PIN 及短信/OTP 验证码；<br>• **PixPirate 即时支付劫持**：在受害者使用巴西 Pix 转账时，利用无障碍拦截并静默篡改收款方密钥与金额，或拉起黑屏遮罩自动完成转账。 | — |
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `Cerberus` / `com.cave.series` | `8beae1f6b21cec17...` | 高危权限: `CALL_PHONE`, `QUERY_ALL_PACKAGES`, `READ_CONTACTS`, `READ_SMS`, `RECEIVE_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Cerberus_com.cave.series_8beae1f6.md) |
+| `Cerberus` / `com.hmxuxgdngpi.bkqrlzkuwzuj` | `a52d2105d680d029...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `READ_CONTACTS`, `READ_SMS`, `RECEIVE_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Cerberus_com.hmxuxgdngpi.bkqrlzkuwzuj_a52d2105.md) |
+| `Ermac` / `com.jakedegivuwuwe.yewo` | `d0279f6afa15e292...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_CONTACTS`, `READ_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Ermac_com.jakedegivuwuwe.yewo_d0279f6a.md) |
+
 ### 汇聚信源与样本
 * [Hunt.io: ERMAC V3.0 Banking Trojan Source Code Leak Analysis (2025)](https://hunt.io/blog/ermac-v3-banking-trojan-source-code-leak)
 * [Zimperium: Mobile Fraud in 2026 — Malware Actively Targeting Mobile Banking Apps in LATAM (PixPirate) (2026)](https://zimperium.com/blog/mobile-fraud-in-2026-malware-is-actively-targeting-mobile-banking-apps-in-latam)
