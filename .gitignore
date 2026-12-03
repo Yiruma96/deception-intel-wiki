@@ -1,0 +1,40 @@
+# 默认全仓拦截（严禁 corpus/samples 在野木马二进制包、API 密钥与原始抓取缓存入仓）
+*
+
+# 放行根级说明与 GitHub Pages 自动编译工作流
+!.gitignore
+!README.md
+!SCHEMA.md
+!.github/
+!.github/workflows/
+!.github/workflows/deploy.yml
+
+# 仅白名单放行 wiki/ 纯文本 Markdown 知识目录
+!wiki/
+!wiki/*.md
+!wiki/[金融欺诈] Financial Fraud/
+!wiki/[金融欺诈] Financial Fraud/*.md
+!wiki/[高危权限诱导] Permission Inducement/
+!wiki/[高危权限诱导] Permission Inducement/*.md
+!wiki/[密码框诱导] Credential Phishing/
+!wiki/[密码框诱导] Credential Phishing/*.md
+!wiki/[ClickFix命令诱导] ClickFix Inducement/
+!wiki/[ClickFix命令诱导] ClickFix Inducement/*.md
+!wiki/[攻击模式与套路] Attack Patterns/
+!wiki/[攻击模式与套路] Attack Patterns/*.md
+!wiki/[样本逆向报告] Sample Analysis/
+!wiki/[样本逆向报告] Sample Analysis/*.md
+
+# 二次硬拦截任何二进制载荷、压缩包或敏感配置
+*.apk
+*.dex
+*.so
+*.dmg
+*.pkg
+*.msi
+*.exe
+*.zip
+*.7z
+*.rar
+*.env
+*key*

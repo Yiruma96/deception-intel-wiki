@@ -1,0 +1,58 @@
+# 诱骗情报 LLM Wiki 演进日志
+
+### 2026-12-03 · 基础设施初始化
+- 建库路径：`.`
+- 已从 `C:\my_research\llm_wiki` 迁移 Firecrawl（7 keys）、Tavily（5 keys）、Datalab（9 keys）与 Jina Reader 抓取链路。
+- 已接入 `bazaar.abuse.ch`（MalwareBazaar）在野样本检索与自动下载剖析链路（`fetch_sample.py`）。
+- 已配置每日自动增量采集脚本 `playbooks/scripts/daily_collector.py` 与完整性校验脚本 `check_wiki.py`。
+
+### 2026-12-03 10:08 · 自动采集（initial_sweep）
+- 新增落盘网页/报告/博客：**55** 篇（跳过重复 4，抓取失败 0）
+- 新增下载并静态剖析样本：**12** 份
+- 详细运行日志：`logs/run_20261203_095656.json`
+
+### 2026-12-03 10:09 · LLM 人工精读与首轮样本套路沉淀
+- 已注销本机独立 Windows 定时任务，统一收口为由 **Gemini 每日 06:00 定时任务会话**全权驱动（Lanqu 脚本仅作为抓取/下载/静态提取工具手脚）。
+- 已完成首轮 12 份 MalwareBazaar 在野 APK 的 LLM 研判，提炼出零宽字符 `U+200B`/同形字品牌伪装、`targetSdk=35` 极简 Dropper 拆分、视频文件名/罚单伪装等 3 项一手对抗套路回写至 `Attack Patterns`。
+
+### 2026-12-03 10:17 · 首轮 Wave 2–3 全量扩搜与 LLM 深度套路沉淀
+- 全库已累积 **90 篇完整一手全文资料**（覆盖 **50 个独立国内外域名**）与 **24 份真实下载并逆向的在野 APK 样本报告**（横跨 7 个家族：`mamont`/`BTMobRat`/`Anatsa`/`Brokewell`/`GodFather`/`Coper`/`Hook`）。
+- 已将 Wave 2–3 跨家族 Unicode 混淆、极简 Dropper、无障碍自动开无线调试 ADB 及 LLM 武器化收割等 4 大趋势回写至 `Attack Patterns`；新增 `thehackernews.com` / `cycraft.com` / `zscaler.com` 入《情报信源测绘地图》。
+
+### 2026-12-03 11:24 · 知识库顶层规范与事件级多源汇聚标准定稿
+- 补齐四大攻击类型目录：新增 `wiki/[ClickFix命令诱导] ClickFix Inducement/`。
+- 完整重写 `AGENTS.md` 与 `SCHEMA.md`：写明项目背景与目的、四大攻击类型、云端 Agent 与 Lanqu 分工、事件级多源汇聚原则、以及极简 4 板块模板（实事求是还原真实原话与完整行为链，严禁模型脑补发挥），确保切换任何 Agent 均可无缝接手。
+- 已在《情报信源测绘地图》正式纳入搜狗微信搜索（`weixin.sogou.com`）、安全/政务镜像站兜底及病毒木马库/APT 样本库。
+- 新增事件级多源汇聚示范页：`wiki/[高危权限诱导] Permission Inducement/[事件] 银联会议与中银会议仿冒远控控屏诈骗.md`。
+
+### 2026-12-03 11:53 · v2 极简表格版事件库首轮全量整理完成
+- 已将既有 135 篇底层落盘网页全文与 26 份在野样本逆向报告归并整理为 **19 篇 v2 极简表格版 `[事件] *.md` 档案**（金融欺诈 6 篇、高危权限诱导 6 篇、密码框诱导 5 篇、ClickFix命令诱导 2 篇）。
+- 旧单篇自动摘录草稿已归档至 `corpus/raw_notes_archive/`，全部网页原文继续保留在 `corpus/markdown/`；每日 06:00 定时任务已精简为直读 `AGENTS.md` + `SCHEMA.md` 驱动。
+
+## 2026-12-03 12:55 · Wave 5 深度扩容
+- 新增 10 篇并升级 1 篇 v2 `[事件] *.md` 档案（全库事件档案达 **29** 篇：{'金融欺诈': 9, '高危权限诱导': 11, '密码框诱导': 6, 'ClickFix命令诱导': 3}），覆盖浏览器 FakeCAPTCHA/FileFix/CrashFix、朝鲜 APT 虚假面试、教培退费、仿冒政务与数字人民币、工信部 57 款小众通联 App、Octo2/Chameleon/Medusa V3/BingoMod/CraxsRAT/SpyNote/FakeCall/Snowblind/GoldPickaxe/ERMAC V3/PixPirate 与私密播放器/腾讯会议屏享盗刷。
+- 启动 Wave 5 后台全量落盘队列（`vetted_queue_wave5.json`：66 篇经筛选一手网页 + 21 个精确 SHA-256 样本哈希），同步更新 `Intelligence Source Map.md`。
+
+## 2026-12-03 13:35 · Wave 6 RSI 四跳连续测绘与工具自进化
+- 上线 v3 RSI 自治引擎（`AGENTS.md`、`corpus/frontier.json`、`frontier_ctl.py`、`strategy_evolution.md`、`harvest_mb_tags.py`、`harvest_github_iocs.py`、`run_rsi_cycle.py`）。
+- 单会话内连续完成 4 跳顺藤摸瓜（从 `NFU Pay` 跨源打通巴西 `PhantomCard` 与欧洲 `DevilNFC`；从 `PromptSpy` 打通 `Panda Workshop/RATHat`、`Herodotus`、`Datzbro`、`Massiv/Perseus`、`Klopatra`、`Mirax`；从 `ClickFix` 顺藤摸瓜至 `ConsentFix`、`JackFix`、`GlitchFix`、`PromptFix`）。
+- 全库 v2 `[事件] *.md` 多源汇聚档案扩充至 **43** 篇（{'金融欺诈': 12, '高危权限诱导': 18, '密码框诱导': 9, 'ClickFix命令诱导': 4}），Wave 5 66 篇全文已 100% 落盘（总计 201+ 篇，`Missing files: 0`），Wave 6 新一批 79 篇全文与 24 个 MalwareBazaar 家族标签真实样本正在后台持续入库。
+
+## 2026-12-03 14:38 · Wave 7 (Hop 5–7) 连续推进与 Wave 8 异步接力启动
+- 写入 AGENTS.md「零号准则（持续自治、禁止停顿反问）」。
+- 新增 6 篇 v2 事件档案（JackFix/GlitchFix、PromptFix/PleaseFix、Manic/Android.Phantom、Copybara/DroidBot/Gigabud/AntiDot、TsarBot/TrickMo.C、CryptoChameleon），全库事件档案达 **49** 篇（{'金融欺诈': 12, '高危权限诱导': 20, '密码框诱导': 11, 'ClickFix命令诱导': 6}），已落盘一手全文 269+ 篇（Wave 7 队列后台继续入库中），并启动 Hop 8 四路新面异步接力。
+
+## 2026-12-03 14:55 · Hop 8 全量闭环落盘（59 篇事件）与 Hop 9 四路自动接力
+- 新增 10 篇并升级 1 篇 v2 事件档案，全库事件档案跃升至 **59** 篇（{'金融欺诈': 15, '高危权限诱导': 24, '密码框诱导': 14, 'ClickFix命令诱导': 6}）。
+- 启动 Wave 8（57 篇新全文 + 14 个样本哈希）后台落盘；`harvest_mb_tags.py` 已实测捕获并剖析 `tzrat_stageB_b.apk`、`NGate` 双端（`com.relay.reader` / `com.relay.emitter`）、仿冒微信 `SpyNote`（`com.tencent.mm`）、`Vultur`（`com.wsandroid.suite`）与 `TikTok_Max.apk` 等 44+ 个在野包。
+- 自动弹出 `frontier.json` Hop 9 四路新面并发起异步探测接力。
+
+## 2026-12-03 15:28 · Hop 9 全量闭环落盘（69 篇事件）与 Hop 10 四路自动接力
+- 新增 10 篇并升级 1 篇（工信部三批共 103 款涉诈小众通联 App）v2 `[事件] *.md` 档案，全库事件档案跃升至 **69** 篇（{'金融欺诈': 17, '高危权限诱导': 27, '密码框诱导': 17, 'ClickFix命令诱导': 8}），覆盖 Telegram 假 Safeguard/Mini-App 盲签、Discord 书签劫持、OpenVSX/Cursor GlassWorm 蠕虫、GitHub 假 PoC `tasks.json` 自启动、企业邮件/停车桩 Quishing、Teams+Quick Assist 远控接管、CaptiveCrunch 酒店门户劫持、老年私域康养直播与 60 亿养老补贴 App、演唱会/机票真占座与真电商收银台代付洗钱、1068 混淆号头积分清零境外盗刷。
+- 全库已落盘一手全文达 **402+** 篇（Wave 9 后台继续入库向 402+ 推进），在野静态逆向样本达 **50** 份；同步升级 `harvest_mb_tags.py` v3（扩容至 44 个家族标签）并在后台启动 `mb_tags_v4` 增量拉取。
+- 自动从 `frontier.json` 出队并发起 **Hop 10** 四路并行探测（MCP/AI 编程助手配置投毒、Google/Bing SEO 仿冒安装包与 Electron ASAR 篡改、国内银狐/ValleyRAT 财税木马、国内征信修复/代理退保与抖店短剧分红骗局）。
+
+## 2026-12-03 17:35 · Hop 10–11 全量闭环落盘（85 篇事件 / 78 份样本）与 GitHub + Quartz 在线站点发布
+- 连续完成 Hop 10 与 Hop 11 八路跨生态深挖，新增 **16 篇** v2 `[事件] *.md` 档案，全库事件档案跃升至 **85 篇**（{'金融欺诈': 24, '高危权限诱导': 32, '密码框诱导': 20, 'ClickFix命令诱导': 9}），覆盖 MCP Server 投毒、AI 编程助手配置抢跑与 `Nx` CLI 武器化、搜索广告斗篷仿冒安装包、正版硬件钱包 `app.asar` 篡改、国内银狐 `ValleyRAT` 财税 U 盾盗刷、征信修复/代理退保、短剧分红与无人直播盘、假快递蓝色取件码黑屏盗刷、`DarkSpectre/StegoAd` 880 万感染隐写扩展、买壳扩展 `QuickLens`/`Volume Max`、东南亚 `MMRat` 与中东 `LANDFALL`、欧美亚太 `eSIM` 换卡钓鱼、桌面 `CypherLoc` 全屏锁键改网银退费、`Restoro` 流氓清理软件、国内租机贷 `MDM` 监管锁与招转培/美容贷夺机签约骗局。
+- `harvest_mb_tags.py` v3 已完成第 4 轮在野样本逆向，累计静态剖析在野样本达 **89 份**，一手全文信源 **402+ 篇**（Wave 10–11 新增信源继续后台落盘中）。
+- 已通过白名单 `.gitignore` 与 Quartz v5 GitHub Actions 将纯文本 `wiki/` 知识层发布为在线可检索网站（严格物理隔离全部二进制样本与密钥）。

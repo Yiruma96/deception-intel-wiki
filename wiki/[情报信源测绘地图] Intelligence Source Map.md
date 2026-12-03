@@ -1,0 +1,97 @@
+# [情报信源测绘地图] Intelligence Source Map
+
+> **定位**：面向端侧应用诱骗情报（金融欺诈 / 无障碍等高危权限诱导 / 密码框诱导 / ClickFix命令诱导）的**全网信源测绘地图**。
+> 就像网络空间测绘一样，本页持续记录“去哪里找最新一手信息、每个信源覆盖哪类诱骗、用什么抓取通道最稳、历史命中率如何、哪些新发现的域名/公众号值得晋升为常驻信源”。
+> **建图日期**：2026-12-03（每次定时采集结束后由 `update_source_map.py` 自动刷新底部实测命中统计）。
+
+## 一、国际安全大厂与移动威胁情报博客（高信噪比一手逆向）
+| 信源名称 | 核心域名 / 入口 | 重点覆盖赛道 | 推荐抓取通道 | 巡检状态 |
+| :--- | :--- | :--- | :--- | :--- |
+| **ThreatFabric** | `threatfabric.com/blogs` | 高危权限诱导、密码框诱导、金融欺诈（Brokewell/Anatsa/Octo2/Chameleon/Crocodilus/StreamRat） | Firecrawl -> Tavily | 常驻重点 |
+| **Cleafy Threat Intel** | `cleafy.com/cleafy-labs` | 高危权限诱导、密码框诱导（ToxicPanda/Medusa V3/BingoMod/Klopatra/RATHat/SuperCard X） | Firecrawl -> Tavily | 常驻重点 |
+| **Sophos News** | `sophos.com/en-us/blog` | 金融欺诈、杀猪盘 App（CryptoRom/Fool's Gold） | Firecrawl -> Jina | 常驻重点 |
+| **Group-IB Blog** | `group-ib.com/blog` | 金融欺诈、银行木马覆盖层、刷脸木马（GoldPickaxe/CraxsRAT/GodFather） | Firecrawl -> Tavily | 常驻重点 |
+| **ESET WeLiveSecurity** | `welivesecurity.com` | 金融欺诈、PWA 钓鱼、NFC 中继、朝鲜 APT（SpyLoan/NGate/DeceptiveDevelopment） | Firecrawl -> Jina | 常驻重点 |
+| **Zimperium zLabs** | `zimperium.com/blog` | 移动恶意软件、默认拨号器劫持、即时支付木马（FakeCall/PixPirate/MoneyMonger） | Firecrawl -> Tavily | 常驻重点 |
+| **Sekoia.io / Proofpoint / Microsoft Security** | `blog.sekoia.io` / `proofpoint.com/us/blog` / `microsoft.com/en-us/security/blog` | ClickFix/CrashFix/ClickFake Interview 与朝鲜 APT 虚假面试全链路 | Firecrawl -> Tavily | Wave 5 晋升重点 |
+| **Palo Alto Unit 42 / Google Cloud Mandiant** | `unit42.paloaltonetworks.com` / `cloud.google.com/blog/topics/threat-intelligence` | ClickFix、朝鲜 APT（UNC1069/Contagious Interview）、macOS DMG 窃密 | Firecrawl -> Jina | 常驻重点 |
+| **Acronis TRU / Jamf / Forcepoint / CYFIRMA / Hunt.io / Promon** | `acronis.com/en/tru` / `jamf.com/blog` / `forcepoint.com/blog` / `cyfirma.com/research` / `hunt.io/blog` / `promon.io` | FileFix、macOS Script Editor/Odyssey、SpyNote、ERMAC V3、Snowblind seccomp | Firecrawl -> Tavily | Wave 5 新增常驻 |
+| **Malwarebytes / Check Point / Kaspersky / Trend Micro / Netcraft / Infoblox / Huntress** | `malwarebytes.com` / `research.checkpoint.com` / `securelist.com` / `trendmicro.com` / `netcraft.com` / `infoblox.com` / `huntress.com` | 任务刷单集群、PBaaS（UWORK）、银行木马年报、macOS 伪装安装器 | Firecrawl -> Tavily | 常驻监控 |
+
+## 二、国内安全实验室、逆向社区与行业媒体（本土涉诈 App 一手拆解）
+| 信源名称 | 核心域名 / 入口 | 重点覆盖赛道 | 推荐抓取通道 | 巡检状态 |
+| :--- | :--- | :--- | :--- | :--- |
+| **国家计算机病毒应急处理中心 (CVERC)** | `cverc.org.cn` | 仿冒 DeepSeek/教培/公检法木马预警、年度安全报告 PDF（含飞鹰框架） | Firecrawl / PyMuPDF | 常驻重点 |
+| **12321 举报中心 / 12377 / 百度反欺诈** | `12321.cn/warn` / `12377.cn` / `110.baidu.com/fqz/` | 月度钓鱼网站 TOP10、仿冒银行/社保/税务/教培退费 App 预警 | Firecrawl -> Jina | Wave 5 扩充常驻 |
+| **威胁猎人 ThreatHunter / 奇安信威胁情报中心** | `threathunter.cn/research` / `ti.qianxin.com` | 黑灰产年报、NFC 贴卡盗刷、涉诈 App 生态、远控木马剖析 | Firecrawl -> Tavily | 常驻重点 |
+| **安全内参 SecRSS / FreeBuf / 先知社区 / 看雪学院** | `secrss.com` / `freebuf.com` / `xz.aliyun.com` / `bbs.kanxue.com` | 工信部涉诈小众通联 App 名单、APK 脱壳与 UniApp/Flutter 涉诈样本深度逆向 | Firecrawl -> Jina | 常驻重点 |
+| **腾讯安全 / 玄武 / 科恩 / 耘鼎科技 GerTech** | `security.tencent.com` / `gertech.com.tw` | 移动端反诈、权限对抗、华语区银行木马与短剧仿冒 BTMOB/SpyMax | Firecrawl | 常驻监控 |
+
+## 三、国内微信公众号专项信源（需重点走 Firecrawl 抓取）
+| 公众号类别 | 代表账号 / 发现方式 | 重点覆盖赛道 | 抓取与发现策略 |
+| :--- | :--- | :--- | :--- |
+| **警务与反诈权威号** | 国家反诈中心、公安部刑侦局、工信微报、各地省市反诈中心（如终结诈骗、上海反诈中心、江苏警方） | 金融欺诈（曝光涉诈 App 名称、截图、提现拦截套路）、远控会议木马（银联会议/中银会议/私密播放器） | **搜狗微信搜索 (`weixin.sogou.com`)** 发现文章 + **澎湃政务号/中国警察网/人民网防非/各省公安厅镜像兜底** + Firecrawl 抓全文 |
+| **安全厂商与逆向技术号** | 威胁猎人、奇安信病毒响应中心、腾讯安全威胁情报中心、看雪学苑、移动安全研究个人号 | 涉诈 APK 逆向、无障碍绕过受限设置、银行覆盖层密码框木马剖析 | **搜狗微信搜索 (`weixin.sogou.com`)** + **安全内参/FreeBuf/看雪/先知/威胁猎人镜像站兜底** + Firecrawl 抓全文 |
+
+## 四、国内外新闻媒体与司法/监管权威通报
+| 信源名称 | 核心域名 | 重点覆盖赛道 | 价值定位 |
+| :--- | :--- | :--- | :--- |
+| **央视网 / 新华网 / 人民网防非 / 澎湃新闻 / 上观新闻** | `news.cctv.com` / `news.cn` / `fangfei.people.com.cn` / `thepaper.cn` / `shobserver.com` | 金融欺诈、教培退费、仿冒政务与数字人民币、远控屏享盗刷 | 核实国内涉诈 App 真实名称、真实诈骗原话与受害路径 |
+| **中国警察网大案专栏 & 省级公安厅 / 证监局反诈专栏** | `daan.cpd.com.cn` / `gat.*.gov.cn` / `csrc.gov.cn` | 假券商/假网贷/刷单/远控盗刷一手警情与司法通报 | 含大量真实诈骗话术原文、涉案 App 名称与资金链细节 |
+| **FBI IC3 / FTC / 新加坡 CSA / 台湾 165** | `ic3.gov` / `ftc.gov` / `csa.gov.sg` | 跨境投资欺诈、订阅退订迷宫、侧载拦截统计 | 国际宏观资损数据与监管合规边界基准 |
+
+## 五、在野样本库与公开逆向代码仓（支撑“发现 → 下载 → 逆向”）
+| 样本源 | 接口 / 地址 | 认证与下载状态 | 覆盖范围 |
+| :--- | :--- | :--- | :--- |
+| **MalwareBazaar / URLhaus / ThreatFox (abuse.ch)** | `https://mb-api.abuse.ch/api/v1/` / `urlhaus.abuse.ch` / `threatfox.abuse.ch` | **MalwareBazaar 已配置 Auth-Key（实测 HTTP 200）** | Android APK (`banker`/`mamont`/`anatsa`/`brokewell`/`godfather`/`octo`/`coper`/`spyloan`)、macOS (`macho`/`dmg`)、ClickFix 分发 URL |
+| **ClickFix / 朝鲜 APT 专项开源追踪仓** | `github.com/MHaggis/clickgrab` / `github.com/OpenSourceMalware/WeaselBiscuit` / `github.com/PaloAltoNetworks/Unit42-timely-threat-intel` | 公开免 Key（Wave 5 新增） | 每日抓取活跃 ClickFix 钓鱼页、剪贴板载荷与朝鲜 APT 虚假面试 IOC |
+| **Malpedia / VX-Underground** | `malpedia.caad.fkie.fraunhofer.de` | 公开检索 | 跨平台恶意软件家族谱系、YARA 规则与权威报告索引 |
+| **官方 IOC 开源仓（ESET / Sophos / Zimperium / ScamSniffer）** | `github.com/eset/malware-ioc` / `sophoslabs/IoCs` / `Zimperium/IOC` / `scamsniffer/scam-database` | 公开免 Key | SpyLoan/ToxicPanda/CryptoRom/Web3 钓鱼全量哈希与域名库 |
+| **GitHub 逆向仓库** | `github.com` | 公开免 Key | 独立安全研究员公开的涉诈 App 反编译报告与 IOC（如 `AtsermyyRE`、`RevEng-Android-Scam-App`、`scammers-apk-analysis`） |
+| **Lanqu 本机既有样本库** | `C:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\样本库\` & `C:\Users\admin\dec\` | 本机直读 | 1769 样本溯源表、本机已反编译涉诈包（如 `com.capital.nhn.cap`） |
+
+## 六、学术界顶会与基准数据集
+- **四大安全顶会 + 人机交互顶会**：USENIX Security / IEEE S&P / ACM CCS / NDSS / CHI（如 `DARKFLEECE`、`UIGuard`、`AidUI`、`AppRay`、`LoanWatch`），同时与 `C:\my_research\llm_wiki` 学术主库形成互补。
+
+<!-- AUTO_STATS_START -->
+## 七、全网信源实测命中统计（自动更新于 2026-12-03 16:39）
+- 当前全库一手资料总计：**402** 篇 | 在野样本独立剖析报告：**78** 份 | 已覆盖独立信源域名：**180** 个
+
+| 信源域名 / 来源 | 已落盘篇数 | 覆盖赛道 |
+| :--- | :---: | :--- |
+| `www.threatfabric.com` | 23 | 密码框诱导、高危权限诱导 |
+| `local_seed` | 20 | 密码框诱导、金融欺诈、高危权限诱导 |
+| `zimperium.com` | 15 | 密码框诱导、金融欺诈、高危权限诱导 |
+| `www.group-ib.com` | 14 | 密码框诱导、金融欺诈、高危权限诱导 |
+| `www.cleafy.com` | 13 | 密码框诱导、高危权限诱导 |
+| `news.cctv.com` | 11 | 密码框诱导、金融欺诈、高危权限诱导 |
+| `www.news.cn` | 8 | 金融欺诈、高危权限诱导 |
+| `securelist.com` | 8 | ClickFix命令诱导、密码框诱导、金融欺诈、高危权限诱导 |
+| `www.secrss.com` | 7 | 密码框诱导、金融欺诈、高危权限诱导 |
+| `www.microsoft.com` | 7 | ClickFix命令诱导、密码框诱导、金融欺诈、高危权限诱导 |
+| `www.welivesecurity.com` | 6 | ClickFix命令诱导、密码框诱导、金融欺诈、高危权限诱导 |
+| `www.netcraft.com` | 6 | 密码框诱导、金融欺诈 |
+| `www.thepaper.cn` | 6 | 金融欺诈、高危权限诱导 |
+| `unit42.paloaltonetworks.com` | 6 | ClickFix命令诱导、密码框诱导、高危权限诱导 |
+| `www.sophos.com` | 5 | ClickFix命令诱导、金融欺诈 |
+| `www.malwarebytes.com` | 5 | ClickFix命令诱导、密码框诱导、金融欺诈 |
+| `m.thepaper.cn` | 5 | 金融欺诈、高危权限诱导 |
+| `github.com` | 4 | ClickFix命令诱导、密码框诱导、金融欺诈、高危权限诱导 |
+| `cyble.com` | 4 | 金融欺诈、高危权限诱导 |
+| `www.zscaler.com` | 4 | 高危权限诱导 |
+| `www.kaspersky.com` | 4 | 密码框诱导、金融欺诈、高危权限诱导 |
+| `blog.sekoia.io` | 4 | ClickFix命令诱导 |
+| `www.proofpoint.com` | 4 | ClickFix命令诱导、密码框诱导 |
+| `www.police.gov.sg` | 4 | 金融欺诈、高危权限诱导 |
+| `www.threathunter.cn` | 4 | 高危权限诱导 |
+| `labs.cloudsecurityalliance.org` | 4 | ClickFix命令诱导、密码框诱导、高危权限诱导 |
+| `www.eset.com` | 3 | 密码框诱导、高危权限诱导 |
+| `thehackernews.com` | 3 | 密码框诱导、金融欺诈 |
+| `www.mcafee.com` | 3 | 密码框诱导、金融欺诈 |
+| `www.cverc.org.cn` | 3 | 密码框诱导、高危权限诱导 |
+| `research.checkpoint.com` | 3 | ClickFix命令诱导、密码框诱导、高危权限诱导 |
+| `www.cloudsek.com` | 3 | 密码框诱导、高危权限诱导 |
+| `xz.aliyun.com` | 3 | 密码框诱导、高危权限诱导 |
+| `www.bitdefender.com` | 3 | ClickFix命令诱导、密码框诱导 |
+| `socket.dev` | 3 | 密码框诱导 |
+<!-- AUTO_STATS_END -->
