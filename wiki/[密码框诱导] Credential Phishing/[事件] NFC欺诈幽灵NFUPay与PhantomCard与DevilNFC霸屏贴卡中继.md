@@ -14,6 +14,12 @@
 | **4. 盗刷/收割** | 木马通过 NFC HCE 读取实体卡芯片数据，经 WebSocket（如 `www.zjshare[.]xyz`）毫秒级实时转发 APDU 指令至异地同伙持有的 POS 机或 ATM 旁 Root 手机（卡模拟端），结合窃取的卡片 PIN 码直接完成异地无卡大额刷卡或 ATM 取现。 | — |
 
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `PhantomCard` / `com.nfupay.s145` | `a78ab0c38fc97406...` | 高危权限: `FOREGROUND_SERVICE`, `NFC` | [查看完整逆向](./samples/%5Bsample%5D%20PhantomCard_com.nfupay.s145_a78ab0c3.md) |
+
 ### 汇聚信源与样本
 * [启明星辰 ADLab（安全内参）：警惕“NFC 欺诈幽灵”——针对中国区用户的 NFC 中继攻击及恶意软件深度分析 (2026-01-23)](https://www.secrss.com/articles/87289)
 * [ThreatFabric: PhantomCard — New NFC-Driven Android Malware Emerging in Brazil (2025-08-14)](https://www.threatfabric.com/blogs/phantomcard-new-nfc-driven-android-malware-emerging-in-brazil)

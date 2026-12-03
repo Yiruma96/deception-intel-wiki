@@ -14,6 +14,12 @@
 | **4. 盗刷/收割** | 攻击团伙将采集到的多角度高清人脸视频与证件照输入 AI Deepfake 换脸引擎，在攻击者自持的安卓真机上通过摄像头注入登录目标银行 App，直接绕过活体刷脸大额转账风控盗空存款。 | — |
 
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `GoldDigger` / `com.aa.bb` | `bba9bc21a322ea0e...` | 高危权限: `BIND_ACCESSIBILITY_SERVICE`, `CALL_PHONE`, `CAMERA`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20GoldDigger_com.aa.bb_bba9bc21.md) |
+
 ### 汇聚信源与样本
 * [Group-IB: GoldFactory — First iOS Trojan Collecting Facial Recognition Data (2024-02-15)](https://www.group-ib.com/blog/goldfactory-ios-trojan/)
 * [Group-IB: Beyond Tax Returns — Shared GoldFactory Infrastructure & Taotie in Indonesia Coretax (2026-02-19)](https://www.group-ib.com/blog/indonesia-tax-impersonation-goldfactory-malware/)

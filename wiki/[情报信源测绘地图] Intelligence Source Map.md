@@ -54,7 +54,7 @@
 - **四大安全顶会 + 人机交互顶会**：USENIX Security / IEEE S&P / ACM CCS / NDSS / CHI（如 `DARKFLEECE`、`UIGuard`、`AidUI`、`AppRay`、`LoanWatch`），同时与 `C:\my_research\llm_wiki` 学术主库形成互补。
 
 <!-- AUTO_STATS_START -->
-## 七、全网信源实测命中统计（自动更新于 2026-12-03 20:48）
+## 七、全网信源实测命中统计（自动更新于 2026-12-03 20:56）
 - 当前全库一手资料总计：**402** 篇 | 在野样本独立剖析报告：**78** 份 | 已覆盖独立信源域名：**180** 个
 
 | 信源域名 / 来源 | 已落盘篇数 | 覆盖赛道 |

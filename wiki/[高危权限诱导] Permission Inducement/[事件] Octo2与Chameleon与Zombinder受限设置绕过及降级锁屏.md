@@ -14,6 +14,13 @@
 | **4. 盗刷/收割** | • **降级锁屏窃取 PIN**：Chameleon 借助无障碍权限主动拦截并禁用指纹/人脸生物识别，迫使受害者回退使用 PIN 码解锁手机，同时静默记录明文 PIN；<br>• **黑屏远控与覆盖层**：Octo2 通过增强型 DGA 与屏幕流控制（VNC/黑屏遮罩）在设备端静默操作网银 App 完成盗刷。 | — |
 
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `Chameleon` / `com.stub` | `b8ea74902684dcce...` | 高危权限: `REQUEST_INSTALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20Chameleon_com.stub_b8ea7490.md) |
+| `Chameleon` / `com.top.omit` | `153410238d01773e...` | 高危权限: `CALL_PHONE`, `CAMERA`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_CONTACTS` | [查看完整逆向](./samples/%5Bsample%5D%20Chameleon_com.top.omit_15341023.md) |
+
 ### 汇聚信源与样本
 * [ThreatFabric: Octo2 — European Banks Already Under Attack by New Malware Variant (2024)](https://www.threatfabric.com/blogs/octo2-european-banks-already-under-attack-by-new-malware-variant)
 * [ThreatFabric: Chameleon Is Now Targeting Employees Masquerading as CRM App (2024)](https://www.threatfabric.com/blogs/chameleon-is-now-targeting-employees-masquerading-as-crm-app)
