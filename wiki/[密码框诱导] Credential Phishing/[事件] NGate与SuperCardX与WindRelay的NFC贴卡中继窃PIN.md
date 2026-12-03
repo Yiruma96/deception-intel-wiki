@@ -1,0 +1,21 @@
+# [事件] NGate / SuperCard X / WindRelay / RatOn 的 NFC 贴卡中继与 PIN 窃取
+
+* **攻击类型**：密码框诱导（仿冒银行 PIN 输入框 + NFC 近场芯片 APDU 中继）
+* **活跃时间与地区**：2024–2026 · 中国大陆、欧洲及巴西
+* **涉事软件与样本**：**NGate**（2024 捷克 & 2026 巴西篡改版 HandyPay）、**SuperCard X**（中文背景 MaaS，基于开源 NFCGate 改造的极简权限 Reader 端）、**WindRelay + SpyNote**、**RatOn + NFSkate**；国内仿冒“账户安全助手”、“NFC 验证中心”
+
+### 攻击链路还原（行为序列 × 真实话术）
+
+| 阶段 | 行为序列与强迫交互模式 | 真实诱骗原话 / 话术类型 |
+| :--- | :--- | :--- |
+| **1. 退税/异常交易电话社工引流** | 短信或电话冒充银行客服/退税通知，诱导下载极简权限安全校验 App 或篡改版 NFC 支付工具（避开无障碍等高危权限以绕过杀软） | **【安全防护核验 / 异常交易恐吓】**<br>「你名下银行卡存在异常交易」「将银行卡贴近手机背面，配合完成芯片验证」 |
+| **2. 仿冒 WebView 骗取银行卡 PIN** | 在端内高仿银行界面先行收集银行卡号与取款 PIN；RatOn 变种先禁用生物识别迫使用户回退输入锁屏 PIN | — |
+| **3. 引导实体卡贴背与毫秒级 APDU 中继** | 弹出贴卡引导动画，诱导将实体非接银行卡紧贴手机背面；后台通过 `IsoDep` 读取 EMV 芯片 APDU 数据经 C2 实时中继至境外攻击者模拟卡端，在 POS/ATM 瞬间无卡套现 | — |
+
+### 汇聚信源与样本
+* [ESET: NGate Android Malware Relays NFC Traffic (2024-08-22)](https://www.welivesecurity.com/en/eset-research/ngate-android-malware-relays-nfc-traffic-to-steal-cash/)
+* [ESET: New NGate Variant in Trojanized NFC App (2026-04-21)](https://www.welivesecurity.com/en/eset-research/new-ngate-variant-hides-in-a-trojanized-nfc-payment-app/)
+* [Cleafy: SuperCard X Chinese-Speaker MaaS (2025-04-18)](https://www.cleafy.com/cleafy-labs/supercardx-exposing-chinese-speaker-maas-for-nfc-relay-fraud-operation)
+* [Group-IB: WindRelay NFC + SpyNote RAT Combo (2026-08-12)](https://www.group-ib.com/blog/windrelay-nfc-spynote-rat-combo-fraud/)
+* [ThreatFabric: The Rise of RatOn (2025-09-09)](https://www.threatfabric.com/blogs/the-rise-of-raton-from-nfc-heists-to-remote-control-and-ats)
+* [威胁猎人：2025上半年互联网黑灰产趋势 (2025-07-22)](https://www.threathunter.cn/research/2025-h1-black-grey-industry)

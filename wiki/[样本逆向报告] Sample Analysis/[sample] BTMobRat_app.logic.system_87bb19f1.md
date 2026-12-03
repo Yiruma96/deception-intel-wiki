@@ -1,0 +1,64 @@
+---
+sha256: 87bb19f159db393fdce1eb425de6968fa4415d82a487e79d1efaa81b91ba5576
+family: "BTMobRat"
+package: "app.logic.system"
+app_name: "Cine TV"
+track: 密码框诱导
+source: MalwareBazaar
+first_seen: "2026-12-02 06:35:28"
+analyzed_at: 2026-12-03
+---
+
+# [样本剖析] BTMobRat / app.logic.system（`87bb19f159db`）
+
+- **主归属赛道**：密码框诱导
+- **MalwareBazaar 档案**：[https://bazaar.abuse.ch/sample/87bb19f159db393fdce1eb425de6968fa4415d82a487e79d1efaa81b91ba5576/](https://bazaar.abuse.ch/sample/87bb19f159db393fdce1eb425de6968fa4415d82a487e79d1efaa81b91ba5576/)
+- **基础元数据**：文件名 `CineTv24_BTMOB_stage2_87bb19f159db.apk` | 体积 `9,176,482` B | 标签 `apk, banker, BR, BTMob, BtmobRAT, RAT, signed` | 首次捕获 `2026-12-02 06:35:28`
+- **包结构与壳层特征**：应用名 `Cine TV` | `minSdk=14` / `targetSdk=34` | Flutter `libapp.so`=`False` | UniApp=`False` | 内置 WebView 资产=`True`
+
+## 一、高危权限与无障碍/覆盖层风险面（共 19 项权限）
+- `android.permission.CAMERA`
+- `android.permission.FOREGROUND_SERVICE`
+- `android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`
+- `android.permission.SYSTEM_ALERT_WINDOW`
+
+- **是否注册无障碍服务/权限**：`False`
+- **无障碍 XML 配置文件**：`无`
+
+## 二、核心组件拓扑（Activities & Services）
+### Activities（前 12 个）
+- `app.logic.system.luxurymdpnlfy`
+- `app.logic.system.glimmerpfwwkthegvdr`
+- `app.logic.system.boulderkfifntq`
+- `app.logic.system.kernelklrrzzqdnw`
+- `app.logic.system.treetopvprdvnojytxy`
+- `app.logic.system.apricotvvfkghvu`
+- `app.logic.system.qualityegcwvxwcaqqbqms`
+- `app.logic.system.magnoliacpwpdonzllasll`
+- `app.logic.system.CollectorActivityehcb`
+- `app.logic.system.seasidexjsrwhj`
+- `app.logic.system.tangentjtztwxkm`
+- `app.logic.system.rainbowdqaakkmntvjidbk`
+
+### Services（前 10 个）
+- `app.logic.system.fountainpubcbtyeb`
+- `app.logic.system.mirageuugwqkvds`
+- `app.logic.system.festivalfsgfvqx`
+- `app.logic.system.glimmerdkdogdbpfle`
+- `app.logic.system.yogurtimyovvsfzbzksxg`
+- `app.logic.system.fountainnaiyhrzwnu`
+- `app.logic.system.Msss`
+- `app.logic.system.signalkayokor`
+- `androidx.work.impl.background.systemjob.SystemJobService`
+- `app.logic.system.jigsawvepjsiprko`
+
+## 三、提取的外部 C2 / 业务域名与诱骗关键词命中
+### 外联 URL（过滤系统命名空间后前 15 条）
+- 未直接提取到明文外联 URL（可能加密或存于原生 SO）
+
+- **疑似 TRC-20 地址**：`无`
+- **诱骗语义关键词命中**：`accessibility, update, password, 密码, pin, overlay, security`
+
+## 四、端侧检测智能体研判与关联模式
+- 对应攻击模式归属：[[攻击模式与套路]]
+- 后续深度分析建议：可将该解压样本 `87bb19f159db393fdce1eb425de6968fa4415d82a487e79d1efaa81b91ba5576.apk` 送入 `C:\my_huawei\APKAudit` 执行代码面深审或真机 UTG 跑测，回填 UI 诱导页面截图与状态转移链。
