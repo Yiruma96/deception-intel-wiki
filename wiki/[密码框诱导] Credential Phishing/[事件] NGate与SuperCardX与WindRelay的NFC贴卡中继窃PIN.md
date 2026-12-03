@@ -12,15 +12,6 @@
 | **2. 仿冒 WebView 骗取银行卡 PIN** | 在端内高仿银行界面先行收集银行卡号与取款 PIN；RatOn 变种先禁用生物识别迫使用户回退输入锁屏 PIN | — |
 | **3. 引导实体卡贴背与毫秒级 APDU 中继** | 弹出贴卡引导动画，诱导将实体非接银行卡紧贴手机背面；后台通过 `IsoDep` 读取 EMV 芯片 APDU 数据经 C2 实时中继至境外攻击者模拟卡端，在 POS/ATM 瞬间无卡套现 | — |
 
-### 实测在野样本逆向剖析（直接挂载）
-
-| 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
-| :--- | :--- | :--- | :--- |
-| `NGate` / `com.ghostnfc.client.opop59405446` | `b17d030bee752859...` | 高危权限: `FOREGROUND_SERVICE`, `NFC` | [查看完整逆向](./samples/%5Bsample%5D%20NGate_com.ghostnfc.client.opop59405446_b17d030b.md) |
-| `SuperCardX` / `io.dxpay.remotenfc.supercard11` | `2c6b914f9e274821...` | 高危权限: `CAMERA`, `FOREGROUND_SERVICE`, `NFC`, `REQUEST_INSTALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20SuperCardX_io.dxpay.remotenfc.supercard11_2c6b914f.md) |
-| `com.nfc.relay.emitter` | `cccf8efb1cddbdf3...` | 高危权限: `FOREGROUND_SERVICE`, `NFC`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | [查看完整逆向](./samples/%5Bsample%5D%20UnknownFamily_com.nfc.relay.emitter_cccf8efb.md) |
-| `com.relay.emitter` | `a1d82d6d2c95286a...` | 高危权限: `FOREGROUND_SERVICE`, `NFC`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | [查看完整逆向](./samples/%5Bsample%5D%20UnknownFamily_com.relay.emitter_a1d82d6d.md) |
-| `com.relay.reader` | `896ceae836386104...` | 高危权限: `NFC` | [查看完整逆向](./samples/%5Bsample%5D%20UnknownFamily_com.relay.reader_896ceae8.md) |
 
 ### 汇聚信源与样本
 * [ESET: NGate Android Malware Relays NFC Traffic (2024-08-22)](https://www.welivesecurity.com/en/eset-research/ngate-android-malware-relays-nfc-traffic-to-steal-cash/)

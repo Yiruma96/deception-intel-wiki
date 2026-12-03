@@ -13,12 +13,6 @@
 | **3. 端内强迫交互** | • **受限设置分步引导**：若触发 Android 13+ 受限设置拦截，Chameleon 等样本在应用内弹出 HTML 图文教程页，手把手引导用户跳转「应用信息 → 右上角三点 → 允许受限设置」再返回开启无障碍服务；<br>• **强迫阻断循环**：冷启动持续弹出无障碍授权引导，拒权后反复拉起系统设置页。 | **【系统权限解锁教学 / 功能阻断】**<br>以「需开启无障碍服务以完成配置/保护设备安全」为由反复引导用户手动解锁受限设置并授权。 |
 | **4. 盗刷/收割** | • **降级锁屏窃取 PIN**：Chameleon 借助无障碍权限主动拦截并禁用指纹/人脸生物识别，迫使受害者回退使用 PIN 码解锁手机，同时静默记录明文 PIN；<br>• **黑屏远控与覆盖层**：Octo2 通过增强型 DGA 与屏幕流控制（VNC/黑屏遮罩）在设备端静默操作网银 App 完成盗刷。 | — |
 
-### 实测在野样本逆向剖析（直接挂载）
-
-| 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
-| :--- | :--- | :--- | :--- |
-| `Chameleon` / `com.stub` | `b8ea74902684dcce...` | 高危权限: `REQUEST_INSTALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20Chameleon_com.stub_b8ea7490.md) |
-| `Chameleon` / `com.top.omit` | `153410238d01773e...` | 高危权限: `CALL_PHONE`, `CAMERA`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_CONTACTS` | [查看完整逆向](./samples/%5Bsample%5D%20Chameleon_com.top.omit_15341023.md) |
 
 ### 汇聚信源与样本
 * [ThreatFabric: Octo2 — European Banks Already Under Attack by New Malware Variant (2024)](https://www.threatfabric.com/blogs/octo2-european-banks-already-under-attack-by-new-malware-variant)

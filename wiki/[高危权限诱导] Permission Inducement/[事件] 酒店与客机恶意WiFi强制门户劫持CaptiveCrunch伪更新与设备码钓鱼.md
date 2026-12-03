@@ -13,12 +13,6 @@
 | **3. 端内强迫交互** | 受害人按门户指引执行修复动作或安装包后，木马 `CornFlake` 在前台连续渲染多达 8 种高度逼真的原生系统进度窗口（涵盖 Windows Update、Windows Security 扫描、DirectX 与 VC++ 运行库安装界面），利用长耗时假进度条麻痹用户、阻断怀疑与中途关机。 | **【仿真原生系统更新与安全扫描进度窗】**<br>伪造系统更新与安全扫描前台阻塞界面掩护后台静默驻留。 |
 | **4. 盗刷/收割** | 后台 `ChocoShell` 绕过浏览器应用绑定加密（ABE）静默窃取会话 Cookie、Microsoft 365 `.tbres` 令牌与明文 Wi-Fi 密码；客舱 Evil Twin 案例则直接截获旅客输入的社交与云盘账号密码盗取私密文件。 | — |
 
-### 实测在野样本逆向剖析（直接挂载）
-
-| 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
-| :--- | :--- | :--- | :--- |
-| `123.exe` | `918fa52ae45ed60b...` | 静态解包与代码/载荷逆向实证 | [查看完整逆向](./samples/%5Bsample%5D%20UnknownFamily_123.exe_918fa52a.md) |
-| `123.ps1` | `be99857449d2856d...` | 静态解包与代码/载荷逆向实证 | [查看完整逆向](./samples/%5Bsample%5D%20UnknownFamily_123.ps1_be998574.md) |
 
 ### 汇聚信源与样本
 * [Microsoft Security Blog: CaptiveCrunch — Midnight Blizzard targets travelers worldwide for malware delivery and credential theft (2026-07-31)](https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/)

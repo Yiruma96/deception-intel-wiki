@@ -13,11 +13,6 @@
 | **3. 端内强迫交互（降级锁屏 + 故意失败重录活体）** | • **强制关闭原生刷脸套取 PIN**：2026 变种下发 `disable_face_true` 指令禁用手机原生人脸解锁，强迫受害人回退至伪造锁屏页输入数字 PIN 或手势密码；<br>• **全套动作活体诱采与故意报错重录**：弹出高仿政府/银行实名认证页，依次指示完成眨眼、微笑、左右转头、点头与张嘴，并下发 `face_video_judu` **故意反复弹出识别失败提示**，诱骗受害人在不同光线角度多次重录超清面部视频。 | **【交互式活体动作指令与故意报错话术】**<br>「Please hold the camera steady」<br>「Please blink」<br>故意报错重录提示：「Face recognition failed」<br>黑屏遮罩文案：「System Update」 |
 | **4. 盗刷/收割** | 攻击团伙将采集到的多角度高清人脸视频与证件照输入 AI Deepfake 换脸引擎，在攻击者自持的安卓真机上通过摄像头注入登录目标银行 App，直接绕过活体刷脸大额转账风控盗空存款。 | — |
 
-### 实测在野样本逆向剖析（直接挂载）
-
-| 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
-| :--- | :--- | :--- | :--- |
-| `GoldDigger` / `com.aa.bb` | `bba9bc21a322ea0e...` | 高危权限: `BIND_ACCESSIBILITY_SERVICE`, `CALL_PHONE`, `CAMERA`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20GoldDigger_com.aa.bb_bba9bc21.md) |
 
 ### 汇聚信源与样本
 * [Group-IB: GoldFactory — First iOS Trojan Collecting Facial Recognition Data (2024-02-15)](https://www.group-ib.com/blog/goldfactory-ios-trojan/)

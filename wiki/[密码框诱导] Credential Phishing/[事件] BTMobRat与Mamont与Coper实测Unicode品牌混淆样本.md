@@ -12,24 +12,5 @@
 | **2. 单权限 Dropper 拆分载荷** | 16.8 MB 的 `BTMobRat` 母体 `com.browserstack.uiautomation`（`targetSdk=35`）仅申领 1 项 `REQUEST_INSTALL_PACKAGES`，二阶段载荷才申领 `SYSTEM_ALERT_WINDOW` + `CAMERA` + 内置 WebView 资产 | — |
 | **3. 拦截短信 OTP 与覆盖层窃密** | `mamont` 与 `Coper` 同步申领 `READ_SMS` + `RECEIVE_SMS` + `CALL_PHONE` / `PROCESS_OUTGOING_CALLS`，结合内置 WebView 与覆盖层窃取银行凭据与验证码并回传 C2（如 `http://176.125.254.204:8080/errorlog`） | — |
 
-### 实测在野样本逆向剖析（直接挂载）
-
-| 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
-| :--- | :--- | :--- | :--- |
-| `BTMobRat` / `app.logic.system` | `87bb19f159db393f...` | 高危权限: `CAMERA`, `FOREGROUND_SERVICE`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, `SYSTEM_ALERT_WINDOW` | [查看完整逆向](./samples/%5Bsample%5D%20BTMobRat_app.logic.system_87bb19f1.md) |
-| `BTMobRat` / `com.browserstack.uiautomation` | `93bef013bd47f5c7...` | 高危权限: `REQUEST_INSTALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20BTMobRat_com.browserstack.uiautomation_93bef013.md) |
-| `BTMobRat` / `com.plitto.autoscroll.autoclicker` | `acab58e34b52853c...` | 高危权限: `REQUEST_INSTALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20BTMobRat_com.plitto.autoscroll.autoclicker_acab58e3.md) |
-| `BTMobRat` / `org.dynamic.proxy` | `2f45598480bc465f...` | 高危权限: `CALL_PHONE`, `CAMERA`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | [查看完整逆向](./samples/%5Bsample%5D%20BTMobRat_org.dynamic.proxy_2f455984.md) |
-| `BTMobRat` / `org.phoenix.dashboard` | `ebd34996a2cc2c8d...` | 高危权限: `CAMERA`, `FOREGROUND_SERVICE`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, `SYSTEM_ALERT_WINDOW` | [查看完整逆向](./samples/%5Bsample%5D%20BTMobRat_org.phoenix.dashboard_ebd34996.md) |
-| `Coper` / `com.beginhigh19` | `841e432a41b96250...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `READ_SMS`, `RECEIVE_SMS`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | [查看完整逆向](./samples/%5Bsample%5D%20Coper_com.beginhigh19_841e432a.md) |
-| `Coper` / `com.callfrom29` | `9a1ac04b85cc6f35...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_CONTACTS`, `READ_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Coper_com.callfrom29_9a1ac04b.md) |
-| `Coper` / `com.garden.iptvv` | `13e537945c4c4cd7...` | 高危权限: `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, `REQUEST_INSTALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20Coper_com.garden.iptvv_13e53794.md) |
-| `Coper` / `com.garden.iptvv` | `31b9511b3d9e5b89...` | 高危权限: `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, `REQUEST_INSTALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20Coper_com.garden.iptvv_31b9511b.md) |
-| `Coper` / `com.pagethan10` | `dc2a780f6abb9f0e...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_CONTACTS`, `READ_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Coper_com.pagethan10_dc2a780f.md) |
-| `Coper` / `com.round.mad` | `657a08262d88b166...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_SMS`, `RECEIVE_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Coper_com.round.mad_657a0826.md) |
-| `Coper` / `com.unfair.tuition` | `2d07ed2671634c6c...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_SMS`, `RECEIVE_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Coper_com.unfair.tuition_2d07ed26.md) |
-| `Coper` / `com.vwlantest93doodleoverlay` | `b61b36bfd72e3411...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_SMS`, `RECEIVE_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Coper_com.vwlantest93doodleoverlay_b61b36bf.md) |
-| `Coper` / `com.wreck.chef` | `33ece8395604682f...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_SMS`, `RECEIVE_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Coper_com.wreck.chef_33ece839.md) |
-| `Coper` / `homeworkout.homewosrkouts.noequipment` | `3eb051e277e74d61...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_SMS`, `RECEIVE_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Coper_homeworkout.homewosrkouts.noequipment_3eb051e2.md) |
 
 ### 汇聚信源与样本
