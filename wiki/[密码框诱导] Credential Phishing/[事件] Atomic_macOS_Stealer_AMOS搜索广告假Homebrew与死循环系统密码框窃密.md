@@ -1,0 +1,19 @@
+# [事件] Atomic macOS Stealer (AMOS) 搜索广告假 Homebrew 与死循环系统密码框窃密
+
+* **攻击类型**：密码框诱导
+* **活跃时间与地区**：2024–2026 · 全球 macOS 开发者与加密资产持有者（Unit 42 追踪持续活跃至 2026 年 9 月，地下月租 3,000 美元）
+* **涉事软件与样本**：`AMOS`（仿冒 `Homebrew` `brewe.sh`、`TradingView` `trabingviews.com`、`CleanMyMac X` `macpaw.us`、`Notion`、`Ledger Live`，DMG `6b0bde56810f7c0295d57c41ffa746544a5370cedbe514e874cf2cd04582f4b0`、载荷 `ce3c57e6c025911a916a61a716ff32f2699f3e3a84eb0ebbe892a5d4b8fb9c7a`）
+
+### 攻击链路还原（行为序列 × 真实话术）
+
+| 阶段 | 行为序列与强迫交互模式 | 真实诱骗原话 / 话术类型 |
+| :--- | :--- | :--- |
+| **1. 接触/引流** | 通过 Google 恶意搜索广告、X 推广与假 GitHub 仓库截流搜索 `Homebrew`、`Notion`、`TradingView` 等工具的 macOS 用户。 | **【伪造官方认证徽章下载页】**<br>页面标题：「Download for macOS」配虚假「Verified Publisher」认证徽章。 |
+| **2. 诱导进入/下载** | 引导用户右键打开临时签名 `.dmg` 绕过 Gatekeeper，或诱导将页面上的 `curl` / Base64 终端安装命令粘贴至 macOS Terminal 执行。 | — |
+| **3. 端内强迫交互** | 检测虚拟机后**无限循环弹出高仿 macOS 原生系统认证密码框**（不输入正确开机密码则反复死缠烂打无法关闭），直至受害者妥协输入管理员密码。 | — |
+| **4. 盗刷/收割** | 解锁 Apple Keychain、窃取浏览器密码/Cookie、Telegram 与 Apple Notes，并克隆替换本机 `/Applications/Ledger Live.app` 持久窃取助记词。 | — |
+
+### 汇聚信源与样本
+* [Palo Alto Unit 42: Atomic macOS (AMOS) Stealer Activity Tracking (2026)](https://unit42.paloaltonetworks.com/atomic-macos-amos-stealer-activity/)
+* [Hunt.io: Odyssey Stealer & AMOS Hit macOS Developers with Fake Homebrew Sites](https://hunt.io/blog/macos-odyssey-amos-malware-campaign)
+* [Trend Micro: MDR Analysis of the AMOS Stealer Campaign (2025)](https://www.trendmicro.com/ja_jp/research/25/i/an-mdr-analysis-of-the-amos-stealer-campaign.html)
