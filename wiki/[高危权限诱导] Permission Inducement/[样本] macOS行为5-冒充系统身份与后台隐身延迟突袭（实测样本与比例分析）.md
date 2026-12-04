@@ -1,0 +1,46 @@
+---
+title: "[样本] macOS行为5-冒充系统身份与后台隐身延迟突袭（实测样本与比例分析）"
+schema_version: "2.3"
+entry_type: "样本"
+platform: "macOS"
+category: "[高危权限诱导] Permission Inducement"
+sample_scope: "macOS 标杆集30 + 全量扩展库(61簇/156家族/35良性)"
+share_summary: "MalwareBazaar 22/61 簇 (36.1%)｜标杆集 3/22 (13.6%)"
+updated: "2026-12-04"
+tags:
+  - "样本分析"
+  - "macOS"
+  - "比例基线"
+---
+
+# [样本] macOS行为5-冒充系统身份与后台隐身延迟突袭（实测样本与比例分析）
+
+## 1. 类别定位与实采样本比例基线
+- **所属样本体系**：macOS 30 标杆档案 + MalwareBazaar 61 运行期诱导簇（173 样本）+ Objective-See 156 家族
+- **核心占比摘要**：MalwareBazaar 22/61 簇 (36.1%)｜标杆集 3/22 (13.6%)
+
+在 MalwareBazaar 61 个运行期诱导聚类中命中 **22/61（36.1%）**，标杆恶意集中占 **3/22（13.6%）**，揭示了“仅在安装/首启时刻做单点检测必然漏报”的核心机理。
+
+## 2. 诱导机制与端侧交互特征
+样本通过 `LSUIElement=1` 隐藏 Dock 图标与菜单栏存在感，伪装为系统进程名称/图标（如 `SafariUpdate`、`SystemUIServer` 仿冒体）潜伏后台，避开冷启动安全检查后在用户正常办公或打开敏感应用时**延迟突袭**弹出假密码框或权限索取窗。
+
+## 3. 标杆实采样本清单（源自 `sample_index.csv`）
+| 样本编号 | 家族 | 文件名 | 来源平台 | 载体 | 鸿蒙迁移目标 | SHA-256（前16位） |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `M5-01` | **ColdRoot** | `ColdRoot.zip` | Objective-See macOS Malware Collection | LSUIElement=true 后台隐身 + 冒充 com.apple.audio.driver | 系统身份冒充 + 后台驻留后延迟诱导授权 | `f8cf1ae877bc1b70...` |
+| `M5-02` | **Unattributed** | `Chrome-App (4).dmg` | MalwareBazaar | Chrome-App (4).dmg 内嵌隐身应用（bundle_id=app.app, LSUIElement=true） | 真实包名与界面伪装身份错位检测 | `1f2fbb8b654cc6b2...` |
+| `M5-03` | **AmnesiaStealer** | `AmnesiaStealer.zip` | Objective-See macOS Malware Collection | 原生加载 SystemSettings.icns 图标 + TCC 探测 | 仿冒系统组件视觉/文案身份的权限与口令诱导 | `5cabc30fd1bd2f90...` |
+
+## 4. 3B Agent 端侧判定与鸿蒙 PC 迁移防线
+端侧常驻检测架构（SG + 3B Agent）必须在运行期持续追踪无 Dock 图标/后台隐身进程突然创建前置交互窗口的异常事件，并核验进程二进制签名与其弹窗宣称的系统身份是否一致。
+
+## 5. 关联 `[事件]` / `[APT]` 与一手溯源
+- [[[APT] Turla Secret Blizzard ApolloShadow 运营商中间人劫持安装伪造根证书]]
+- [[[APT] Sandworm APT44 投毒KMS激活工具与假Windows更新定向投放]]
+- [[[APT] Konni APT 聊天软件ZIP混合LNK与AI生成脚本定向投放]]
+- [ColdRoot (M5-01)](https://objective-see.com/blog/blog_0x2A.html)
+- [ColdRoot (M5-01)](https://github.com/objective-see/Malware/blob/main/ColdRoot.zip)
+- [Unattributed (M5-02)](https://bazaar.abuse.ch/sample/1f2fbb8b654cc6b2cc635a00b01f32385d134b371674f800f0a420b590d55362/)
+- [AmnesiaStealer (M5-03)](https://www.jamf.com/blog/amnesiastealer-a-multi-stage-rust-based-macos-infostealer-that-hijacks-chromium-browsers/)
+- [AmnesiaStealer (M5-03)](https://github.com/objective-see/Malware/blob/main/AmnesiaStealer.zip)
+- 本地一手数据源：`11/page-tagger/macos_lure_samples_and_migration/sample_index.csv`、`full_clustered_catalog/FULL_CATALOG_SUMMARY.md`

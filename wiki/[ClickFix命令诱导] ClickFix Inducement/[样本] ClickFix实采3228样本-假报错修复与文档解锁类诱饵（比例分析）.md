@@ -1,0 +1,49 @@
+---
+title: "[样本] ClickFix实采3228样本-假报错修复与文档解锁类诱饵（比例分析）"
+schema_version: "2.3"
+entry_type: "样本"
+platform: "Windows/macOS"
+category: "[ClickFix命令诱导] ClickFix Inducement"
+sample_scope: "ClickFix 实采 3,228 条黑样本"
+share_summary: "error_fix 3.4% + doc_unlock 3.4%；引导路径 win_run 35.5% / mac_terminal 6.4%"
+updated: "2026-12-04"
+tags:
+  - "样本分析"
+  - "Windows/macOS"
+  - "比例基线"
+---
+
+# [样本] ClickFix实采3228样本-假报错修复与文档解锁类诱饵（比例分析）
+
+## 1. 类别定位与 3,228 实采样本比例基线
+除假人机验证外，ClickFix 实采库中另一类高威胁、高转化场景是**假报错修复（`error_fix`）与文档/SSO 解锁（`doc_unlock` / `enterprise_sso`）**，常嵌入企业办公、软件故障排查或加密文档查看流程中，合计 **`235/3,228`（7.3%）**（另有其他定制诱饵 `other_lure` 占 `1,398/3,228` = 43.3%）：
+
+| 诱饵子类（`pretext`） | 实采样本数 | 占 3,228 总库比例 | 典型伪装场景 |
+| :--- | ---: | ---: | :--- |
+| **`error_fix`** | 109 | **3.4%** | 浏览器报错、音频/字体缺失、Windows Update 故障修复 |
+| **`doc_unlock`** | 109 | **3.4%** | 加密 PDF/Word/共享文档解码解锁、Teams/Zoom 会议修复 |
+| **`enterprise_sso`** | 8 | **0.2%** | 企业单点登录认证修复 |
+| **`implicit_gateway`** | 8 | **0.2%** | 隐蔽网关校验跳转 |
+| **`other_lure`（长尾定制）** | 1,398 | **43.3%** | 加密空投、招聘面试、盗版软件、AI 工具激活等长尾借口 |
+
+## 2. 全库端侧命令引导路径（`guide_path`）精确比例
+| 端侧命令执行引导路径 | 样本数 | 占 3,228 总库比例 | 目标系统 |
+| :--- | ---: | ---: | :--- |
+| **`win_run`**（`Win+R` 运行框） | 1,147 | **35.5%** | Windows |
+| **`generic_terminal`**（通用终端/命令行） | 760 | **23.5%** | 跨平台 |
+| **`none`**（无显式快捷键引导/纯代码或隐蔽页） | 579 | **17.9%** | 混合 |
+| **`win_x_terminal`**（`Win+X` 快捷终端/PowerShell） | 506 | **15.7%** | Windows |
+| **`mac_terminal`**（macOS Terminal 粘贴执行） | 205 | **6.4%** | macOS |
+| **`win_mixed` + `cross_platform`** | 31 | **1.0%** | Windows / 跨平台 |
+
+## 3. 3B Agent 端侧判定要点
+`error_fix` 与 `doc_unlock` 在企业终端上的欺骗性显著高于通用验证码（贴合办公语境），且 **`mac_terminal` 已占 6.4%（205 条）**，证明 ClickFix 已明显向 macOS/桌面端跨平台外溢。检测模型必须同时覆盖 `Win+R`、`Win+X`、以及 macOS Terminal `curl | sh` 粘贴执行链路。
+
+## 4. 关联 `[事件]` / `[APT]` 与本地一手数据源
+- [[[APT] 朝鲜BlueNoroff假冒Zoom深度伪造音频故障与ClickFix入侵Web3案]]
+- [[[事件] ClearFake 滥用BSC智能合约托管加密假Turnstile与ClickFix攻击]]
+- [[[事件] ClickFix 假Booking.com酒店客服订单异常与住客二次盗刷攻击]]
+- [[[事件] ClickFix 假Google Meet与Zoom麦克风音频故障修复命令窃密]]
+- [[[事件] ErrTraffic与ClearFake链上合约跨系统自适应ClickFix分发框架]]
+- [[[事件] Latrodectus接班IcedID假版权投诉与WebDAV_MSI及ClickFix加载器]]
+- 本地一手数据源：`clickfix-detector/docs/黑样本诱导话术分类/分类结果.csv`
