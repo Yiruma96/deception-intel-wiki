@@ -80,3 +80,10 @@
 - **2026-12-04 | RSI Hop 32A–36B 100-Case Mega-Batch**: 新增 **99** 篇实证案例（更新 0 篇），新增一手信源 **140** 条（累计 1009 条），自动重建 `[APT]` 双向总览 MOC，正式突破 **500+ 半程里程碑**。
 
 - **2026-12-04 | SCHEMA v2.3 `[样本]` 体系落地（按类归并 + 精确比例基线）**：基于本地实采 Android（418 实测 / 1,769 溯源）、macOS（30 标杆 / 61 MB 簇 / 156 OS 家族 / 35 良性）与 ClickFix（3,228 样本）一键生成 **19 篇 `[样本]` 分类剖析页** 与 1 篇跨端比例基线总览 MOC，正式确立 `[事件]` / `[样本]` / `[APT]` 三前缀正交架构。
+
+## 2026-12-04 18:35 — 账本结清与索引自动化（build_index.py 上线，504 篇全量重建）
+- **背景**：Hop 22–36B 连续多批仅生产 `[事件]`/`[APT]` 内容，未回刷账本，导致 `index.md`/`README.md`/`frontier.total_events` 停留在 209 篇，与实际 **504 篇** 严重脱节（AGENTS.md RSI 第 5 步 Reflect & Publish 缺位）。
+- **新增工具** `playbooks/scripts/build_index.py`：以磁盘真实 `[事件]/[APT]/*.md` 为准，自动重建 `wiki/index.md`（分类分节、逐事件精确统计正文中 `./samples/` 真实挂载链接数），幂等且支持 `--check` 只报告不写盘。
+- **账本对齐**：`index.md` 重建为 **504 篇 / 522 行**（金融欺诈 159 · 高危权限诱导 158 · 密码框诱导 108 · ClickFix 48 · APT 收容池 31；15 篇父事件内嵌 62 份实测样本）；`README.md` 分类篇数与 APT 收容池同步；`corpus/frontier.json` 的 `total_events` 209 → 504，`last_completed_hop` 对齐 Hop 32A–36B。
+- **自检修复**：`check_wiki.py` 适配 manifest 双层结构（`sources` 含 607 条「仅登记 URL」轻量记录与 402 条「已落盘全文」），改为仅校验已落盘项文件存在性；`Missing files: 0` 复现通过。
+- **流程固化**：AGENTS.md 第五步追加「每批落盘后立即运行 `build_index.py` 并核对头部计数 = 各分类目录之和」，杜绝账实再次脱节。

@@ -37,7 +37,7 @@
 2. **第 1 跳深追（Probe & Sample Pull）**：警情通报仅提软件名而缺交互细节时，同步走「样本库拉包静态剖析线」与「国内外安全实验室深度报告线」，一手网页全文落盘 `corpus/markdown/`。
 3. **二阶裂变与第 2..N 跳顺藤摸瓜（Pivot & Snowball）**：从刚获取的报告和样本中提取同源家族、上游 TDS/套件、签名证书或高产作者专栏，写回 `frontier.json` 并立即发起下一跳并行子智能体探测。
 4. **事件级合成与样本内嵌挂载（Synthesize & Mount Samples）**：严格遵循 `SCHEMA.md` v2.1 极简表格模板合成或升级 `[事件] *.md`；凡拿到在野样本的事件，直接将样本剖析摘要表与 `./samples/` 详情超链接挂入该事件 `.md`。
-5. **策略自进化与网页自动发布（Reflect & Publish）**：更新 `strategy_evolution.md`、`update_source_map.py`、`check_wiki.py`（确保 `Missing files: 0`），并通过白名单 Git 自动推送更新在线 Quartz 站点。
+5. **策略自进化与网页自动发布（Reflect & Publish）**：更新 `strategy_evolution.md`、`update_source_map.py`、`check_wiki.py`（确保 `Missing files: 0`），并**必须运行 `playbooks/scripts/build_index.py` 从磁盘真实档案重建 `wiki/index.md`**（核对头部计数 = 各分类目录 `[事件]/[APT]` 之和、样本挂载数 = 正文真实 `./samples/` 链接数），同步 `README.md` 分类篇数与 `corpus/frontier.json` 的 `total_events`，最后通过白名单 Git 自动推送更新在线 Quartz 站点。**账实一致是发布前的硬性闸门，禁止只生产内容不回刷账本。**
 
 
 ## AGENTS.md v3.5 增量规则（APT 采集与目录孵化机制）
