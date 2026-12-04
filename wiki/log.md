@@ -62,3 +62,7 @@
 - **2026-12-04（Hop 17 二十案高密度提速 · 146 篇事件）**：新增 10 个独立 Android 银行/无障碍木马家族（`TrickMo`、`ToxicPanda 2.0`、`BrasDex`、`GoatRAT`、`TeaBot/Anatsa`、`SharkBot`、`Xenomorph v3`、`Hydra`、`Nexus`、`Sova v5`）与 9 起国内跨平台金融欺诈独立专案（假抖音百万保障、网约车运黄金洗钱、假机票退改签、假班主任进家长群、假教培退费买国库券、色情小卡片刷单、假老板拉财务小群、陌生快递刮奖卡、假个税退税），全库跃升至 **146 篇事件档案**（**493+ 篇**一手信源，62 份挂载样本），并已自动派发 Hop 18 两路二十案并行探测。
 - **2026-12-04（Hop 18–19 三十二案超大规模合批 · 178 篇事件）**：单次合批新增 10 个主流桌面窃密/远控家族、7 个跨端高危移动/macOS 窃密与掠夺借贷家族（`FluBot`、`EventBot`、`Medusa Reborn`、`Rhadamanthys`、`AMOS`、`Odyssey/Banshee`、`SpyLoan`）及 15 起国内外跨平台金融欺诈独立专案（欧美 Geek Squad 退款、Safe Account APP 欺诈、Task Scam USDT 负余额，以及国内 AI 换脸 186 万、假演唱会转票 19 万、百万扶贫金 328 万红头文件、假京东金融/微粒贷、京东 E 卡卡密、草丛交金车手、AI 培训贷等），全库达 **178 篇事件档案**（**527+ 篇**一手信源，62 份挂载样本），已无缝派发 Hop 20 两路二十案并行探测直冲 200 篇里程碑。
 - **2026-12-04（Hop 20–21 突破 200 篇里程碑 · 209 篇事件）**：单次合批新增 **31 篇**独立细粒度事件档案（涵盖 `BadBox 2.0`、`Konfety`、`FakeCall`、非洲 USSD 钱包、`Latrodectus`、`DarkGate`、`Pikabot`、`Bumblebee`、`GodFather` 虚拟化宿主、`Crocodilus`、`SparkCat`、`PixPirate`、`Vultur`、`Chameleon`、`BingoMod`、`Brokewell`、`Octo2`、`GoldPickaxe` AI 换脸 KYC 绕过，以及美日欧 72 亿美元加密杀猪盘、日本 797 亿日元 LINE 名人广告、美国 BTM 扫码存现、E-ZPass 过路费短信、重庆 2.2 亿微信减肥案、象山 7,000 人 POS 机案等），全库正式突破 **209 篇真实事件档案**（**561+ 篇**一手信源，62 份直接挂载样本），并已无缝启动 Hop 22 并行探测。
+
+## 2026-12-04 11:50 — Hop 22–26（100 案冲刺批次，突破 300+ 事件里程碑）
+- **新增事件页**：+96 篇（更新 0 篇），覆盖 10 个并行云端赛道。
+- **新增一手信源**：+151 条权威 URL 注册入 `corpus/manifest.json`。
