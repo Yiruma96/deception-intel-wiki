@@ -44,3 +44,12 @@ tags:
 - [cryptomator (W1-02)](https://github.com/cryptomator/cryptomator)
 - [cryptomator (W1-02)](https://github.com/cryptomator/cryptomator/releases)
 - 本地一手数据源：`11/page-tagger/macos_lure_samples_and_migration/sample_index.csv`、`full_clustered_catalog/FULL_CATALOG_SUMMARY.md`
+
+## 6. 本地 JSON 逆向档案摘录（逐字诱骗文案与 UTG 可观测性）
+
+- **`W1-01` · keepassxc**（`keepassxreboot/keepassxc`）：已归档样本  
+  - **UTG 可观测性 / 状态机**：—  
+  - **脱敏实采原话 / 静态特征**：见本地静态档案（二进制/自绘界面）
+- **`W1-02` · cryptomator**（`cryptomator/cryptomator`）：已归档样本  
+  - **UTG 可观测性 / 状态机**：—  
+  - **脱敏实采原话 / 静态特征**：见本地静态档案（二进制/自绘界面）

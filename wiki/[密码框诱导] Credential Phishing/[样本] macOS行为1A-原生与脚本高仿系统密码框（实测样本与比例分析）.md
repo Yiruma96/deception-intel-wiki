@@ -51,3 +51,21 @@ tags:
 - [PamStealer (M1A-04)](https://www.jamf.com/blog/pamstealer-a-rust-based-macos-infostealer-that-validates-credentials-through-pam/)
 - [PamStealer (M1A-04)](https://github.com/objective-see/Malware/blob/main/PamStealer.zip)
 - 本地一手数据源：`11/page-tagger/macos_lure_samples_and_migration/sample_index.csv`、`full_clustered_catalog/FULL_CATALOG_SUMMARY.md`
+
+## 6. 本地 JSON 逆向档案摘录（逐字诱骗文案与 UTG 可观测性）
+
+- **`M1A-01` · AmosStealer**（`zoom.scpt`）：原版话术："Required App Helper. Please enter the password to start recording Zoom Meeting." 仅保留 Continue 按钮屏蔽取消，并循环调用 dscl . authonly 校验真伪。  
+  - **UTG 可观测性 / 状态机**：一档自研可稳检（UTG + 窗口真实 bundleName）  
+  - **脱敏实采原话 / 静态特征**：`sanitized_dialog_and_auth_lines`: repeat with currentItem in fileList；`sanitized_dialog_and_auth_lines`: end repeat；`sanitized_interesting_strings`: on checkvalid(username, password_entered)
+- **`M1A-02` · MacSync**（`macsync.applescript`）：2026 年在野最新变体："You should update the settings to launch the application." 标题冒充 "System Preferences"、隐藏输入、150 秒超时重试。  
+  - **UTG 可观测性 / 状态机**：一档自研可稳检（UTG + 窗口真实 bundleName）  
+  - **脱敏实采原话 / 静态特征**：`sanitized_dialog_and_auth_lines`: repeat with currentItem in fileList；`sanitized_dialog_and_auth_lines`: end repeat；`sanitized_interesting_strings`: on checkvalid(username, password_entered)
+- **`M1A-03` · Banshee**（`Banshee.zip`）：原版话术："To launch the application, you need to update the system settings. Please enter your password."（标题 System Preferences，结合 dscl 校验与 login.keychain-db 窃取）。  
+  - **UTG 可观测性 / 状态机**：一档自研可稳检（UTG + 窗口真实 bundleName）  
+  - **脱敏实采原话 / 静态特征**：`code_signing_hints`: Banshee/install_setup_v1.2.0.dmg:adhoc_or_self_signed；`inferred_harmony_permissions`: ohos.permission.ACCESS_USER_FULL_DISK；`macos_attack_patterns`: M1_DMG_GATEKEEPER_LURE
+- **`M1A-04` · PamStealer**（`PamStealer.zip`）：绕过静态脚本扫描的代表样本：进程内直接用原生 NSAlert 渲染密码弹窗并用 libpam 校验本机密码。  
+  - **UTG 可观测性 / 状态机**：一档自研可稳检（UTG + 窗口真实 bundleName）  
+  - **脱敏实采原话 / 静态特征**：`macos_attack_patterns`: M1_DMG_GATEKEEPER_LURE；`macos_attack_patterns`: M4_NATIVE_MODAL_CRED_WALLET；`sanitized_dialog_snippets`: NSAlert
+- **`M1A-05` · FlexibleFerret**（`FlexibleFerret.zip`）：83 MB 重型 Swift 客户端（bundle_id: Chrome.MediaPatcher），内置循环校验文案："Incorrect password. Please re-enter your password." / "The password field cannot be empty."  
+  - **UTG 可观测性 / 状态机**：一档自研可稳检（UTG + 窗口真实 bundleName）  
+  - **脱敏实采原话 / 静态特征**：`framework_hints`: Swift；`macos_attack_patterns`: M7_FUNC_PREALERT_OVERREACH；`sanitized_gui_lure_snippets`: SiblingLocationNameOrderingByteSizeBitOffsetBitSizeStmtListLowpcHighpcLanguageDiscrDiscrValueVisibilityImportS…

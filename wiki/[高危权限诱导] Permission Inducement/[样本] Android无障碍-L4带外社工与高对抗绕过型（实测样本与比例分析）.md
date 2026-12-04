@@ -48,3 +48,29 @@ tags:
 - [[[事件] 银联会议与中银会议仿冒远控控屏诈骗]]
 - [[[事件] GodFather 2025端侧虚拟化沙箱容器与Xposed运行时劫持银行木马]]
 - 本地一手数据源：`无障碍权限诱导攻击/调研结果/诱导手法汇总.md`、`无障碍权限诱导攻击/样本库/1769样本公开来源溯源表.csv`
+
+## 6. 本地实采脱敏诱骗原话与伴随高危权限分布
+
+### 6.1 伴随高危权限对比（本类 595 恶意样本 vs 70 良性对照）
+| 伴随高危权限（`co_permissions`） | 本类恶意样本命中率 | 70 款良性对照命中率 | 差值信号 |
+| :--- | ---: | ---: | :--- |
+| `CALL_PHONE` | 584/595 (98.2%) | 10/70 (14.3%) | 恶意显著偏高 |
+| `READ_CONTACTS` | 581/595 (97.6%) | 12/70 (17.1%) | 恶意显著偏高 |
+| `RECEIVE_SMS` | 579/595 (97.3%) | 2/70 (2.9%) | 恶意显著偏高 |
+| `SEND_SMS` | 579/595 (97.3%) | 6/70 (8.6%) | 恶意显著偏高 |
+| `READ_SMS` | 579/595 (97.3%) | 2/70 (2.9%) | 恶意显著偏高 |
+| `RECORD_AUDIO` | 54/595 (9.1%) | 4/70 (5.7%) | 双边常见（需结合上下文） |
+| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | 54/595 (9.1%) | 22/70 (31.4%) | 良性工具常见 |
+| `PROCESS_OUTGOING_CALLS` | 43/595 (7.2%) | 1/70 (1.4%) | 双边常见（需结合上下文） |
+
+### 6.2 本地实采脱敏诱骗原话摘录（源自 `1769样本公开来源溯源表.csv`）
+| 家族 | 包名 | SHA-256 | 实采脱敏诱骗原话预览（`sample_lure_preview`） |
+| :--- | :--- | :--- | :--- |
+| **BankBot** | `com.leretes` | `3793cdf0ad01…` | [DEFAULT] Enter credit card information to verify your billing data |
+| **BankBot** | `com.mygamejewelsclassic.app` | `6e2efaf4f189…` | The Services are provided by Google Inc. (“Google”), located at 1600 Amphitheatre Parkway, Mountain View, CA 94043, United States.… |
+| **Monokle** | `com.skype.raider` | `024beb6513d8…` | [DEFAULT] %1$s requires an update to the Android Wear app. |
+| **Monokle** | `com.sec.android.update.system` | `02bf4460d5e4…` | [DEFAULT] %1$s is having trouble with Google Play services. If the problem persists, please contact the developer for assistance. |
+| **Monokle** | `com.system.security_update` | `0a2df7bf5619…` | [DEFAULT] Starts service on the boot |
+| **Monokle** | `com.defianttech.diskdiggerpro` | `0cf2beac5e02…` | [DEFAULT] %1$s files found (%2$s ignored by <a href="https://#settings">settings</a>) |
+| **Monokle** | `com.estrongs.android.pop` | `0d395d675eb6…` | [DEFAULT] %1$s won't work unless you enable Google Play services. |
+| **Monokle** | `com.bbm` | `14aa69e66133…` | [DEFAULT] A newer version of BBM is required. |

@@ -45,3 +45,29 @@ tags:
 - [[[事件] Hydra安卓银行木马借应用商店文档扫描工具诱导无障碍权限]]
 - [[[事件] Hydra极简权限商店下载器与Tor洋葱隐匿银行覆盖层木马]]
 - 本地一手数据源：`无障碍权限诱导攻击/调研结果/诱导手法汇总.md`、`无障碍权限诱导攻击/样本库/1769样本公开来源溯源表.csv`
+
+## 6. 本地实采脱敏诱骗原话与伴随高危权限分布
+
+### 6.1 伴随高危权限对比（本类 163 恶意样本 vs 70 良性对照）
+| 伴随高危权限（`co_permissions`） | 本类恶意样本命中率 | 70 款良性对照命中率 | 差值信号 |
+| :--- | ---: | ---: | :--- |
+| `SYSTEM_ALERT_WINDOW` | 145/163 (89.0%) | 26/70 (37.1%) | 恶意显著偏高 |
+| `WRITE_SETTINGS` | 44/163 (27.0%) | 11/70 (15.7%) | 双边常见（需结合上下文） |
+| `PACKAGE_USAGE_STATS` | 41/163 (25.2%) | 23/70 (32.9%) | 双边常见（需结合上下文） |
+| `RECEIVE_SMS` | 37/163 (22.7%) | 2/70 (2.9%) | 恶意显著偏高 |
+| `READ_SMS` | 37/163 (22.7%) | 2/70 (2.9%) | 恶意显著偏高 |
+| `SEND_SMS` | 36/163 (22.1%) | 6/70 (8.6%) | 双边常见（需结合上下文） |
+| `CALL_PHONE` | 35/163 (21.5%) | 10/70 (14.3%) | 双边常见（需结合上下文） |
+| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | 34/163 (20.9%) | 22/70 (31.4%) | 双边常见（需结合上下文） |
+
+### 6.2 本地实采脱敏诱骗原话摘录（源自 `1769样本公开来源溯源表.csv`）
+| 家族 | 包名 | SHA-256 | 实采脱敏诱骗原话预览（`sample_lure_preview`） |
+| :--- | :--- | :--- | :--- |
+| **Lucy** | `wcqrucdpzh.otstodvvsm.vrbnjqrsrr` | `02cfbe349d6e…` | Android Optimization must be enable, for play video in your phone. Video player offer some advantages over players developed with … |
+| **StealJob** | `com.update.android.v2.test3` | `745fdbf7c78d…` | [DEFAULT] Update Service |
+| **StealJob** | `com.update.gooqle` | `980e02eca1d0…` | Google Update Service |
+| **StealJob** | `googie.comhm.carier` | `b59675f67358…` | Google Play Services |
+| **TOASTAMIGO** | `com.luna.applocker.gp` | `05b704341bef…` | The service for the purpose of Android 4.0.3 and above to lock apps easily. |
+| **TOASTAMIGO** | `net.ym.game.ww2.raiden` | `1663068ca94b…` | [DEFAULT] %1$s won't work unless you enable Google Play services. |
+| **TOASTAMIGO** | `com.migo.booster` | `313dcf5a890e…` | The Service help to close idle background apps,reclaim RAM,and boost your phone by 58% and more. |
+| **TOASTAMIGO** | `com.luna.applocker.gp` | `37f6f5f16642…` | The Service for thr purpose of Android 4.0.3 and above to lock apps easily. |

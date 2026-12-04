@@ -49,3 +49,29 @@ tags:
 - [[[事件] Brokewell与Anatsa与RemControl与Hirudo假更新绕受限设置]]
 - [[[事件] Brokewell同形异义字符假Chrome更新与WebView转储Cookie及假锁屏木马]]
 - 本地一手数据源：`无障碍权限诱导攻击/调研结果/诱导手法汇总.md`、`无障碍权限诱导攻击/样本库/1769样本公开来源溯源表.csv`
+
+## 6. 本地实采脱敏诱骗原话与伴随高危权限分布
+
+### 6.1 伴随高危权限对比（本类 240 恶意样本 vs 70 良性对照）
+| 伴随高危权限（`co_permissions`） | 本类恶意样本命中率 | 70 款良性对照命中率 | 差值信号 |
+| :--- | ---: | ---: | :--- |
+| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | 235/240 (97.9%) | 22/70 (31.4%) | 恶意显著偏高 |
+| `READ_SMS` | 232/240 (96.7%) | 2/70 (2.9%) | 恶意显著偏高 |
+| `SEND_SMS` | 228/240 (95.0%) | 6/70 (8.6%) | 恶意显著偏高 |
+| `RECEIVE_SMS` | 226/240 (94.2%) | 2/70 (2.9%) | 恶意显著偏高 |
+| `CALL_PHONE` | 218/240 (90.8%) | 10/70 (14.3%) | 恶意显著偏高 |
+| `SYSTEM_ALERT_WINDOW` | 209/240 (87.1%) | 26/70 (37.1%) | 恶意显著偏高 |
+| `QUERY_ALL_PACKAGES` | 203/240 (84.6%) | 35/70 (50.0%) | 恶意显著偏高 |
+| `READ_CONTACTS` | 188/240 (78.3%) | 12/70 (17.1%) | 恶意显著偏高 |
+
+### 6.2 本地实采脱敏诱骗原话摘录（源自 `1769样本公开来源溯源表.csv`）
+| 家族 | 包名 | SHA-256 | 实采脱敏诱骗原话预览（`sample_lure_preview`） |
+| :--- | :--- | :--- | :--- |
+| **Brata** | `com.defensescreen.application` | `2846c9dda06a…` | [DEFAULT:service_name] Serviço de Atualização |
+| **Brata** | `com.outprotect.android` | `4cdbd105ab81…` | [DEFAULT] Out Protect |
+| **Brata** | `com.waatt25` | `5395936963df…` | Para continuar o processo de atualização 2.5 você deve ATIVAR. |
+| **Brata** | `com.vivointernetgratis` | `dcdcacafacb1…` | * Para melhorar a compatibilidade você deve ATIVAR. |
+| **Brata** | `com.pw.secureshield` | `e00240f62ec6…` | [DEFAULT:service_name] Serviço de Segurança |
+| **Brata** | `com.greatvault.mobile` | `f9dc40a7dd2a…` | [DEFAULT:service_name] Serviço de Assistência |
+| **BRATA** | `com.xd.craft.school` | `27e0ec79dbb7…` | Our app use this service for make your device safety |
+| **BingoMod** | `p50f9cd20.pe806e63b.pe1a3069b` | `1faeeec49012…` | [DEFAULT] Sicurezza Dispositivo |

@@ -47,3 +47,15 @@ tags:
 - [CreativeUpdate (M1B-03)](https://objective-see.com/blog/blog_0x29.html)
 - [CreativeUpdate (M1B-03)](https://github.com/objective-see/Malware/blob/main/CreativeUpdate.zip)
 - 本地一手数据源：`11/page-tagger/macos_lure_samples_and_migration/sample_index.csv`、`full_clustered_catalog/FULL_CATALOG_SUMMARY.md`
+
+## 6. 本地 JSON 逆向档案摘录（逐字诱骗文案与 UTG 可观测性）
+
+- **`M1B-01` · MacSync**（`SPAM.zip`）：2026 MacSync 多层 base64+gzip 载荷与内嵌 AppleLake 伪装容器，印证静态文本与原生树盲区。  
+  - **UTG 可观测性 / 状态机**：二档外部依赖（局部自绘模态窗按需截屏 OCR）  
+  - **脱敏实采原话 / 静态特征**：`sanitized_dialog_and_auth_lines`: repeat with currentItem in fileList；`sanitized_dialog_and_auth_lines`: end repeat；`sanitized_interesting_strings`: d13798=$(base64 -D <<'PAYLOAD_m922215011353' \| gunzip
+- **`M1B-02` · FlutterShell**（`FlutterShell.zip`）：采用 Flutter 自绘管线（io.flutter.flutter-macos）渲染桌面窗口，原生无障碍控件树缺失文本节点，对应鸿蒙 PC 自绘模态窗 OCR 兜底需求。  
+  - **UTG 可观测性 / 状态机**：二档外部依赖（局部自绘模态窗按需截屏 OCR）  
+  - **脱敏实采原话 / 静态特征**：`framework_hints`: Flutter；`sanitized_gui_lure_snippets`: windowShouldZoom:toFrame:；`sanitized_gui_lure_snippets`: @_OBJC_CLASS_$_NSAlert
+- **`M1B-03` · CreativeUpdate**（`CreativeUpdate.zip`）：64 MB Qt 框架伪装浏览器/创意软件更新器，说明桌面端非原生框架广泛存在，单靠原生 UTG 控件树存在文本盲区。  
+  - **UTG 可观测性 / 状态机**：二档外部依赖（局部自绘模态窗按需截屏 OCR）  
+  - **脱敏实采原话 / 静态特征**：`framework_hints`: Qt；`macos_attack_patterns`: M1_DMG_GATEKEEPER_LURE；`sanitized_gui_lure_snippets`: Key_ZoomIn

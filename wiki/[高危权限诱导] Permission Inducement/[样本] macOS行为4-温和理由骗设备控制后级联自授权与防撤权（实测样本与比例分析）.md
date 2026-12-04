@@ -46,3 +46,15 @@ tags:
 - [Mokes (M4-03)](https://securelist.com/blog/research/75990/the-missing-piece-sophisticated-os-x-backdoor-discovered/)
 - [Mokes (M4-03)](https://github.com/objective-see/Malware/blob/main/Mokes.zip)
 - 本地一手数据源：`11/page-tagger/macos_lure_samples_and_migration/sample_index.csv`、`full_clustered_catalog/FULL_CATALOG_SUMMARY.md`
+
+## 6. 本地 JSON 逆向档案摘录（逐字诱骗文案与 UTG 可观测性）
+
+- **`M4-01` · Unattributed**（`fda_worker.sample`）：2026 最新铁证！115 条静态符号直接包含 cloudsync_impl::permission_helper::waitForPasswordField(AXUIElement) 与 handleAuthOnly(AXUIElement)，利用辅助控制自动操作授权/全盘流程并解析 login.keychain-db。  
+  - **UTG 可观测性 / 状态机**：二档外部依赖（窗口合成器物理 vs 合成输入源标识；纯 UTG 仅能察觉防撤权抢焦点）  
+  - **脱敏实采原话 / 静态特征**：`sanitized_interesting_strings`: NSt3__110__function6__funcIZN14cloudsync_impl17permission_helperL20waitForPasswordFieldEPK13__AXUIElementiE3$_…；`sanitized_interesting_strings`: ZN14cloudsync_impl17permission_helperL20waitForPasswordFieldEPK13__AXUIElementiE3$_0
+- **`M4-02` · BackTrack**（`BackTrack.zip`）：原版逐字引导开启辅助功能："Universal Access System Preferences panel before BackTrack can log text"。  
+  - **UTG 可观测性 / 状态机**：诱导阶段一档可检（UTG）；自动勾选阶段需二档合成器输入源标识  
+  - **脱敏实采原话 / 静态特征**：`inferred_harmony_permissions`: ohos.permission.CONTROL_DEVICE；`macos_attack_patterns`: M8_DOMINO_AND_HOST_INHERIT；`sanitized_permission_lure_copy`: Universal Access System Preferences panel before BackTrack can log text, or uncheck
+- **`M4-03` · Mokes**（`Mokes.zip`）：同时集成 CGEventPost 输入模拟与 CGDisplayCreateImage 桌面截屏，典型「辅助控制 -> 跨能力级联」攻击链。  
+  - **UTG 可观测性 / 状态机**：二档外部依赖（物理 vs 合成输入源标识）  
+  - **脱敏实采原话 / 静态特征**：`inferred_harmony_permissions`: ohos.permission.CONTROL_DEVICE；`inferred_harmony_permissions`: ohos.permission.CUSTOM_SCREEN_RECORDING；`macos_attack_patterns`: M1_DMG_GATEKEEPER_LURE

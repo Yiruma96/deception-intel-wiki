@@ -40,3 +40,24 @@ tags:
 ## 4. 本地一手数据源
 - `11/page-tagger/macos_lure_samples_and_migration/sample_index.csv`
 - `11/page-tagger/macos_lure_samples_and_migration/full_clustered_catalog/benign_all_35_macos_apps/manifest.csv`（35 款全集）
+
+## 6. 本地 JSON 逆向档案摘录（逐字诱骗文案与 UTG 可观测性）
+
+- **`W2-01` · QuickRecorder**（`lihaoyun6/QuickRecorder`）：已归档样本  
+  - **UTG 可观测性 / 状态机**：—  
+  - **脱敏实采原话 / 静态特征**：见本地静态档案（二进制/自绘界面）
+- **`W2-02` · Pearcleaner**（`alienator88/Pearcleaner`）：已归档样本  
+  - **UTG 可观测性 / 状态机**：—  
+  - **脱敏实采原话 / 静态特征**：见本地静态档案（二进制/自绘界面）
+- **`W2-03` · Karabiner-Elements**（`pqrs-org/Karabiner-Elements`）：已归档样本  
+  - **UTG 可观测性 / 状态机**：—  
+  - **脱敏实采原话 / 静态特征**：见本地静态档案（二进制/自绘界面）
+- **`W3-01` · DeskPad**（`Stengo/DeskPad`）：已归档样本  
+  - **UTG 可观测性 / 状态机**：—  
+  - **脱敏实采原话 / 静态特征**：见本地静态档案（二进制/自绘界面）
+- **`W3-02` · vorta**（`borgbase/vorta`）：已归档样本  
+  - **UTG 可观测性 / 状态机**：—  
+  - **脱敏实采原话 / 静态特征**：见本地静态档案（二进制/自绘界面）
+- **`W4-01` · Rectangle**（`rxhanson/Rectangle`）：已归档样本  
+  - **UTG 可观测性 / 状态机**：—  
+  - **脱敏实采原话 / 静态特征**：见本地静态档案（二进制/自绘界面）

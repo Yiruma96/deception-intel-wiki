@@ -48,3 +48,29 @@ tags:
 - [[[事件] PixPirate无图标安卓银行木马巴西即时支付自动转账窃密]]
 - [[[事件] ERMACV3与PixPirate银行覆盖层与即时支付劫持]]
 - 本地一手数据源：`无障碍权限诱导攻击/调研结果/诱导手法汇总.md`、`无障碍权限诱导攻击/样本库/1769样本公开来源溯源表.csv`
+
+## 6. 本地实采脱敏诱骗原话与伴随高危权限分布
+
+### 6.1 伴随高危权限对比（本类 338 恶意样本 vs 70 良性对照）
+| 伴随高危权限（`co_permissions`） | 本类恶意样本命中率 | 70 款良性对照命中率 | 差值信号 |
+| :--- | ---: | ---: | :--- |
+| `SYSTEM_ALERT_WINDOW` | 325/338 (96.2%) | 26/70 (37.1%) | 恶意显著偏高 |
+| `READ_SMS` | 310/338 (91.7%) | 2/70 (2.9%) | 恶意显著偏高 |
+| `RECEIVE_SMS` | 257/338 (76.0%) | 2/70 (2.9%) | 恶意显著偏高 |
+| `REQUEST_INSTALL_PACKAGES` | 220/338 (65.1%) | 7/70 (10.0%) | 恶意显著偏高 |
+| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | 213/338 (63.0%) | 22/70 (31.4%) | 恶意显著偏高 |
+| `CAMERA` | 189/338 (55.9%) | 8/70 (11.4%) | 恶意显著偏高 |
+| `CALL_PHONE` | 188/338 (55.6%) | 10/70 (14.3%) | 恶意显著偏高 |
+| `READ_CONTACTS` | 178/338 (52.7%) | 12/70 (17.1%) | 恶意显著偏高 |
+
+### 6.2 本地实采脱敏诱骗原话摘录（源自 `1769样本公开来源溯源表.csv`）
+| 家族 | 包名 | SHA-256 | 实采脱敏诱骗原话预览（`sample_lure_preview`） |
+| :--- | :--- | :--- | :--- |
+| **EventBot** | `com.e6a46807.cf8c723375bd96cb8c.bee0bf…` | `02a71033563b…` | You must enable Flash Player in order to get full functionality of the application. Flash Player will not work correctly. |
+| **EventBot** | `com.example.eventbot` | `05782e267bd6…` | You must enable Flash Update in order to get full functionality of the application. Flash Update will not work correctly. |
+| **EventBot** | `com.e0eb62fe.b593a50f.a09cf785f4192500…` | `38e298d80e24…` | You must enable Microsoft Word in order to get full functionality of the application. Microsoft Word will not work correctly. |
+| **EventBot** | `com.e818a4abb463e79260.d706212d9f19d42…` | `4fc2a411fd50…` | You must enable Internet FREE in order to get full functionality of the application. Internet FREE will not work correctly. |
+| **EventBot** | `com.example.eventbot` | `64b9f19911c2…` | You must enable Posta Elettronica Certificata in order to get full functionality of the application. |
+| **EventBot** | `com.example.eventbot` | `80854d5c3571…` | You must enable Antivirus in order to get full functionality of the application. Antivirus will not work correctly. |
+| **SpyMax** | `cmf0.c3b5bm90zq.patch` | `0b16d4a64734…` | [DEFAULT] service player |
+| **SpyNote** | `GOOD.BYE.GOOGLE` | `0a399c83c1dc…` | [DEFAULT] Android Telegram update |

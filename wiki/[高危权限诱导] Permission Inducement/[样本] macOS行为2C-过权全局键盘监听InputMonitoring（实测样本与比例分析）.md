@@ -41,3 +41,12 @@ tags:
 - [ElectrumStealer (M2C-01)](https://github.com/objective-see/Malware/blob/main/ElectrumStealer.zip)
 - [Unattributed (M2C-02)](https://bazaar.abuse.ch/sample/1420302b6b023e7aa665bd421e6dc7808ed91f6c6689aeff35b80124fc04c10b/)
 - 本地一手数据源：`11/page-tagger/macos_lure_samples_and_migration/sample_index.csv`、`full_clustered_catalog/FULL_CATALOG_SUMMARY.md`
+
+## 6. 本地 JSON 逆向档案摘录（逐字诱骗文案与 UTG 可观测性）
+
+- **`M2C-01` · ElectrumStealer**（`ElectrumStealer.zip`）：以钱包/辅助工具名义调用 IOHIDManagerCreate 监听全局键击，鸿蒙 PC 上 HOOK_KEY_EVENT 无安全 Picker，必须靠品类窄白名单识别。  
+  - **UTG 可观测性 / 状态机**：一档基本可检（UTG 品类—权限比对 + BMS 静态元数据）  
+  - **脱敏实采原话 / 静态特征**：`code_signing_hints`: ElectrumStealer/electrum-4.0.9.dmg:Developer_ID；`inferred_harmony_permissions`: ohos.permission.HOOK_KEY_EVENT；`macos_attack_patterns`: M1_DMG_GATEKEEPER_LURE
+- **`M2C-02` · Unattributed**（`1420302b6b023e7aa665bd421e6dc7808ed91f6c6689aeff35b80124fc04c10b`）：链接 CoreGraphics/Security 框架，直接导入 @_CGEventTapCreate 并结合 LaunchAgents 持久化驻留。  
+  - **UTG 可观测性 / 状态机**：一档基本可检（UTG + BMS 静态来源与权限）  
+  - **脱敏实采原话 / 静态特征**：`sanitized_interesting_strings`: @_CGEventTapCreate；`sanitized_interesting_strings`: decrypt

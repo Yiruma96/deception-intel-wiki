@@ -40,3 +40,9 @@ tags:
 - [[[事件] 仿冒DeepSeek与红果短剧涉诈木马]]
 - [Unattributed (M2B-01)](https://bazaar.abuse.ch/sample/f2d2f7d133309fe0afacbfac26475ac269c7413a97bf695c1360e0b468faf8d6/)
 - 本地一手数据源：`11/page-tagger/macos_lure_samples_and_migration/sample_index.csv`、`full_clustered_catalog/FULL_CATALOG_SUMMARY.md`
+
+## 6. 本地 JSON 逆向档案摘录（逐字诱骗文案与 UTG 可观测性）
+
+- **`M2B-01` · Unattributed**（`InspectorCleaner.app`）：无脚本纯编译态界面（76 个应用包成员）！原版逐字诱导："Delete all received iMessage attachments. In order to be able to do this, InspectorCleaner needs full disk access."  
+  - **UTG 可观测性 / 状态机**：一档可稳检（UTG 主界面文案 + BMS 静态权限）  
+  - **脱敏实采原话 / 静态特征**：`storyboard_and_nib_resources`: InspectorCleaner.app!/f2d2f7d133309fe0afacbfac26475ac269c7413a97bf695c1360e0b468faf8d6.zip!/InspectorCleaner.a…；`storyboard_and_nib_resources`: InspectorCleaner.app!/f2d2f7d133309fe0afacbfac26475ac269c7413a97bf695c1360e0b468faf8d6.zip!/InspectorCleaner.a…；`sanitized_interesting_strings`: Delete all received iMessage attachments. In order to be able to do this, InspectorCleaner needs full disk acc…

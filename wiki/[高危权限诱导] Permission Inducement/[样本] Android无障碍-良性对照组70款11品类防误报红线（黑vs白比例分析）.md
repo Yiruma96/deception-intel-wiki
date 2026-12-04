@@ -48,3 +48,31 @@ tags:
 ## 4. 本地一手数据源
 - `无障碍权限诱导攻击/样本库/1769样本公开来源溯源表.csv`（`Benign_OSS_2024_2026`，70 条）
 - `无障碍权限诱导攻击/调研结果/诱导手法汇总.md`（第四章：70 款开源良性对照得出的防误报红线）
+
+## 5. 全库伴随权限黑白对照（1,699 恶意 vs 70 良性）与合规说明原话
+
+### 5.1 伴随权限黑白分布
+| 伴随权限 | 1,699 恶意全库命中率 | 70 良性对照命中率 | 防误报解读 |
+| :--- | ---: | ---: | :--- |
+| `READ_SMS` | 1357/1699 (79.9%) | 2/70 (2.9%) | 强恶意倾向伴随权限 |
+| `RECEIVE_SMS` | 1248/1699 (73.5%) | 2/70 (2.9%) | 强恶意倾向伴随权限 |
+| `READ_CONTACTS` | 1236/1699 (72.7%) | 12/70 (17.1%) | 强恶意倾向伴随权限 |
+| `CALL_PHONE` | 1184/1699 (69.7%) | 10/70 (14.3%) | 强恶意倾向伴随权限 |
+| `SEND_SMS` | 1117/1699 (65.7%) | 6/70 (8.6%) | 强恶意倾向伴随权限 |
+| `SYSTEM_ALERT_WINDOW` | 997/1699 (58.7%) | 26/70 (37.1%) | 强恶意倾向伴随权限 |
+| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | 664/1699 (39.1%) | 22/70 (31.4%) | 良性工具亦常声明，不可单点判黑 |
+| `CAMERA` | 561/1699 (33.0%) | 8/70 (11.4%) | 强恶意倾向伴随权限 |
+| `RECORD_AUDIO` | 505/1699 (29.7%) | 4/70 (5.7%) | 强恶意倾向伴随权限 |
+| `WRITE_SETTINGS` | 468/1699 (27.5%) | 11/70 (15.7%) | 良性工具亦常声明，不可单点判黑 |
+
+### 5.2 良性应用合规索权说明摘录
+| 品类 | 应用名 | 实采应用内说明预览 |
+| :--- | :--- | :--- |
+| **专注自律与防沉迷管控** | `TimeLimit` | This is used to "press" the home button before showing the lock screen. This fixes blocking in some cases. Moreover, thi… |
+| **专注自律与防沉迷管控** | `Nudge - App Blocker` | Nudge monitors which app is in the foreground to apply your blocking rules. No data leaves your device. |
+| **专注自律与防沉迷管控** | `PlugBrain ������` | Detects when you open an app you chose to block so PlugBrain can show a math challenge. Only the app's name is read. |
+| **专注自律与防沉迷管控** | `Nudge` | Nudge counts your scrolls to help you track your phone use. It only learns that a scroll happened and in which app. It c… |
+| **专注自律与防沉迷管控** | `nfcGuard` | NFCGUARD uses this to reliably detect which app is in the foreground. This is needed on some devices (like Pixel) where … |
+| **专注自律与防沉迷管控** | `Why am I here?` | Asks for a goal when you open selected apps, reminds you of the time, and returns to the home screen when the session en… |
+| **专注自律与防沉迷管控** | `ProcrastiLearn` | [DEFAULT] Accept & Continue |
+| **专注自律与防沉迷管控** | `Zenwell` | Zenwell uses this service to know which app you are using and locks that app to cure your addiction. |

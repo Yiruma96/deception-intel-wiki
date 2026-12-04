@@ -44,3 +44,15 @@ tags:
 - [AmnesiaStealer (M5-03)](https://www.jamf.com/blog/amnesiastealer-a-multi-stage-rust-based-macos-infostealer-that-hijacks-chromium-browsers/)
 - [AmnesiaStealer (M5-03)](https://github.com/objective-see/Malware/blob/main/AmnesiaStealer.zip)
 - 本地一手数据源：`11/page-tagger/macos_lure_samples_and_migration/sample_index.csv`、`full_clustered_catalog/FULL_CATALOG_SUMMARY.md`
+
+## 6. 本地 JSON 逆向档案摘录（逐字诱骗文案与 UTG 可观测性）
+
+- **`M5-01` · ColdRoot**（`ColdRoot.zip`）：开启 LSUIElement 隐身无图标驻留并冒充苹果系统音频驱动，代表「隐藏身份 + 延后突袭」范式。  
+  - **UTG 可观测性 / 状态机**：一档可稳检（UTG 每帧 timestamp + 真实 bundleName vs 界面署名）  
+  - **脱敏实采原话 / 静态特征**：`macos_attack_patterns`: M1_DMG_GATEKEEPER_LURE；`macos_attack_patterns`: M6_SYS_MASQUERADE_DELAY
+- **`M5-02` · Unattributed**（`Chrome-App (4).dmg`）：表面伪装 Chrome 安装包，实测内嵌 Info.plist 为 bundle_name=upd、bundle_id=app.app 且 hidden_dock_lsuielement=true。  
+  - **UTG 可观测性 / 状态机**：一档可稳检（UTG + 窗口真实 bundleName）  
+  - **脱敏实采原话 / 静态特征**：`sanitized_dmg_interesting_strings`: @_CSIdentityAuthenticateUsingPassword；`sanitized_dmg_interesting_strings`: _CSIdentityAuthenticateUsingPassword
+- **`M5-03` · AmnesiaStealer**（`AmnesiaStealer.zip`）：直接读取 macOS 官方 SystemSettings.icns / SystemPreferences.icns 作为自身弹窗图标以冒充系统，同时含 TCC 注入调试逻辑。  
+  - **UTG 可观测性 / 状态机**：一档可稳检（UTG 弹窗自称系统身份 vs 三方 bundleName）  
+  - **脱敏实采原话 / 静态特征**：`inferred_harmony_permissions`: ohos.permission.ACCESS_USER_FULL_DISK；`macos_attack_patterns`: M1_DMG_GATEKEEPER_LURE；`macos_attack_patterns`: M3_OSASCRIPT_FAKE_PWD_LOOP

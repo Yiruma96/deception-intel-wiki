@@ -41,3 +41,12 @@ tags:
 - [CloudMensis (M2A-02)](https://www.welivesecurity.com/2022/07/19/i-see-what-you-did-there-look-cloudmensis-macos-spyware/)
 - [CloudMensis (M2A-02)](https://github.com/objective-see/Malware/blob/main/CloudMensis.zip)
 - 本地一手数据源：`11/page-tagger/macos_lure_samples_and_migration/sample_index.csv`、`full_clustered_catalog/FULL_CATALOG_SUMMARY.md`
+
+## 6. 本地 JSON 逆向档案摘录（逐字诱骗文案与 UTG 可观测性）
+
+- **`M2A-01` · AoboKeylogger (Baoba)**（`AoboKeylogger (Baoba).zip`）：通过静默截屏命令 screencapture -xC 与 AXUIElement 监控桌面，并引导前往 System Preferences 开启永久权限。  
+  - **UTG 可观测性 / 状态机**：一档基本可检（UTG 品类—权限比对 + BMS 静态元数据）  
+  - **脱敏实采原话 / 静态特征**：`inferred_harmony_permissions`: ohos.permission.ACCESS_USER_FULL_DISK；`inferred_harmony_permissions`: ohos.permission.CONTROL_DEVICE；`macos_attack_patterns`: M1_DMG_GATEKEEPER_LURE
+- **`M2A-02` · CloudMensis**（`CloudMensis.zip`）：调用 CGDisplayCreateImage 持续截屏并检测 com.apple.TCC 数据库状态，以非专业录屏身份索取永久屏幕访问。  
+  - **UTG 可观测性 / 状态机**：一档基本可检（UTG + BMS 静态来源与声明权限）  
+  - **脱敏实采原话 / 静态特征**：`inferred_harmony_permissions`: ohos.permission.CUSTOM_SCREEN_RECORDING；`inferred_harmony_permissions`: ohos.permission.HOOK_KEY_EVENT；`macos_attack_patterns`: M6_SYS_MASQUERADE_DELAY
