@@ -1,0 +1,47 @@
+---
+title: "[事件] Vidar Stealer 330MB膨胀ISO、TikTok盗版视频与Telegram死信箱C2"
+category: "密码框诱导"
+hop: "Hop 31B"
+active_period: "2018–2025"
+region: "全球 Windows 用户"
+target_os: "Windows"
+schema_version: v2.2
+status: verified
+sources_count: 2
+tags:
+  - 事件档案
+  - 密码框诱导
+  - "Hop 31B"
+---
+
+# [事件] Vidar Stealer 330MB膨胀ISO、TikTok盗版视频与Telegram死信箱C2
+
+> **归属类别**：`[密码框诱导] Credential Phishing` ｜ **活跃周期**：2018–2025 ｜ **主要波及地区**：全球 Windows 用户 ｜ **目标端侧**：Windows ｜ **关联组织/家族**：Vidar Stealer（Arkei 分支）
+
+## 一、事件核心摘要
+
+Zscaler 与 Trend Micro（2025）披露 Vidar Stealer 既伪装 Windows 11 下载页投递 330MB 膨胀 `Setup.iso`（绕过沙箱大小上限），又在 2025 年借 TikTok 盗版软件激活视频诱导运行 PowerShell，并利用 Telegram 频道、Mastodon 与 Steam 简介作为死信箱（DDR）动态解析真实 C2。
+
+## 二、4 阶段端侧诱骗与交互行为链
+
+- 1. 假 Win11 下载/TikTok 激活视频：诱导下载 330MB 膨胀 ISO 或按短视频指引粘贴 PowerShell 激活命令。
+- 2. 体积膨胀与过时证书规避：填充字节突破 300MB 并用被盗过期证书签名绕过基础网关扫描。
+- 3. 社媒死信箱动态解析 C2：访问硬编码 Telegram/Mastodon/Steam 主页按标记提取最新真实 C2 IP。
+- 4. 拉取合法 DLL 解密窃密：从 C2 下载 `sqlite3.dll`/`nss3.dll` 解密浏览器、2FA、Telegram 与加密钱包回传。
+
+## 三、关键指标、损失数据与伪装特征（IoCs / Markers）
+
+- `Setup.iso` MD5：`52c47fdda399b011b163812c46ea94a6`；死信箱示例：`t.me/btc20220425`、`ieji.de/@ronxik213`。
+
+## 四、一手权威报告逐字原话
+
+> Both of the hardcoded URLs are from social media sites. However, they are used as a dead drop resolver as a first stage.
+
+## 五、端侧安全检测智能体防御锚点（SG / HSDR / page-tagger / 3B Agent）
+
+- HSDR: 监控陌生进程访问社媒页面后立即下载 `sqlite3.dll`/`nss3.dll` 并读取浏览器与加密钱包目录。
+
+## 六、一手权威信源
+
+- [Vidar distributed through backdoored Windows 11 downloads and abusing Telegram - Zscaler ThreatLabz](https://www.zscaler.com/jp/blogs/security-research/vidar-distributed-through-backdoored-windows-11-downloads-and-abusing)
+- [TikTok Videos Promise Pirated Apps, Deliver Vidar and StealC Infostealers - Trend Micro (2025)](https://www.trendmicro.com/es_es/research/25/e/tiktok-videos-infostealers.html)

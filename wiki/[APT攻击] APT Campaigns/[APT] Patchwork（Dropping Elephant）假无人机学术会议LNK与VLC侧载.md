@@ -1,0 +1,49 @@
+---
+title: "[APT] Patchwork（Dropping Elephant）假无人机学术会议LNK与VLC侧载"
+category: "APT攻击"
+hop: "Hop 27B"
+active_period: "2015–2025"
+region: "巴基斯坦、中国、南亚及土耳其国防工业"
+target_os: "Windows"
+actor_type: "APT"
+incubation_mechanism: "长周期养号与定向武器化载体"
+schema_version: v2.2
+status: verified
+sources_count: 2
+tags:
+  - APT档案
+  - APT攻击
+  - "Hop 27B"
+---
+
+# [APT] Patchwork（Dropping Elephant）假无人机学术会议LNK与VLC侧载
+
+> **归属类别**：`[APT攻击] APT Campaigns`（候选孵化手法：长周期养号与定向武器化载体） ｜ **活跃周期**：2015–2025 ｜ **主要波及地区**：巴基斯坦、中国、南亚及土耳其国防工业 ｜ **目标端侧**：Windows ｜ **关联组织/家族**：Patchwork / Dropping Elephant
+
+## 一、事件核心摘要
+
+Arctic Wolf（2025）与 Unit 42 披露 Patchwork 既伪造军政公文投递 BADNEWS 后门，又在 2025 年 7 月定向攻击土耳其国防工业：仿冒 WASET 无人机学术大会发送恶意 `Unmanned_Vehicle_Systems_Conference_2025_In_Istanbul.lnk`，后台拉取高仿会议 PDF 掩饰并借合法 VLC 播放器侧载恶意 DLL。
+
+## 二、4 阶段端侧诱骗与交互行为链
+
+- 1. 学术大会/军政公文投递：发送高仿国际无人机会议邀请 LNK 或军方晋升主题办公文档。
+- 2. 双击触发 PowerShell 拉取：目标打开会议 LNK 快捷方式，后台静默运行 PowerShell。
+- 3. 假会议 PDF 掩护 + VLC 侧载：弹出高仿会议日程 PDF 迷惑受害者，同时落地合法 VLC 播放器侧载恶意 DLL。
+- 4. 计划任务持久化控守：解密注入 Shellcode 持久化收集国防主机信息回连 C2。
+
+## 三、关键指标、损失数据与伪装特征（IoCs / Markers）
+
+- LNK 诱饵：`Unmanned_Vehicle_Systems_Conference_2025_In_Istanbul.lnk`；诱饵 PDF SHA-256：`588021b5553838fae5498de40172d045b5168c8e608b8929a7309fd08abfaa93`。
+
+## 四、一手权威报告逐字原话
+
+> The threat actor kicks off the attack by delivering a malicious LNK file to the intended targets: Unmanned_Vehicle_Systems_Conference_2025_In_Istanbul.lnk.
+
+## 五、端侧安全检测智能体防御锚点（SG / HSDR / page-tagger / 3B Agent）
+
+- HSDR: 拦截邮件/下载目录中的 `.lnk` 调用 PowerShell 落地播放器组件执行 DLL 侧载。
+
+## 六、一手权威信源
+
+- [Dropping Elephant APT Group Targets Turkish Defense Industry - Arctic Wolf](https://arcticwolf.com/resources/blog/dropping-elephant-apt-group-targets-turkish-defense-industry/)
+- [Patchwork Continues to Deliver BADNEWS to the Indian Subcontinent - Unit 42](https://unit42.paloaltonetworks.com/unit42-patchwork-continues-deliver-badnews-indian-subcontinent/)

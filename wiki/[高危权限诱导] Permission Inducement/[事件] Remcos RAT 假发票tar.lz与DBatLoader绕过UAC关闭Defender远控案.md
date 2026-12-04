@@ -1,0 +1,47 @@
+---
+title: "[事件] Remcos RAT 假发票tar.lz与DBatLoader绕过UAC关闭Defender远控案"
+category: "高危权限诱导"
+hop: "Hop 31B"
+active_period: "2016–2025"
+region: "东欧及全球企业销售与外贸部门"
+target_os: "Windows"
+schema_version: v2.2
+status: verified
+sources_count: 2
+tags:
+  - 事件档案
+  - 高危权限诱导
+  - "Hop 31B"
+---
+
+# [事件] Remcos RAT 假发票tar.lz与DBatLoader绕过UAC关闭Defender远控案
+
+> **归属类别**：`[高危权限诱导] Permission Inducement` ｜ **活跃周期**：2016–2025 ｜ **主要波及地区**：东欧及全球企业销售与外贸部门 ｜ **目标端侧**：Windows ｜ **关联组织/家族**：DBatLoader + Remcos RAT 商业远控滥用团伙
+
+## 一、事件核心摘要
+
+SentinelOne（2024）披露合法商业软件 Remcos RAT 被大规模恶意滥用席卷东欧企业：借假发票/招标书 `tar.lz` 压缩包投递伪装 Office 图标的 DBatLoader，从 Google Drive/OneDrive 拉取二阶载荷，利用带尾随空格的假 `System32` 目录绕过 UAC 并将 `C:\Users` 加入 Defender 排除项。
+
+## 二、4 阶段端侧诱骗与交互行为链
+
+- 1. 假发票/招标书 `tar.lz` 投递：向企业销售邮箱发送带本国语言假发票或采购订单压缩包。
+- 2. 公有云拉取混淆二阶载荷：运行伪装文档图标的 DBatLoader，从 Google Drive/OneDrive 下载加密载荷。
+- 3. 伪受信任目录绕过 UAC：借 `%SystemRoot%\System32 `（尾随空格）劫持 `easinvoker.exe` 静默提权并加 Defender 排除项。
+- 4. 注入全权远控窃密：在 `%Public%\Libraries` 持久化并注入 Remcos，连接 DuckDNS C2 击键记录与窃取 Cookie。
+
+## 三、关键指标、损失数据与伪装特征（IoCs / Markers）
+
+- 附件格式：`tar.lz` / `.ace`；提权手法：尾随空格伪造受信任目录 + `easinvoker.exe` 劫持 `netutils.dll`。
+
+## 四、一手权威报告逐字原话
+
+> The phishing emails distributing DBatLoader and Remcos have attachments in the form of tar.lz archives that typically masquerade as financial documents, such as invoices or tender documentation.
+
+## 五、端侧安全检测智能体防御锚点（SG / HSDR / page-tagger / 3B Agent）
+
+- HSDR: 强阻断非运维进程通过 PowerShell 将 `C:\Users` 添加至 Defender 排除目录及 `easinvoker.exe` DLL 劫持。
+
+## 六、一手权威信源
+
+- [DBatLoader and Remcos RAT Sweep Eastern Europe - SentinelOne](https://www.sentinelone.com/blog/dbatloader-and-remcos-rat-sweep-eastern-europe/)
+- [Analysis: New Remcos RAT Arrives Via Phishing Email - Trend Micro](https://www.trendmicro.com/en/research/19/h/analysis-new-remcos-rat-arrives-via-phishing-email.html)
