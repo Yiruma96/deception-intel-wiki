@@ -1,0 +1,18 @@
+# [事件] Sova v5 防卸载、会话 Cookie 窃取与移动端勒索加密银行木马
+
+* **攻击类型**：密码框诱导
+* **活跃时间与地区**：2022–2024 · 美国、欧洲、菲律宾等全球 200+ 家银行与加密货币应用（衍生出 Nexus/POISON）
+* **涉事软件与样本**：`Sova` v4/v5（伪装 `Chrome`、`Amazon`、`Flash Player` `com.adobe.flashplayer` `8a6889610a18296e812fabd0a4ceb8b75caadc5cec1b39e8173c3e0093fd3a57`，Cleafy v5 MD5 `74b8956dc35fd8a5eb2f7a5d313e60ca`）
+
+### 攻击链路还原（行为序列 × 真实话术）
+
+| 阶段 | 行为序列与强迫交互模式 | 真实诱骗原话 / 话术类型 |
+| :--- | :--- | :--- |
+| **1. 接触/引流** | 伪装成 `Chrome`、`Amazon`、NFT 工具或 `Flash Player` 图标诱导用户侧载安装（部分 v4 样本已移除独联体排除列表面向全球投放）。 | **【知名浏览器与电商图标仿冒】**<br>（一手报告未披露界面逐字诱骗原话） |
+| **2. 诱导进入/下载** | 强迫诱导开启无障碍服务并隐藏桌面图标，启用强力「防卸载保护」：每当受害者进入系统设置尝试卸载或停用应用时，无障碍服务立即截获点击并强制弹回手机主屏，同步弹出假提示“该应用受保护”。 | — |
+| **3. 端内强迫交互** | 针对 200+ 银行与加密应用注入高仿 WebView 登录覆盖层，并利用无障碍窃取受害者已登录 Google 账号的会话 Cookie、双因素认证动态码与银行卡信息。 | — |
+| **4. 盗刷/收割** | 除传统银行盗刷外，v5 版本更集成了 AES 移动端文件勒索加密模块，可加密手机内全部照片与文档勒索赎金。 | — |
+
+### 汇聚信源与样本
+* [Cyble: SOVA Android Banking Trojan Technical Analysis](https://cyble.com/blog/nexus-the-latest-android-banking-trojan-with-sova-connections/)
+* [Cleafy Labs: SOVA v4 & v5 Evolution — Protections, Cookie Theft & Ransomware](https://www.cleafy.com/cleafy-labs/nexus-a-new-android-botnet)

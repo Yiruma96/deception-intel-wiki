@@ -1,0 +1,19 @@
+# [事件] TeaBot / Anatsa 官方商店多阶段 Dropper 绕过 Android 13 受限设置木马
+
+* **攻击类型**：高危权限诱导
+* **活跃时间与地区**：2023–2025 · 英国、德国、西班牙、美国、芬兰、韩国、新加坡等（覆盖 650–800+ 家金融机构）
+* **涉事软件与样本**：`TeaBot / Anatsa`（Google Play 伪装 PDF/二维码/清理 Dropper：`com.appandutilitytools.fileqrutility`、`com.ultimatefilesviewer.filemanagerwithpdfsupport`，最终载荷 `com.nfctnofxy.tmzcwkcjd`，单波次安装量超 10 万+）
+
+### 攻击链路还原（行为序列 × 真实话术）
+
+| 阶段 | 行为序列与强迫交互模式 | 真实诱骗原话 / 话术类型 |
+| :--- | :--- | :--- |
+| **1. 接触/引流** | 以功能完全正常的 PDF 阅读器、文档查看器或手机清理工具上架 Google Play 并刷榜冲至热门前列，潜伏约一周后推送恶意配置更新（按国家与三星/Android 13 机型精准放行）。 | — |
+| **2. 诱导进入/下载** | 借助官方商店安装信任链，以清理耗电应用或“应用更新”为由诱导开启无障碍或安装二阶段载荷，**直接绕过 Android 13+ 对侧载应用禁用无障碍的「受限设置（Restricted Settings）」拦截**。 | **【以休眠耗电应用为由诱导开启无障碍】**<br>清理类 Dropper 诱导开启无障碍理由：「hibernate draining apps」 |
+| **3. 端内强迫交互** | 最终载荷采用损坏 ZIP 压缩头抗静态分析，内存动态加载 DEX 后上报本机银行列表，命中目标银行 App 即弹出启用 JSI 的高仿 WebView 登录覆盖层并同步开启无障碍键盘记录。 | — |
+| **4. 盗刷/收割** | 结合凭据窃取与端侧自动化远控（DTO）在受害者本机发起多国银行账户资金转移。 | — |
+
+### 汇聚信源与样本
+* [ThreatFabric: Anatsa Trojan Returns — Targeting Europe and Expanding Its Reach (2024-02)](https://www.threatfabric.com/blogs/anatsa-trojan-returns-targeting-europe-and-expanding-its-reach)
+* [Zscaler: Technical Analysis of Anatsa Campaigns Active in Google Play Store (2024-05)](https://www.zscaler.com/jp/blogs/security-research/technical-analysis-anatsa-campaigns-android-banking-malware-active-google)
+* [Zscaler: Android Document Readers and Deception — Tracking Latest Updates to Anatsa (2025)](https://www.zscaler.com/jp/blogs/security-research/android-document-readers-and-deception-tracking-latest-updates-anatsa)
