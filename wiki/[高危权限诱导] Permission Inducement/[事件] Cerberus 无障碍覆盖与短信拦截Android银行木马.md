@@ -1,0 +1,42 @@
+---
+title: "[事件] Cerberus 无障碍覆盖与短信拦截Android银行木马"
+category: "高危权限诱导"
+hop: "Hop 23A"
+active_period: "2019–2024（源码流出衍生多变种）"
+region: "欧美及全球多国"
+target_os: "Android"
+schema_version: v2.1
+status: verified
+sources_count: 1
+tags:
+  - 事件档案
+  - 高危权限诱导
+  - "Hop 23A"
+---
+
+# [事件] Cerberus 无障碍覆盖与短信拦截Android银行木马
+
+> **归属类别**：`[高危权限诱导] Permission Inducement` ｜ **活跃周期**：2019–2024（源码流出衍生多变种） ｜ **主要波及地区**：欧美及全球多国 ｜ **目标端侧**：Android ｜ **关联组织/家族**：Cerberus MaaS（后续源码开源化）
+
+## 一、事件核心摘要
+
+ThreatFabric 披露的经典 MaaS Android 银行木马 Cerberus（典型包名 `com.uxlgtsvfdc.zipvwntdy`），奠定了后续无障碍服务自动授权、WebView 钓鱼覆盖、Google Authenticator 2FA 窃取与短信拦截的行业蓝本。
+
+## 二、4 阶段端侧诱骗与交互行为链
+
+- 1. 仿冒工具/Flash 播放器分发：通过短信或钓鱼页诱导侧载安装恶意 APK。
+- 2. 滥用无障碍自授权：持续弹窗迫使开启无障碍服务，随即自动模拟点击授予短信、通讯录与悬浮窗权限。
+- 3. 覆盖窃密与 2FA 截取：监测银行 App 启动并弹出钓鱼覆盖页，同时直接抓取 Google Authenticator 屏幕动态口令。
+- 4. 远控与反卸载：阻止用户进入设置卸载木马，配合 C2 远程执行转账或短信转发。
+
+## 三、关键指标、损失数据与伪装特征（IoCs / Markers）
+
+- 典型包名：`com.uxlgtsvfdc.zipvwntdy`（SHA-256 前缀 `728a6ea4...`）。
+
+## 四、端侧安全检测智能体防御锚点（SG / HSDR / page-tagger / 3B Agent）
+
+- HSDR: 检测非系统应用利用 Accessibility 读取 Authenticator 窗口节点或拦截设置页卸载操作。
+
+## 五、一手权威信源
+
+- [Cerberus: A New Banking Trojan From the Underworld - ThreatFabric](https://www.threatfabric.com/blogs/cerberus-a-new-banking-trojan-from-the-underworld)

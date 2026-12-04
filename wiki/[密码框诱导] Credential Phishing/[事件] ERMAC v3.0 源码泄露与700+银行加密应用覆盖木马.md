@@ -1,0 +1,42 @@
+---
+title: "[事件] ERMAC v3.0 源码泄露与700+银行加密应用覆盖木马"
+category: "密码框诱导"
+hop: "Hop 22A"
+active_period: "2024–2025"
+region: "全球多国"
+target_os: "Android"
+schema_version: v2.1
+status: verified
+sources_count: 1
+tags:
+  - 事件档案
+  - 密码框诱导
+  - "Hop 22A"
+---
+
+# [事件] ERMAC v3.0 源码泄露与700+银行加密应用覆盖木马
+
+> **归属类别**：`[密码框诱导] Credential Phishing` ｜ **活跃周期**：2024–2025 ｜ **主要波及地区**：全球多国 ｜ **目标端侧**：Android ｜ **关联组织/家族**：ERMAC MaaS 团伙
+
+## 一、事件核心摘要
+
+Hunt.io 披露 ERMAC v3.0 源码包（`Ermac 3.0.zip`）泄露细节，该 MaaS 银行木马内置针对 700 余款全球银行与加密货币应用的 HTML 覆盖钓鱼模板，典型伪装包名如 `com.amazon.zzz`。
+
+## 二、4 阶段端侧诱骗与交互行为链
+
+- 1. 仿冒知名应用侧载：打包为 `com.amazon.zzz` 等仿冒购物或系统更新 APK 诱导安装。
+- 2. 无障碍与通知窃听：诱导开启无障碍服务并拦截短信 OTP、通知栏验证码及加密货币钱包助记词。
+- 3. 700+ 应用动态覆盖：监测前台包名，在受害者打开目标银行/交易所 App 时覆盖高仿 WebView 登录页。
+- 4. 自动化回传与盗转：将捕获的账密、卡号与二次验证码加密回传至管理面板实施快速盗刷。
+
+## 三、关键指标、损失数据与伪装特征（IoCs / Markers）
+
+- 源码包：`Ermac 3.0.zip`（SHA-256: `175d4adc5fc0b0d8eb4b7d93b6f9694e4a3089e4ed4c59a2828d0667a9992aaa`）；典型包名：`com.amazon.zzz`。
+
+## 四、端侧安全检测智能体防御锚点（SG / HSDR / page-tagger / 3B Agent）
+
+- HSDR: 监控前台银行 App 被第三方非白名单进程的 `SYSTEM_ALERT_WINDOW` / WebView 覆盖；page-tagger: 识别内嵌银行登录表单的高仿 HTML 覆盖层。
+
+## 五、一手权威信源
+
+- [ERMAC v3 Banking Trojan Source Code Leak - Hunt.io](https://hunt.io/blog/ermac-v3-banking-trojan-source-code-leak)

@@ -24,22 +24,15 @@ tags:
 
 ## 二、分散在现有 4 大手法目录中的 `[APT]` 实案双链索引
 
-### [ClickFix命令诱导] ClickFix Command Lure（1 篇）
+### [ClickFix命令诱导] ClickFix Inducement（2 篇）
+- [[[APT] 朝鲜APT虚假面试与仿冒会议软件命令执行诱骗]]
 - [[[APT] 朝鲜BlueNoroff假冒Zoom深度伪造音频故障与ClickFix入侵Web3案]]
 
-### [ClickFix命令诱导] ClickFix Inducement（3 篇）
-- [[[APT] Lumma_Stealer假破解软件与Fake_CAPTCHA大面积窃密集群]]
-- [[[APT] 朝鲜APT虚假面试与仿冒会议软件命令执行诱骗]]
-- [[[APT] 浏览器FakeCAPTCHA与FileFix与CrashFix命令诱导]]
-
-### [高危权限诱导] High-Privilege Lure（4 篇）
+### [高危权限诱导] Permission Inducement（5 篇）
 - [[[APT] KoSpy 朝鲜APT37伪装文件管理与安全工具上架Play商店Android间谍软件]]
 - [[[APT] LianSpy 伪装支付宝与系统服务滥用Yandex Disk截屏窃密Android间谍软件]]
 - [[[APT] Scattered Spider (Octo Tempest UNC3944) IT服务台语音重置MFA与RMM勒索]]
 - [[[APT] ValleyRAT（Winos 4.0 银狐）假税务稽查与单字节篡改签名内核Rootkit]]
-
-### [高危权限诱导] Permission Inducement（2 篇）
-- [[[APT] 酒店与客机恶意WiFi强制门户劫持CaptiveCrunch伪更新与设备码钓鱼]]
 - [[[APT] 银狐SilverFox与ValleyRAT假税务稽查与仿冒办公软件财务U盾盗刷]]
 
 ## 三、候选新手法目录孵化观察表（定期审核）

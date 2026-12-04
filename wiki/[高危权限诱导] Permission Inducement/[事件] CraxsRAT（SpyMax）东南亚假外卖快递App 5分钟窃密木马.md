@@ -1,0 +1,43 @@
+---
+title: "[事件] CraxsRAT（SpyMax）东南亚假外卖快递App 5分钟窃密木马"
+category: "高危权限诱导"
+hop: "Hop 22A"
+active_period: "2024"
+region: "马来西亚及亚太地区"
+target_os: "Android"
+schema_version: v2.1
+status: verified
+sources_count: 2
+tags:
+  - 事件档案
+  - 高危权限诱导
+  - "Hop 22A"
+---
+
+# [事件] CraxsRAT（SpyMax）东南亚假外卖快递App 5分钟窃密木马
+
+> **归属类别**：`[高危权限诱导] Permission Inducement` ｜ **活跃周期**：2024 ｜ **主要波及地区**：马来西亚及亚太地区 ｜ **目标端侧**：Android ｜ **关联组织/家族**：CraxsRAT 商业远控使用者
+
+## 一、事件核心摘要
+
+Group-IB 披露 CraxsRAT 在马来西亚及亚太地区借虚假快递、外卖或清洁服务广告大肆传播，受害者安装恶意 APK（如 `com.vdd.weddebum900k`）后仅需 5 分钟即遭凭据窃取、20 分钟内银行账户被清空。
+
+## 二、4 阶段端侧诱骗与交互行为链
+
+- 1. 社媒低价服务广告引流：在 Facebook/Instagram 投放低价家政、外卖或快递广告，诱导跳转 WhatsApp 私聊。
+- 2. 私聊发送定制 APK：客服发送虚假订购/支付 App 安装包并手把手指导开启“允许安装未知来源”。
+- 3. 无障碍与全面远控：开启无障碍权限后 5 分钟内窃取锁屏密码、短信验证码与银行凭据。
+- 4. 20 分钟极速清空：远程控屏登录受害者手机银行，约 20 分钟内完成多笔转账并静音屏蔽银行通知。
+
+## 三、关键指标、损失数据与伪装特征（IoCs / Markers）
+
+- 典型包名：`com.vdd.weddebum900k`；SHA-256：`775f7b2ce1861a3ef59f002ccaff76f5e864e2a7125d935281847e5fbf6b5c0b`。
+
+## 四、端侧安全检测智能体防御锚点（SG / HSDR / page-tagger / 3B Agent）
+
+- HSDR: 检测即时通讯软件内接收的 APK 安装后立即请求无障碍与短信读取；3B Agent: 识别“下单必须安装专用 App”跨端诱导话术。
+
+## 五、一手权威信源
+
+- [CraxsRAT Malware Analysis - Group-IB](https://www.group-ib.com/blog/craxs-rat-malware/)
+- [CraxsRAT Targeting Malaysia - Group-IB](https://www.group-ib.com/blog/craxs-rat-malaysia/)
