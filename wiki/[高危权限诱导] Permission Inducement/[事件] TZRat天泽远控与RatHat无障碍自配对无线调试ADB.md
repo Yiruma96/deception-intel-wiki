@@ -14,6 +14,7 @@
 | **4. 绕过 FLAG_SECURE 窃密与卸载自愈**    | TZRat 静默授予 `WRITE_SECURE_SETTINGS` 并跑 `scrcpy` 无录屏图标静默推流（播 1% 音量 `ka_silence.wav` 保活）；RatHat 读 `/dev/input/*` 硬件触控坐标绕过 `FLAG_SECURE` 窃密，主 App 被卸载后守护进程自动 `pm install -r -g` 重装 | —                                                                        |
 
 
+
 ### 实测在野样本逆向剖析（直接挂载）
 
 | 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |

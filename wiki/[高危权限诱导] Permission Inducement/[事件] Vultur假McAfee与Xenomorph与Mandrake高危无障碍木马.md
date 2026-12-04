@@ -14,6 +14,7 @@
 | **4. 盗刷/收割** | Vultur 通过 AlphaVNC + ngrok 录屏流与 FCM 远控手势直接操作网银；Xenomorph 与 Mandrake 窃取 Google Authenticator 动态口令、会话 Cookie 及银行覆盖层凭据完成自动转账（ATS）。 | — |
 
 
+
 ### 实测在野样本逆向剖析（直接挂载）
 
 | 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |

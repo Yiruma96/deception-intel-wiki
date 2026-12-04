@@ -13,6 +13,7 @@
 | **3. 拦截短信 OTP 与覆盖层窃密** | `mamont` 与 `Coper` 同步申领 `READ_SMS` + `RECEIVE_SMS` + `CALL_PHONE` / `PROCESS_OUTGOING_CALLS`，结合内置 WebView 与覆盖层窃取银行凭据与验证码并回传 C2（如 `http://176.125.254.204:8080/errorlog`） | — |
 
 
+
 ### 实测在野样本逆向剖析（直接挂载）
 
 | 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |

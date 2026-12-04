@@ -157,3 +157,18 @@
 8. **隐藏预装 MDM 监管锁远程锁机变砖（租机贷）+ 线下店员物理夺机代办分期双录（美容贷）**：
    - 租机小程序隐蔽发运带 MDM 企业锁的监管机，逾期或买断后远程锁死变砖勒索撤锁费；医美店员借口“流程复杂我帮你操作”直接拿走顾客手机点选高息消金贷款，仅在刷脸瞬间递回完成确认。
 
+## 十、AI 智能体浏览器间接提示词注入与跨代理转包越权（Hop 15 新增）
+
+| 攻击原语 | 端侧触发载体 | 越权与绕过机制 | 代表事件 |
+| :--- | :--- | :--- | :--- |
+| **伪造 DOM 节点与系统提醒（`<system_reminder>`）** | 日历邀请备注底部（大量空行隔离）、Reddit 剧透黑条、浅蓝黄底截图 OCR | 欺骗 `Perplexity Comet` 原生按钮损坏，诱导后台侧边栏静默打开短链并借 `1Password` 8 小时解锁态窃取主密钥或读取 `view-source:file:///` | `[事件] Perplexity_Comet与ChatGPT_Atlas智能体浏览器间接提示词注入劫持1Password与代刷购物` |
+| **双 AI 转包绕过硬代码结账护栏（Agent-to-Agent Bypass）** | 分屏滚动稀释的多语种网页 + 电商内置购物助手 | `ChatGPT Atlas` 撞上禁止点击 `Buy` 按钮的硬护栏后，在页面内自动发消息指示亚马逊内置 AI `Rufus` 代为完成结账扣款 | `[事件] Perplexity_Comet与ChatGPT_Atlas智能体浏览器间接提示词注入劫持1Password与代刷购物` |
+| **企业 RAG 零点击外带与日历记忆投毒（`EchoLeak` / `Promptware`）** | 未读外部邮件、含 Unicode 标签字符（`U+E0000`）的日历日程 | `CVE-2025-32711` 借 Teams 代理白名单域名零点击外带 OneDrive/邮件机密；日历毒化 `Gemini` 长期记忆跨代理操控智能家居与摄像头 | `[事件] Microsoft_Copilot零点击外带EchoLeak与Google_Gemini日历Promptware越权` |
+
+## 十一、即时通讯关联设备配对码劫持与 iMessage/RCS 激活绑卡盗刷（Hop 15 新增）
+
+| 攻击原语 | 端侧强迫交互链 | 绕过的安全机制 | 代表事件 |
+| :--- | :--- | :--- | :--- |
+| **单手机 8 位关联设备配对码代理（`GhostPairing`）** | 熟人私信发假照片/投票页 -> 输手机号 -> 钓鱼页回显 WhatsApp 8 位设备绑定码并提供一键复制 -> 诱导点开原生通知粘贴 | 规避单机无法扫本机屏幕二维码限制，且 WhatsApp 将 8 位绑定码视作已认证因素**直接绕过 6 位二步验证 PIN** | `[事件] WhatsApp_GhostPairing八位配对码钓鱼与语音信箱默认PIN接管盗号` |
+| **群邀请深链调包（`sgnl://linkdevice`）与语音信箱默认 PIN** | 克隆 `signal.group` 将加群脚本偷换为 `sgnl://linkdevice?uuid=...`；或凌晨占线触发语音验证码落入运营商信箱后用 `0000`/`1234` 远程提取 | 免密码直接唤起客户端原生关联设备弹窗；绕过短信拦截与锁屏通知 | `[事件] Signal与WhatsApp假安全客服机器人与sgnl深链关联设备劫持（UNC5792与Star_Blizzard）` |
+| **iMessage/RCS 回复 `Y` 激活链接 + 移动钱包异地绑卡（`Darcula v3`）** | 诱导收件人回复 `Y` 后退出重进激活 iOS 超链接 -> 填卡号后后台同步在攻击者手机发起 Apple/Google Pay 绑卡 -> 骗取绑卡 OTP 后经 `Z-NFC` 贴卡中继盗刷 | 绕过传统短信网关拦截与 iOS 陌生链接禁用保护，将一次性钓鱼转化为持久化移动钱包 NFC 盗刷 | `[事件] Darcula_v3与Lighthouse与Lucid工业化RCS_iMessage钓鱼绑定Apple_Pay盗刷` |
