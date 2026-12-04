@@ -1,0 +1,32 @@
+---
+title: "[事件] Odyssey与MacSync窃密器结合ClickFix与SwiftUI假弹窗接管macOS窃密市场"
+schema_version: "2.3"
+entry_type: "事件"
+hop: "Hop-37B"
+category: "[密码框诱导] Credential Phishing"
+is_apt: false
+region: "全球"
+date: "2026-06"
+tactics: ["Credential Access", "Execution"]
+tags:
+  - "Hop-37B"
+  - "RealWorldCase"
+---
+
+# [事件] Odyssey与MacSync窃密器结合ClickFix与SwiftUI假弹窗接管macOS窃密市场
+
+## 1. 事件摘要与核心载体
+Jamf 与 Huntress 持续追踪发现，AMOS 退出后 Odyssey（2026 上半年占 macOS 窃密检出量 62.7%）与 MacSync（六阶段 Stealer+RAT）迅速主导生态，高频结合 ClickFix 终端粘贴及假冒 Claude Code 下载页分发，借助原生 SwiftUI 伪装窗与 `dscl` 校验窃取密码与钱包。
+
+## 2. 端侧交互行为链（4 阶段）
+1. 通过 ClickFix 网页指令粘贴或仿冒热门 AI 工具（如 Claude Code）下载页诱导执行 → 2. 启动原生 SwiftUI 伪装界面（如 Technician Panel）后台拉取远程脚本 → 3. 弹出假 Application Helper 密码框经 `dscl` 校验并落盘隐藏密码文件 → 4. 窃取浏览器 Cookie、凭据与钱包并维持远控。
+
+## 3. 权威披露原话与诱骗信号
+> If a previously stored password file (.pwd) isn't found, it falls back to prompting the user with a fake “Application Helper” dialog. This prompt uses dscl . authonly to verify the password against the local directory.
+
+## 4. 3B Agent 端侧防御与检测要点
+结合本库 `[[[样本] macOS行为1B-自绘与跨平台框架假密码框UTG空文本对抗（实测样本与比例分析）]]`，对 SwiftUI/自绘假密码框与 ClickFix `curl | sh` 链路同步实施二档视觉与命令拦截。
+
+## 5. 权威一手信源
+- [Jamf Threat Labs: Uncovering New Insights on Odyssey Infostealer](https://www.jamf.com/blog/signed-and-stealing-uncovering-new-insights-on-odyssey-infostealer/)
+- [Huntress: Reverse Engineering MacSync Stealer and RAT](https://www.huntress.com/blog/macsync-stealer-rat-reverse-engineering)

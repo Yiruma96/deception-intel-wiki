@@ -1,0 +1,32 @@
+---
+title: "[事件] Banshee macOS窃密器复用Apple XProtect加密算法规避检测"
+schema_version: "2.3"
+entry_type: "事件"
+hop: "Hop-37B"
+category: "[密码框诱导] Credential Phishing"
+is_apt: false
+region: "全球"
+date: "2025-01"
+tactics: ["Defense Evasion", "Credential Access"]
+tags:
+  - "Hop-37B"
+  - "RealWorldCase"
+---
+
+# [事件] Banshee macOS窃密器复用Apple XProtect加密算法规避检测
+
+## 1. 事件摘要与核心载体
+Elastic 与 Check Point Research（2025 年 1 月）披露，macOS 窃密器 Banshee 在源码泄露后演化出新变种，竟窃取并复用苹果自带 XProtect 引擎的字符串加密算法以规避静态检测，通过钓鱼站与恶意 GitHub 仓库分发并弹出假密码框搜刮 6 大浏览器与近百款扩展。
+
+## 2. 端侧交互行为链（4 阶段）
+1. 经钓鱼页或预热多周的恶意 GitHub Release 分发虚假 DMG 安装包 → 2. 运行时调用窃自 XProtect 的算法动态解密关键字符串规避静态查杀 → 3. 弹出 `osascript` 假密码框并经 `dscl` 校验保存明文口令解锁钥匙串 → 4. 窃取主流浏览器、百款插件、加密钱包与本地文件回传。
+
+## 3. 权威披露原话与诱骗信号
+> One notable difference between the leaked source code and the version discovered by Check Point Research is the use of a string encryption algorithm. This algorithm is the same as Apple uses in its Xprotect antivirus engine for MacOS.
+
+## 4. 3B Agent 端侧防御与检测要点
+不依赖单一静态字符串特征，而是在运行期捕获“未公证程序 + 假密码框 + `dscl` 口令校验 + 批量读取浏览器与钥匙串目录”的行为不变量。
+
+## 5. 权威一手信源
+- [Check Point Research: Banshee Stealer Stole Code From macOS XProtect](https://research.checkpoint.com/2025/banshee-macos-stealer-that-stole-code-from-macos-xprotect/)
+- [Elastic Security Labs: Deconstructing BANSHEE Infostealer](https://www.elastic.co/security-labs/threat-command/beyond-the-wail)

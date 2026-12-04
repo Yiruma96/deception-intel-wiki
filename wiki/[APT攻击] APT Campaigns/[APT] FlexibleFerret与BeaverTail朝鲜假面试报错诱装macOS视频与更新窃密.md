@@ -1,0 +1,32 @@
+---
+title: "[APT] FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密"
+schema_version: "2.3"
+entry_type: "APT"
+hop: "Hop-37B"
+category: "[APT攻击] APT Campaigns"
+is_apt: true
+region: "全球/科技开发者"
+date: "2025-02"
+tactics: ["Initial Access", "Persistence"]
+tags:
+  - "Hop-37B"
+  - "APT"
+---
+
+# [APT] FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密
+
+## 1. 事件摘要与核心载体
+属于朝鲜“Contagious Interview”行动，Unit 42 与 SentinelOne 披露其针对 macOS 开发者投递 Qt 版 BeaverTail 与绕过 XProtect 签名的 FlexibleFerret：假面试官借视频面试链接抛出摄像头异常报错，诱骗安装伪造的 `VCam`/`CameraAccess`/`ChromeUpdate` 部署持久化后门。
+
+## 2. 端侧交互行为链（4 阶段）
+1. 假招聘官发送视频面试链接并刻意触发“摄像头/会议组件异常”报错提示 → 2. 诱导求职者下载安装伪装会议插件或 Chrome 更新包 → 3. 前台展示假登录/更新窗掩护，后台经脚本落地伪装系统进程的 Go 后门与持久化代理 → 4. 静默窃取浏览器密码、加密钱包与企业开发资料。
+
+## 3. 权威披露原话与诱骗信号
+> Targets are typically asked to communicate with an interviewer through a link that throws an error message and a request to install or update some required piece of software such as VCam or CameraAccess for virtual meetings.
+
+## 4. 3B Agent 端侧防御与检测要点
+任何在线面试网页要求下载安装外部“摄像头修复/视频插件”均属极高危诱骗；3B Agent 识别“面试报错 + 引导安装外部 DMG/插件”高危交互链并强拦截。
+
+## 5. 权威一手信源
+- [SentinelOne: macOS FlexibleFerret DPRK Malware Variants](https://www.sentinelone.com/blog/macos-flexibleferret-further-variants-of-dprk-malware-family-unearthed/)
+- [Unit 42: Contagious Interview BeaverTail & InvisibleFerret](https://unit42.paloaltonetworks.com/north-korean-threat-actors-lure-tech-job-seekers-as-fake-recruiters/)
