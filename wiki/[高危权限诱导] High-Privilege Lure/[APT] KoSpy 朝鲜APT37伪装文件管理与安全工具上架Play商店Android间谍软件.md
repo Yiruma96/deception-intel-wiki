@@ -1,11 +1,12 @@
 ---
-title: "[事件] KoSpy 朝鲜APT37伪装文件管理与安全工具上架Play商店Android间谍软件"
+title: "[APT] KoSpy 朝鲜APT37伪装文件管理与安全工具上架Play商店Android间谍软件"
 category: "高危权限诱导"
 hop: "Hop 26B"
 active_period: "2022-03 – 2025-03"
 region: "韩国（韩语与英语用户）"
 target_os: "Android"
 schema_version: v2.1
+actor_type: "APT"
 status: verified
 sources_count: 1
 tags:
@@ -14,7 +15,7 @@ tags:
   - "Hop 26B"
 ---
 
-# [事件] KoSpy 朝鲜APT37伪装文件管理与安全工具上架Play商店Android间谍软件
+# [APT] KoSpy 朝鲜APT37伪装文件管理与安全工具上架Play商店Android间谍软件
 
 > **归属类别**：`[高危权限诱导] High-Privilege Lure` ｜ **活跃周期**：2022-03 – 2025-03 ｜ **主要波及地区**：韩国（韩语与英语用户） ｜ **目标端侧**：Android ｜ **关联组织/家族**：朝鲜 APT37（ScarCruft）
 

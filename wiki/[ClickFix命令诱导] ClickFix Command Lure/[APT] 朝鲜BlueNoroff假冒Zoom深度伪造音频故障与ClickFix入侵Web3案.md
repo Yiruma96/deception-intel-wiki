@@ -1,11 +1,12 @@
 ---
-title: "[事件] 朝鲜BlueNoroff假冒Zoom深度伪造音频故障与ClickFix入侵Web3案"
+title: "[APT] 朝鲜BlueNoroff假冒Zoom深度伪造音频故障与ClickFix入侵Web3案"
 category: "ClickFix命令诱导"
 hop: "Hop 26A"
 active_period: "2025-06 – 2026-04"
 region: "北美与全球 Web3 / 加密货币机构"
 target_os: "macOS / Windows"
 schema_version: v2.1
+actor_type: "APT"
 status: verified
 sources_count: 2
 tags:
@@ -14,7 +15,7 @@ tags:
   - "Hop 26A"
 ---
 
-# [事件] 朝鲜BlueNoroff假冒Zoom深度伪造音频故障与ClickFix入侵Web3案
+# [APT] 朝鲜BlueNoroff假冒Zoom深度伪造音频故障与ClickFix入侵Web3案
 
 > **归属类别**：`[ClickFix命令诱导] ClickFix Command Lure` ｜ **活跃周期**：2025-06 – 2026-04 ｜ **主要波及地区**：北美与全球 Web3 / 加密货币机构 ｜ **目标端侧**：macOS / Windows ｜ **关联组织/家族**：朝鲜 Lazarus / BlueNoroff（TA444）
 

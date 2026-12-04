@@ -1,11 +1,12 @@
 ---
-title: "[事件] Scattered Spider (Octo Tempest / UNC3944) IT服务台语音重置MFA与RMM勒索"
+title: "[APT] Scattered Spider (Octo Tempest / UNC3944) IT服务台语音重置MFA与RMM勒索"
 category: "高危权限诱导"
 hop: "Hop 22A"
 active_period: "2023–2025"
 region: "欧美及全球多行业企业"
 target_os: "Windows / VMware ESXi / Cloud Identity"
 schema_version: v2.1
+actor_type: "APT"
 status: verified
 sources_count: 2
 tags:
@@ -14,7 +15,7 @@ tags:
   - "Hop 22A"
 ---
 
-# [事件] Scattered Spider (Octo Tempest / UNC3944) IT服务台语音重置MFA与RMM勒索
+# [APT] Scattered Spider (Octo Tempest / UNC3944) IT服务台语音重置MFA与RMM勒索
 
 > **归属类别**：`[高危权限诱导] High-Privilege Lure` ｜ **活跃周期**：2023–2025 ｜ **主要波及地区**：欧美及全球多行业企业 ｜ **目标端侧**：Windows / VMware ESXi / Cloud Identity ｜ **关联组织/家族**：Scattered Spider / Octo Tempest / UNC3944
 

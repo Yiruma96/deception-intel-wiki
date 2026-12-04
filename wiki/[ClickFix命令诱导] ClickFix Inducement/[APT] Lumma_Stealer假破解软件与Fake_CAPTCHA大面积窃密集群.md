@@ -1,4 +1,4 @@
-# [事件] Lumma Stealer 假破解软件与 Fake CAPTCHA 大面积窃密集群
+# [APT] Lumma Stealer 假破解软件与 Fake CAPTCHA 大面积窃密集群
 
 * **攻击类型**：ClickFix命令诱导
 * **活跃时间与地区**：2024–2025 · 全球北美、欧洲与亚太（2025 年 3–5 月感染超 394,000 台主机，微软 DCU 查封约 2,300 个核心域名）

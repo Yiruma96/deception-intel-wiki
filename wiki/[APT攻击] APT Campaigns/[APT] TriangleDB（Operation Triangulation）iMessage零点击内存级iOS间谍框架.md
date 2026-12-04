@@ -1,11 +1,13 @@
 ---
-title: "[事件] TriangleDB（Operation Triangulation）iMessage零点击内存级iOS间谍框架"
+title: "[APT] TriangleDB（Operation Triangulation）iMessage零点击内存级iOS间谍框架"
 category: "高危权限诱导"
 hop: "Hop 26B"
 active_period: "2023–2025（2025-04 纳入 MITRE ATT&CK）"
 region: "定向企业与研究人员 iOS 设备"
 target_os: "iOS"
 schema_version: v2.1
+actor_type: "APT"
+incubation_mechanism: "Zero-Click / 1-Click Exploit Delivery"
 status: verified
 sources_count: 2
 tags:
@@ -14,9 +16,9 @@ tags:
   - "Hop 26B"
 ---
 
-# [事件] TriangleDB（Operation Triangulation）iMessage零点击内存级iOS间谍框架
+# [APT] TriangleDB（Operation Triangulation）iMessage零点击内存级iOS间谍框架
 
-> **归属类别**：`[高危权限诱导] High-Privilege Lure` ｜ **活跃周期**：2023–2025（2025-04 纳入 MITRE ATT&CK） ｜ **主要波及地区**：定向企业与研究人员 iOS 设备 ｜ **目标端侧**：iOS ｜ **关联组织/家族**：Operation Triangulation APT
+> **归属类别**：`[APT攻击] APT Campaigns`（候选孵化手法：零点击与 1-Click 漏洞利用链） ｜ **活跃周期**：2023–2025（2025-04 纳入 MITRE ATT&CK） ｜ **主要波及地区**：定向企业与研究人员 iOS 设备 ｜ **目标端侧**：iOS ｜ **关联组织/家族**：Operation Triangulation APT
 
 ## 一、事件核心摘要
 

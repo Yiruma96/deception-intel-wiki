@@ -1,4 +1,4 @@
-# [事件] 浏览器 FakeCAPTCHA、FileFix 与 CrashFix 命令诱导
+# [APT] 浏览器 FakeCAPTCHA、FileFix 与 CrashFix 命令诱导
 
 * **攻击类型**：ClickFix命令诱导
 * **活跃时间与地区**：2024–2026 · 全球（Windows / macOS）

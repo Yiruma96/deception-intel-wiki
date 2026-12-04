@@ -1,11 +1,12 @@
 ---
-title: "[事件] ValleyRAT（Winos 4.0 / 银狐）假税务稽查与单字节篡改签名内核Rootkit"
+title: "[APT] ValleyRAT（Winos 4.0 / 银狐）假税务稽查与单字节篡改签名内核Rootkit"
 category: "高危权限诱导"
 hop: "Hop 26B"
 active_period: "2024–2026（2025 下半年激增）"
 region: "中国大陆、中国台湾及南亚财务税务人员"
 target_os: "Windows"
 schema_version: v2.1
+actor_type: "APT"
 status: verified
 sources_count: 3
 tags:
@@ -14,7 +15,7 @@ tags:
   - "Hop 26B"
 ---
 
-# [事件] ValleyRAT（Winos 4.0 / 银狐）假税务稽查与单字节篡改签名内核Rootkit
+# [APT] ValleyRAT（Winos 4.0 / 银狐）假税务稽查与单字节篡改签名内核Rootkit
 
 > **归属类别**：`[高危权限诱导] High-Privilege Lure` ｜ **活跃周期**：2024–2026（2025 下半年激增） ｜ **主要波及地区**：中国大陆、中国台湾及南亚财务税务人员 ｜ **目标端侧**：Windows ｜ **关联组织/家族**：银狐（Silver Fox / Void Arachne）
 

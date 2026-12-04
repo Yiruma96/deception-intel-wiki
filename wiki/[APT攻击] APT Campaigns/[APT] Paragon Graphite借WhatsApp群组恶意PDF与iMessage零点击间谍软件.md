@@ -1,11 +1,13 @@
 ---
-title: "[事件] Paragon Graphite借WhatsApp群组恶意PDF与iMessage零点击间谍软件"
+title: "[APT] Paragon Graphite借WhatsApp群组恶意PDF与iMessage零点击间谍软件"
 category: "高危权限诱导"
 hop: "Hop 26B"
 active_period: "2024-12 – 2025"
 region: "意大利、欧洲及全球 20+ 国约 90 名 WhatsApp 用户"
 target_os: "iOS / Android（WhatsApp / iMessage）"
 schema_version: v2.1
+actor_type: "APT"
+incubation_mechanism: "Zero-Click / 1-Click Exploit Delivery"
 status: verified
 sources_count: 2
 tags:
@@ -14,9 +16,9 @@ tags:
   - "Hop 26B"
 ---
 
-# [事件] Paragon Graphite借WhatsApp群组恶意PDF与iMessage零点击间谍软件
+# [APT] Paragon Graphite借WhatsApp群组恶意PDF与iMessage零点击间谍软件
 
-> **归属类别**：`[高危权限诱导] High-Privilege Lure` ｜ **活跃周期**：2024-12 – 2025 ｜ **主要波及地区**：意大利、欧洲及全球 20+ 国约 90 名 WhatsApp 用户 ｜ **目标端侧**：iOS / Android（WhatsApp / iMessage） ｜ **关联组织/家族**：Paragon Solutions（Graphite 运营客户）
+> **归属类别**：`[APT攻击] APT Campaigns`（候选孵化手法：零点击与 1-Click 漏洞利用链） ｜ **活跃周期**：2024-12 – 2025 ｜ **主要波及地区**：意大利、欧洲及全球 20+ 国约 90 名 WhatsApp 用户 ｜ **目标端侧**：iOS / Android（WhatsApp / iMessage） ｜ **关联组织/家族**：Paragon Solutions（Graphite 运营客户）
 
 ## 一、事件核心摘要
 

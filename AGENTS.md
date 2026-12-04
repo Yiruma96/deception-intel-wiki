@@ -38,3 +38,8 @@
 3. **二阶裂变与第 2..N 跳顺藤摸瓜（Pivot & Snowball）**：从刚获取的报告和样本中提取同源家族、上游 TDS/套件、签名证书或高产作者专栏，写回 `frontier.json` 并立即发起下一跳并行子智能体探测。
 4. **事件级合成与样本内嵌挂载（Synthesize & Mount Samples）**：严格遵循 `SCHEMA.md` v2.1 极简表格模板合成或升级 `[事件] *.md`；凡拿到在野样本的事件，直接将样本剖析摘要表与 `./samples/` 详情超链接挂入该事件 `.md`。
 5. **策略自进化与网页自动发布（Reflect & Publish）**：更新 `strategy_evolution.md`、`update_source_map.py`、`check_wiki.py`（确保 `Missing files: 0`），并通过白名单 Git 自动推送更新在线 Quartz 站点。
+
+
+## AGENTS.md v3.5 增量规则（APT 采集与目录孵化机制）
+- 新增 APT 相关案例时，文件名统一使用 `[APT]` 前缀；优先归入匹配的现有手法目录，无法归入既有手法的放入 `wiki/[APT攻击] APT Campaigns/` 收容池，并在总览页中双链登记。
+- 每完成 2–3 轮百案批次后，定期复核 `wiki/[APT攻击] APT Campaigns/` 收容池，评估是否将高频典型手法（如零点击漏洞投递、定向武器化载体等）晋升为独立顶层手法目录。

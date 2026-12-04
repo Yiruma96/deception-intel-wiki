@@ -1,11 +1,12 @@
 ---
-title: "[事件] LianSpy 伪装支付宝与系统服务滥用Yandex Disk截屏窃密Android间谍软件"
+title: "[APT] LianSpy 伪装支付宝与系统服务滥用Yandex Disk截屏窃密Android间谍软件"
 category: "高危权限诱导"
 hop: "Hop 26B"
 active_period: "2021-07 – 2024-08"
 region: "俄罗斯 Android 用户"
 target_os: "Android"
 schema_version: v2.1
+actor_type: "APT"
 status: verified
 sources_count: 1
 tags:
@@ -14,7 +15,7 @@ tags:
   - "Hop 26B"
 ---
 
-# [事件] LianSpy 伪装支付宝与系统服务滥用Yandex Disk截屏窃密Android间谍软件
+# [APT] LianSpy 伪装支付宝与系统服务滥用Yandex Disk截屏窃密Android间谍软件
 
 > **归属类别**：`[高危权限诱导] High-Privilege Lure` ｜ **活跃周期**：2021-07 – 2024-08 ｜ **主要波及地区**：俄罗斯 Android 用户 ｜ **目标端侧**：Android ｜ **关联组织/家族**：LianSpy 定向间谍软件团伙
 

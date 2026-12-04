@@ -1,11 +1,13 @@
 ---
-title: "[事件] Pegasus与Predator本地媒体诱饵链接1-Click及零点击商业间谍软件"
+title: "[APT] Pegasus与Predator本地媒体诱饵链接1-Click及零点击商业间谍软件"
 category: "高危权限诱导"
 hop: "Hop 26B"
 active_period: "2024–2026"
 region: "塞尔维亚、安哥拉、巴基斯坦及欧洲多国"
 target_os: "iOS / Android"
 schema_version: v2.1
+actor_type: "APT"
+incubation_mechanism: "Zero-Click / 1-Click Exploit Delivery"
 status: verified
 sources_count: 2
 tags:
@@ -14,9 +16,9 @@ tags:
   - "Hop 26B"
 ---
 
-# [事件] Pegasus与Predator本地媒体诱饵链接1-Click及零点击商业间谍软件
+# [APT] Pegasus与Predator本地媒体诱饵链接1-Click及零点击商业间谍软件
 
-> **归属类别**：`[高危权限诱导] High-Privilege Lure` ｜ **活跃周期**：2024–2026 ｜ **主要波及地区**：塞尔维亚、安哥拉、巴基斯坦及欧洲多国 ｜ **目标端侧**：iOS / Android ｜ **关联组织/家族**：商业间谍软件（NSO Group / Intellexa 客户）
+> **归属类别**：`[APT攻击] APT Campaigns`（候选孵化手法：零点击与 1-Click 漏洞利用链） ｜ **活跃周期**：2024–2026 ｜ **主要波及地区**：塞尔维亚、安哥拉、巴基斯坦及欧洲多国 ｜ **目标端侧**：iOS / Android ｜ **关联组织/家族**：商业间谍软件（NSO Group / Intellexa 客户）
 
 ## 一、事件核心摘要
 
