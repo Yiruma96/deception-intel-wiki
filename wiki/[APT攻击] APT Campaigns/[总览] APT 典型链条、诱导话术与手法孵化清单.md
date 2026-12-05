@@ -1,24 +1,28 @@
 ---
 title: "[总览] APT 典型链条、诱导话术与手法孵化清单"
 schema_version: "2.3"
-updated: "2026-12-05"
-total_apt_cases: 88
+updated: "2026-12-06"
+total_apt_cases: 103
 ---
 
 # [总览] APT 典型链条、诱导话术与手法孵化清单
 
-本总览索引全库 **5 个规范分类目录** 下全部 `88` 篇 `[APT]` 案例（含归入既有 4 类正交端侧机制目录的 APT 案例，以及暂存于 `[APT攻击] APT Campaigns` 孵化池的界面诱骗类定向攻击案例）。
+本总览索引全库 **5 个规范分类目录** 下全部 `103` 篇 `[APT]` 案例（含归入既有 4 类正交端侧机制目录的 APT 案例，以及暂存于 `[APT攻击] APT Campaigns` 孵化池的界面诱骗类定向攻击案例）。
 
 ## 1. 全库 `[APT]` 案例双向索引（按规范目录）
 
 ### [金融欺诈] Financial Fraud（0 篇）
 
-### [高危权限诱导] Permission Inducement（18 篇）
+### [高危权限诱导] Permission Inducement（24 篇）
 - [[[APT] APT-C-23（Arid Viper）伪装加密聊天与邀请码商店SpyC23间谍软件]]
+- [[[APT] APT43仿冒半岛政策文稿诱开恶意文档静默加载浏览器扩展SHARPEXT窃读邮件]]
 - [[[APT] BadBazaar与Moonshine 仿冒社区宗教应用跨平台定向监控]]
+- [[[APT] BadBazaar木马化Signal与FlyGram上架商店诱开云同步与关联设备]]
+- [[[APT] Bahamut组织WhatsApp投递伪装SafeChat聊天应用诱开无障碍窃密]]
 - [[[APT] DarkHotel 高端酒店Wi-Fi实名识别与假软件更新弹窗狙击高管]]
 - [[[APT] FinSpy FinFisher 仿冒Adobe Flash跨平台监控木马投放]]
 - [[[APT] Flax Typhoon（Ethereal Panda）SoftEther VPN伪装系统进程持久化]]
+- [[[APT] GravityRAT伪装BingeChat加密聊天应用诱授权限窃取通讯备份]]
 - [[[APT] Hermit RCS Lab 运营商断网短信诱装高危权限监控应用]]
 - [[[APT] KoSpy 朝鲜APT37伪装文件管理与安全工具上架Play商店Android间谍软件]]
 - [[[APT] KoSpy朝鲜APT37安卓间谍软件伪装文件管理借Firebase两阶段动态加载]]
@@ -31,17 +35,22 @@ total_apt_cases: 88
 - [[[APT] ValleyRAT（Winos 4.0 银狐）假税务稽查与单字节篡改签名内核Rootkit]]
 - [[[APT] WyrmSpy与DragonEgg APT41仿冒系统通知与聊天应用安卓监控]]
 - [[[APT] 朝鲜关联团伙假冒Web3风投邀约Zoom会议投递伪造音频补丁盗币]]
+- [[[APT] 朝鲜关联组织伪造MiroTalk与FreeConference视频会议页诱装远控木马]]
 - [[[APT] 银狐SilverFox与ValleyRAT假税务稽查与仿冒办公软件财务U盾盗刷]]
+- [[[APT] 韩国网站登录强制安全插件安装页被篡改投递伪装网银安全控件TrollAgent]]
 
-### [密码框诱导] Credential Phishing（9 篇）
+### [密码框诱导] Credential Phishing（12 篇）
 - [[[APT] APT28 Operation RoundPress邮箱XSS强制登出重现登录框窃取凭证]]
 - [[[APT] APT29 Midnight Blizzard已签名rdp配置文件弹窗诱点击连接远控]]
+- [[[APT] APT36投放Google竞价广告置顶高仿印度政务Kavach双因素认证门户窃密植马]]
+- [[[APT] APT42冒充记者与智库会议发送伪造Google Meet邀约短链窃取双重认证凭据]]
 - [[[APT] Charming Kitten APT35 假冒记者智库长周期养号与MFA凭证劫持]]
 - [[[APT] Kimsuky Emerald Sleet涉朝议题邮件内嵌二维码Quishing劫持云会话]]
 - [[[APT] Midnight Blizzard APT29密码喷洒突破旧测试租户与大规模签名RDP钓鱼]]
 - [[[APT] Signal与WhatsApp已关联设备（Linked Devices）二维码与URI劫持]]
 - [[[APT] Star Blizzard（ColdRiver）长期冒充学者Evilginx与WhatsApp钓鱼]]
 - [[[APT] Storm-2372（Midnight Blizzard）微软OAuth Device Code设备码钓鱼]]
+- [[[APT] TA427滥用宽松DMARC冒充智库学者多轮外事问答建信后诱登假云文档窃密]]
 - [[[APT] UNC1151 Ghostwriter 定向邮箱与社媒凭证钓鱼认知行动]]
 
 ### [ClickFix命令诱导] ClickFix Inducement（5 篇）
@@ -51,7 +60,7 @@ total_apt_cases: 88
 - [[[APT] 朝鲜APT虚假面试与仿冒会议软件命令执行诱骗]]
 - [[[APT] 朝鲜BlueNoroff假冒Zoom深度伪造音频故障与ClickFix入侵Web3案]]
 
-### [APT攻击] APT Campaigns（56 篇）
+### [APT攻击] APT Campaigns（62 篇）
 - [[[APT] APT28 Forest Blizzard GooseEgg提权与恶意二维码劫持Signal关联设备]]
 - [[[APT] APT28（Forest Blizzard）Operation RoundPress Webmail XSS静默窃密]]
 - [[[APT] APT29 Cozy Bear假冒外交品酒会与政党晚宴PDF诱饵投放WINELOADER后门]]
@@ -63,11 +72,13 @@ total_apt_cases: 88
 - [[[APT] Bitter（T-APT-17）假驻华使馆邀请RAR内嵌CHM与Excel漏洞诱饵]]
 - [[[APT] Bybit十五亿美元加密失窃案朝鲜TraderTraitor篡改Safe前端盲签]]
 - [[[APT] Candiru DevilsTongue SOURGUM 仿冒NGO网站与浏览器零日漏洞链]]
+- [[[APT] ColdRiver发送伪加密乱码PDF诱饵诱导下载运行Proton云盘假解密工具SPICA]]
 - [[[APT] Confucius APT 仿冒军警安全警报Word宏与后门切换行动]]
 - [[[APT] DoNot Team APT-C-35 地理围栏RTF远程模板注入定向窃密]]
 - [[[APT] Earth Lusca（TAG-22）假新闻水坑弹窗与涉政专家压缩包诱骗]]
 - [[[APT] Flax Typhoon Raptor Train逾26万台物联网路由器代理僵尸网络瓦解]]
 - [[[APT] FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密]]
+- [[[APT] GOFFEE冒充俄罗斯部委公文投递RAR双扩展名伪装文档诱导双击并行打开掩护文件]]
 - [[[APT] Gamaredon 2025军政通知XHTML页面HTML走私释放压缩包诱点HTA]]
 - [[[APT] Gamaredon Aqua Blizzard HTML走私与LNK多阶段定向渗透]]
 - [[[APT] KandyKorn与TodoSwift朝鲜Lazarus滥用苹果公证PDF应用定向渗透macOS]]
@@ -77,6 +88,7 @@ total_apt_cases: 88
 - [[[APT] Konni APT 聊天软件ZIP混合LNK与AI生成脚本定向投放]]
 - [[[APT] Lazarus Operation Dream Job LinkedIn假猎头带毒编程测试攻击]]
 - [[[APT] LightSpy iOS WebKit漏洞模块化插件监控与破坏行动]]
+- [[[APT] MirrorFace借2025大阪世博会与选举主题云盘压缩包诱导双击伪装文档LNK投递ANEL]]
 - [[[APT] Mustang Panda Earth Preta外交议程诱饵与USB蠕虫传播ToneShell内核后门]]
 - [[[APT] Mustang Panda SmugX外交议程HTML走私ZIP诱点LNK侧加载PlugX]]
 - [[[APT] Mustang Panda（Earth Preta）外交公文ZIP与白加黑DLL侧载PlugX]]
@@ -87,6 +99,7 @@ total_apt_cases: 88
 - [[[APT] Pegasus与Predator本地媒体诱饵链接1-Click及零点击商业间谍软件]]
 - [[[APT] QuaDream Reign KingsPawn iOS iCloud日历零点击漏洞监控]]
 - [[[APT] Radiant Capital五千万美元硬件钱包中间人替换交易盲签失窃案]]
+- [[[APT] RomCom克隆Advanced IP Scanner与KeePass官网下载页及北约峰会诱饵植马]]
 - [[[APT] Ronin跨链桥6.25亿美元失窃案朝鲜Lazarus假LinkedIn招聘PDF社工渗透]]
 - [[[APT] RustDoor与GateDoor伪装Visual Studio更新的朝鲜关联macOS后门]]
 - [[[APT] Salt Typhoon深度渗透电信运营商骨干路由器与合法监听系统行动]]
@@ -95,11 +108,13 @@ total_apt_cases: 88
 - [[[APT] ScarCruft（APT37）RokRAT朝鲜语时政LNK与合法云盘C2诱骗]]
 - [[[APT] SideWinder APT海事与核能主题文档远程模板注入投放StealerBot框架]]
 - [[[APT] SideWinder 南亚海事国防与核能DOCX远程模板注入RTF漏洞链]]
+- [[[APT] TA453冒充智库播客邀约先发良性带密链接脱敏再诱点加密ZIP内伪装LNK]]
 - [[[APT] TAG-110 UAC-0063 中亚政务Word宏文档与HATVIBE定向渗透]]
 - [[[APT] TAG-110 UAC-0063塔吉克斯坦公文dotm模板诱点启用宏持久化]]
 - [[[APT] Transparent Tribe APT36监控招标邮件ISO镜像诱双击LNK落ObliqueRAT]]
 - [[[APT] TriangleDB（Operation Triangulation）iMessage零点击内存级iOS间谍框架]]
 - [[[APT] Turla Secret Blizzard ApolloShadow 运营商中间人劫持安装伪造根证书]]
+- [[[APT] UNC4990利用U盘隐藏真目录并展示Windows驱动器图标LNK诱导双击加载EMPTYSPACE]]
 - [[[APT] Volt Typhoon 边缘设备代理与系统自带工具离地潜伏行动]]
 - [[[APT] Winter Vivern Roundcube邮件客户端SVG零日XSS静默窃密]]
 - [[[APT] XZ Utils后门CVE-2024-3094长周期社工养号接管开源维护权植入SSH后门]]
