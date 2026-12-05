@@ -1,0 +1,32 @@
+---
+title: "[APT] APT38 BlueNoroff伪装加密新闻PDF诱饵与zshenv持久化定向渗透macOS"
+schema_version: "2.3"
+entry_type: "APT"
+hop: "Hop-46A"
+category: "[APT攻击] APT Campaigns"
+is_apt: true
+region: "全球/加密与DeFi企业"
+date: "2024-11"
+tactics: ["Initial Access", "Persistence"]
+tags:
+  - "Hop-46A"
+  - "APT"
+  - "UI诱骗合标"
+---
+
+# [APT] APT38 BlueNoroff伪装加密新闻PDF诱饵与zshenv持久化定向渗透macOS
+
+## 1. 事件摘要与核心载体
+SentinelOne 2024 年 11 月披露朝鲜 APT38（BlueNoroff）发起的“Hidden Risk”行动：针对加密货币与 DeFi 企业 macOS 高管发送虚假加密市场趋势新闻邮件，诱导运行伪装为 PDF 文件的恶意应用，并创新性滥用 `~/.zshenv` 配置文件建立持久化后门窃取资产。
+
+## 2. 端侧交互行为链（4 阶段）
+1. 向加密行业高管发送看似专业的“比特币/加密趋势分析”新闻诱饵邮件 → 2. 诱导点击下载并运行伪装成 PDF 图标的恶意 macOS 应用 → 3. 写入 `~/.zshenv` 实现隐蔽终端环境持久化并规避常见 LaunchAgent 排查 → 4. 下发 RustBucket/后门载荷窃取钱包与企业凭据。
+
+## 3. 权威披露原话与诱骗信号
+> uses emails propagating fake news about cryptocurrency trends to infect targets via a malicious application disguised as a PDF file.
+
+## 4. 3B Agent 端侧防御与检测要点
+macOS 端侧监控 `~/.zshenv`、`~/.zshrc` 等 Shell 启动文件的非预期写入，并拦截伪装 PDF 图标的应用程序包启动。
+
+## 5. 权威一手信源
+- [SentinelOne Labs: BlueNoroff Hidden Risk Targets Macs With Fake Crypto News](https://www.sentinelone.com/labs/bluenoroff-hidden-risk-threat-actor-targets-macs-with-fake-crypto-news-and-novel-persistence/)

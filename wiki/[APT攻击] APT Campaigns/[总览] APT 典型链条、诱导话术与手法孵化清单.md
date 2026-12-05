@@ -1,19 +1,19 @@
 ---
 title: "[总览] APT 典型链条、诱导话术与手法孵化清单"
 schema_version: "2.3"
-updated: "2026-12-04"
-total_apt_cases: 72
+updated: "2026-12-05"
+total_apt_cases: 78
 ---
 
 # [总览] APT 典型链条、诱导话术与手法孵化清单
 
-本总览索引全库 **5 个规范分类目录** 下全部 `72` 篇 `[APT]` 案例（含归入既有 4 类正交端侧机制目录的 APT 案例，以及暂存于 `[APT攻击] APT Campaigns` 孵化池的零点击/水坑/武器化文档/供应链/多签盲签类案例）。
+本总览索引全库 **5 个规范分类目录** 下全部 `78` 篇 `[APT]` 案例（含归入既有 4 类正交端侧机制目录的 APT 案例，以及暂存于 `[APT攻击] APT Campaigns` 孵化池的定向武器化文档/假招聘/水坑等界面诱骗类案例）。
 
 ## 1. 全库 `[APT]` 案例双向索引（按规范目录）
 
 ### [金融欺诈] Financial Fraud（0 篇）
 
-### [高危权限诱导] Permission Inducement（16 篇）
+### [高危权限诱导] Permission Inducement（17 篇）
 - [[[APT] APT-C-23（Arid Viper）伪装加密聊天与邀请码商店SpyC23间谍软件]]
 - [[[APT] BadBazaar与Moonshine 仿冒社区宗教应用跨平台定向监控]]
 - [[[APT] DarkHotel 高端酒店Wi-Fi实名识别与假软件更新弹窗狙击高管]]
@@ -21,6 +21,7 @@ total_apt_cases: 72
 - [[[APT] Flax Typhoon（Ethereal Panda）SoftEther VPN伪装系统进程持久化]]
 - [[[APT] Hermit RCS Lab 运营商断网短信诱装高危权限监控应用]]
 - [[[APT] KoSpy 朝鲜APT37伪装文件管理与安全工具上架Play商店Android间谍软件]]
+- [[[APT] KoSpy朝鲜APT37安卓间谍软件伪装文件管理借Firebase两阶段动态加载]]
 - [[[APT] LianSpy 伪装支付宝与系统服务滥用Yandex Disk截屏窃密Android间谍软件]]
 - [[[APT] MuddyWater 劫持机构邮箱诱装Atera-SimpleHelp合法RMM远控]]
 - [[[APT] Sandworm APT44 投毒KMS激活工具与假Windows更新定向投放]]
@@ -46,10 +47,13 @@ total_apt_cases: 72
 - [[[APT] 朝鲜APT虚假面试与仿冒会议软件命令执行诱骗]]
 - [[[APT] 朝鲜BlueNoroff假冒Zoom深度伪造音频故障与ClickFix入侵Web3案]]
 
-### [APT攻击] APT Campaigns（45 篇）
+### [APT攻击] APT Campaigns（50 篇）
 - [[[APT] APT28 Forest Blizzard GooseEgg提权与恶意二维码劫持Signal关联设备]]
 - [[[APT] APT28（Forest Blizzard）Operation RoundPress Webmail XSS静默窃密]]
+- [[[APT] APT29 Cozy Bear假冒外交品酒会与政党晚宴PDF诱饵投放WINELOADER后门]]
 - [[[APT] APT29（Midnight Blizzard）假欧洲外交酒会邀请与WineLoader侧载]]
+- [[[APT] APT34 OilRig招聘宏文档投递SideTwist并滥用Exchange与OneDrive云盘通联]]
+- [[[APT] APT38 BlueNoroff伪装加密新闻PDF诱饵与zshenv持久化定向渗透macOS]]
 - [[[APT] APT41（Winnti）窃取签名证书与官方软件更新供应链投毒]]
 - [[[APT] Andariel（Onyx Sleet）劫持企业内部更新与医疗勒索筹资间谍链]]
 - [[[APT] Bitter（T-APT-17）假驻华使馆邀请RAR内嵌CHM与Excel漏洞诱饵]]
@@ -75,6 +79,7 @@ total_apt_cases: 72
 - [[[APT] Pegasus与Predator本地媒体诱饵链接1-Click及零点击商业间谍软件]]
 - [[[APT] QuaDream Reign KingsPawn iOS iCloud日历零点击漏洞监控]]
 - [[[APT] Radiant Capital五千万美元硬件钱包中间人替换交易盲签失窃案]]
+- [[[APT] Ronin跨链桥6.25亿美元失窃案朝鲜Lazarus假LinkedIn招聘PDF社工渗透]]
 - [[[APT] RustDoor与GateDoor伪装Visual Studio更新的朝鲜关联macOS后门]]
 - [[[APT] Salt Typhoon深度渗透电信运营商骨干路由器与合法监听系统行动]]
 - [[[APT] Salt Typhoon（Earth Estries）电信骨干路由器改装与凭证窃取潜伏]]
@@ -91,10 +96,6 @@ total_apt_cases: 72
 - [[[APT] XZ Utils（CVE-2024-3094）长周期社工施压开源维护者植入sshd后门案]]
 - [[[APT] 印度WazirX交易所二点三五亿美元多签界面差异诱导盲签失窃案]]
 - [[[APT] 日本DMM Bitcoin三亿美元失窃案朝鲜TraderTraitor借LinkedIn假招聘渗透]]
+- [[[APT] 朝鲜Lazarus重启Operation Dream Job借LinkedIn假航太国防猎头投递木马PDF]]
 - [[[APT] 朝鲜远程IT员工笔记本农场冒用美国公民身份渗透三百余企业创收千七百万]]
 
-## 2. 孵化池手法晋升观测（`[APT攻击] APT Campaigns`）
-- 当前孵化池总计 **45 篇** `[APT]` 案例。
-- **候选晋升方向 A（零点击/1-Click 与网络边界/通信劫持链）**：涵盖 iCloud 日历零点击、WebKit/Roundcube 零日、Signal 二维码关联劫持、运营商骨干路由器渗透与 AiTM 根证书注入。
-- **候选晋升方向 B（软件供应链投毒与多签硬件盲签链）**：涵盖 XZ Utils 养号后门、Bybit/WazirX/Radiant/DMM Bitcoin 多签前端与假招聘渗透链。
-- **候选晋升方向 C（定向武器化办公文档与 LNK/远程模板投递链）**：涵盖 Word 宏/RTF 远程模板、HTML 走私、USB 蠕虫与签名内核驱动后门。
