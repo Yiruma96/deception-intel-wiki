@@ -1,0 +1,35 @@
+---
+title: "[事件] Coper银行木马仿冒应用弹出设置授权指引诱开无障碍窃密截码"
+schema_version: "2.3"
+entry_type: "事件"
+hop: "Hop-47A"
+category: "[高危权限诱导] Permission Inducement"
+is_apt: false
+region: "土耳其/全球"
+date: "2025-08"
+ui_self_check: "受害者在仿冒银行/实用工具及权限引导界面，被授权指引话术诱开无障碍等高危权限，遭覆盖层窃密与截码。"
+tags:
+  - "Hop-47A"
+  - "RealWorldCase"
+  - "UI诱骗合标"
+---
+
+# [事件] Coper银行木马仿冒应用弹出设置授权指引诱开无障碍窃密截码
+
+## 0. §四.4 界面诱骗一句话自检
+> 受害者在仿冒银行/实用工具及权限引导界面，被授权指引话术诱开无障碍等高危权限，遭覆盖层窃密与截码。
+
+## 1. 事件摘要与核心载体
+卡巴斯基 2025 上半年移动威胁报告披露银行木马同比增近 4 倍，其中 Coper 在土耳其等地通过仿冒应用与分步授权引导诱开无障碍权限窃取凭证与 OTP。
+
+## 2. 端侧交互行为链（4 阶段）
+1. 侧载仿冒银行或工具 APK → 2. 界面弹出分步设置授权指引 → 3. 无障碍服务自动提权自保 → 4. 弹出覆盖层窃密并拦截 OTP。
+
+## 3. 权威披露原话与界面诱骗信号
+> Coper is designed to steal sensitive financial and personal information
+
+## 4. 3B Agent 端侧防御与检测要点
+禁止按照非官方应用内嵌设置引导页开启无障碍权限，端侧监控自动点击授权按钮行为。
+
+## 5. 权威一手信源
+- [Kaspersky: Attacks on Smartphones Increased in H1 2025](https://www.kaspersky.com/about/press-releases/kaspersky-report-attacks-on-smartphones-increased-in-the-first-half-of-2025)

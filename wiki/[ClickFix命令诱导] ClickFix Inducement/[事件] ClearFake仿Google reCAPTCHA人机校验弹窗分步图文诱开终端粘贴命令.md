@@ -1,0 +1,35 @@
+---
+title: "[事件] ClearFake仿Google reCAPTCHA人机校验弹窗分步图文诱开终端粘贴命令"
+schema_version: "2.3"
+entry_type: "事件"
+hop: "Hop-51B"
+category: "[ClickFix命令诱导] ClickFix Inducement"
+is_apt: false
+region: "全球/Win与macOS"
+date: "2026-05"
+ui_self_check: "受害者在网页仿 Google reCAPTCHA 人机校验界面，被分步图文提示诱导打开 macOS Terminal 或 Windows 运行框粘贴执行命令。"
+tags:
+  - "Hop-51B"
+  - "RealWorldCase"
+  - "UI诱骗合标"
+---
+
+# [事件] ClearFake仿Google reCAPTCHA人机校验弹窗分步图文诱开终端粘贴命令
+
+## 0. §四.4 界面诱骗一句话自检
+> 受害者在网页仿 Google reCAPTCHA 人机校验界面，被分步图文提示诱导打开 macOS Terminal 或 Windows 运行框粘贴执行命令。
+
+## 1. 事件摘要与核心载体
+Trend Micro 2026 年 5 月深度分析 ClearFake 最新跨平台演变：网页弹出含真实 Google SVG 徽标的高仿 "I'm not a robot" 校验框，勾选后展示分步图文引导用户按系统分别打开 macOS Terminal 或 Windows 运行框粘贴命令。
+
+## 2. 端侧交互行为链（4 阶段）
+1. 访问被攻陷的合法网页 → 2. 勾选弹出高仿 Google reCAPTCHA 人机校验框 → 3. 按分步图文指引打开终端（Terminal / Win+R） → 4. 按 `Cmd+V`/`Ctrl+V` 粘贴并回车执行恶意脚本。
+
+## 3. 权威披露原话与界面诱骗信号
+> The first showed a convincing Google reCAPTCHA lookalike that contained an authentic Google logo SVG, the “I'm not a robot” checkbox
+
+## 4. 3B Agent 端侧防御与检测要点
+端侧 3B Agent 识别“reCAPTCHA 复选框 + 分步系统快捷键打开终端粘贴引导”经典 ClickFix 图文特征并阻断剪贴板执行。
+
+## 5. 权威一手信源
+- [Trend Micro: ClearFake Smart Contracts & Cross-Platform Terminal Lure](https://www.trendmicro.com/en_us/research/26/e/smart-contracts-for-command-and-control.html)

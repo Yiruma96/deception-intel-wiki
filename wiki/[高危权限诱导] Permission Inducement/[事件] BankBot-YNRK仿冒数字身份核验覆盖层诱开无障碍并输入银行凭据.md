@@ -1,0 +1,35 @@
+---
+title: "[事件] BankBot-YNRK仿冒数字身份核验覆盖层诱开无障碍并输入银行凭据"
+schema_version: "2.3"
+entry_type: "事件"
+hop: "Hop-47B"
+category: "[高危权限诱导] Permission Inducement"
+is_apt: false
+region: "印尼"
+date: "2025-10"
+ui_self_check: "受害者在假 \"Personal Information Verification\" 覆盖层，被身份核验话术诱导开启无障碍并输入银行凭据。"
+tags:
+  - "Hop-47B"
+  - "RealWorldCase"
+  - "UI诱骗合标"
+---
+
+# [事件] BankBot-YNRK仿冒数字身份核验覆盖层诱开无障碍并输入银行凭据
+
+## 0. §四.4 界面诱骗一句话自检
+> 受害者在假 "Personal Information Verification" 覆盖层，被身份核验话术诱导开启无障碍并输入银行凭据。
+
+## 1. 事件摘要与核心载体
+Cyfirma 2025 年 10 月披露 BankBot-YNRK 仿冒印尼数字身份政务应用，诱骗开启无障碍与设备管理员后，在关键环节弹出高仿 "Personal Information Verification" 覆盖层窃取银行凭据。
+
+## 2. 端侧交互行为链（4 阶段）
+1. 诱导安装仿冒数字身份政务 APK → 2. 索取无障碍与设备管理权限 → 3. 弹出高仿个人信息核验覆盖层 → 4. 窃取提交的银行卡密并远程操控。
+
+## 3. 权威披露原话与界面诱骗信号
+> Personal Information Verification
+
+## 4. 3B Agent 端侧防御与检测要点
+政务身份核验应用绝不会索取无障碍服务控制屏幕，端侧对非官方政务包名叠加覆盖层进行阻断。
+
+## 5. 权威一手信源
+- [Cyfirma: Investigation Report on Android/BankBot-YNRK](https://www.cyfirma.com/research/investigation-report-android-bankbot-ynrk-mobile-banking-trojan/)
