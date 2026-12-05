@@ -54,44 +54,49 @@
 - **四大安全顶会 + 人机交互顶会**：USENIX Security / IEEE S&P / ACM CCS / NDSS / CHI（如 `DARKFLEECE`、`UIGuard`、`AidUI`、`AppRay`、`LoanWatch`），同时与 `C:\my_research\llm_wiki` 学术主库形成互补。
 
 <!-- AUTO_STATS_START -->
-## 七、全网信源实测命中统计（自动更新于 2026-12-04 11:02）
-- 当前全库一手资料总计：**561** 篇 | 在野样本独立剖析报告：**78** 份 | 已覆盖独立信源域名：**181** 个
+## 七、全网信源实测命中统计（自动更新于 2026-12-05 23:42）
+- 当前全库一手资料总计：**1276** 篇 | 在野样本独立剖析报告：**78** 份 | 已覆盖独立信源域名：**419** 个
 
-| 信源域名 / 来源 | 已落盘篇数 | 覆盖赛道 |
+| 信源域名 / 来源 | 已落盘篇数 | 覆盖赛道 / 批次 |
 | :--- | :---: | :--- |
-| `unknown` | 159 | ClickFix命令诱导、密码框诱导、金融欺诈、高危权限诱导 |
-| `www.threatfabric.com` | 23 | 密码框诱导、高危权限诱导 |
+| `www.threatfabric.com` | 46 | Hop 22A、Hop 23A、Hop 28A、Hop-32A、Hop-37A 等(8项) |
+| `www.microsoft.com` | 36 | ClickFix命令诱导、Hop 22A、Hop 23B、Hop 24B、Hop 27A 等(17项) |
+| `news.cctv.com` | 31 | Hop 25B、Hop 29A、Hop 29B、Hop-34B、Hop-39B 等(11项) |
+| `www.trendmicro.com` | 29 | ClickFix命令诱导、Hop 23B、Hop 24A、Hop 24B、Hop 27A 等(14项) |
+| `securelist.com` | 29 | ClickFix命令诱导、Hop 22A、Hop 26B、Hop 27B、Hop-33A 等(14项) |
+| `www.proofpoint.com` | 27 | ClickFix命令诱导、Hop 23B、Hop 24B、Hop 28B、Hop 31B 等(16项) |
+| `www.group-ib.com` | 26 | Hop 22A、Hop 23A、Hop 24B、Hop 28A、Hop 30A 等(11项) |
+| `www.cleafy.com` | 26 | Hop 22A、Hop 23A、Hop 28A、Hop-33A、Hop-42A 等(8项) |
+| `unit42.paloaltonetworks.com` | 25 | ClickFix命令诱导、Hop 23B、Hop 27A、Hop 27B、Hop 28B 等(14项) |
+| `zimperium.com` | 23 | Hop 22A、Hop 26B、Hop-47A、密码框诱导、金融欺诈、高危权限诱导 |
 | `local_seed` | 20 | 密码框诱导、金融欺诈、高危权限诱导 |
-| `zimperium.com` | 15 | 密码框诱导、金融欺诈、高危权限诱导 |
-| `www.group-ib.com` | 14 | 密码框诱导、金融欺诈、高危权限诱导 |
-| `www.cleafy.com` | 13 | 密码框诱导、高危权限诱导 |
-| `news.cctv.com` | 11 | 密码框诱导、金融欺诈、高危权限诱导 |
-| `www.news.cn` | 8 | 金融欺诈、高危权限诱导 |
-| `securelist.com` | 8 | ClickFix命令诱导、密码框诱导、金融欺诈、高危权限诱导 |
+| `www.eset.com` | 18 | Hop 23B、Hop 27A、Hop 27B、Hop 30B、Hop 31B 等(12项) |
+| `www.ic3.gov` | 18 | Hop 23B、Hop 26A、Hop 30A、Hop-32A、Hop-35B 等(12项) |
+| `www.malwarebytes.com` | 17 | ClickFix命令诱导、Hop 22A、Hop 23B、Hop 28B、Hop-35A 等(10项) |
+| `www.zscaler.com` | 17 | ClickFix命令诱导、Hop 24A、Hop 26B、Hop 31A、Hop 31B 等(11项) |
+| `consumer.ftc.gov` | 17 | Hop 26A、Hop 30A、Hop 31A、Hop-36A、Hop-36B 等(9项) |
+| `www.cisa.gov` | 17 | Hop 22A、Hop 27A、Hop 27B、Hop 31A、Hop-32B 等(9项) |
+| `research.checkpoint.com` | 16 | ClickFix命令诱导、Hop 23A、Hop 26B、Hop 27A、Hop 27B 等(10项) |
+| `www.welivesecurity.com` | 15 | ClickFix命令诱导、Hop 22A、Hop 27A、Hop 27B、Hop-42A 等(10项) |
+| `www.news.cn` | 15 | Hop 29A、Hop 29B、Hop-34A、Hop-34B、Hop-39B 等(7项) |
+| `www.kaspersky.com` | 14 | Hop 23A、Hop 27A、Hop-35B、Hop-46B、Hop-47A 等(9项) |
+| `www.sekoia.com` | 14 | Hop 23B、Hop 24B、Hop 26B、Hop 27B、Hop 28B 等(10项) |
+| `www.fbi.gov` | 14 | Hop 22A、Hop 26A、Hop-35B、Hop-36B、Hop-41A 等(9项) |
+| `www.sentinelone.com` | 13 | ClickFix命令诱导、Hop 24A、Hop 27B、Hop 31B、Hop-35B 等(10项) |
+| `gat.fujian.gov.cn` | 11 | Hop 25B、Hop 29A、Hop 29B、Hop-39A、Hop-49B、金融欺诈 |
+| `www.ftc.gov` | 11 | Hop 26A、Hop-36B、Hop-41B、Hop-43B、Hop-45B 等(7项) |
+| `www.chinanews.com.cn` | 10 | Hop 25A、Hop 29A、Hop 29B、Hop-34B、Hop-44A 等(7项) |
+| `www.netcraft.com` | 9 | Hop 31A、密码框诱导、金融欺诈 |
+| `cyble.com` | 9 | Hop 26B、Hop 31B、密码框诱导、金融欺诈、高危权限诱导 |
+| `cloud.google.com` | 9 | ClickFix命令诱导、Hop-32A、Hop-40B、Hop-46A、密码框诱导、高危权限诱导 |
+| `www.police.gov.sg` | 9 | Hop 22B、Hop 30A、Hop-41B、Hop-50A、金融欺诈、高危权限诱导 |
+| `www.bitdefender.com` | 9 | ClickFix命令诱导、Hop 30B、Hop-37B、Hop-41B、Hop-47B 等(8项) |
+| `www.huntress.com` | 8 | Hop 26A、Hop 28B、Hop-32A、Hop-37B、Hop-48A、高危权限诱导 |
+| `m.gmw.cn` | 8 | Hop 25B、Hop 29A、Hop 29B、金融欺诈、高危权限诱导 |
+| `www.justice.gov` | 8 | Hop 30A、Hop 31A、Hop-38B、Hop-40A |
+| `www.sophos.com` | 7 | ClickFix命令诱导、Hop-40B、Hop-45B、金融欺诈 |
 | `www.secrss.com` | 7 | 密码框诱导、金融欺诈、高危权限诱导 |
-| `www.microsoft.com` | 7 | ClickFix命令诱导、密码框诱导、金融欺诈、高危权限诱导 |
-| `www.welivesecurity.com` | 6 | ClickFix命令诱导、密码框诱导、金融欺诈、高危权限诱导 |
-| `www.netcraft.com` | 6 | 密码框诱导、金融欺诈 |
-| `www.thepaper.cn` | 6 | 金融欺诈、高危权限诱导 |
-| `unit42.paloaltonetworks.com` | 6 | ClickFix命令诱导、密码框诱导、高危权限诱导 |
-| `www.sophos.com` | 5 | ClickFix命令诱导、金融欺诈 |
-| `www.malwarebytes.com` | 5 | ClickFix命令诱导、密码框诱导、金融欺诈 |
-| `m.thepaper.cn` | 5 | 金融欺诈、高危权限诱导 |
-| `github.com` | 4 | ClickFix命令诱导、密码框诱导、金融欺诈、高危权限诱导 |
-| `cyble.com` | 4 | 金融欺诈、高危权限诱导 |
-| `www.zscaler.com` | 4 | 高危权限诱导 |
-| `www.kaspersky.com` | 4 | 密码框诱导、金融欺诈、高危权限诱导 |
-| `blog.sekoia.io` | 4 | ClickFix命令诱导 |
-| `www.proofpoint.com` | 4 | ClickFix命令诱导、密码框诱导 |
-| `www.police.gov.sg` | 4 | 金融欺诈、高危权限诱导 |
-| `www.threathunter.cn` | 4 | 高危权限诱导 |
-| `labs.cloudsecurityalliance.org` | 4 | ClickFix命令诱导、密码框诱导、高危权限诱导 |
-| `www.eset.com` | 3 | 密码框诱导、高危权限诱导 |
-| `thehackernews.com` | 3 | 密码框诱导、金融欺诈 |
-| `www.mcafee.com` | 3 | 密码框诱导、金融欺诈 |
-| `www.cverc.org.cn` | 3 | 密码框诱导、高危权限诱导 |
-| `research.checkpoint.com` | 3 | ClickFix命令诱导、密码框诱导、高危权限诱导 |
-| `www.cloudsek.com` | 3 | 密码框诱导、高危权限诱导 |
-| `xz.aliyun.com` | 3 | 密码框诱导、高危权限诱导 |
-| `www.bitdefender.com` | 3 | ClickFix命令诱导、密码框诱导 |
+| `blockaid.io` | 7 | Hop-50B、密码框诱导 |
+| `ga.sz.gov.cn` | 7 | Hop-34B、Hop-49A、密码框诱导、金融欺诈 |
+| `gaj.wuhan.gov.cn` | 7 | Hop 25B、Hop 29A、Hop-39A、Hop-49B、金融欺诈 |
 <!-- AUTO_STATS_END -->
