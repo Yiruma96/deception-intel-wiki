@@ -6,14 +6,15 @@ updated: "2026-12-06"
 
 # [总览] 端侧诱骗APT行动总索引（MOC）
 
-> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **203** 篇，最后更新：`2026-12-06`，覆盖至 `Hop-84B`）。
+> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **210** 篇，最后更新：`2026-12-06`，覆盖至 `Hop-86B`）。
 
 ## [金融欺诈] Financial Fraud（0 篇）
 
 
-## [高危权限诱导] Permission Inducement（61 篇）
+## [高危权限诱导] Permission Inducement（68 篇）
 
 - [[[APT] APT-C-23（Arid Viper）伪装加密聊天与邀请码商店SpyC23间谍软件]]
+- [[[APT] APT28组织OSX.Komplex将木马封装为航天规划PDF图标应用包诱导双击展示真文档掩护驻留案]]
 - [[[APT] APT29假冒外交官借加密聊天诱骗输入微软设备码劫持云账号]]
 - [[[APT] APT33冒充波音等航空防务名企发送高薪招聘邮件诱导点击运行职位描述HTA加载后门案]]
 - [[[APT] APT43仿冒半岛政策文稿诱开恶意文档静默加载浏览器扩展SHARPEXT窃读邮件]]
@@ -28,8 +29,10 @@ updated: "2026-12-06"
 - [[[APT] Confucius组织投放Hornbill与SunBird伪装宗教及防务聊天应用诱导无障碍权限窃取WhatsApp语音案]]
 - [[[APT] Contagious Interview行动假冒猎头诱导求职者挂载伪装视频会议磁盘映像窃取钥匙串与钱包案]]
 - [[[APT] DarkHotel 高端酒店Wi-Fi实名识别与假软件更新弹窗狙击高管]]
+- [[[APT] Domestic Kitten伪装波斯语新闻与餐厅预订应用诱导授予设备管理器与录音短信权限监控案]]
 - [[[APT] DoNot Team伪装南亚安全聊天应用弹窗诱导开启安卓无障碍权限窃密]]
 - [[[APT] Earth Berberoka伪造博彩客户端与Flash安装界面跨平台投毒]]
+- [[[APT] Exodus伪装意大利电信运营商客服助手上架商店诱导网络与设备权限建立反向隧道案]]
 - [[[APT] FIN7虚构Bastion Secure网络安全公司远程面试诱导求职者关闭杀软运行伪装评估工具案]]
 - [[[APT] FinSpy FinFisher 仿冒Adobe Flash跨平台监控木马投放]]
 - [[[APT] Flax Typhoon（Ethereal Panda）SoftEther VPN伪装系统进程持久化]]
@@ -40,6 +43,7 @@ updated: "2026-12-06"
 - [[[APT] KoSpy朝鲜APT37安卓间谍软件伪装文件管理借Firebase两阶段动态加载]]
 - [[[APT] Lazarus Famous Chollima假视频面试报错弹窗诱装VCam后门]]
 - [[[APT] Lazarus借伪造加密交易官网与桌面安装包诱骗加密从业者窃密]]
+- [[[APT] Lazarus组织AppleJeus行动搭建高仿量化交易官网提供签名安装向导诱输密码植入Fallchill后门案]]
 - [[[APT] LianSpy 伪装支付宝与系统服务滥用Yandex Disk截屏窃密Android间谍软件]]
 - [[[APT] LianSpy伪装系统与金融工具诱授悬浮窗及录屏权限长期监视目标设备]]
 - [[[APT] Monokle重打包流行应用诱导无障碍权限窃取聊天与锁屏密码行动]]
@@ -49,10 +53,13 @@ updated: "2026-12-06"
 - [[[APT] Nomadic Octopus伪造俄文版即时通讯替代客户端与会议应用诱导安装植入木马案]]
 - [[[APT] OSX DazzleSpy与MacMa水坑投递伪装插件安装器诱导授予录音录屏权限案]]
 - [[[APT] OSX WindTail伪装政府会议公文图标诱导点击打开确认框持久化窃密案]]
+- [[[APT] OSX.Janicab利用Unicode右至左反转符将应用包伪装成文档后缀诱导双击放行并录屏录音案]]
 - [[[APT] Sandworm APT44 投毒KMS激活工具与假Windows更新定向投放]]
 - [[[APT] Scattered Spider (Octo Tempest UNC3944) IT服务台语音重置MFA与RMM勒索]]
 - [[[APT] Secret Blizzard劫持网络强制门户弹出伪装卡巴斯基证书安装向导诱导驻外使团点击提权案]]
+- [[[APT] Skygofree仿冒移动运营商网络提速页面诱装监控端诱导无障碍与受控无线网连接案]]
 - [[[APT] SnatchCrypto投递伪装求职沟通资料的木马化应用捆绑包诱导区块链员工运行远控案]]
+- [[[APT] Stealth Mango与Tangelo借社交蜜罐诱装伪装通讯工具首屏骗取全套管理员与音视频权限案]]
 - [[[APT] Storm Cloud组织投递伪装日常工作应用的Gimmick木马利用云盘通道窃密案]]
 - [[[APT] Storm-2372借Teams邀请诱骗微软设备码页面授权接管账号]]
 - [[[APT] StrongPity水坑劫持分发木马化WinRAR与TrueCrypt官方安装向导诱导手动安装监控后门案]]
