@@ -6,12 +6,12 @@ updated: "2026-12-07"
 
 # [总览] 端侧诱骗APT行动总索引（MOC）
 
-> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **266** 篇，最后更新：`2026-12-07`，覆盖至 `Hop-103B`）。
+> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **269** 篇，最后更新：`2026-12-07`，覆盖至 `Hop-104B`）。
 
 ## [金融欺诈] Financial Fraud（0 篇）
 
 
-## [高危权限诱导] Permission Inducement（107 篇）
+## [高危权限诱导] Permission Inducement（110 篇）
 
 - [[[APT] APT-C-23（Arid Viper）伪装加密聊天与邀请码商店SpyC23间谍软件]]
 - [[[APT] APT28组织OSX.Komplex将木马封装为航天规划PDF图标应用包诱导双击展示真文档掩护驻留案]]
@@ -84,6 +84,7 @@ updated: "2026-12-07"
 - [[[APT] PJobRAT伪装SangaalLite与CChat聊天应用诱导关闭电池优化及授予无障碍窃密案]]
 - [[[APT] Sandworm APT44 投毒KMS激活工具与假Windows更新定向投放]]
 - [[[APT] Scattered Spider (Octo Tempest UNC3944) IT服务台语音重置MFA与RMM勒索]]
+- [[[APT] SeaFlower藏海花团伙像素级克隆四大Web3钱包官网滥用苹果企业配置描述文件分发后门客户端静默外传助记词案]]
 - [[[APT] Secret Blizzard劫持网络强制门户弹出伪装卡巴斯基证书安装向导诱导驻外使团点击提权案]]
 - [[[APT] SilkBean与DoubleAgent及CarbonSteal重打包民族音乐医药电商应用保留完整功能骗授权限监控案]]
 - [[[APT] Skygofree仿冒移动运营商网络提速页面诱装监控端诱导无障碍与受控无线网连接案]]
@@ -107,9 +108,11 @@ updated: "2026-12-07"
 - [[[APT] WolfRAT针对东南亚目标伪装谷歌服务组件循环跳转设置页诱导通知监听与设备管理器窃密案]]
 - [[[APT] WyrmSpy与DragonEgg APT41仿冒系统通知与聊天应用安卓监控]]
 - [[[APT] XcodeSpy篡改开源iOS动画工程Run Script诱导Mac开发者编译植入EggShell弹密码框与录屏窃听案]]
+- [[[APT] 乌克兰政务水坑关联后门ChillyHell借四年未吊销Apple公证签名零告警穿透Gatekeeper并三路驻留爆破本机账户密码案]]
 - [[[APT] 伊朗关联组织AppMilad伪装免费虚拟专网与接码应用投放RatMilad诱导高危权限窃密案]]
 - [[[APT] 假冒加密风投机构与行业记者通过克隆Calendly预约页诱导授权及植入木马盗币案]]
 - [[[APT] 南亚Confucius组织SunBird与Hornbill伪装谷歌安全框架诱授设备管理员与无障碍抓取WhatsApp聊天与通知案]]
+- [[[APT] 巴基斯坦定向间谍行动GhostChat借正版交友图标诱开未知来源权限窃密及假国防部网页二维码诱导绑定WhatsApp关联设备案]]
 - [[[APT] 朝鲜AppleJeus后续波次运营Kupay与UnionCrypto假官网诱导Mac交易员忽略无证书警告装入隐藏root更新器案]]
 - [[[APT] 朝鲜Contagious Interview假招聘官诱导开发者挂载MiroTalk与FreeConference视频会议DMG窃取钥匙串案]]
 - [[[APT] 朝鲜Contagious Interview跨出开发工具投递未公证macOS假安装器诱导清除隔离属性释放OtterCookie案]]
