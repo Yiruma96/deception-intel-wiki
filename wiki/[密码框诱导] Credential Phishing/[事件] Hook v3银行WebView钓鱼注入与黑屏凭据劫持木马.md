@@ -17,3 +17,4 @@ updated: 2026-12-06
 
 ### 实测在野样本逆向剖析（直接挂载）
 - [[[sample] Hook_ChromeUpdate_bba4e2c4]] — 2025-01-10 捕获的 Hook v3 银行木马（5.04 MB，伪装 `Chrome Update`），压低 `targetSdk=28` 并加壳隐藏全部 DEX 调用，但在 `assets/` 内保留 7 个随机命名的本地 HTML/文本覆盖注入模板，同时声明无障碍+设备管理器+通知监听三件套。
+- [[[sample] Hook_GrabWeChatFakeSettings_aea84ebd]] — 2024 年真机 UTG 实测 Hook 样本，盗用微信包名 `com.tencent.mm` 且设 10 个大厂桌面变脸别名，主界面仅放单空格 `TextView(" ")`，以 `type=2006` 悬浮窗加载内嵌 Base64 高仿系统 `DOWNLOADED SERVICES`（含 Switch Access/TalkBack/OFF）假设置页死循环逼开 `GrabAssistService`。

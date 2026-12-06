@@ -32,3 +32,4 @@ date_updated: 2026-12-06
 ### 实测在野样本逆向剖析（直接挂载）
 
 - [`[sample] Lucy_gcoojdprtw_05bbe418.md`](./samples/%5Bsample%5D%20Lucy_gcoojdprtw_05bbe418.md) — **全明文源码 + 真机动态 UTG 双证样本**（`gcoojdprtw.tsqrstjtdi.crwrnqoqur` / `Video Player`，实证 35 重换行挤出标签、500 字开源播放器伪装描述、俄语不可取消弹窗与拒权后 `+2.0s/+5.5s/+10.5s` 无限重弹）
+- [[[sample] Lucy_35NewlinesPushOffscreen_4c8f0810]] — 真机 UTG 实测 Lucy 投递器（数字混写包名 `co1m.andr53oid.gohpat`，桌面 `Video Player`），在无障碍标签 `Android Video Optimization` 后暴力填充约 **35 个连续换行符加句点**，在系统授权界面将 Android 安全警告文本物理挤出可视屏幕，并配合不可取消弹窗死循环与自藏图标完成强控。

@@ -22,3 +22,4 @@
 ### 实测在野样本逆向剖析（直接挂载）
 
 - [`[sample] EventBot_com.example.eventbot_05782e26.md`](./samples/%5Bsample%5D%20EventBot_com.example.eventbot_05782e26.md) — 全明文源码 + 真机 UTG 双证（20s 周期后台向桌面突弹本地 `1.jpg/2.jpg` 截图 WebView 不可取消浮层 + 全屏隐藏状态栏/导航栏 `System updating, please wait...` 遮罩 + 拦截卸载页自动按 Back）
+- [[[sample] EventBot_FlashPlayerRC4_1f5e3e54]] — 真机 UTG 实测 EventBot 样本，桌面/无障碍/文案三重冒充已停服的 `Flash Player`，启动即 RC4 解密二阶段 DEX，借全屏本地 HTML 截图教学配合 `System updating, please wait...` 假进度动画诱开无障碍，获权后方才启动 200 余款金融应用与锁屏 PIN 监控核心。

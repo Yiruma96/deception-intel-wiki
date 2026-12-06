@@ -23,3 +23,4 @@
 ### 实测在野样本逆向剖析（直接挂载）
 
 - [`[sample] TeaBot_com.stone.observe_767c218b.md`](./samples/%5Bsample%5D%20TeaBot_com.stone.observe_767c218b.md) — 静态反射注入壳 + 真机 UTG 实测（`BaseDexClassLoader.pathList` 注入 + `res/xml/asclllservizio.xml` 空白描述 + 真机曝光一比一克隆三星 One UI 无障碍菜单假页；并对照 2023-06 变体 `554e71b4` NP Manager 南京证书与 QQ 邮箱/HMS 诱饵资源）
+- [[[sample] TeaBot_TikTokQRScanner_c3c7df12]] — 真机 UTG 实测 TeaBot/Anatsa 样本，基于 TikTok 代码库改头换面伪装成 `QR-Code Scanner: Add-On`（包名 `com.bracket.original`），刻意把 5 个 Activity 与无障碍服务标签置空以挤出提示，运行期解密 `mitggS.json` 借 `DexClassLoader` 注入真实远控。

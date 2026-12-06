@@ -17,3 +17,6 @@
 * [ESET Research: Android Banking Trojan FluBot Impersonates International Logistics Companies](https://www.eset.com/blog/en/home-topics/device-protection/flubot-android-logistics-scam/)
 * [ThreatFabric: Partners-in-Crime — Medusa and Cabassous (FluBot) Attack Banks Side-by-Side](https://www.threatfabric.com/blogs/partners-in-crime-medusa-cabassous)
 * [Europol: Takedown of SMS-Based FluBot Spyware Infecting Android Phones](https://www.europol.europa.eu/media-press/newsroom/news/takedown-of-sms-based-flubot-spyware-infecting-android-phones)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] FluBot_iQIYI_DHLSlash_a959108e]] — 真机 UTG 实测 FluBot 快递蠕虫样本，包名盗用爱奇艺国际版 `com.iqiyi.i18n` 却冒充 `DHL` 快递，在 `attachBaseContext` 借 `MultidexPacker` 静默解密载荷，并将无障碍描述写成 `'/ DHL /'` 占位符弱化系统安全提示。

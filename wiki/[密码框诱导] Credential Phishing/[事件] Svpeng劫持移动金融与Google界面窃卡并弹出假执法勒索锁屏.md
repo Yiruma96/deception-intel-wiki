@@ -46,3 +46,4 @@ tags:
 
 - [`[sample] Svpeng_yzl.nctvmz_74cd5726.md`](./samples/%5Bsample%5D%20Svpeng_yzl.nctvmz_74cd5726.md) — 全明文源码 + 真机 UTG 双证（盗用 2,200+ 字 Google 服务条款全文充当无障碍标签与描述物理挤出警告 + 200ms 定时器暴力重跳 + 真机实证 `RELAUNCHED_A11Y_SETTINGS`）
 - [Svpeng (`com.seoadvice.swentoday` / `0c4ec6b4`) — 伪装俄语二手平台Авито+冒名Google Play无障碍安全承诺Toast死循环实测逆向](samples/[sample]%20Svpeng_Avito_GooglePlayToast_0c4ec6b4.md)
+- [[[sample] Svpeng_AvitoGooglePlayToast_4b48e426]] — 真机 UTG 实测 Svpeng 样本（桌面冒充俄罗斯分类平台 `Avito`），无界面权限门串行索取无障碍/默认短信/设备管理器/悬浮窗，借 10 秒俄语 Toast 诱导用户在系统列表开启冒名为 `Google Play` 的服务并在 `onActivityResult` 死循环重跳，获权瞬间自动点确默认短信并压制卸载。

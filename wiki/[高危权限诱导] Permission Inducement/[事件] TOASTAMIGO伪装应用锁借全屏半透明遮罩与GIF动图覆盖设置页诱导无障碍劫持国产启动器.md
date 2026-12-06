@@ -32,3 +32,4 @@ date_updated: 2026-12-06
 ### 实测在野样本逆向剖析（直接挂载）
 
 - [`[sample] TOASTAMIGO_com.agomi.applocker_79b0f540.md`](./samples/%5Bsample%5D%20TOASTAMIGO_com.agomi.applocker_79b0f540.md) — **全明文源码 + 真机动态 UTG 双证样本**（`com.agomi.applocker` / `Smart AppLocker`，实证 800ms 延迟不可取消弹窗、跳后压栈 `#aa000000` 全屏 GIF 动图遮罩、定向监听小米/OPPO/vivo/三星桌面与安装器及 `RELAUNCHED_LURE_DIALOG` 拒权循环）
+- [[[sample] TOASTAMIGO_AppLockerGIFOverlay_5236d23c]] — 真机 UTG 实测 TOASTAMIGO 样本（外壳 `Smart AppLocker`，内部实为 `com.luna.powersaver` 自动安装/广告框架），冷启动以不可取消原生弹窗阻断，跳转系统无障碍列表瞬间叠加 `TYPE_SYSTEM_ALERT` 全屏半透明 GIF 动画遮罩指引点击，拒权 800ms 即重弹、点取消直接闪退逼迫妥协。

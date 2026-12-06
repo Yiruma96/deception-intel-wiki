@@ -154,3 +154,7 @@
 ## 2026-12-06 — Hop 91A–91B（Android 与 macOS【高危权限诱导】第六轮敏捷批次，+26 篇 100% §0 专案，高危权限目录达 666 篇，全库达 1,643 篇）
 
 - **双端高危短板持续强补**：围绕 `FakeCalls` 默认拨号器劫持银行核实电话、`PROXYLIB`/`Oko VPN` 28 款应用暗建商业住宅代理、三星 `Auto Blocker` 自动拦截器拆盾路径、`SecuriDropper`/`Mandrake AirFS` 会话式安装绕过 Android 13 受限设置、`GoldPickaxe` 假政务应用与 MDM 诱导录制活体视频合成深伪人脸、`SMSFactory`/`UltimaSMS` 隐标与高额订阅欺诈，以及 `OSX/Dok` 全屏假更新框注入受信任根证书与全局代理、`OSX/MaMi` 根证书与 DNS 双劫持、`OSX/ColdRoot` 伪文档图标改写 `TCC.db`、`OSX/Keydnap` 扩展名尾随空格欺骗访达、`MetaStealer`/`GMERA`/`MiroTalk.dmg`/`ElectroRAT`/`CoinTicker`/`OSX.Dummy`，零重复落盘 **`+26` 篇**正式档案（新增 **`+28` 条**一手权威深链，全库达 **2,488** 条信源 / **741** 个独立域名，`Missing files: 0`）。
+
+## 2026-12-06 — Hop 93A–93B（Android 与 macOS【高危权限诱导】第八轮敏捷批次，+20 篇 100% §0 专案，高危权限目录突破 700 篇达 688 篇，全库达 1,684 篇）
+
+- **双端高危机制持续强补**：围绕 Android 15/16 敏感通知 OTP 自动脱敏与 `RECEIVE_SENSITIVE_NOTIFICATIONS`/伴侣设备绕过引导、`Dark Caracal Pallas` 木马化 Signal/WhatsApp 零漏洞权限窃密、`DoubleLocker` 无障碍自授设备管理员与默认 Home 桌面、`BankBot` 抄袭谷歌条款遮罩五连跳授权、`MysteryBot` 零像素 `FLAG_SECURE` 隐形逐键记录、`Catelites` 伪系统应用生成 Gmail/Play/Chrome 假桌面图标、`CovidLock`/`Marcher`/`SunBird`/`StrongPity`，以及 macOS `Phexia` 执行 `tccutil reset All` 清空隐私历史重弹 TCC 窗、`kTCCServiceAppleEvents` 自动化操纵备忘录与钱包 `app.asar`、`OSX.SearchAwesome` 诱导证书信任设置植入 `mitmproxy` 根证书、`OSX.BirdMiner` `Instructions.txt` 手把手引导点击 `Open Anyway`、`OSX.FairyTale`/`OSX.Pirrit`/`OSX.Ventir`/`OSX.CrossRAT`，零重复落盘 **`+20` 篇**正式档案（新增 **`+30` 条**一手权威深链，全库达 **2,518** 条信源 / **745** 个独立域名，`Missing files: 0`）。

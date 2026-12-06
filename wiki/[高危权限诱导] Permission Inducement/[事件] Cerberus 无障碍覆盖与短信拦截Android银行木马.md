@@ -47,3 +47,4 @@ ThreatFabric 披露的经典 MaaS Android 银行木马 Cerberus（典型包名 `
 
 - [`[sample] Cerberus_com.cable.liar_047e3ecd.md`](./samples/%5Bsample%5D%20Cerberus_com.cable.liar_047e3ecd.md) — 2025-01 土耳其更新变体实测（AOSP 测试密钥 + 收敛无障碍事件掩码 `0x820` + 65 份 PicsArt 大厂良性动画噪声灌水 + `wipe-data` 设备管理）
 - [Cerberus 2024 (`com.wood.area` / `501eb3e8`) — 冒充Playstore+系统无障碍服务名直写土耳其语祈使句“请授予权限”与原生脱壳恐吓实测逆向](samples/[sample]%20Cerberus_Playstore_TurImperative_501eb3e8.md)
+- [[[sample] Cerberus_TrailingSpaceUpdate_9d4ce9cc]] — 真机 UTG 实测 Cerberus 样本（`tail.curious.matrix`），桌面名采用末尾带尾随空格的 `'Android System Update '`、无障碍服务名用本地化意大利语 `Aggiornamento del sistema` 且零描述，并全部改用无关英文词（`label_meat`/`label_dress`）混淆资源键名。

@@ -42,3 +42,5 @@
 - [`[sample] SpyMax_Credito_build.ledear.ryeuy_ec856bb2.md`](./samples/%5Bsample%5D%20SpyMax_Credito_build.ledear.ryeuy_ec856bb2.md) — 2025-03 实测高配样本（15 项 DEX API + 同时申请**华为 `USE_COMPONENT` + OPPO + OPLUS** 三项国产 OEM 权限 + 无障碍 `canTakeScreenshot` + 设备管理 `wipe-data` + `VpnService` 防火墙 + 巴西 Caixa 银行 + 词表投毒 `GRESSTR`）
 - [SpyNote (`com.tencent.mm` / `61f9d847`) — 2026-11 盗用微信包名+空白应用名+99项全量权限变体实测逆向](samples/[sample]%20SpyNote_com.tencent.mm_blank_61f9d847.md)
 - [[[sample] SpyNote_WeChatBlank_cdc1ac84]] — 2026-11-19 捕获的 SpyNote/CraxsRAT 样本，直接劫持微信官方包名 `com.tencent.mm` 但采用垃圾自签证书（`CN=Hello, C=MG`），刻意置空应用展示名 `` 实现无标题隐身，压低 `targetSdk=28` 并一次性索取 99 项权限及混淆无障碍类 `genoms.filter.mega.ClassGen12`。
+- [[[sample] SpyNote_BlockchainFakeSettings_118f0bba]] — 2026 年真机 UTG 实测 SpyNote/Craxs 样本（`Blockchain`），后台 1 秒轮询 + 全屏通知死循环拉起高仿系统无障碍设置页（配伪开关与伪返回箭头），将多数 Activity 标签置为单空格、无障碍描述仅填 `'...'`，页面内任意点击均直跳目标无障碍组件开关。
+- [[[sample] SpyNote_DEL0x7F_ControlChar_129ee4f3]] — 2026 年真机 UTG 实测高对抗 SpyNote 样本（`com.duke.centers`），在桌面名与无障碍服务名首字节注入不可见 ASCII 控制符 `DEL (0x7F)`（`\x7fnered`）致系统列表与授权框渲染异常，同时自绘假系统 `Accessibility Service` 顶栏配 GIF 教学与拒权死循环。

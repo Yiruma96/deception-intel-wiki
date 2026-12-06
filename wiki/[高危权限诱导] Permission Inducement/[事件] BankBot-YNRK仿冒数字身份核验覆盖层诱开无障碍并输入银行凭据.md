@@ -41,3 +41,4 @@ Cyfirma 2025 年 10 月披露 BankBot-YNRK 仿冒印尼数字身份政务应用�
 - [`[sample] BankBot_com.tumuluses.gastrocnemius_d921e4c5.md`](./samples/%5Bsample%5D%20BankBot_com.tumuluses.gastrocnemius_d921e4c5.md) — 2026 强加壳 + 真机破壳 UTG 双证（9.6 MB XOR `0x4F` 损坏头 DEX + 700+ 阿拉伯变音符同形方法 + 仅 2 项权限 + 真机捕获单按钮 `ALLOW`、伪 `Play Store` 空通知背书与 `RELAUNCHED_LURE_DIALOG`）
 - [BankBot 2026 (`com.quadrigeminate.hydrocatalysis` / `a0610f08`) — 逐字符插入U+200B零宽空格名Müzik+极简2权限与GIF禁返回引导实测逆向](samples/[sample]%20BankBot_Muzik_U200B_a0610f08.md)
 - [BankBot 2026 (`com.starryheaded.defrauds` / `decf0f2e`) — 零宽空格Müzik+先强制通知权后三星私有无障碍深链高亮实测逆向](samples/[sample]%20BankBot_Muzik_SamsungDeepLink_decf0f2e.md)
+- [[[sample] BankBot_SistemGuncelleme_038000aa]] — 2024 年真机 UTG 实测土耳其语 BankBot 样本，应用名与无障碍服务名双双冒充 `Sistem Güncelleştirmesi`（系统更新）且零 `description`，核心引导与设置页压栈遮罩全封存于加密 repack 二阶段，静态同样残留黑产 `com.example.root.myapplication` 模板痕迹。
