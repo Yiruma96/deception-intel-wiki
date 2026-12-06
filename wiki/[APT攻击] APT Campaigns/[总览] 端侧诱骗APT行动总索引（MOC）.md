@@ -6,12 +6,12 @@ updated: "2026-12-06"
 
 # [总览] 端侧诱骗APT行动总索引（MOC）
 
-> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **238** 篇，最后更新：`2026-12-06`，覆盖至 `Hop-93B`）。
+> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **242** 篇，最后更新：`2026-12-06`，覆盖至 `Hop-94B`）。
 
 ## [金融欺诈] Financial Fraud（0 篇）
 
 
-## [高危权限诱导] Permission Inducement（87 篇）
+## [高危权限诱导] Permission Inducement（91 篇）
 
 - [[[APT] APT-C-23（Arid Viper）伪装加密聊天与邀请码商店SpyC23间谍软件]]
 - [[[APT] APT28组织OSX.Komplex将木马封装为航天规划PDF图标应用包诱导双击展示真文档掩护驻留案]]
@@ -27,6 +27,7 @@ updated: "2026-12-06"
 - [[[APT] Blind Eagle滥用Windows库配置文件挂载远程WebDAV目录诱导资源管理器双击木马案]]
 - [[[APT] BlueNoroff借加密投资PDF与假内部阅读器诱导放行RustBucket]]
 - [[[APT] BlueNoroff组织利用投资招聘话术诱导加密企业工程师运行ObjCShellz远程终端载荷案]]
+- [[[APT] BouldSpy监控木马植入安卓终端获取录屏与通话音视频权限持续抓取加密聊天截图与视频通话案]]
 - [[[APT] Careto仿冒国际主流大报新闻子域名引导外交政企目标进入伪造插件升级页点击安装间谍木马案]]
 - [[[APT] Chrysaor国家级安卓监控木马借定向社工诱导侧载伪装应用实施实时界面截屏按键记录与拾音案]]
 - [[[APT] CloudMensis伪装macOS系统WindowServer探测十五项TCC隐私权限并持续截屏键盘监听]]
@@ -36,10 +37,12 @@ updated: "2026-12-06"
 - [[[APT] Dark Caracal组织Pallas行动分发木马化Signal与WhatsApp保留正常聊天界面骗授全套隐私权限全球监控案]]
 - [[[APT] DarkHotel 高端酒店Wi-Fi实名识别与假软件更新弹窗狙击高管]]
 - [[[APT] Domestic Kitten伪装波斯语新闻与餐厅预订应用诱导授予设备管理器与录音短信权限监控案]]
+- [[[APT] Domestic Kitten组织克隆翻译软件官网挂假Google Play按钮诱导侧载FurBall窃取通讯录与通知案]]
 - [[[APT] DoNot Team伪装南亚安全聊天应用弹窗诱导开启安卓无障碍权限窃密]]
 - [[[APT] Earth Berberoka伪造博彩客户端与Flash安装界面跨平台投毒]]
 - [[[APT] Earth Empusa水坑投递ActionSpy伪装热门视频应用Ekran诱导开启无障碍虚拟按钮窃取微信与QQ聊天案]]
 - [[[APT] Exodus伪装意大利电信运营商客服助手上架商店诱导网络与设备权限建立反向隧道案]]
+- [[[APT] Exodus间谍平台伪装二十五款移动运营商客服助手潜伏Google Play三年骗授权限拉取二阶段提权后门案]]
 - [[[APT] FIN7虚构Bastion Secure网络安全公司远程面试诱导求职者关闭杀软运行伪装评估工具案]]
 - [[[APT] FinSpy FinFisher 仿冒Adobe Flash跨平台监控木马投放]]
 - [[[APT] Flax Typhoon（Ethereal Panda）SoftEther VPN伪装系统进程持久化]]
@@ -94,6 +97,7 @@ updated: "2026-12-06"
 - [[[APT] 伊朗关联组织AppMilad伪装免费虚拟专网与接码应用投放RatMilad诱导高危权限窃密案]]
 - [[[APT] 假冒加密风投机构与行业记者通过克隆Calendly预约页诱导授权及植入木马盗币案]]
 - [[[APT] 南亚Confucius组织SunBird与Hornbill伪装谷歌安全框架诱授设备管理员与无障碍抓取WhatsApp聊天与通知案]]
+- [[[APT] 朝鲜AppleJeus后续波次运营Kupay与UnionCrypto假官网诱导Mac交易员忽略无证书警告装入隐藏root更新器案]]
 - [[[APT] 朝鲜Contagious Interview假招聘官诱导开发者挂载MiroTalk与FreeConference视频会议DMG窃取钥匙串案]]
 - [[[APT] 朝鲜关联团伙假冒Web3风投邀约Zoom会议投递伪造音频补丁盗币]]
 - [[[APT] 朝鲜关联组织伪造MiroTalk与FreeConference视频会议页诱装远控木马]]

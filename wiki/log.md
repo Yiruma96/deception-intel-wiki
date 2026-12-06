@@ -158,3 +158,7 @@
 ## 2026-12-06 — Hop 93A–93B（Android 与 macOS【高危权限诱导】第八轮敏捷批次，+20 篇 100% §0 专案，高危权限目录突破 700 篇达 688 篇，全库达 1,684 篇）
 
 - **双端高危机制持续强补**：围绕 Android 15/16 敏感通知 OTP 自动脱敏与 `RECEIVE_SENSITIVE_NOTIFICATIONS`/伴侣设备绕过引导、`Dark Caracal Pallas` 木马化 Signal/WhatsApp 零漏洞权限窃密、`DoubleLocker` 无障碍自授设备管理员与默认 Home 桌面、`BankBot` 抄袭谷歌条款遮罩五连跳授权、`MysteryBot` 零像素 `FLAG_SECURE` 隐形逐键记录、`Catelites` 伪系统应用生成 Gmail/Play/Chrome 假桌面图标、`CovidLock`/`Marcher`/`SunBird`/`StrongPity`，以及 macOS `Phexia` 执行 `tccutil reset All` 清空隐私历史重弹 TCC 窗、`kTCCServiceAppleEvents` 自动化操纵备忘录与钱包 `app.asar`、`OSX.SearchAwesome` 诱导证书信任设置植入 `mitmproxy` 根证书、`OSX.BirdMiner` `Instructions.txt` 手把手引导点击 `Open Anyway`、`OSX.FairyTale`/`OSX.Pirrit`/`OSX.Ventir`/`OSX.CrossRAT`，零重复落盘 **`+20` 篇**正式档案（新增 **`+30` 条**一手权威深链，全库达 **2,518** 条信源 / **745** 个独立域名，`Missing files: 0`）。
+
+## 2026-12-06 — Hop 94A–94B（Android 与 macOS【高危权限诱导】第九轮里程碑批次，+16 篇 100% §0 专案，高危权限目录突破 700 篇达 704 篇，全库突破 1,700 页达 1,700 篇）
+
+- **双端高危机制双破里程碑**：围绕 `Tiny SMS / Asacub` 局部留孔覆盖层（遮盖风险正文露出原生确认键）、`Acecard` 诱导拍摄手持身份证自拍照、`BusyGasper` 触控坐标局部截屏推算密码、`RedDrop` 53 款真实工具暗拉 7 子包、`Exodus` 25 款假运营商助手潜伏 Play 商店、`FurBall`/`BouldSpy`/`TikTok Pro`，以及 macOS `WireLurker` 467 款木马化 Mac 应用跨 USB 诱导 iOS 信任企业描述文件、`Search Marquis / Search Baron` 恶意描述文件锁定浏览器“由组织管理”模式、仿冒 `Homebrew` ClickFix 结合 `dscl authonly` 死循环验密投放 `Cuckoo`、`PureLand` 假链游 PKG 触发钥匙串窃取 `Zoom` 库、`AppleJeus` 无证书 DMG 警告绕过与 `iWorkServices`/`JaskaGO`/`Adwind`，零重复落盘 **`+16` 篇**正式档案（新增 **`+20` 条**一手权威深链，全库达 **2,538** 条信源 / **750** 个独立域名，`Missing files: 0`）。
