@@ -43,6 +43,8 @@ tags:
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_BlackHole_FakePasswordTextField_d1a0c589|[sample] macOS_BlackHole_FakePasswordTextField_d1a0c589（OSX.BlackHole/Musminim 4.8MB远控：伪造Password输入窗与屏幕/按键监控）]]（`sha256:d1a0c589b3ac` · 本地实样已落盘）
+- [[samples/[sample] macOS_Leverage_KeyChainOsascript_df4321cd|[sample] macOS_Leverage_KeyChainOsascript_df4321cd（OSX.Leverage/FlashyComposer 2.2MB间谍样本：KeyChainItem访问+osascript+LaunchAgents驻留）]]（`sha256:df4321cdbb22` · 本地实样已落盘）
 - [[samples/[sample] macOS_SniperSpy_CredPromptKeylog_529a6592|[sample] macOS_SniperSpy_CredPromptKeylog_529a6592（SniperSpy商业间谍软件：自定义账户密码窗+AuthorizationExecuteWithPrivileges提权监控）]]（`sha256:529a659259e1` · 本地实样已落盘）
 
 - [`[sample] ColdRoot_com.apple.audio.driver_M5-01_f8cf1ae8.md`](./samples/%5Bsample%5D%20ColdRoot_com.apple.audio.driver_M5-01_f8cf1ae8.md) — 实测未签名 Mach-O（盗用 `com.apple.audio.driver` 系统包名 + `LSUIElement=true` 空名无图标隐身 + 弹密码框提权篡改 `TCC.db`）

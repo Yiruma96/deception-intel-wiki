@@ -12,6 +12,8 @@ updated: 2026-12-06
 2025–2026 年新兴 macOS 窃密器集群（DigitStealer、KoiStealer、CrashStealer）高度聚焦开发者与加密资产持有者：DigitStealer 借 Cloudflare Pages 托管 Ledger 钱包调包脚本并死循环 `dscl` 验密；KoiStealer 冒充 `VisualStudioHelper` 弹窗窃密；CrashStealer 则在 Apple Silicon 上直接伪造 `com.apple.crashreporter` 系统崩溃报告进程窃取浏览器凭据。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_FkCodec_SignedKeychainGenieo_979c6de8|[sample] macOS_FkCodec_SignedKeychainGenieo_979c6de8（有效Apple签名Sol Bernstain FkCodec假解码器：调用KeychainFindGenericPassword读取login.keychain）]]（`sha256:979c6de81cc0` · 本地实样已落盘）
+- [[samples/[sample] macOS_PureLand_SignedChromeKeychain_82633f6f|[sample] macOS_PureLand_SignedChromeKeychain_82633f6f（有效Apple签名MUCKE N.S. DOO PureLand窃密器：直调security命令导出Chrome Safe Storage主密钥）]]（`sha256:82633f6fec78` · 本地实样已落盘）
 - [[samples/[sample] macOS_GoPhoto_SignedKeychainHijack_a4d8367d|[sample] macOS_GoPhoto_SignedKeychainHijack_a4d8367d（有效Apple签名Cool Mirage Ltd. GoPhoto安装器：KeychainPersistence与Genieo流量劫持）]]（`sha256:a4d8367dc2df` · 本地实样已落盘）
 - [[[sample] DigitStealer_CloudflareLedger_498d271d]] — 真实 Objective-See `DigitStealer.zip` 实测 `1ststage.scpt`（`498d271d695e`），一次性命中 8 项高危行为：弹出单按钮 `OK` 隐藏密码框并遇错循环提示 `password. Please try again:` 经 `dscl` 核验，同时将 `ledgerScriptURL` 等多阶段载荷全数托管于 Cloudflare `*.pages[.]dev/*.aspx`。
 - [[[sample] KoiStealer_VisualStudioHelper_adde2970]] — 真实 Objective-See `KoiStealer.zip` 实测样本（`VisualStudioHelper`，`adde2970b406`，2.8 MB Universal Fat），冒充微软开发辅助工具（Ad-Hoc `update_agent-902af887...`），命中 7 项高危行为并暴露 `check_valid_pass`、`check_cron_asked` 与 `grab_folder_name` 窃密模块。

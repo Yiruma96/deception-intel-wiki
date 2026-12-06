@@ -28,6 +28,8 @@ Jamf 与 Huntress 持续追踪发现，AMOS 退出后 Odyssey（2026 上半年�
 结合本库 `[[[样本] macOS行为1B-自绘与跨平台框架假密码框UTG空文本对抗（实测样本与比例分析）]]`，对 SwiftUI/自绘假密码框与 ClickFix `curl | sh` 链路同步实施二档视觉与命令拦截。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_RustyPages_SolanaDDR_ARM64_5cee6368|[sample] macOS_RustyPages_SolanaDDR_ARM64_5cee6368（ARM64 Rust窃密加载器RustyPages：xattr清隔离+Solana区块链主网RPC死信箱寻址C2）]]（`sha256:5cee6368c6a9` · 本地实样已落盘）
+- [[samples/[sample] macOS_ShadeStager_2026ARM64_7e8003be|[sample] macOS_ShadeStager_2026ARM64_7e8003be（2026-04 Mosyle披露原生ARM64新兴macOS加载器ShadeStager：osascript+LaunchAgents+钱包凭据窃密）]]（`sha256:7e8003bee928` · 本地实样已落盘）
 - [[samples/[sample] macOS_MacC_CyrillicOKDialog_37364c17|[sample] macOS_MacC_CyrillicOKDialog_37364c17（Mac.c窃密加载器：假系统不兼容+西里尔字母ОК停止图标密码窗与云端AppleScript）]]（`sha256:37364c17e1be` · 本地实样已落盘）
 - [[samples/[sample] macOS_Phexia_DualDDRCheckPwd_7a8fc48c|[sample] macOS_Phexia_DualDDRCheckPwd_7a8fc48c（2025年末Phexia窃密木马：dscl本地验密脚本+Steam与Telegram双死信箱解析C2）]]（`sha256:7a8fc48ce4df` · 本地实样已落盘）
 

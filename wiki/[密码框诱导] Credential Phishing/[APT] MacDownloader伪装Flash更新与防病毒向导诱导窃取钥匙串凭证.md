@@ -40,3 +40,6 @@ tags:
 
 1. [MacDownloader malware targeting defense industry - Malwarebytes Labs](https://www.malwarebytes.com/blog/news/2017/02/macdownloader-malware-targeting-defense-industry)
 2. [Mac Malware of 2017 - Objective-See](https://objective-see.org/blog/blog_0x25.html)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_MacDownloader_FakeBitdefenderFlash_7a9cdb9d|[sample] macOS_MacDownloader_FakeBitdefenderFlash_7a9cdb9d（伊朗APT关联MacDownloader：伪装Flash与Bitdefender专杀工具+dscl验密+窃取钥匙串）]]（`sha256:7a9cdb9d608b` · 本地实样已落盘）

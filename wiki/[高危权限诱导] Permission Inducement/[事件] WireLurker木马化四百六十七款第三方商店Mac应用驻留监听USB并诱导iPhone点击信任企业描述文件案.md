@@ -29,3 +29,6 @@ Palo Alto Networks Unit 42揭露里程碑式跨Mac与iOS双端感染战役WireLu
 ## 5. 权威一手信源
 - [WireLurker: A New Era in OS X and iOS Malware via 467 Trojanized Mac Apps & Enterprise Provisioning - Unit 42](https://unit42.paloaltonetworks.com/wirelurker-new-era-os-x-ios-malware/)
 - [Unit 42 Technical Whitepaper: WireLurker Mac Bundle Repackaging and iOS Enterprise Profile Dialog](https://cdn.geektime.co.il/wp-content/uploads/2014/11/unit42-wirelurker.pdf)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_WireLurker_USB_iOSTrojanizer_5d4f4fb2|[sample] macOS_WireLurker_USB_iOSTrojanizer_5d4f4fb2（Unit 42里程碑跨端木马WireLurker：驻留Mac监控USB连接并向越狱/非越狱iPhone植入企业签名木马）]]（`sha256:5d4f4fb2a663` · 本地实样已落盘）

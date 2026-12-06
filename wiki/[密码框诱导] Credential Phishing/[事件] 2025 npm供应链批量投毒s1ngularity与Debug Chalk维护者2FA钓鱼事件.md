@@ -30,3 +30,6 @@ Wiz 与 Datadog 2025 年 8–9 月连续披露两起轰动 npm 供应链事件�
 ## 5. 权威一手信源
 - [Wiz Blog: Widespread npm Supply Chain Attack Across Debug & Chalk](https://www.wiz.io/blog/widespread-npm-supply-chain-attack-breaking-down-impact-scope-across-debug-chalk)
 - [Wiz Blog: s1ngularity Nx Supply Chain Attack](https://www.wiz.io/blog/s1ngularity-supply-chain-attack)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_ShaiHulud_2025NpmCredWorm_fb5c9755|[sample] macOS_ShaiHulud_2025NpmCredWorm_fb5c9755（2025 ShaiHulud自传播npm供应链蠕虫：定向收割Bitwarden/pass/gopass密码库与API密钥）]]（`sha256:fb5c97557230` · 本地实样已落盘）

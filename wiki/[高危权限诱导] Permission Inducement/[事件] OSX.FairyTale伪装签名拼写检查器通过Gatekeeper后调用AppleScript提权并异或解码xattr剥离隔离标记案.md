@@ -31,4 +31,5 @@ SentinelOne与Objective-See剖析高度模块化且披着合法签名外衣的ma
 - [The Mac Malware of 2018: SpellingChecker.app (FairyTale) Persistence Analysis - Objective-See](https://objective-see.org/blog/blog_0x3C.html)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_ChillyHell_2025SignedBackdoor_9a2f76fe|[sample] macOS_ChillyHell_2025SignedBackdoor_9a2f76fe（2025 Jamf披露有效签名模块化后门ChillyHell：Developer ID Maxim Sudakov与LaunchAgents持久化）]]（`sha256:9a2f76fecb29` · 本地实样已落盘）
 - [[samples/[sample] macOS_FairyTale_SignedLSUIElement_a9a7a1c4|[sample] macOS_FairyTale_SignedLSUIElement_a9a7a1c4（OSX.FairyTale有效签名隐藏拼写检查器SpellingChecker.app：LSUIElement隐身+AppleScript提权）]]（`sha256:a9a7a1c48cd1` · 本地实样已落盘）

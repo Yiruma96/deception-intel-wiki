@@ -12,6 +12,7 @@ updated: 2026-12-06
 朝鲜背景 APT（Lazarus / Slow Pisces）持续围绕加密交易软件克隆、两步验证工具重打包与开源包管理器供应链渗透 macOS 终端：`GMERA` 借有效开发者签名与同形字标识 `com.appIe.Trezarusios` 克隆交易客户端；`Dacls` 将 Mach-O 隐藏于 `SubMenu.nib` 寄生开源 2FA 工具；`WatchCat`、`BotKing`（Rust `arrayref` 供应链投毒）与 `RNStealer` 则分别通过原生/Rust/Python 多语言载荷持久化窃取钥匙串与加密资产。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_DPRK_EvilEgg_CoinTickerSigned_4daba6f3|[sample] APT_DPRK_EvilEgg_CoinTickerSigned_4daba6f3（朝鲜关联CoinTicker/EvilEgg：有效签名Andrej Sevostopol+真Bitfinex行情掩护+LSUIElement隐身植入双后门）]]（`sha256:4daba6f3c36c` · 本地实样已落盘）
 - [[[sample] APT_Lazarus_DaclsSubMenuNib_846d8647]] — 真实 Objective-See `Dacls.zip` 实测样本（`SubMenu.nib`，`846d8647d27a`，6.7 MB 归档），朝鲜 Lazarus 将开源两步验证器重打包为 `TinkaOTP` 并把核心 x86_64 C++ 远控二进制伪装成 macOS 界面布局文件 `SubMenu.nib` 躲避粗放扫描。
 - [[[sample] APT_Lazarus_WatchCat_3bb96bfa]] — 真实 Objective-See `WatchCat.zip` 实测样本（`3bb96bfaf492`，仅 19 KB），朝鲜 Lazarus 针对加密货币从业者的超轻量原生 macOS 后门（Ad-Hoc `watchcat-5555...`），链接 `libcurl.4.dylib` 并借 LaunchAgents 静默驻留拉取指令。
 - [[[sample] APT_Lazarus_GMERAHomoglyphID_49feb795]] — 真实 Objective-See `GMERA.zip` 实测套件（`Licatrade` `49feb795e6d9` + `Cointrazer/nytyntrun.sh`），携真实有效苹果开发者签名 `Andrei Sobolev (A265HSB92F)`，并在 CodeDirectory 中用**大写 `I` 替代小写 `l` 构造同形字标识 `com.appIe.Trezarusios.Trezarus`** 欺骗人工与静态规则。

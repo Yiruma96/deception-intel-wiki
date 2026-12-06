@@ -36,6 +36,8 @@ Uptycs 与 Objective-See 披露以 Telegram Bot 为回传通道的 MacStealer �
 - [Objective-See: The Mac Malware of 2023](https://objective-see.org/blog/blog_0x77.html)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_MacDefender_FakeAVScareware_feb61676|[sample] macOS_MacDefender_FakeAVScareware_feb61676（OSX.MacDefender/MacSecurity经典假杀毒恐吓软体：LSUIElement隐身+弹色情页恐吓套取信用卡）]]（`sha256:feb61676d645` · 本地实样已落盘）
+- [[samples/[sample] macOS_Mughthesec_FakeFlashKeychain_939bba32|[sample] macOS_Mughthesec_FakeFlashKeychain_939bba32（OSX.Mughthesec假FlashPlayerInstaller：钥匙串+osascript+LaunchAgents四维窃密投放）]]（`sha256:939bba329de7` · 本地实样已落盘）
 - [[samples/[sample] macOS_MacSweeper_FakeCleanerPwd_8886e98b|[sample] macOS_MacSweeper_FakeCleanerPwd_8886e98b（MacSweeper流氓清理软件：以清理系统缓存为由诱导输入管理员密码并强推付费）]]（`sha256:8886e98ba9d8` · 本地实样已落盘）
 - [MacStealer (`genovaw.com` / `2a3a49a0`) — 2026-09 与MacSync同源MaaS脚本框架实证(远程dynamic管道osascript+osalogging.zip)实测逆向](samples/[sample]%20MacStealer_genovaw_zsh_2a3a49a0.md)
 - [[[sample] MacStealer_PackedUpdate_8e9dd132]] — 2026-05-24 捕获的 4.18 MB Universal Fat macOS 窃密载荷 `update`（Ad-Hoc 标识 `setup-5555...`），全文件仅露出 1 条系统动态库明文串，实证 2026 年原生 macOS 窃密器已普遍采用编译期全串加密对抗静态特征库。
