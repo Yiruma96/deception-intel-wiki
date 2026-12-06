@@ -6,13 +6,14 @@ updated: "2026-12-07"
 
 # [总览] 端侧诱骗APT行动总索引（MOC）
 
-> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **278** 篇，最后更新：`2026-12-07`，覆盖至 `Hop-110B`）。
+> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **279** 篇，最后更新：`2026-12-07`，覆盖至 `Hop-111B`）。
 
 ## [金融欺诈] Financial Fraud（0 篇）
 
 
-## [高危权限诱导] Permission Inducement（119 篇）
+## [高危权限诱导] Permission Inducement（120 篇）
 
+- [[[APT] Acronis TRU追踪朝鲜关联BeaverTail窃密木马伪装MiroTalk.dmg视频会议磁盘映像定向狙击求职Mac开发者案]]
 - [[[APT] APT-C-23（Arid Viper）伪装加密聊天与邀请码商店SpyC23间谍软件]]
 - [[[APT] APT28组织OSX.Komplex将木马封装为航天规划PDF图标应用包诱导双击展示真文档掩护驻留案]]
 - [[[APT] APT28组织XAgentOSX后门配合诱饵文档驻留Mac终端开启键盘监听并窃取本地iPhone全量备份案]]
