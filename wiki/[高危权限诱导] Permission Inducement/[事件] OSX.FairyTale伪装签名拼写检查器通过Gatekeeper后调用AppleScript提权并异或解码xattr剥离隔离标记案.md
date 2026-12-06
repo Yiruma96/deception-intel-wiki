@@ -29,3 +29,6 @@ SentinelOne与Objective-See剖析高度模块化且披着合法签名外衣的ma
 ## 5. 权威一手信源
 - [On the Trail of OSX.FairyTale: Signed Installer Using AppleScript Escalation & xattr Bypass - SentinelOne](https://www.sentinelone.com/blog/trail-osx-fairytale-adware-playing-malware/)
 - [The Mac Malware of 2018: SpellingChecker.app (FairyTale) Persistence Analysis - Objective-See](https://objective-see.org/blog/blog_0x3C.html)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_FairyTale_SignedLSUIElement_a9a7a1c4|[sample] macOS_FairyTale_SignedLSUIElement_a9a7a1c4（OSX.FairyTale有效签名隐藏拼写检查器SpellingChecker.app：LSUIElement隐身+AppleScript提权）]]（`sha256:a9a7a1c48cd1` · 本地实样已落盘）

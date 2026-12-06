@@ -33,3 +33,6 @@ Check Point 2026 年 5 月旅游业安全报告显示旅游钓鱼周均攻击 3 
 
 ## 5. 权威一手信源
 - [Check Point: Travel Phishing & Cyber Attacks Surging in 2026](https://blog.checkpoint.com/research/travel-phishing-and-cyber-attacks-are-surging-in-2026-growing-122-over-the-last-3-years-heres-what-cyber-criminals-are-actually-doing/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] WebPhish_BookingExtranetClone_a8602645|[sample] WebPhish_BookingExtranetClone_a8602645（154KB像素级克隆Booking.com酒店Extranet后台订单页Mantra Bunbury与拆分字符串/api/event遥测）]]（`sha256:a8602645ad4c` · 本地实样已落盘）

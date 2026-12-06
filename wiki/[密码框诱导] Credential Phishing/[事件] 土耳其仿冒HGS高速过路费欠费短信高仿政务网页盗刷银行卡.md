@@ -38,3 +38,7 @@ tags:
 ## 5. 一手核验信源
 
 1. [Emniyetten vatandaşlara siber dolandırıcılık uyarısı (Anadolu Ajansı / EGM)](https://www.aa.com.tr/tr/gundem/emniyetten-vatandaslara-siber-dolandiricilik-uyarisi/3882863)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_TurkishDynobil_NPCertBanker_836cf40f|[sample] Android_TurkishDynobil_NPCertBanker_836cf40f（土耳其汽车检测品牌Dynobil 73620同源银行木马：南京NP管理器证书+无障碍手势+VPN+设备锁）]]（`sha256:836cf40fff80` · 本地实样已落盘）
+- [[samples/[sample] Android_TurkishInatTV_A11yVpnBanker_5e0eb996|[sample] Android_TurkishInatTV_A11yVpnBanker_5e0eb996（土耳其热门影视马甲İnat TV银行木马：泄露AOSP测试密钥+无障碍手势自动点击+VPN+设备管理员锁机）]]（`sha256:5e0eb996bb8b` · 本地实样已落盘）

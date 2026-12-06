@@ -28,3 +28,6 @@ Objective-See在2024年度macOS恶意软件报告中披露PyStealer窃密战役�
 
 ## 5. 权威一手信源
 - [The Mac Malware of 2024: PyStealer Ad-Hoc Signed Fake PDF Application](https://objective-see.org/downloads/MacMalware_2024.pdf)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_Revir_FakeImageDMGDropper_b1e52289|[sample] macOS_Revir_FakeImageDMGDropper_b1e52289（OSX.Revir/Imuler伪装图像与DMG文档双载体诱点执行并拉取二阶段后门）]]（`sha256:b1e52289977e` · 本地实样已落盘）

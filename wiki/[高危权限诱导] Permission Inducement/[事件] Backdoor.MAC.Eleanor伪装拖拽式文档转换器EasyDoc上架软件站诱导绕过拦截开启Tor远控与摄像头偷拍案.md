@@ -29,3 +29,6 @@ Bitdefender与Malwarebytes披露潜伏在知名第三方软件站MacUpdate上的
 ## 5. 权威一手信源
 - [New Backdoor.MAC.Eleanor Allows Full Access and Webcam Capture via EasyDoc Converter - Bitdefender](https://www.bitdefender.com/en-us/blog/labs/new-mac-backdoor-nukes-os-x-systems)
 - [New Mac Backdoor Malware Eleanor Analysis - Malwarebytes Labs](https://www.malwarebytes.com/blog/news/2016/07/new-mac-backdoor-malware-eleanor)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_Eleanor_PlatypusTorDroplet_5c16f532|[sample] macOS_Eleanor_PlatypusTorDroplet_5c16f532（Backdoor.MAC.Eleanor：Platypus封装EasyDoc拖拽转换器静默部署Tor洋葱远控与WebShell）]]（`sha256:5c16f53276cc` · 本地实样已落盘）

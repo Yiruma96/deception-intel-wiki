@@ -19,6 +19,8 @@
 * [Zimperium: Expanding the Investigation — Deep Dive into Latest TrickMo Samples](https://zimperium.com/blog/expanding-the-investigation-deep-dive-into-latest-trickmo-samples)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_DoubleLocker_TripleIdPinRansom_79e602a0|[sample] Android_DoubleLocker_TripleIdPinRansom_79e602a0（DoubleLocker三重伪装无障碍勒索木马：Flash外壳+Google Play services无障碍+默认桌面强改PIN锁机）]]（`sha256:79e602a062d0` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_SpyAgent_FBPROSelfHideJump_59aa5297|[sample] Android_SpyAgent_FBPROSelfHideJump_59aa5297（SpyAgent/FBPRO零话术L0直跳木马：跳无障碍设置前先自毁桌面图标并全量回传应用文本至ddns.net）]]（`sha256:59aa5297b983` · 本地APK与审计目录已落盘）
 - [[[sample] TrickMo_GoogleServicesSmartClick_17fc5d1c]] — 2025 年反沙箱未自动触发池实测 TrickMo 样本（`Google services`），内嵌多语言本地 HTML 分步教学（`Activate services for the Google Play services`）配一键 `openAccessibilitySettings` JS 桥与伪造 `isAccessibilityTool="true"`，获权后直连 `smartclickhub[.]eu` 收割短信、锁屏 PIN 与银行凭据。
 - [[[sample] TrickMo_BotTemplateZIPTamper_2cdfb07d]] — 2025 年 Pool-02 实测 **TrickMo** 样本（`breatham.li373.pai`，`Google services`），采用 ZIP 条目伪加密对抗传统解包分析，而本地 HTML 竟未清理地残留开发注释 `'bot template title (Android Update)'` 与 `%APP_TITLE%` 占位符，获权后同样连向 `smartclickhub[.]eu`。
 - [[[sample] TrickMo_ClickerJsonAutoGrant_11af0da9]] — 2024 年 Pool-02 实测 **TrickMo** 样本（`consnews.matt960.can`，四处标签统一冒充 `Google services` 并逐字抄袭官方描述），冷启动播放假加载动画引流三步教学，内置规则文件 **`clicker.json`** 自动代点系统确认窗与设备管理器激活，随后跳转 `xxxtik[.]com`。

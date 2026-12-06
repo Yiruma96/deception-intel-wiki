@@ -29,3 +29,6 @@ macOS安全加固与Nebulock威胁狩猎研究揭示窃密家族围绕kTCCServic
 ## 5. 权威一手信源
 - [Hunting DigitStealer & macOS Infostealers: TCC Resets, Notes SQLite & Electron Wallet Tampering - Nebulock](https://nebulock.io/blog/hunting-digitstealer-behaviors-that-give-away-macos-infostealers)
 - [macOS TCC Bypasses and kTCCServiceAppleEvents Automation Abuse - HackTricks](https://hacktricks.wiki/en/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-tcc/macos-tcc-bypasses/index.html)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_NightPaw_SystemEventsRename_d64e2688|[sample] macOS_NightPaw_SystemEventsRename_d64e2688（2025 NightPaw后门：借osascript操控System Events篡改进程名并实施截屏键录）]]（`sha256:d64e2688344c` · 本地实样已落盘）

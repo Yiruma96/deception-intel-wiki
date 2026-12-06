@@ -32,6 +32,7 @@ date_updated: 2026-12-06
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_CookieMiner_MITMRootCA_ede85868|[sample] macOS_CookieMiner_MITMRootCA_ede85868（CookieMiner整套载荷：提权植mitmproxy根证书+Wi-Fi代理劫持+Little Snitch检测+挖矿窃Cookie）]]（`sha256:ede858683267` · 本地实样已落盘）
 
 - [`[sample] SafariUpdate_M3-03_4cb531bd.md`](./samples/%5Bsample%5D%20SafariUpdate_M3-03_4cb531bd.md) — **2023 实测样本**（`SafariUpdate.dmg`，`ToolbarAdvanced.icns` + `dscl -authonly` + `"You entered invalid password."` + Chrome 钥匙串 + 6 大加密钱包 + `AlertStopIcon.icns` 假崩溃善后）
 - [`[sample] ChromeApp_CSIdentity_M5-02_1f2fbb8b.md`](./samples/%5Bsample%5D%20ChromeApp_CSIdentity_M5-02_1f2fbb8b.md) — **2024 实测样本**（`Chrome-App (4).dmg`，表面冒充 Chrome、内嵌 `bundle_id=app.app` + `LSUIElement=true` 隐身 + 零 `dscl` 调用 **`CSIdentityAuthenticateUsingPassword`** 原生口令验证 API）

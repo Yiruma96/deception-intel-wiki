@@ -32,6 +32,7 @@ Moonlock 与 Darktrace 2025 年披露 Atomic macOS Stealer（AMOS）已从一次
 - [Darktrace: Atomic Stealer Investigation](https://www.darktrace.com/blog/atomic-stealer-darktraces-investigation-of-a-growing-macos-threat)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_Kitty_ARM64Keychain_33f0387e|[sample] macOS_Kitty_ARM64Keychain_33f0387e（Purrglar/Kitty原生Apple Silicon ARM64钥匙串与浏览器凭据窃密件）]]（`sha256:33f0387ea327` · 本地实样已落盘）
 - [AMOS (`CoreImageAgent-1.4.137` / `3a1ef9d0`) — 2026-12-06 6.7MB通用胖二进制Mach-O仿冒Apple守护进程与Ad-Hoc签名实测逆向](samples/[sample]%20AMOS_CoreImageAgent_3a1ef9d0.md)
 - [[[sample] AMOS_Stage1ZshAES_06eb5acf]] — 2026-12-06 最新 AMOS 第一阶段 Zsh 加载器（3,004 B），伪装成正常客户端更新记账脚本，通过八进制/拼接隐藏 `xxd`/`openssl`/`gunzip` 并将 6 段 AES-128-CTR 密文在内存中动态算钥解密执行，静态全文零敏感关键词。
 - [[[sample] MacLoader_SignedOkanAtakol_06c74829]] — 76 KB Universal Fat macOS 载荷，持有真实有效苹果开发者签名 `Developer ID Application: OKAN ATAKOL (GNJLS3UYZ4)` 与伪装标识 `co.runtime.helper.b3f9a2`，直接绕过 Gatekeeper 校验后清除隔离属性并从 `gatemaden[.]space` 拉取二阶段窃密与假密码弹窗载荷。

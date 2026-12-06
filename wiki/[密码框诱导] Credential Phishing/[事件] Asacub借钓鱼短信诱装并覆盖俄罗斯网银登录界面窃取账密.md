@@ -41,4 +41,5 @@ tags:
 2. [Trojan-Banker.AndroidOS.Asacub - Kaspersky Threats](https://threats.kaspersky.com/en/threat/Trojan-Banker.AndroidOS.Asacub/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Asacub_CyrillicHomoglyphLockBypass_158c7688|[sample] Android_Asacub_CyrillicHomoglyphLockBypass_158c7688（俄罗斯银行木马Asacub 11权限样本：西里尔/拉丁同形字混排伪造系统应用+10秒越锁屏透明弹窗）]]（`sha256:158c76888778` · 本地APK与审计目录已落盘）
 - [Asacub (`com.amputate.volunteer` / `c0cfd462`) — 三处拉丁-西里尔同形字+10.5秒循环假系统故障诱开无障碍自点击实测逆向](samples/[sample]%20Asacub_com.amputate.volunteer_c0cfd462.md)

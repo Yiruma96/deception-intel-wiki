@@ -34,5 +34,6 @@ IDE 更新须通过官方内置渠道获取，外部面试代码须在隔离虚�
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_RustDoor_VSUpdaterPatch_5763ab1c|[sample] APT_RustDoor_VSUpdaterPatch_5763ab1c（朝鲜关联RustDoor 6.96MB Universal Fat Rust后门：假Visual Studio补丁+PDF诱饵脚本+硬编码C2）]]（`sha256:5763ab1ccadc` · 本地实样已落盘）
 
 - [`[sample] RustDoor_DPRK_localfile_baa676b6.md`](./samples/%5Bsample%5D%20RustDoor_DPRK_localfile_baa676b6.md) — DPRK 朝鲜 APT Rust Mach-O 实测（内嵌 JSON 动态劫持 Visual Studio / Chrome / **Lark 飞书** / Finder 应用图标 + 150 秒单按钮 `Continue` 假密码框 + Safari Cookies + `.pem/.ppk/.rdp` 私钥窃密）

@@ -20,6 +20,9 @@ Hqwar 是面向全球及土耳其/欧洲金融目标的多态 Android 银行木�
 - Zimperium Labs: *How Zimperium's z9 Detected Unknown Mobile Malware Overlooked by the AV Industry* (`hxxps://blog[.]zimperium[.]com/how-zimperiums-z9-detected-unknown-mobile-malware-overlooked-by-the-av-industry/`)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Tordow_TripleIdCloudDEX_c86f3ea9|[sample] Android_Tordow_TripleIdCloudDEX_c86f3ea9（Tordow云端DEX加载器：Android Security Update三套割裂身份+占位符description+冷启动秒藏图标）]]（`sha256:c86f3ea9002c` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_Wotby_TeleepochODMSettings_fe1e6cff|[sample] Android_Wotby_TeleepochODMSettings_fe1e6cff（Wotby供应链/ODM签名加壳样本：深圳Teleepoch证书签发com.android.settings+78权限+BaseDexClassLoader）]]（`sha256:fe1e6cff49e2` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_Pipe_SystemSettingsAOSPKey_11879714|[sample] Android_Pipe_SystemSettingsAOSPKey_11879714（Pipe系统级插件加载器：冒用com.android.settings与android.uid.system+AOSP测试密钥云端加载二阶段DEX）]]（`sha256:11879714f901` · 本地APK与审计目录已落盘）
 - [Hqwar (`com.fqaqkdwn.uhkshvhv` / `7c2edd82`) — 高熵密文monthly.b32冒充Google Play Protect诱开无障碍实测逆向](samples/[sample]%20Hqwar_com.fqaqkdwn.uhkshvhv_7c2edd82.md)
 - [Hqwar (`com.xhqlob.doscby` / `579fe1f6`) — 土耳其语服务更新加密投放器拒权转索电池白名单实测逆向](samples/[sample]%20Hqwar_com.xhqlob.doscby_579fe1f6.md)
 - [[[sample] Hqwar_FakeAndroidSupport_d20e9a10]] — 真机 UTG 实测 Hqwar 样本，桌面与无障碍同名伪装土耳其语 `Servis Güncellemesi`（系统服务更新）且省略描述，将真实反射引导代码隐藏于仿冒官方支持库的 `android.support` 命名空间，叠加短信拦截、悬浮窗与用量统计权限。

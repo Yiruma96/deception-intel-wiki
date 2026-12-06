@@ -6,12 +6,12 @@ updated: "2026-12-07"
 
 # [总览] 端侧诱骗APT行动总索引（MOC）
 
-> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **256** 篇，最后更新：`2026-12-07`，覆盖至 `Hop-96B`）。
+> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **260** 篇，最后更新：`2026-12-07`，覆盖至 `Hop-97B`）。
 
 ## [金融欺诈] Financial Fraud（0 篇）
 
 
-## [高危权限诱导] Permission Inducement（99 篇）
+## [高危权限诱导] Permission Inducement（101 篇）
 
 - [[[APT] APT-C-23（Arid Viper）伪装加密聊天与邀请码商店SpyC23间谍软件]]
 - [[[APT] APT28组织OSX.Komplex将木马封装为航天规划PDF图标应用包诱导双击展示真文档掩护驻留案]]
@@ -20,6 +20,7 @@ updated: "2026-12-07"
 - [[[APT] APT32组织OSX.OceanLotus与KerrDown伪装Word公文图标与Flash安装器诱导双击展示掩护文档案]]
 - [[[APT] APT33冒充波音等航空防务名企发送高薪招聘邮件诱导点击运行职位描述HTA加载后门案]]
 - [[[APT] APT43仿冒半岛政策文稿诱开恶意文档静默加载浏览器扩展SHARPEXT窃读邮件]]
+- [[[APT] Arid Viper搭建巴勒斯坦民政登记与LapizaChat聊天网诱导开启未知来源侧载AridSpy监控案]]
 - [[[APT] Arid Viper旗下GnatSpy与SpyC23伪装系统升级与交友应用针对华为小米OPPO定制保活索权窃密案]]
 - [[[APT] BadBazaar与Moonshine 仿冒社区宗教应用跨平台定向监控]]
 - [[[APT] BadBazaar木马化Signal与FlyGram上架商店诱开云同步与关联设备]]
@@ -107,6 +108,7 @@ updated: "2026-12-07"
 - [[[APT] 南亚Confucius组织SunBird与Hornbill伪装谷歌安全框架诱授设备管理员与无障碍抓取WhatsApp聊天与通知案]]
 - [[[APT] 朝鲜AppleJeus后续波次运营Kupay与UnionCrypto假官网诱导Mac交易员忽略无证书警告装入隐藏root更新器案]]
 - [[[APT] 朝鲜Contagious Interview假招聘官诱导开发者挂载MiroTalk与FreeConference视频会议DMG窃取钥匙串案]]
+- [[[APT] 朝鲜Contagious Interview跨出开发工具投递未公证macOS假安装器诱导清除隔离属性释放OtterCookie案]]
 - [[[APT] 朝鲜关联团伙假冒Web3风投邀约Zoom会议投递伪造音频补丁盗币]]
 - [[[APT] 朝鲜关联组织伪造MiroTalk与FreeConference视频会议页诱装远控木马]]
 - [[[APT] 朝鲜关联组织借区块链合作诱饵投递伪装评估应用包部署SpectralBlur后门案]]
@@ -149,7 +151,7 @@ updated: "2026-12-07"
 - [[[APT] 朝鲜APT虚假面试与仿冒会议软件命令执行诱骗]]
 - [[[APT] 朝鲜BlueNoroff假冒Zoom深度伪造音频故障与ClickFix入侵Web3案]]
 
-## [APT攻击] APT Campaigns（127 篇）
+## [APT攻击] APT Campaigns（129 篇）
 
 - [[[APT] 2026在野iOS18.5-18.6.2 WebKit水坑多阶段JS载荷链与iPad桌面模式指纹门控案]]
 - [[[APT] Andariel（Onyx Sleet）劫持企业内部更新与医疗勒索筹资间谍链]]
@@ -267,6 +269,7 @@ updated: "2026-12-07"
 - [[[APT] UNC4990利用U盘隐藏真目录并展示Windows驱动器图标LNK诱导双击加载EMPTYSPACE]]
 - [[[APT] Volt Typhoon 边缘设备代理与系统自带工具离地潜伏行动]]
 - [[[APT] VShell 跨平台Go远控后门macOS与Linux定向渗透及持久化驻留]]
+- [[[APT] Windshift组织WindTape与WindTail滥用自定义URL协议与合法开发者签名定向渗透macOS案]]
 - [[[APT] Winter Vivern Roundcube邮件客户端SVG零日XSS静默窃密]]
 - [[[APT] Winter Vivern仿冒欧洲政务与外交在线安全扫描页诱骗运行恶意脚本]]
 - [[[APT] WIRTE利用贴有官方机构徽标的电子表格横幅诱导点击启用编辑部署LitePower后门案]]
@@ -278,3 +281,4 @@ updated: "2026-12-07"
 - [[[APT] 朝鲜Lazarus与Slow Pisces跨代macOS行动（Dacls、WatchCat、GMERA、BotKing与RNStealer）]]
 - [[[APT] 朝鲜Lazarus重启Operation Dream Job借LinkedIn假航太国防猎头投递木马PDF]]
 - [[[APT] 朝鲜远程IT员工笔记本农场冒用美国公民身份渗透三百余企业创收千七百万]]
+- [[[APT] 木马化Telegram官方包名与区域定向Kodular间谍应用的免无障碍静默窃密行动]]

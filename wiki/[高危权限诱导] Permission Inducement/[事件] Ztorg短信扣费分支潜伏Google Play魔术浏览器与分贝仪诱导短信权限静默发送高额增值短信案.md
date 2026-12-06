@@ -28,3 +28,6 @@ ui_self_check: "受害者从Google Play安装超五万次下载的Magic Browser�
 
 ## 5. 权威一手信源
 - [Ztorg on Google Play: From Rooting to Silent Premium SMS Trojan](https://securelist.com/ztorg-from-rooting-to-sms/78775/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Ztorg_TripleCAccessibilityOverlay_364a50a2|[sample] Android_Ztorg_TripleCAccessibilityOverlay_364a50a2（Ztorg货币转换器外壳：三连c拼写混淆Acccessibility+亮屏充电广播强弹全屏透明遮罩）]]（`sha256:364a50a23c2b` · 本地APK与审计目录已落盘）

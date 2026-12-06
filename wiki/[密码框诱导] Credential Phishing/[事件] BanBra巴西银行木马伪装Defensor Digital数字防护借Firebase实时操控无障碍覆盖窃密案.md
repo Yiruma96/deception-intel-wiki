@@ -20,5 +20,7 @@ platform: "Android"
 - ESET WeLiveSecurity (2020-05-22): *Insidious Android malware gives up all malicious features but one to gain stealth* (`hxxps://www[.]welivesecurity[.]com/2020/05/22/insidious-android-malware-gives-up-all-malicious-features-but-one-gain-stealth/`)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Brata_VivoFreeNet8Perm_dcdcacaf|[sample] Android_Brata_VivoFreeNet8Perm_dcdcacaf（巴西银行远控BRATA 8权限极简样本：假Vivo免费上网+5秒延迟单按钮逼权+假卸载提示藏图标）]]（`sha256:dcdcacafacb1` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_Ghimob_FontResourceCipher_80c29c90|[sample] Android_Ghimob_FontResourceCipher_80c29c90（巴西银行木马Ghimob 7权限极简包：字符串伪装abc_font_family字体资源加密并直跳无障碍服务页）]]（`sha256:80c29c908818` · 本地APK与审计目录已落盘）
 - [BanBra (`com.brazil.android.free` / `b5a64791`) — Defensor Digital极简弹窗+Firebase实时远控与FakeLock全屏GIF叠层实测逆向](samples/[sample]%20BanBra_com.brazil.android.free_b5a64791.md)
 - [[[sample] BanBra_DefensorIDFirebase_bbfb6ded]] — 巴西 **BanBra** 银行木马实测样本（`com.secure.protect.world`，`DEFENSOR ID`），空壳主界面弹单按钮不可取消弹窗直跳无障碍、拒授悬浮窗即递归重跳，获权后注册为 Firebase 远控节点下发全屏 WebView GIF 假锁屏实施后台网银盗刷。

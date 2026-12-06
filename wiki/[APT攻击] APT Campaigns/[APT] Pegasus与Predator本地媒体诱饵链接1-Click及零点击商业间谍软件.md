@@ -47,3 +47,6 @@ tags:
 
 - [Serbia: Journalists targeted with Pegasus spyware - Amnesty International Security Lab](https://securitylab.amnesty.org/latest/2025/03/journalists-targeted-with-pegasus-spyware/)
 - [Angola: Prominent Journalist Hacked with Predator Spyware - Amnesty International USA](https://www.amnestyusa.org/press-releases/angola-prominent-journalist-hacked-with-predator-spyware/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_HackingTeam_CrisisMac_58e4e485|[sample] APT_HackingTeam_CrisisMac_58e4e485（Hacking Team商业间谍软件OSX.Crisis/Morcut：CoreAudio麦克风+截屏键录+全量应用监控）]]（`sha256:58e4e4853c6c` · 本地实样已落盘）

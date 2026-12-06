@@ -16,3 +16,6 @@
 ### 汇聚信源与样本
 * [Proofpoint: Security Brief — VenomRAT Is Defanged in Operation Endgame (2025-11)](https://www.proofpoint.com/us/blog/threat-insight/security-brief-venomrat-defanged)
 * [FortiGuard Labs: ScrubCrypt Deploys VenomRAT with an Arsenal of Plugins](https://www.fortinet.com/fr/blog/threat-research/scrubcrypt-deploys-venomrat-with-arsenal-of-plugins)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] WebSVG_SpanishLoremIpsumObf_88323157|[sample] WebSVG_SpanishLoremIpsumObf_88323157（2026-07 92.8KB西语文档通知SVG：大量Lorem Ipsum文本投毒+CDATA内联JS数组混淆走私）]]（`sha256:88323157e906` · 本地实样已落盘）

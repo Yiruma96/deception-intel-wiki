@@ -33,5 +33,6 @@ ui_self_check: "受害者在系统通知使用权设置界面中，被壁纸与�
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Joker_StarLabelIgnoreWarning_162ee177|[sample] Android_Joker_StarLabelIgnoreWarning_162ee177（Joker流氓安全工具：星号装饰★★Antivirus Security★★+说明文直教忽略系统隐私警告+2.5秒重跳）]]（`sha256:162ee177dea9` · 本地APK与审计目录已落盘）
 
 - [`[sample] Joker_com.softkv.profd.puzzle_2fa0f389.md`](./samples/%5Bsample%5D%20Joker_com.softkv.profd.puzzle_2fa0f389.md) — 2026-10 Android 16（`targetSdk=36`）实测样本（Cocos2d 游戏外壳 + 零短信权限 + 冒充 Unity SDK 命名空间 `com.unity3d.services.notification.GamingNotifyService` 隐藏 A4 通知使用权 + `InMemoryDexClassLoader` + 零亮度 WebView 静默订购）

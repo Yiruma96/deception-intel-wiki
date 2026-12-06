@@ -28,6 +28,8 @@ Jamf 与 Huntress 持续追踪发现，AMOS 退出后 Odyssey（2026 上半年�
 结合本库 `[[[样本] macOS行为1B-自绘与跨平台框架假密码框UTG空文本对抗（实测样本与比例分析）]]`，对 SwiftUI/自绘假密码框与 ClickFix `curl | sh` 链路同步实施二档视觉与命令拦截。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_MacC_CyrillicOKDialog_37364c17|[sample] macOS_MacC_CyrillicOKDialog_37364c17（Mac.c窃密加载器：假系统不兼容+西里尔字母ОК停止图标密码窗与云端AppleScript）]]（`sha256:37364c17e1be` · 本地实样已落盘）
+- [[samples/[sample] macOS_Phexia_DualDDRCheckPwd_7a8fc48c|[sample] macOS_Phexia_DualDDRCheckPwd_7a8fc48c（2025年末Phexia窃密木马：dscl本地验密脚本+Steam与Telegram双死信箱解析C2）]]（`sha256:7a8fc48ce4df` · 本地实样已落盘）
 
 | 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |

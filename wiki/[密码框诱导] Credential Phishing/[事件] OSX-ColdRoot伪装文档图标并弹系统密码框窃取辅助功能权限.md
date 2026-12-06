@@ -43,6 +43,7 @@ tags:
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_SniperSpy_CredPromptKeylog_529a6592|[sample] macOS_SniperSpy_CredPromptKeylog_529a6592（SniperSpy商业间谍软件：自定义账户密码窗+AuthorizationExecuteWithPrivileges提权监控）]]（`sha256:529a659259e1` · 本地实样已落盘）
 
 - [`[sample] ColdRoot_com.apple.audio.driver_M5-01_f8cf1ae8.md`](./samples/%5Bsample%5D%20ColdRoot_com.apple.audio.driver_M5-01_f8cf1ae8.md) — 实测未签名 Mach-O（盗用 `com.apple.audio.driver` 系统包名 + `LSUIElement=true` 空名无图标隐身 + 弹密码框提权篡改 `TCC.db`）
 - [`[sample] ElectrumStealer_IOHID_M2C-01_1c2aa370.md`](./samples/%5Bsample%5D%20ElectrumStealer_IOHID_M2C-01_1c2aa370.md) — 携带真实 Apple `Developer ID` 签名实测样本（假 Electrum 钱包窃助记词 + 调用 `IOHIDManagerCreate` 过权全局键盘监听）

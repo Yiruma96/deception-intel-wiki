@@ -44,6 +44,7 @@ ThreatFabric 披露的 BlackRock 打破传统银行木马仅盯金融 App 的局
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Cerberus_40LangFakeSettings_3ef8349d|[sample] Android_Cerberus_40LangFakeSettings_3ef8349d（Cerberus银行变种GTA V/Google update：40余国高仿系统无障碍HTML+1秒死循环重跳+仿Gmail钓鱼）]]（`sha256:3ef8349d4b71` · 本地APK与审计目录已落盘）
 
 - [`[sample] BlackRock_onpekpikylb_81fda9ff.md`](./samples/%5Bsample%5D%20BlackRock_onpekpikylb_81fda9ff.md) — 静态拆包 + 真机 UTG 实测（自研 DEX 加密壳 + 空白描述 `Google Update` 1 步直跳无障碍 + `excludeFromRecents` 空标签 `Inject`/`InjectCC` 覆盖容器 + 本地明文 `assets/android/index.html` 与 `js/cards.i18n.js` 信用卡/Verified by Visa 3DS 密码采集表单）
 - [[[sample] BlackRock_SberbankInject_a25bf4bd]] — 2024 年真机 UTG 实测 BlackRock 样本（外壳 `Flash Player`），经 DexGuard 运行期解密业务逻辑，包内明文携带俄罗斯联邦储蓄银行（ПАО Сбербанк）协议页与银行卡/CVC 窃取 HTML，并设空标签透明 `Inject`/`InjectCC` 覆盖 Activity。

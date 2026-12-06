@@ -41,3 +41,6 @@ ThreatFabric 与卡巴斯基联合追踪的 Android 银行木马 Ginp（代码�
 
 - [Ginp: A Malware Patchwork Borrowing From Anubis - ThreatFabric](https://www.threatfabric.com/blogs/ginp_a_malware_patchwork_borrowing_from_anubis)
 - [Ginp Trojan Coronavirus Finder - Kaspersky](https://www.kaspersky.com/blog/ginp-trojan-coronavirus-finder/34338/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_GinpBanker_CovidFakeGPay_cdae6402|[sample] Android_GinpBanker_CovidFakeGPay_cdae6402（假新冠追踪器Coronavirus Finder：解密assets/db_dex.nmp并内藏GPay支付卡窃密覆盖素材）]]（`sha256:cdae640237fa` · 本地APK与审计目录已落盘）

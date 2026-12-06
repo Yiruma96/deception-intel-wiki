@@ -29,3 +29,6 @@ JokerSpy借木马化二维码工具释放伪装苹果账户助手与安全检查
 ## 5. 权威一手信源
 - [Fragments of Cross-Platform Backdoor Hint at Larger Mac OS Attack - Bitdefender](https://www.bitdefender.com/en-us/blog/labs/fragments-of-cross-platform-backdoor-hint-at-larger-mac-os-attack)
 - [JokerSpy | Unknown Adversary Targeting Organizations with Multi-Stage macOS Malware - SentinelOne](https://www.sentinelone.com/blog/jokerspy-unknown-adversary-targeting-organizations-with-multi-stage-macos-malware/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_JokerSpy_XProtectCheckTCC_d8950750|[sample] macOS_JokerSpy_XProtectCheckTCC_d8950750（JokerSpy定向后门xcc：伪装XProtectCheck探测AXIsProcessTrusted无障碍与TCC权限+sh.py远控）]]（`sha256:d895075057e4` · 本地实样已落盘）

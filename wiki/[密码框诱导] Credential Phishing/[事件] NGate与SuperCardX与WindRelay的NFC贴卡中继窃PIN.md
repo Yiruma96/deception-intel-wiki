@@ -19,6 +19,8 @@
 
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_SuperCard_RussianFNS_8Perm_0e2aee7b|[sample] Android_SuperCard_RussianFNS_8Perm_0e2aee7b（俄罗斯联邦税务局ФНС 8权限零无障碍SuperCard X+ HCE卡仿真中继木马）]]（`sha256:0e2aee7b6cf5` · 本地实样已落盘）
+- [[samples/[sample] Android_NFCGate_TWINT_ID_6Perm_f787559d|[sample] Android_NFCGate_TWINT_ID_6Perm_f787559d（2026-12-04 瑞士TWINT ID 6权限零无障碍NFC中继盗刷APK：SDK 34+nfc_isodep_apdu+锁屏PIN检测）]]（`sha256:f787559d5640` · 本地实样已落盘）
 
 | 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |

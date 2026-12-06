@@ -31,6 +31,12 @@ Proofpoint与Cofense披露高频针对高校与企业财务法务的电子传真
 - [Phishing Attack Targets Microsoft Users Via HTML Attachment - Cofense](https://cofense.com/blog/phishing-attack-targets-microsoft-users-via-html-attachment)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] WebPhish_OneMomentStealthLoader_c169def5|[sample] WebPhish_OneMomentStealthLoader_c169def5（11.8KB One moment please隐身反爬虫过渡加载页与XHR动态凭据跳转器）]]（`sha256:c169def52ddb` · 本地实样已落盘）
+- [[samples/[sample] WebPhish_BlobSmuggleTokenGen_15137ac0|[sample] WebPhish_BlobSmuggleTokenGen_15137ac0（5.2KB HTML Blob走私与外联cdn-api-tokengenerator.us.com动态投递钓鱼凭据页）]]（`sha256:15137ac0af55` · 本地实样已落盘）
+- [[samples/[sample] WebPhish_MIMEB64_CrystalReportERP_86d9c83d|[sample] WebPhish_MIMEB64_CrystalReportERP_86d9c83d（2026-07 MIME Base64封装Crystal Report Viewer企业ERP服务账单钓鱼HTML）]]（`sha256:86d9c83dc03e` · 本地实样已落盘）
+- [[samples/[sample] WebPhish_MIMEB64_DBSchenker_a7ed7621|[sample] WebPhish_MIMEB64_DBSchenker_a7ed7621（2026-07 MIME Base64封装DB Schenker国际物流发票会话劫持HTML导向西班牙被黑域）]]（`sha256:a7ed76210808` · 本地实样已落盘）
+- [[samples/[sample] WebPhish_MIMEB64_CircleKDEHOGA_01bba66a|[sample] WebPhish_MIMEB64_CircleKDEHOGA_01bba66a（2026-07 MIME Base64封装德语CircleK车队卡与DEHOGA协会会费账单钓鱼HTML）]]（`sha256:01bba66a32b0` · 本地实样已落盘）
+- [[samples/[sample] WebPhish_AlibabaAntiBurpSandbox_77f91d20|[sample] WebPhish_AlibabaAntiBurpSandbox_77f91d20（605KB阿里巴巴B2B凭据钓鱼HTML：拆分globalThis eval/atob+反WebDriver/Phantom/Burp沙箱检测重定向about:blank）]]（`sha256:77f91d200d7a` · 本地实样已落盘）
 - [[[sample] WebPhish_InvoiceAES_Telegram_db7d62a6]] — 72 KB 离线发票钓鱼文件 `INVOICE.HTML`，利用 `CryptoJS.AES.decrypt` 在浏览器端运行期动态解密 `SIGN IN TO VIEW DOCUMENT` 密码表单（预填目标 `mars@mv.ru`），先查 `api[.]ipify[.]org` 与 `ip-api[.]com` 富化受害者 IP 地理信息，再将凭据直传硬编码 Telegram Bot 接口。
 - [[[sample] WebPhish_BayesianLuxuryNews_7dbfcd67]] — 2026-09-29 捕获的双扩展名钓鱼附件 `Payment Slip.pdf.html`，在正文塞入大段关于东南亚奢侈品消费的真实新闻文本实施**贝叶斯/NLP 文本投毒**，底层 JS 用 `Uint8Array([107,117,107])` + `TextDecoder` 定位锚点并解码 Base64 跳转至 `audviser[.]eu/images/POO.html` 窃密页。
 - [[[sample] WebPhish_ReplyChainOETSV_8c4ce7b0]] — 2026-11-30 捕获的真实往来邮件劫持（Thread Hijacking）HTML 样本 `Rechnung AR 26-6955.html`，套用 Microsoft Office OMML 格式完整内嵌奥地利协会真实转账对话上下文，借 `?u=vc5ifi44...` 唯一追踪码引流至外域 `besbolkita[.]com` 窃取财务凭据。

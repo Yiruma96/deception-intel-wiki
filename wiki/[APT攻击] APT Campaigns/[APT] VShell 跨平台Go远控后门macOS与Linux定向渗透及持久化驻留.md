@@ -16,4 +16,5 @@ VShell 是一款以 Go 语言编写的跨平台内存/轻量远控框架（在�
 - **HSDR 行为监控**：拦截未签名/临时签名进程写入 `LaunchAgents` 持久化项及非常规长连接外联。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_VShell_2026Dec_macOSGoImplant_48ae1400|[sample] APT_VShell_2026Dec_macOSGoImplant_48ae1400（2026-12-06最新活跃VShell macOS Go远控后门7.5MB：LaunchAgents驻留与182.16.98.90 C2实样）]]（`sha256:48ae14001241` · 本地实样已落盘）
 - [[[sample] VShell_macOS_ARM64_45232ead]] — 2026-12-06 捕获的 7.36 MB Apple Silicon 原生 Go 语言 VShell 后门（`vshell_182_16_98_90_m64`），Ad-Hoc 临时签名（`a.out`），静态链接 `Security.framework` 并内建 `/Library/LaunchAgents/` 持久化安装与 `ChaCha20-Poly1305`/TLS 加密远控通道。

@@ -33,3 +33,6 @@ Malwarebytes 2026 年 3 月披露假 CleanMyMac 站点投递 SHub Stealer 后，
 
 ## 5. 权威一手信源
 - [Malwarebytes: Fake CleanMyMac Backdoors Crypto Wallets on macOS](https://www.malwarebytes.com/blog/threat-intel/2026/03/fake-cleanmymac-site-installs-shub-stealer-and-backdoors-crypto-wallets)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_RealTimeSpy_FakeExodusUpdate_26a2711c|[sample] macOS_RealTimeSpy_FakeExodusUpdate_26a2711c（木马化Exodus-MacOS-1.64.1-update.app捆绑商业监控RealTimeSpy窃密截屏）]]（`sha256:26a2711c4567` · 本地实样已落盘）

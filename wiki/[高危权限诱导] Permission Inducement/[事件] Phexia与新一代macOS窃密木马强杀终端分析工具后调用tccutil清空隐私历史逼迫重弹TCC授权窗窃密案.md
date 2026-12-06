@@ -29,3 +29,6 @@ Moonlock Labs与Objective-See在年度macOS威胁报告中披露以Phexia（与A
 ## 5. 权威一手信源
 - [The Mac Malware of 2025: Phexia Stealer Executing tccutil reset All & osascript Harvesting - Objective-See](https://objective-see.org/blog/blog_0x84.html)
 - [2024–2025 macOS Malware Review: AppleScript hidden answer Password Spoofing - SentinelOne](https://www.sentinelone.com/blog/2024-macos-malware-review-infostealers-backdoors-and-apt-campaigns-targeting-the-enterprise/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_WaveShaper_AppleDaemonSpoof_92ff0877|[sample] macOS_WaveShaper_AppleDaemonSpoof_92ff0877（2026 WaveShaper窃密后门：仿Apple守护进程com.apple.act.mond与osascript采集）]]（`sha256:92ff08773995` · 本地实样已落盘）

@@ -44,5 +44,10 @@ ThreatFabric 追踪到由 ExobotCompact 演进而来的 ODF 银行木马，曾�
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_PowerfulCleaner_NotifA11y_7f55dddc|[sample] Android_PowerfulCleaner_NotifA11y_7f55dddc（Powerful Cleaner Antivirus 32权限双权劫持样本：伪Google Inc.证书+无障碍与通知监听联动）]]（`sha256:7f55dddcfad0` · 本地实样已落盘）
+- [[samples/[sample] Android_Hiddad_GuardianAutoForceStop_d57d8523|[sample] Android_Hiddad_GuardianAutoForceStop_d57d8523（Hiddad 91权限伪安全应用Guardian Antivirus：假50%提速手势遮罩+BatteryOptimizeService自点强行停止防卸载）]]（`sha256:d57d8523bf53` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_Ewind_IgnorePrivacy500ms_5dc15341|[sample] Android_Ewind_IgnorePrivacy500ms_5dc15341（Ewind 89权限清理木马Easy Cleaner：无障碍说明公然教唆忽略隐私警告+手势遮罩+500ms轮询自动回跳）]]（`sha256:5dc1534162d3` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_Xavier_170msOverlaySDK_5a5af9ec|[sample] Android_Xavier_170msOverlaySDK_5a5af9ec（Xavier隐蔽SDK样本Battery Saver：跳系统无障碍170ms后精准叠加全屏Tips遮罩教学并暗藏无标Xavier组件）]]（`sha256:5a5af9ecc5e6` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_Solid_10LangIdentityDrift_2f317323|[sample] Android_Solid_10LangIdentityDrift_2f317323（Solid 91权限清理木马：10语种身份漂移Power Cleaner变身ScreenLock+1秒手指动画遮罩+强行停止防卸载）]]（`sha256:2f3173239634` · 本地APK与审计目录已落盘）
 
 - [`[sample] Exobot_com.bypressfo_a93d66a1.md`](./samples/%5Bsample%5D%20Exobot_com.bypressfo_a93d66a1.md) — 原生壳 `libURisRK.so` + 真机破壳 UTG 双证（163 KB 熵 7.9989 密文 + 仿冒奥地利 BAWAG 银行安全盾 + 电池优化前置 + `Enable service` 横幅 + `RELAUNCHED_LURE_DIALOG` 死循环）

@@ -31,3 +31,6 @@ Socket（在 Firefox 扩展商店查获 16 款仿冒 Rabby/OKX 钱包扩展）�
 ## 5. 权威一手信源
 - [The Defiant (citing Socket): 16 Fake Rabby & OKX Extensions on Firefox](https://thedefiant.io/news/security/socket-finds-16-fake-rabby-and-okx-wallet-extensions-on-firefox)
 - [Kaspersky Blog: Fake Crypto Wallet Apps on iOS & macOS](https://www.kaspersky.com/blog/ios-macos-fake-crypto-apps/55665/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_CoinThief_ExchangeExtStealer_7f32fdca|[sample] macOS_CoinThief_ExchangeExtStealer_7f32fdca（OSX.CoinThief比特币窃密木马：注入恶意浏览器扩展劫持交易所登录表单与钱包）]]（`sha256:7f32fdcaefee` · 本地实样已落盘）

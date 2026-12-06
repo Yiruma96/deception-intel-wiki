@@ -29,3 +29,6 @@ ESET与Avast联合追踪潜入Google Play（伪装成Tornado FlashLight手电筒
 ## 5. 权威一手信源
 - [BankBot Trojan Returns to Google Play Hiding Behind Fake Loading Screen & Google Terms - ESET](https://www.eset.com/blog/en/home-topics/device-protection/banking-trojan-returns-google-play/)
 - [Mobile Banking Trojan BankBot Sneaks into Google Play Flashlight Apps - Avast Blog](https://blog.avast.com/mobile-banking-trojan-sneaks-into-google-play-targeting-wells-fargo-chase-and-citibank-customers)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Hawkshaw_AppleProtect7PermChain_4e0bcfc8|[sample] Android_Hawkshaw_AppleProtect7PermChain_4e0bcfc8（商业间谍软件Hawkshaw伪装AppleProtect：onActivityResult死循环逼开无障碍后七连索取全量监控权）]]（`sha256:4e0bcfc83f8a` · 本地APK与审计目录已落盘）
