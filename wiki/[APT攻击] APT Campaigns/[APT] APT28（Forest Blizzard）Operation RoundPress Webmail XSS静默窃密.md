@@ -48,6 +48,7 @@ ESET 披露俄 GRU 关联组织 APT28 发起的 Operation RoundPress 行动：�
 - [Operation RoundPress targeting high-value webmail servers - ESET](https://www.eset.com/blog/en/research/operation-roundpress/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_202601_Russia_Sandworm_GRU_FakeWindowsKB284726_InlineCSharpWiper_PS1_033cb31c|APT 2026-01 俄 GRU Sandworm（首次入库组织）假微软补丁 KB284726.ps1（内联 C# RandomByteWriter 覆写擦除器 + 自删重启实样）]]（`033cb31c081f` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] APT_202312_Russia_Turla_OLE2Macro_AutoOpen_WSyShell_Doc_2299ff9c|APT 2023-12 俄 FSB Turla 伪装 .docx 的 OLE2 宏文档（AutoOpen + WScript.Shell/WSy.Shell 实样）]]（`2299ff9c7e59` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] APT_202610_Russia_APT28_DesignDocm_AutoSubmitHTMLFormExfil_SYSTEMTask_a3b44405|APT 2026-10 俄 GRU APT28 宏文档 design.docm（伪 SYSTEM 计划任务 XML + 自动提交 HTML 表单隐蔽外传实样）]]（`a3b44405112e` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] APT_UNC4057_202611_Euro50ConceptNote_OctalURI_PDF_30f70aff|UNC4057 APT 2026-11 欧洲政策简报 Euro50_Compact_Concept_Note_Revised_2026.pdf（首例 PDF 八进制转义 /URI 规避实样）]]（`30f70aff08c8`，`Windows`，永久落盘验证）

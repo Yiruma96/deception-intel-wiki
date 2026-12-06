@@ -6,12 +6,12 @@ updated: "2026-12-07"
 
 # [总览] 端侧诱骗APT行动总索引（MOC）
 
-> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **276** 篇，最后更新：`2026-12-07`，覆盖至 `Hop-109B`）。
+> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **278** 篇，最后更新：`2026-12-07`，覆盖至 `Hop-110B`）。
 
 ## [金融欺诈] Financial Fraud（0 篇）
 
 
-## [高危权限诱导] Permission Inducement（117 篇）
+## [高危权限诱导] Permission Inducement（119 篇）
 
 - [[[APT] APT-C-23（Arid Viper）伪装加密聊天与邀请码商店SpyC23间谍软件]]
 - [[[APT] APT28组织OSX.Komplex将木马封装为航天规划PDF图标应用包诱导双击展示真文档掩护驻留案]]
@@ -85,6 +85,7 @@ updated: "2026-12-07"
 - [[[APT] OSX.Janicab利用Unicode右至左反转符将应用包伪装成文档后缀诱导双击放行并录屏录音案]]
 - [[[APT] OSX.KitM持有真实Apple开发者ID签名零警告穿透Gatekeeper在目标Mac后台定时抓拍屏幕截图案]]
 - [[[APT] PJobRAT伪装SangaalLite与CChat聊天应用诱导关闭电池优化及授予无障碍窃密案]]
+- [[[APT] PROMETHIUM关联StrongPity二代安卓间谍木马诱导开启无障碍与通知访问权批量收割17款通讯应用消息并尝试su提权案]]
 - [[[APT] Sandworm APT44 投毒KMS激活工具与假Windows更新定向投放]]
 - [[[APT] Scattered Spider (Octo Tempest UNC3944) IT服务台语音重置MFA与RMM勒索]]
 - [[[APT] SeaFlower藏海花团伙像素级克隆四大Web3钱包官网滥用苹果企业配置描述文件分发后门客户端静默外传助记词案]]
@@ -119,6 +120,7 @@ updated: "2026-12-07"
 - [[[APT] 南亚Confucius组织SunBird与Hornbill伪装谷歌安全框架诱授设备管理员与无障碍抓取WhatsApp聊天与通知案]]
 - [[[APT] 巴基斯坦定向间谍行动GhostChat借正版交友图标诱开未知来源权限窃密及假国防部网页二维码诱导绑定WhatsApp关联设备案]]
 - [[[APT] 朝鲜AppleJeus后续波次运营Kupay与UnionCrypto假官网诱导Mac交易员忽略无证书警告装入隐藏root更新器案]]
+- [[[APT] 朝鲜BlueNoroff发起GhostCall与GhostHire行动：伪装视频会议与求职诱饵在macOS重命名com.apple.TCC目录离线篡改TCC.db越权案]]
 - [[[APT] 朝鲜Contagious Interview假招聘官诱导开发者挂载MiroTalk与FreeConference视频会议DMG窃取钥匙串案]]
 - [[[APT] 朝鲜Contagious Interview跨出开发工具投递未公证macOS假安装器诱导清除隔离属性释放OtterCookie案]]
 - [[[APT] 朝鲜关联DeceptiveDevelopment针对自由职业开发者诱跑求职项目部署InvisibleFerret并静默下发正版AnyDesk远控Mac案]]

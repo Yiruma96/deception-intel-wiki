@@ -48,6 +48,9 @@ Check Point（2024）与 Unit 42 披露伊朗 MOIS 旗下 MuddyWater 频繁利�
 - [Boggy Serpens Threat Assessment - Unit 42](https://unit42.paloaltonetworks.com/boggy-serpens-threat-assessment/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202506_AteraAgent_RMM_BrazilRegionalCourt_TribunalMSI_5b815c2d|Windows 2025-06 AteraAgent 巴西地区法院主题正版商业 RMM MSI Tribunal-Regional---681.msi（PubNub 实时信令实样）]]（`5b815c2db7a4` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202510_Latrodectus_DoubleExtTxtMSI_SSLcomTimestamp_SentinelSpoof_328a8fb3|Windows 2025-10 Latrodectus 双扩展名武器化 MSI 16401_.txt.msi（SSL.com 时间戳签名 + 仿 SentinelAgentWorker 实样）]]（`328a8fb3ff41` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202610_Action1RMM_Stage2_AdobeUpdaters_PackageWizard_HTA_ffd22e0f|Windows 2026-10 Action1RMM 二阶段实样 adobe_updaters.hta（精准衔接第 41 波 Vercel 交易回执 PDF 的 Package Wizard 最小化 HTA）]]（`ffd22e0f9d49` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202612_GodPotato_GitHubRelease_CLRDiag_PrivEsc_PS1_6acbf599|Windows 2026-12 提权载荷脚手架 diag.ps1（冒充诊断日志直拉 GitHub GodPotato V1.20 内存加载 .NET 程序集实样）]]（`6acbf599450f` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202510_Latrodectus_SSLcomEV_RSA4096_SentinelAgentSpoof_MSI_050d9794|Windows 2025-10 Latrodectus EV 扩展验证代码签名 MSI spear.msi（SSL.com EV RSA-4096-R3 仿冒 SentinelAgentWorker 实样）]]（`050d979457c9` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202610_NetSupport_TrojanizedJQuery360_TransUnionSpoof_JS_1d40d231|Windows 2026-10 NetSupport 商业 RMM 投毒脚本 stage2.js（整库木马化 jQuery 3.6.0 + 冒充征信巨头 TransUnion 拉取载荷实样）]]（`1d40d231fcc6` · `Windows` · 本地实样已落盘）

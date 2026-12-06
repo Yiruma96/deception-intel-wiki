@@ -28,6 +28,8 @@ Jamf 与 Huntress 持续追踪发现，AMOS 退出后 Odyssey（2026 上半年�
 结合本库 `[[[样本] macOS行为1B-自绘与跨平台框架假密码框UTG空文本对抗（实测样本与比例分析）]]`，对 SwiftUI/自绘假密码框与 ClickFix `curl | sh` 链路同步实施二档视觉与命令拦截。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_202610_MacSync_Zsh_YouthfulIntelligence_SharedApiKey_93e784fd|macOS 2026-10 MacSync .zsh 窃密器（跨活动共享 api-key 实证 + youthfulintelligence.com 云端流式 osascript 实样）]]（`93e784fdb589` · `macOS` · 本地实样已落盘）
+- [[samples/[sample] macOS_202612_MacSync_NativeObjCMachO_WaaakoLauncher_XUploadToken_4a7c2ec2|macOS 2026-12 MacSync 原生 Objective-C Mach-O 启动器 waaakoinstaller_launcher（175 KB + X-Upload-Token + /tmp/.agent-curl 实样）]]（`4a7c2ec21e4e` · `macOS` · 本地实样已落盘）
 - [[samples/[sample] macOS_202510_OdysseyStealer_LauncherDMG_276KB_UDIF_koly_4670b878|macOS 2025-10 OdysseyStealer 完整磁盘镜像 Launcher.dmg（276 KB UDIF koly 镜像配对全加密 C++ Launcher 实样）]]（`4670b878a898` · `macOS` · 本地实样已落盘）
 - [[samples/[sample] macOS_202601_MacSync_FakeWeb3Game_OathboundLegends_UDIF_DMG_cbe6067a|macOS 2026-01 MacSync 伪造独立/Web3 游戏镜像 oathBound.dmg（113 KB UDIF koly 镜像封装 OathboundLegends 实样）]]（`cbe6067a9e1a` · `macOS` · 本地实样已落盘）
 - [[samples/[sample] macOS_202510_OdysseyStealer_Launcher_CppFatMachO_ZeroPlaintext_eb901e83|macOS 2025-10 OdysseyStealer（首次入库家族）Launcher 184 KB C++ 通用胖二进制窃密器实样]]（`eb901e83388f` · `macOS` · 本地实样已落盘）

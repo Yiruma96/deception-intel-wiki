@@ -47,6 +47,8 @@ Unit 42 与 Cyble 披露专注企业邮箱凭据的 DLL 窃密木马 StrelaSteal
 - [StrelaStealer Targets Europe Stealthily Via WebDAV - Cyble](https://cyble.com/blog/strela-stealer-targets-europe-stealthily-via-webdav/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202605_StrelaStealer_EnglishDictGotoObf_20KB_BAT_e9e82d14|Windows 2026-05 StrelaStealer 同日异构英文词典 goto 混淆批处理 29528552611183566.bat（20 KB 伪散文跳转抗检测实样）]]（`e9e82d14538b` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202605_StrelaStealer_SingleCharSetAssembly_BAT_ed6b2cd3|Windows 2026-05 StrelaStealer 单字符变量拼装批处理 27080313862625729912.bat（零明文命令反射调 DLL 导出窃取邮箱凭据实样）]]（`ed6b2cd3afe9` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202611_StrelaStealer_ArrayCodepoint_ThisConcat_JS_fe0ad06e|Windows 2026-11 StrelaStealer 邮箱凭据窃密 JS（整数码点数组 + this 动态拼装 eval 混淆实样）]]（`fe0ad06eb394` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_RustyStealer_ReleaseSheet_URL_RawIP80_EdgePDFIcon_202606_a49e4491|Windows 2026-06 RustyStealer 假提单 ReleaseSheet.pdf.url（@80 裸 IP WebDAV + msedge IconIndex=11 实样）]]（`a49e44914ab0`，`Windows`，永久落盘验证）
 - [[samples/[sample] Web_SVG_StrelaStealer_GermanInvoice_456B_ForeignObject_202507_3ded706c|Web 2025-07 StrelaStealer 德语假发票 456 字节极简 SVG 加载器（Rechnung / 多态盐注释 + yusefs[.]com 实样）]]（`3ded706cb566`，`Web`，永久落盘验证）

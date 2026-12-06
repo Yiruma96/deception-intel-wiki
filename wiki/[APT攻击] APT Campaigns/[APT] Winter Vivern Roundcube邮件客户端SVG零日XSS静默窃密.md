@@ -28,3 +28,6 @@ Winter Vivern 针对欧洲多国政府与智库的 Roundcube 网页邮箱服务�
 
 ## 5. 权威一手信源
 - [ESET Research: Winter Vivern Exploits Roundcube Zero-Day](https://www.eset.com/us/about/newsroom/research/eset-research-winter-vivern-attacks-roundcube-webmail-servers-of-governments-in-europe-through-zero-day-vulnerability/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_202310_WinterVivern_RoundcubeZeroDayXSS_CVE20235631_Frametext_JS_05ae4c49|APT 2023-10 东欧 Winter Vivern（首次入库组织）Roundcube 网页邮箱零日 XSS 载荷 checkupdate.js（CVE-2023-5631 跨帧注入窃取全量邮件实样）]]（`05ae4c495c10` · `Web` · 本地实样已落盘）

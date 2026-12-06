@@ -47,3 +47,6 @@ Mandiant 与美国司法部起诉材料披露，兼具情报搜集与逐利犯�
 
 - [APT41, A Dual Espionage and Cyber Crime Operation - Mandiant (PDF)](https://services.google.com/fh/files/misc/apt41-a-dual-espionage-and-cyber-crime-operation.pdf)
 - [U.S. Justice Department Charges APT41 Hackers over Global Cyberattacks - Trend Micro](https://www.trendmicro.com/en/research/20/i/u-s--justice-department-charges-apt41-hackers-over-global-cyberattacks.html)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_202604_APT41_Winnti_417MB_WeaponizedMSI_1b3577d4|APT 2026-04 APT41（Winnti，首次入库组织）4.17 MB 武器化安装包 luoma.msi 实样]]（`1b3577d4ef4e` · `Windows` · 本地实样已落盘）

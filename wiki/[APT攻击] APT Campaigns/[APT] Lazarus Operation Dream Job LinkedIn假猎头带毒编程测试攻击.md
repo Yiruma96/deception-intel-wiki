@@ -50,6 +50,7 @@ ESET 与 Check Point 长期追踪的 Lazarus 旗舰社工行动 Operation Dream 
 - [Shattering the Dream: When a Job Offer Becomes a Zero-Day Attack - Check Point](https://research.checkpoint.com/2026/shattering-the-dream-when-a-job-offer-becomes-a-zero-day-attack/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_202607_Lazarus_DPRK_Stage2Payload_BufferAsyncLoader_JS_a3f41333|APT 2026-07 朝鲜 Lazarus 组织二阶段 Node.js 异步加载器 stage2_payload.js（精准衔接第 46 波 stage3_load.js 的完整多阶段链实样）]]（`a3f413338c28` · `Cross-Platform` · 本地实样已落盘）
 - [[samples/[sample] APT_202607_Lazarus_DPRK_Stage3Load_DetachedNodeSpawner_JS_683a1607|APT 2026-07 朝鲜 Lazarus 组织三阶段 Node.js 脱离启动器 stage3_load.js（detached:true 无痕后台进程派生实样）]]（`683a1607808f` · `Cross-Platform` · 本地实样已落盘）
 - [[samples/[sample] APT_202611_Lazarus_DPRK_NodeJS_BotChk_Obfuscated_JS_45c094b7|APT 2026-11 朝鲜 Lazarus 组织 Node.js 定向渗透模块 botchk.js（49.8 KB 字符串数组移位混淆实样）]]（`45c094b760d9` · `Cross-Platform` · 本地实样已落盘）
 - [[[sample] APT_NukeSped_CoinbaseCareers_fe336a03]] — 真实 Objective-See `NukeSped.zip` 实测样本（`Coinbase_online_careers_2022_07.pdf_`，`fe336a032b56`），朝鲜 Lazarus 延续 Operation Dream Job 经典路线，以假 Coinbase 招聘职位描述 `.pdf_` 伪装 Universal Fat 可执行后门，内嵌真实 PDF 元数据掩护并建立持久化控制。

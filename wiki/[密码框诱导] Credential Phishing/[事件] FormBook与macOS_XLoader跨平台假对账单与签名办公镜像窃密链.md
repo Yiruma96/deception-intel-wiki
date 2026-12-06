@@ -18,6 +18,10 @@
 * [SentinelOne: XLoader's Latest Trick — New macOS Variant Disguised as Signed OfficeNote App](https://www.sentinelone.com/blog/xloaders-latest-trick-new-macos-variant-disguised-as-signed-officenote-app/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Web_202402_Pikabot_PictetSwissBank_ZeroJS_MetaRefreshSMB_HTML_f9cb5a9e|Web 2024-02 Pikabot 仿瑞士百达私人银行 pictet.com 零脚本 HTML VOLUPTAS0M.html（纯 meta refresh 跳转裸 IP file:// SMB 实样）]]（`f9cb5a9eedc3` · `Web` · 本地实样已落盘）
+- [[samples/[sample] Windows_202403_Pikabot_Perspiciatism_ISO_OpenDocExe_EDPUTILSideload_c2071407|Windows 2024-03 Pikabot 光盘镜像 PERSPICIATISM.iso（内嵌 OPEN_DOC.EXE + EDPUTIL.DLL 侧载与远程载荷链实样）]]（`c2071407cf96` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202501_ModiLoader_UpdatedPO_77KB_CalcHtm_CHM_c9385f9b|Windows 2025-01 ModiLoader 采购单更新诱饵 UPDATED_PO_9587483.chm（77 KB ITSF 编译帮助文件内嵌 /calc.htm 实样）]]（`c9385f9be9ce` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202612_GuLoader_MalaysianUiTM_DanishArrays_ForgedSig_JS_b713b4f4|Windows 2026-12 GuLoader 马来西亚大学主题 UiTM-2026-02619pdf.js（丹麦词表数组 + 尾部伪造 // SIG // 签名块双重混淆实样）]]（`b713b4f45549` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202304_QakBot_ATOne_EncryptedAttachmentsClickOverlay_2b0b2a15|Windows 2023-04 QakBot 视觉遮罩 OneNote 陷阱 AT.one（伪加密附件 Click on the button below 覆盖 PE 实样）]]（`2b0b2a15f00c` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202304_QakBot_NequeOne_296MB_CalvinHobbesWikiPadding_VBS_c1a4c4ed|Windows 2023-04 QakBot 2.96 MB OneNote 陷阱 Neque.one（塞入《卡尔文与霍布斯》漫画维基百科文本稀释内嵌 VBS+PE 实样）]]（`c1a4c4ed2d09` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202607_FormBook_RTF_ObjDataObjUpdate_Exploit_upz_af71b2c0|Windows 2026-07 FormBook 144 KB RTF 复合对象漏洞文档 upz.rtf（\object + \objdata + \objupdate 自动触发实样）]]（`af71b2c0fa23` · `Windows` · 本地实样已落盘）

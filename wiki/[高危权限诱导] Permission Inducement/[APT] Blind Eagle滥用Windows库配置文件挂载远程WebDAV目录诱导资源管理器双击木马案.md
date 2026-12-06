@@ -30,6 +30,7 @@ Check Point披露拉美威胁组织Blind Eagle发送伪装司法与税务文书�
 - [Blind Eagle: And Justice for All (.library-ms WebDAV Lures) - Check Point Research](https://research.checkpoint.com/2025/blind-eagle-and-justice-for-all/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202611_MeshAgent_RMM_TermsConditions_Port8080WebDAV_LNK_5cc24114|Windows 2026-11 MeshAgent 条款协议诱饵 terms_and_conditions.pdf.lnk（8080 端口 WebDAV UNC 远程直启 EXE 实样）]]（`5cc241140c01` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202612_ValleyRAT_TrademarkMisuse_WinrmCmd_SSLWebDAV_LNK_0d0a60d6|Windows 2026-12 银狐 ValleyRAT 商标侵权恐吓 LNK trademark misuse remova.lnk（滥用 winrm.cmd LOLBin + @SSL WebDAV 实样）]]（`0d0a60d6d291` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202604_Refundonex_WebDAV_LNKChain_URLShortcut_1448603a|Windows 2026-04 跨协议跳板 .url 快捷方式（URL=file:\\refundonex.com\cloud\form_12059.pdf.lnk 级联远程 LNK 实样）]]（`1448603aebdb` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202606_SMB_UNC_URLShortcut_RawIP_MsEdgeIcon_7dd48c0b|Windows 2026-06 裸 IP SMB 远程执行 .url 快捷方式 List of Required items.url（file:///\\77.110.114.50 + Edge PDF 图标实样）]]（`7dd48c0b0d88` · `Windows` · 本地实样已落盘）

@@ -35,5 +35,6 @@ Proofpoint 2026 年 10 月披露长期瞄准日本的中文背景钓鱼套件 Co
 - [Proofpoint: Disruption Targets Major Chinese Phishing Kits (CoGUI)](https://www.proofpoint.com/jp/blog/threat-protection/disruption-targets-major-chinese-phishing-kits-japanese-focus)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202512_MetaStealer_UPSBrandSpoof_ReadmePdfLNK_77422ac5|Windows 2025-12 MetaStealer 仿冒 UPS 物流域名双扩展名 LNK README.pdf.lnk（upsinfo2025.com + Edge 图标实样）]]（`77422ac543b9` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Android_TeaBot_DHL_InMemoryDex_VirtualDisplay_WebView_a34c1e33|Android TeaBot 仿 DHL 快递（20 权限无障碍 + 与 Anubis 共用内存 DEX 壳实证对照实样）]]（`a34c1e334e9d`，`Android`，永久落盘验证）
 - [[samples/[sample] Android_Anubis_DHL_InMemoryDex_VirtualDisplay_WebView_b74b65f6|Android Anubis 仿 DHL 快递（19 权限无障碍 + 内存 DEX 加载 + 虚拟显示与 WebView 注入实样）]]（`b74b65f68641`，`Android`，永久落盘验证）
