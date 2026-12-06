@@ -13,5 +13,11 @@
 | **3. 端内强迫交互** | 不仅叠加假登录页与 `askLOCKPIN` 假锁屏窃取 PIN，更通过自有 WebView 加载正版登录页并在 `onPageFinished` 回调中直接转储全量会话 Cookie（`/webv/dump-cookies`）；远控时将屏幕亮度与音量归零并覆盖全屏假系统更新遮罩。 | **【`showOVLAY` 假系统更新遮罩原文】**<br>「Android is updating... Please dont turn off device.」 |
 | **4. 盗刷/收割** | 远程模拟点击与滑动完成设备端欺诈，并借助窃取的会话 Cookie 跨端接管网银与数字身份。 | — |
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `Brokewell` / `jcwAz.EpLIq.vcAZiUGZpK` | `d807070973bde0d8...` | 希腊字母异形字品牌混淆 `GοοgΙe Chrοme` + `NORTHKOREA/PYONGYANG` 自签证书 + `AccSrvc` 无障碍/录屏/假锁屏 PIN + 内置 `toybox` | [查看完整逆向](./samples/%5Bsample%5D%20Brokewell_jcwAz.EpLIq.vcAZiUGZpK_d8070709.md) |
+
 ### 汇聚信源与样本
 * [ThreatFabric: Brokewell — Do Not Go Broke From New Banking Malware (2024-04)](https://www.threatfabric.com/blogs/brokewell-do-not-go-broke-by-new-banking-malware)

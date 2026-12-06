@@ -1,0 +1,46 @@
+---
+sha256: 1faeeec49012ef738952e3bc16f0c69c5d3a4b00334438b552095f94a53d9c09
+family: "BingoMod"
+package: "p50f9cd20.pe806e63b.pe1a3069b"
+app_name: "Sicurezza Dispositivo"
+track: 高危权限诱导
+source: MalwareBazaar / 本机真机动态UTG实测
+first_seen: "2024"
+analyzed_at: 2026-12-06
+analysis_depth: deep_manual
+ui_self_check: "受害者安装伪装为意大利安全工具「Sicurezza Dispositivo（设备安全）」的 BingoMod APK 后，冷启动 0 步即被本地 HTML 单按钮强阻断页（要求点击 Prosegui 允许全部权限）逼迫进入无障碍设置，且真机拒权回退探针证实按返回键后 10 秒内仍锁死在诱导页。"
+---
+
+# [深度样本剖析] BingoMod / Sicurezza Dispositivo（`p50f9cd20.pe806e63b.pe1a3069b` · `1faeeec49012` · 动静合一真机 UTG 实测 × 单按钮阻断与拒权死锁实证）
+
+> **§4.4 界面诱骗一句话自检**：本样本经本机离线真机动态 UTG 跑测（`emulator-5556`，3 步即触发 `HOOK_A11Y_SETTINGS`）与静态代码审计双重实证：伪装意大利语杀毒工具 `Sicurezza Dispositivo` 冷启动 0 步即弹出本地 HTML 单按钮强迫页（原话 `"Per abilitare correttamente l'app è necessario consentire tutti i permessi. Clicca sul pulsante \"Prosegui\" in basso per continuare."`），剥夺取消与跳过按钮，且在模拟用户按 Back 拒绝无障碍后仍持续死锁回退到同一强迫页；获权后借 `dispatchGesture` 自动勾选开关，盗转完成后远程恢复出厂设置毁证。
+
+## 一、真机动态 UTG 与静态审计核心实测数据
+
+| 实测维度 | 真机动态 + 静态审计结果（本地资产 `BingoMod__1faeeec490`） |
+| :--- | :--- |
+| **SHA-256（前 10 位索引）** | `1faeeec49012ef73...`（本地实测档案 `MB_023__1faeeec490`） |
+| **包名 / 显示名** | `p50f9cd20.pe806e63b.pe1a3069b` / `Sicurezza Dispositivo`（意语“设备安全”） |
+| **动态 UTG 触发步数** | **仅 3 步即捕获 `HOOK_A11Y_SETTINGS`**（`com.android.settings.Settings$AccessibilitySettingsActivity`），全图仅 5 个唯一节点 / 7 条有向边（极简零业务壳！） |
+| **静态可见性与混淆** | 本地 `assets/index1.html`、`assets/indexloading.html`、`assets/loadingscreen.html` 明文可读；但 DEX 实施**控制流平坦化 + 字符串表运行时解密**（`pabd43f57$pcfbb0ac7$p7c2dd2fd.a(long)`），隐匿 `WebView.loadUrl` 与 `Intent action` |
+| **无障碍与防卸载能力** | `retrieveWindow=True`、`performGestures=True`、`restricted_settings` 线索=`True`、`anti_removal` 线索=`True` |
+
+## 二、真机实拍捕获的逐字诱骗原话与开发者泄密指纹
+
+在真机运行及 **Back 拒权回退探针（+2.0s / +5.5s）** 中，真实采集到前台 Activity `p50f9cd20.pe806e63b.pe1a3069b.peb3e8c60` 渲染的逐字原话：
+
+> **`AnroidRAA`**（页面顶部泄露的恶意木马内部代号拼写错误——本应为 `AndroidRAT`！）
+> **`Per abilitare correttamente l'app è necessario consentire tutti i permessi. Clicca sul pulsante "Prosegui" in basso per continuare.`**
+> （直译：“为了正确启用本应用，必须允许全部权限。请点击下方的‘继续（Prosegui）’按钮以继续。”）
+> **唯一交互控件**：底部单按钮 **`Prosegui`**（无“拒绝 / 暂不开启 / 跳过”按钮，呈现典型 `TRIG_COLD_START_BLOCK` 零退路阻断形态）。
+
+## 三、端侧四阶段行为链（从无障碍自勾选到擦机毁证）
+
+1. **假安全防护短信侧载**：以 `Sicurezza Dispositivo` 伪装成移动安全/防病毒软件经短信钓鱼投递。
+2. **冷启动 0 步单按钮本地 HTML 阻断**：应用无任何扫描业务，直接渲染 `assets/index1.html`，要求用户必须点击 `Prosegui` 允许全部权限，即跳转至系统应用详情/无障碍设置页；用户若按返回键拒绝，仍被锁死在同一诱导页无法使用。
+3. **无障碍手势自授权 + 假加载遮罩**：一旦获权，立刻用 `dispatchGesture` 自动勾选剩余权限并以 `performGlobalAction` 关闭设置界面，在前台叠加 `assets/loadingscreen.html` / `indexloading.html` 掩护后台实时 VNC 控屏盗转（单笔高达 1.5 万欧元）。
+4. **盗刷后自动恢复出厂设置毁证**：得手后利用无障碍与设备管理权限进入系统设置自动触发恢复出厂设置，抹除全部日志与证据。
+
+## 四、端侧检测智能体（SG / HSDR / page-tagger / 3B Agent）落地判据
+
+- **动静互补的经典证明**：该样本对 DEX 做了控制流平坦化与字符串解密，纯静态难以直接抓出 `Intent action`；但一进入运行期，**仅 3 步 UTG 即完全暴露“冷启动 0 业务 + 本地 HTML 单按钮逼迫允许全部权限（`consentire tutti i permessi`）+ 直跳无障碍设置 + 拒权回退死锁”**，且页面居然直接泄露内部调试字样 `AnroidRAA`，`page-tagger` + 3B Agent 一档即可高置信拦截。

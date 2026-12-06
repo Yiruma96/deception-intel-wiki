@@ -13,5 +13,11 @@
 | **3. 端内强迫交互** | 实时记录按键、账户余额与短信 TAN 验证码，由操作员远程人工触发覆盖层并操控手机银行发起即时 SEPA 大额转账。 | — |
 | **4. 盗刷/收割** | 资金到手瞬间，立即下发设备管理员 `<WIPE>` 指令擦除外部存储，并经 VNC 进入系统设置**执行完整恢复出厂设置彻底销毁取证痕迹**。 | — |
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `BingoMod` / `p50f9cd20.pe806e63b.pe1a3069b` | `1faeeec49012ef73...` | 真机动态 UTG 实测：3 步触发无障碍 + 本地 HTML 单按钮 `Prosegui` 拒权死锁 + 泄露调试名 `AnroidRAA` + 盗刷后自动恢复出厂设置 | [查看完整逆向](./samples/%5Bsample%5D%20BingoMod_p50f9cd20.pe806e63b_1faeeec4.md) |
+
 ### 汇聚信源与样本
 * [Cleafy Labs: BingoMod — The New Android RAT That Steals Money and Wipes Data (2024-07)](https://www.cleafy.com/cleafy-labs/bingomod-the-new-android-rat-that-steals-money-and-wipes-data)

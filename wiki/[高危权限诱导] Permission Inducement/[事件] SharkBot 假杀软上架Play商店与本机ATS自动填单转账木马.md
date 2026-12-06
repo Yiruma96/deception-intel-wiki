@@ -41,6 +41,12 @@ Cleafy 与 NCC Group 披露的 SharkBot 借假杀软清理 Dropper 上架 Google
 
 - HSDR: 阻断非系统应用利用无障碍在金融 App 中执行自动文本填充与确认按钮点击序列。
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `SharkBot` / `com.ltdevelopergroups.litecleaner.m` | `72512e7de8099e66...` | A4 通知监听（`Sort out spam notifications`）+ A1 无障碍系统警告消解原话（`accept Android system warinings`）+ `PackageInstaller$Session` | [查看完整逆向](./samples/%5Bsample%5D%20SharkBot_com.ltdevelopergroups.litecleaner.m_72512e7d.md) |
+
 ## 六、一手权威信源
 
 - [SharkBot: a new generation Android banking Trojan distributed on Google Play - NCC Group](https://www.nccgroup.com/research/sharkbot-a-new-generation-android-banking-trojan-being-distributed-on-google-play-store/)

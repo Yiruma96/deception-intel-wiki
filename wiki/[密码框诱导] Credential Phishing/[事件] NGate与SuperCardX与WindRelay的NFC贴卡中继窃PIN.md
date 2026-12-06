@@ -22,7 +22,7 @@
 
 | 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |
-| `NGate` / `com.ghostnfc.client.opop59405446` | `b17d030bee752859...` | 高危权限: `FOREGROUND_SERVICE`, `NFC` | [查看完整逆向](./samples/%5Bsample%5D%20NGate_com.ghostnfc.client.opop59405446_b17d030b.md) |
+| `NGate` / `com.ghostnfc.client.opop59405446` | `b17d030bee75c749...` | 零无障碍极简 3 权限 NFC 中继（`targetSdk=34`，Debug 签名）+ `IsoDep` 实时透传 EMV 芯片 APDU 与话术套取银行卡 PIN | [查看完整逆向](./samples/%5Bsample%5D%20NGate_com.ghostnfc.client.opop59405446_b17d030b.md) |
 | `SuperCardX` / `io.dxpay.remotenfc.supercard11` | `2c6b914f9e274821...` | 高危权限: `CAMERA`, `FOREGROUND_SERVICE`, `NFC`, `REQUEST_INSTALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20SuperCardX_io.dxpay.remotenfc.supercard11_2c6b914f.md) |
 | `com.nfc.relay.emitter` | `cccf8efb1cddbdf3...` | 高危权限: `FOREGROUND_SERVICE`, `NFC`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | [查看完整逆向](./samples/%5Bsample%5D%20UnknownFamily_com.nfc.relay.emitter_cccf8efb.md) |
 | `com.relay.emitter` | `a1d82d6d2c95286a...` | 高危权限: `FOREGROUND_SERVICE`, `NFC`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | [查看完整逆向](./samples/%5Bsample%5D%20UnknownFamily_com.relay.emitter_a1d82d6d.md) |

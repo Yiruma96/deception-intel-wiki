@@ -41,6 +41,12 @@ ThreatFabric 披露 Chameleon 新变种通过 HTML 图文引导页绕过 Android
 
 - HSDR: 检测非系统应用在系统 `BiometricPrompt` 弹出时高频触发返回/取消事件并伴随键盘记录锁屏 PIN。
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `Chameleon` / `com.top.omit` | `153410238d01773e...` | 伪装 `CoinSpot` + `strings.xml` 内 Base64 隐藏 17.9 KB 15 语种高仿 Android 无障碍设置 HTML 页与动态手指 SVG（含机翻指纹 `頂嘴`） | [查看完整逆向](./samples/%5Bsample%5D%20Chameleon_com.top.omit_15341023.md) |
+
 ## 六、一手权威信源
 
 - [Android Banking Trojan Chameleon can now bypass any Biometric Authentication - ThreatFabric](https://www.threatfabric.com/blogs/android-banking-trojan-chameleon-is-back-in-action)

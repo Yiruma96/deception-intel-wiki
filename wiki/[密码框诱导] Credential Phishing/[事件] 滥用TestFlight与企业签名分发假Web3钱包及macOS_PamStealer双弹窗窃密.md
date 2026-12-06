@@ -13,6 +13,12 @@
 | **3. 端内强迫交互** | **iOS 假钱包**：使用独立 Bundle ID 与真钱包共存，注入 `libDevBitpieProDylib.dylib` 直接钩取助记词页面或弹出「安全检查」本地网页索要助记词；**macOS `PamStealer`**：先用 `SIGSTOP`/`SIGKILL` 冻结 `BTMNotificationAgent` 抹除系统后台驻留通知，再调用本机 `PAM` 接口弹出**实时校验正确性**的假系统密码框（输错无限重弹），紧接着弹出假损坏提示掩人耳目，40 分钟后再弹带 `Finder` 图标的完全磁盘访问授权框。 | **【PAM 真校验密码框 + 假安装包损坏双簧弹窗】**<br>假授权框：「Maccy wants to make changes. Enter your password to allow this」（或「macOS wants to make changes」）<br>假损坏掩护框：「'Maccy' is damaged and can't be opened. You should move it to the Trash」<br>`TestFlight` 盘锁死提现：「my account has been frozen until I pay an enormous 20% tax fee on the profits.」 |
 | **4. 盗刷/收割** | 窃取助记词清空多链资产，或用已验证的开机密码解锁 `login.keychain-db` 并热补丁替换 `/Applications/Ledger Live.app` 内的 `app.asar` 持久窃密。 | — |
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `PamStealer` / `Maccy.dmg` | `a149325ec7771f57...` | 伪装 `Maccy` 剪贴板 DMG + 原生 `NSAlert` + 直接链接 `libpam`/`pam_authenticate` 实现零 `osascript`、零 `dscl` 子进程本机口令真伪校验 | [查看完整逆向](./samples/%5Bsample%5D%20PamStealer_Maccy.dmg_a149325e.md) |
+
 ### 汇聚信源与样本
 * [Sophos: CryptoRom Swindlers Abuse Apple TestFlight & WebClips to Target iPhone Users (2023/2024)](https://www.sophos.com/en-us/blog/cryptorom-bitcoin-swindlers-continue-to-target-vulnerable-iphone-and-android-users)
 * [ESET Research: Phishing in iOS Standalone PWA Applications (2024-08)](https://www.eset.com/blog/en/research/be-careful-what-you-pwish-for-phishing-in-pwa-applications/)

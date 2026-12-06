@@ -13,6 +13,12 @@
 | **3. 端内强迫交互** | 检测虚拟机后**无限循环弹出高仿 macOS 原生系统认证密码框**（不输入正确开机密码则反复死缠烂打无法关闭），直至受害者妥协输入管理员密码。 | — |
 | **4. 盗刷/收割** | 解锁 Apple Keychain、窃取浏览器密码/Cookie、Telegram 与 Apple Notes，并克隆替换本机 `/Applications/Ledger Live.app` 持久窃取助记词。 | — |
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `AtomicStealer (AMOS)` / `zoom.scpt` | `3803279044bccd2a...` | 冒充 `System Preferences` 单按钮 `Continue` 假密码框（Zoom 录屏借口 + 150s 超时重弹 + 本机 `dscl` 验密循环 + 14 类桌面钱包窃取） | [查看完整逆向](./samples/%5Bsample%5D%20AmosStealer_zoom.scpt_38032790.md) |
+
 ### 汇聚信源与样本
 * [Palo Alto Unit 42: Atomic macOS (AMOS) Stealer Activity Tracking (2026)](https://unit42.paloaltonetworks.com/atomic-macos-amos-stealer-activity/)
 * [Hunt.io: Odyssey Stealer & AMOS Hit macOS Developers with Fake Homebrew Sites](https://hunt.io/blog/macos-odyssey-amos-malware-campaign)

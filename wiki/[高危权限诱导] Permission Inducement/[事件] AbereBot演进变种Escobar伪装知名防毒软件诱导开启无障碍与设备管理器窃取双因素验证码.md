@@ -29,3 +29,9 @@ ui_self_check: "受害者下载并打开仿冒防毒软件名称与图标的恶�
 ## 5. 权威一手信源
 - [AbereBot Returns As Escobar - Cyble](https://cyble.com/blog/aberebot-returns-as-escobar/)
 - [Escobar is the new Android banking Trojan we've met before - Malwarebytes](https://www.malwarebytes.com/blog/news/2022/03/escobar-is-the-new-android-banking-trojan-weve-met-before)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] AbereBot_com.example.autoclicker_b27e363d.md`](./samples/%5Bsample%5D%20AbereBot_com.example.autoclicker_b27e363d.md) — 全明文源码 + 真机 UTG 实测（冷启动 `http.proxyHost` 反代理自杀 + L0 零铺垫 1 步裸跳无障碍设置 + 双连发 Toast `Please enable Flash Player!` + 模糊描述 `make it working right` + 自动点 ALLOW）

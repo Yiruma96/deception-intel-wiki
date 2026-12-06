@@ -29,3 +29,4 @@
 ### 汇聚信源与样本
 * [ThreatFabric: Octo2 — European Banks Already Under Attack by New Malware Variant (2024)](https://www.threatfabric.com/blogs/octo2-european-banks-already-under-attack-by-new-malware-variant)
 * [ThreatFabric: Chameleon Is Now Targeting Employees Masquerading as CRM App (2024)](https://www.threatfabric.com/blogs/chameleon-is-now-targeting-employees-masquerading-as-crm-app)
+- [`[sample] Octo_com.standhave03_144cb58b.md`](./samples/%5Bsample%5D%20Octo_com.standhave03_144cb58b.md) — 原生壳解密 + 真机 UTG 实测（7.3 KB 极简 DEX + `libdkbfWjqXt.so` 解密熵 8.0 `res/raw/pdledcnq` + 电池优化拒权双连逼宫 + **零文本密度引导页 `p069f` OCR 盲区** + `RELAUNCHED_LURE_DIALOG` 死循环）

@@ -42,6 +42,13 @@ Lookout 于 2025 年 3 月披露朝鲜 APT37 开发的 Android 间谍软件 KoSp
 
 - HSDR: 监控工具类应用从云配置服务拉取未知二阶段 C2 并动态加载可执行插件。
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `KoSpy (APT37)` / `com.tool.updater` | `75d9353c8fd8f0f8...` | 韩/英双语 `Software Update Utility` 商店白壳掩护 + Firebase Firestore 云控（`552019718209`）+ `InMemoryDexClassLoader` 内存动态插件 | [查看完整逆向](./samples/%5Bsample%5D%20KoSpy_com.tool.updater_75d9353c.md) |
+
+| `KoSpy (APT37)` / `com.kakao.update` | `3ca78cecb854ac65...` | 仿韩国 `카카오 보안`（Kakao Security）冷启动假权限阻塞窗 + `MANAGE_EXTERNAL_STORAGE` / 全量 SMS / `MediaProjection` 录屏 + 独立 Firebase（`279310321202`） | [查看完整逆向](./samples/%5Bsample%5D%20KoSpy_com.kakao.update_3ca78cec.md) |
 ## 六、一手权威信源
 
 - [Lookout Discovers North Korean APT37 Mobile Spyware (KoSpy) - Lookout](https://www.lookout.com/threat-intelligence/article/lookout-discovers-new-spyware-by-north-korean-apt37)

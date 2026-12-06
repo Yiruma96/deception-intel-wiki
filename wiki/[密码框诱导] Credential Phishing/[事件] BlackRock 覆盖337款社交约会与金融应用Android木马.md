@@ -40,3 +40,9 @@ ThreatFabric 披露的 BlackRock 打破传统银行木马仅盯金融 App 的局
 ## 五、一手权威信源
 
 - [BlackRock: The Trojan That Wanted to Get Them All - ThreatFabric](https://www.threatfabric.com/blogs/blackrock_the_trojan_that_wanted_to_get_them_all)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] BlackRock_onpekpikylb_81fda9ff.md`](./samples/%5Bsample%5D%20BlackRock_onpekpikylb_81fda9ff.md) — 静态拆包 + 真机 UTG 实测（自研 DEX 加密壳 + 空白描述 `Google Update` 1 步直跳无障碍 + `excludeFromRecents` 空标签 `Inject`/`InjectCC` 覆盖容器 + 本地明文 `assets/android/index.html` 与 `js/cards.i18n.js` 信用卡/Verified by Visa 3DS 密码采集表单）

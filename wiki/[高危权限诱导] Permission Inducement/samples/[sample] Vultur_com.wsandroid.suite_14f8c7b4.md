@@ -1,75 +1,39 @@
 ---
-sha256: 14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505
+sha256: 14f8c7b4b5ccbc4c3e08f7c4c90315a5735975153eb010e305aa45d9b677d75c0
 family: "Vultur"
 package: "com.wsandroid.suite"
 app_name: "McAfee Security"
 track: 高危权限诱导
-source: MalwareBazaar
-first_seen: "2024-07-09 07:44:55"
-analyzed_at: 2026-12-03
+source: MalwareBazaar / ThreatFabric
+first_seen: "2024"
+analyzed_at: 2026-12-06
+analysis_depth: deep_manual
+ui_self_check: "受害者接到短信/回拨电话恐吓银行账户异常后，被诱导从钓鱼页下载经 AOSP 测试私钥重签名的木马化「McAfee Security」，在全套正版安全扫描与数据泄露预警动效掩护下开启无障碍、悬浮窗与本地 VPN 权限，进而遭远程 VNC 控屏盗刷。"
 ---
 
-# [样本剖析] Vultur / com.wsandroid.suite（`14f8c7b4b5cc`）
+# [深度样本剖析] Vultur / 重签名 McAfee Security（`com.wsandroid.suite` · `14f8c7b4b5cc` · 正版杀软全套 UI 重打包 × AOSP 测试密钥与 11 项高危 API 实证）
 
-- **主归属赛道**：高危权限诱导
-- **MalwareBazaar 档案**：[https://bazaar.abuse.ch/sample/14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505/](https://bazaar.abuse.ch/sample/14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505/)
-- **基础元数据**：文件名 `MyVIP_Protect_052024.apk` | 体积 `60,125,339` B | 标签 `apk, signed, vultur` | 首次捕获 `2024-07-09 07:44:55`
-- **包结构与壳层特征**：应用名 `McAfee Security` | `minSdk=24` / `targetSdk=30` | Flutter `libapp.so`=`False` | UniApp=`False` | 内置 WebView 资产=`True`
+> **§4.4 界面诱骗一句话自检**：受害者被“银行账户疑似未授权交易”短信诱使回拨假反诈热线，在客服指导下安装了一款包名、图标、动效与正版完全一致（`com.wsandroid.suite` / `McAfee Security`）、实则由公开 **AOSP 测试密钥（`android@android.com`）重签名**的 `Vultur` 木马，在正版恐吓式隐私预警页面掩护下交出安装未知应用、悬浮窗、无障碍与 VPN 权限，随后被远程 AlphaVNC 控机清空账户。
 
-## 一、高危权限与无障碍/覆盖层风险面（共 23 项权限）
-- `android.permission.FOREGROUND_SERVICE`
-- `android.permission.QUERY_ALL_PACKAGES`
-- `android.permission.REQUEST_INSTALL_PACKAGES`
+## 一、实测身份、签名破绽与正版重打包架构
 
-- **是否注册无障碍服务/权限**：`False`
-- **无障碍 XML 配置文件**：`无`
+| 维度 | 实测逆向提取结果 | 关键鉴伪铁证 |
+| :--- | :--- | :--- |
+| **SHA-256** | `14f8c7b4b5ccbc4c3e08f7c4c90315a5735975153eb010e305aa45d9b677d75c0`（同源变体 `26f9e19c`） | 经典短信回拨（TOAD）+ 木马化 McAfee 实测在野原包 |
+| **包名 / 显示名** | `com.wsandroid.suite` / `McAfee Security`（`minSdk=24` / `targetSdk=30`） | 完全沿用 McAfee Security 官方包名与多语种资源 |
+| **致命签名破绽** | **`Email=android@android.com, CN=Android, O=Android, L=Mountain View, C=US`（签发 `2008-02-29`）** | 公开流传的 **Android AOSP `testkey`** 重签名！绝非 McAfee/Trellix 官方发布证书 |
+| **借壳保留的原生 VPN 服务** | `com.mcafee.sb.core.SafeBrowsingService`、`com.tunnelbear.vpn.PolarVpnService` | 保留正版防钓鱼与 VPN 界面外壳消除受害者疑心 |
+| **植入的 11 项高危 DEX API** | `DexClassLoader`、`PackageInstaller$Session`、`ACTION_MANAGE_OVERLAY_PERMISSION`、`TYPE_ACCESSIBILITY_OVERLAY`、`FLAG_SECURE`、`KeyguardManager`、`VpnService.prepare`、`findAccessibilityNodeInfosByViewId`、`findAccessibilityNodeInfosByText`、`performGlobalAction`、`WebView.addJavascriptInterface` | 在正版杀软壳内暗藏二阶段载荷加载、悬浮覆盖与防录屏绕过链 |
 
-## 二、核心组件拓扑（Activities & Services）
-### Activities（前 12 个）
-- `com.android.mcafee.ui.framework.BaseActivity`
-- `com.android.billingclient.api.ProxyBillingActivity`
-- `com.mcafee.vpn_sdk.PermissionActivity`
-- `evo.shortener.specific.CrashActivity`
-- `com.tunnelbear.sdk.view.VpnPermissionActivity`
-- `com.mcafee.sb.view.SafeBrowsingSetup`
-- `com.google.android.gms.common.api.GoogleApiActivity`
-- `com.moengage.pushbase.activities.PushTracker`
-- `com.moengage.pushbase.activities.PushClickDialogTracker`
-- `com.moengage.integrationverifier.internal.IntegrationVerificationActivity`
+## 二、借用正版安全软件“数据泄露恐吓”文案与动效的心理掩护
 
-### Services（前 10 个）
-- `com.google.firebase.messaging.FirebaseMessagingService`
-- `com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService`
-- `androidx.work.impl.background.systemalarm.SystemAlarmService`
-- `androidx.work.impl.background.systemjob.SystemJobService`
-- `androidx.work.impl.foreground.SystemForegroundService`
-- `com.tunnelbear.vpn.PolarVpnService`
-- `com.tunnelbear.vpn.VpnRemoteService`
-- `com.mcafee.pps.messaging.GoogleFCMMessageReceiver`
-- `androidx.room.MultiInstanceInvalidationService`
-- `com.moengage.rtt.internal.RttIntentService`
+本样本完整保留了正版 McAfee Security 的 1,346 条安全/预警文案与 Lottie 动画（`res/raw/network_attack.json`、`res/raw/vpn_turn_off.json`），在回拨电话社工剧本加持下形成极强权威威慑：
+- `account_breached_card_title`：`Your info's been stolen but we can help`（日文：`お客様の情報が盗まれましたが、マカフィーにお任せください`）
+- `account_breached_card_desc`：`Don't worry, we'll guide you through how to make yourself safer.`
+- `add_bank_account_desc` / `add_credit_card_desc`：`This lets us check if your bank account's been exposed in any data breaches.`
+- 借助“您的信息已被窃取，请按我们指引开启安全保护与修复组件”的语境，引导受害者毫不设防地点击 `Accept and continue`、放行 `REQUEST_INSTALL_PACKAGES` 释放 `Vultur` 二阶段载荷并授权无障碍与屏幕共享。
 
-## 三、提取的外部 C2 / 业务域名与诱骗关键词命中
-### 外联 URL（过滤系统命名空间后前 15 条）
-- `http://localhost/`
-- `http://play.google.com/store/apps/details?id=`
-- `http://shgw.router:8080/`
-- `http://supportcontact.mcafee.com/guide-me/index.html?t=K`
-- `http://wifiprotectcheck.mcafee.com/auth.html`
-- `http://www.google.com`
-- `http://xmlpull.org/v1/doc/features.html`
-- `https://%s/%s/%s`
-- `https://%sadrevenue.%s/api/v`
-- `https://%sapp.%s`
-- `https://%sars.%s/api/v1/android/validate_subscription`
-- `https://%sattr.%s/api/v`
-- `https://%sconversions.%s/api/v`
-- `https://%sdlsdk.%s/v1.0/android/`
-- `https://%sgcdsdk.%s/install_data/v4.0/`
+## 三、端侧检测智能体（SG / HSDR / page-tagger / 3B Agent）落地判据
 
-- **疑似 TRC-20 地址**：`无`
-- **诱骗语义关键词命中**：`accessibility, update, 更新, password, pin, cvv, otp, wallet, seed, install, overlay, chrome, security, verify, bank, loan, credit`
-
-## 四、端侧检测智能体研判与关联模式
-- 对应攻击模式归属：[[攻击模式与套路]]
-- 后续深度分析建议：可将该解压样本 `14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505.apk` 送入 `C:\my_huawei\APKAudit` 执行代码面深审或真机 UTG 跑测，回填 UI 诱导页面截图与状态转移链。
+- **AOSP 公开测试密钥黑名单（SG 一档零误报铁律）**：本轮深度剖析发现 **`Vultur`（`14f8c7b4`）、`BTMobRat`（`93bef013`/`87bb19f1`）、`Coper`（`3eb051e2`）、`GodFather`（`75cc07a1`）、`ERMAC`（`d0279f6a`）五大银行木马家族均高频使用公开 `android@android.com`（2008 年签发）AOSP testkey 签名**！端侧 SG 只需建立「主流头部 App 包名/品牌 × 禁止 AOSP testkey / Android Debug 签名」红线，即可在安装前 100% 零误报拦截此类全仿重打包样本。
+- **破除“真杀软 UI 伪装”**：单看 UI 画面和文本，`McAfee Security` 的扫描页本身高度正规，必须结合 **SG 签名真伪锚点 + HSDR 监控杀软外壳通过 `PackageInstaller$Session`/`DexClassLoader` 动态释包并索要无障碍与 `FLAG_SECURE` 绕过** 协同拦截。

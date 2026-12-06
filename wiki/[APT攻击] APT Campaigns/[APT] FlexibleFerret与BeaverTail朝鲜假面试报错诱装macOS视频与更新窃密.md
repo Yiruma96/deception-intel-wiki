@@ -27,6 +27,12 @@ tags:
 ## 4. 3B Agent 端侧防御与检测要点
 任何在线面试网页要求下载安装外部“摄像头修复/视频插件”均属极高危诱骗；3B Agent 识别“面试报错 + 引导安装外部 DMG/插件”高危交互链并强拦截。
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `FlexibleFerret / BeaverTail` / `Chrome.MediaPatcher` | `f101fda6093f1275...` | 83 MB Go 膨胀包内嵌 Swift 原生 `NSAlert+NSSecureTextField` 假密码框逐字原话 + `versus.pkg` 假 Gatekeeper 损坏窗 + 2026-07 Windows `windows.body` 便携 Node 落地链 | [查看完整逆向](./samples/%5Bsample%5D%20FlexibleFerret_MediaPatcher.app_M1A05.md) |
+
 ## 5. 权威一手信源
 - [SentinelOne: macOS FlexibleFerret DPRK Malware Variants](https://www.sentinelone.com/blog/macos-flexibleferret-further-variants-of-dprk-malware-family-unearthed/)
 - [Unit 42: Contagious Interview BeaverTail & InvisibleFerret](https://unit42.paloaltonetworks.com/north-korean-threat-actors-lure-tech-job-seekers-as-fake-recruiters/)

@@ -32,8 +32,10 @@
 | `SpyNote` / `com.tencent.mm` | `e3f34ef496279c2f...` | 高危权限: `CALL_PHONE`, `CAMERA`, `FOREGROUND_SERVICE`, `READ_CONTACTS`, `READ_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20SpyNote_com.tencent.mm_e3f34ef4.md) |
 | `SpyNote` / `produces.amber.ultra` | `94a3b1fc83032323...` | 高危权限: `CALL_PHONE`, `CAMERA`, `FOREGROUND_SERVICE`, `READ_CONTACTS`, `READ_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20SpyNote_produces.amber.ultra_94a3b1fc.md) |
 
+| `CraxsRAT` / `com.veloxapp.speedcore` | `fc9960917291f0a6...` | 伪装 `Safe Russia`（`targetSdk=35`）+ 无障碍 + 通知监听 `Notification Reader` + 无线调试 ADB 6 位配对码捕获 + 零亮度黑屏与虚拟屏 | [查看完整逆向](./samples/%5Bsample%5D%20CraxsRAT_com.veloxapp.speedcore_fc996091.md) |
 ### 汇聚信源与样本
 * [Cleafy: Medusa Reborn — A New Compact Variant Discovered (2024)](https://www.cleafy.com/cleafy-labs/medusa-reborn-a-new-compact-variant-discovered)
 * [Cleafy: BingoMod — The New Android RAT That Steals Money and Wipes Data (2024)](https://www.cleafy.com/cleafy-labs/bingomod-the-new-android-rat-that-steals-money-and-wipes-data)
 * [Group-IB: CraxsRAT Targeting Users in Malaysia (2024)](https://www.group-ib.com/blog/craxs-rat-malaysia/)
 * [CYFIRMA: SpyNote — Unmasking a Sophisticated Android Malware (2024)](https://www.cyfirma.com/research/spynote-unmasking-a-sophisticated-android-malware/)
+- [`[sample] SpyNote_com.tencent.mm_cedb29b3.md`](./samples/%5Bsample%5D%20SpyNote_com.tencent.mm_cedb29b3.md) — 2026-11 实测样本（盗用微信官方包名 `com.tencent.mm` + 完全空白应用名 `""` 视觉隐身 + 99 项全量厨房水槽式权限含后台剪贴板读取/无障碍/音量长按监听 + 非官方 `CN=astra` 印度自签证书）

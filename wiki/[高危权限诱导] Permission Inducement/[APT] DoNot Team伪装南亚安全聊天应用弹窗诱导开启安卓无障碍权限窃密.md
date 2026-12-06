@@ -41,3 +41,9 @@ tags:
 1. [CYFIRMA: Android Malware in DoNot APT Operations](https://www.cyfirma.com/research/android-malware-in-donot-apt-operations/)
 2. [Cyble: DoNot APT Group Delivers A Spyware Variant Of Chat App](https://cyble.com/blog/donot-apt-group-delivers-a-spyware-variant-of-chat-app/)
 3. [Cyble: DoNot APT expands its arsenal to spy on victim's VoIP calls](https://cyble.com/blog/donot-apt-expands-its-arsenal-to-spy-on-victims-voip-calls/)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] DoNot_com.system.android.updater_cf590127.md`](./samples/%5Bsample%5D%20DoNot_com.system.android.updater_cf590127.md) — APT-C-35 实测样本（源码全明文 + 真机 UTG：零应用内诱导、不调用 `ACTION_ACCESSIBILITY_SETTINGS`、冷启动即自禁组件并广播卸载 `"ServiceUpdate"` 图标隐身、仅凭仿冒 `Google Play Service` 系统条目实现静默 `TYPE_VIEW_TEXT_CHANGED` 键盘记录）

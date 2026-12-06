@@ -23,7 +23,7 @@
 | 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |
 | `BTMobRat` / `app.logic.system` | `87bb19f159db393f...` | 高危权限: `CAMERA`, `FOREGROUND_SERVICE`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, `SYSTEM_ALERT_WINDOW` | [查看完整逆向](./samples/%5Bsample%5D%20BTMobRat_app.logic.system_87bb19f1.md) |
-| `BTMobRat` / `com.browserstack.uiautomation` | `93bef013bd47f5c7...` | 高危权限: `REQUEST_INSTALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20BTMobRat_com.browserstack.uiautomation_93bef013.md) |
+| `BTMobRat` / `com.browserstack.uiautomation` + `app.logic.system` | `93bef013bd472215...` | 西里尔+科普特异形字 `'сіⲛе тѵ'` + AOSP 测试密钥 + 一阶段单权 `REQUEST_INSTALL_PACKAGES`（`targetSdk=35`）释二阶段 0ms 全权无障碍 | [查看完整逆向](./samples/%5Bsample%5D%20BTMobRat_com.browserstack.uiautomation_93bef013.md) |
 | `BTMobRat` / `com.plitto.autoscroll.autoclicker` | `acab58e34b52853c...` | 高危权限: `REQUEST_INSTALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20BTMobRat_com.plitto.autoscroll.autoclicker_acab58e3.md) |
 | `BTMobRat` / `org.dynamic.proxy` | `2f45598480bc465f...` | 高危权限: `CALL_PHONE`, `CAMERA`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | [查看完整逆向](./samples/%5Bsample%5D%20BTMobRat_org.dynamic.proxy_2f455984.md) |
 | `BTMobRat` / `org.phoenix.dashboard` | `ebd34996a2cc2c8d...` | 高危权限: `CAMERA`, `FOREGROUND_SERVICE`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, `SYSTEM_ALERT_WINDOW` | [查看完整逆向](./samples/%5Bsample%5D%20BTMobRat_org.phoenix.dashboard_ebd34996.md) |
@@ -35,7 +35,8 @@
 | `Coper` / `com.round.mad` | `657a08262d88b166...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_SMS`, `RECEIVE_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Coper_com.round.mad_657a0826.md) |
 | `Coper` / `com.unfair.tuition` | `2d07ed2671634c6c...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_SMS`, `RECEIVE_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Coper_com.unfair.tuition_2d07ed26.md) |
 | `Coper` / `com.vwlantest93doodleoverlay` | `b61b36bfd72e3411...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_SMS`, `RECEIVE_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Coper_com.vwlantest93doodleoverlay_b61b36bf.md) |
-| `Coper` / `com.wreck.chef` | `33ece8395604682f...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_SMS`, `RECEIVE_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Coper_com.wreck.chef_33ece839.md) |
+| `Coper` / `com.wreck.chef` + `homeworkout.homewosrkouts` | `33ece839567eb2f2...` | 动静双证：真机解密 `assets/yYnsu.json` 死锁弹窗 `Find 'Chrome' / Set switch ON` + 拼写仿冒包降级 `targetSdk=28` 挂载三大服务与小米 `ACCESS_SECURITY_CENTER` | [查看完整逆向](./samples/%5Bsample%5D%20Coper_com.wreck.chef_33ece839.md) |
 | `Coper` / `homeworkout.homewosrkouts.noequipment` | `3eb051e277e74d61...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_SMS`, `RECEIVE_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Coper_homeworkout.homewosrkouts.noequipment_3eb051e2.md) |
 
+| `Mamont` / `com.ambervault.krymora5839` | `169756ed63e87525...` | 12 个 `U+200B` 零宽空格逐字插空伪装 `Халва-Совкомбанк` + `canTakeScreenshot=true` 无障碍 + 通知监听 + 9 项高危 DEX API | [查看完整逆向](./samples/%5Bsample%5D%20Mamont_com.ambervault.krymora5839_169756ed.md) |
 ### 汇聚信源与样本

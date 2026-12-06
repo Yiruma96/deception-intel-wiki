@@ -26,5 +26,11 @@ tags:
 ## 4. 3B Agent 端侧防御与检测要点
 对实用工具类应用索取无障碍服务或安装未知应用权限一律拒绝；端侧 Agent 监控应用动态加载未签名 DEX 并叠加窗口覆盖层的行为。
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `Hydra` / `com.bafraawva.tosljjouv` | `fb61404d33ac3fb9...` | 伪装 `Play Store` + 全满 6 项破坏性 `DeviceAdmin`（`wipe-data`/`reset-password`/`force-lock`）+ 按键过滤无障碍 `canRequestFilterKeyEvents` | [查看完整逆向](./samples/%5Bsample%5D%20Hydra_com.bafraawva.tosljjouv_fb61404d.md) |
+
 ## 5. 权威一手信源
 - [Cyble: Hydra Android Malware Distributed via Play Store](https://cyble.com/blog/hydra-android-malware-distributed-via-play-store/)

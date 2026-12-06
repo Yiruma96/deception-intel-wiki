@@ -29,3 +29,9 @@ ui_self_check: "受害者在系统通知使用权设置界面中，被壁纸与�
 ## 5. 权威一手信源
 - [No Laughing Matter: Joker's Latest Ploy | Trend Micro](https://www.trendmicro.com/en_us/research/21/c/no-laughing-matter-joker-latest-ploy.html)
 - [Toll fraud malware: How an Android application can drain your wallet - Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2022/06/30/toll-fraud-malware-how-an-android-application-can-drain-your-wallet/)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] Joker_com.softkv.profd.puzzle_2fa0f389.md`](./samples/%5Bsample%5D%20Joker_com.softkv.profd.puzzle_2fa0f389.md) — 2026-10 Android 16（`targetSdk=36`）实测样本（Cocos2d 游戏外壳 + 零短信权限 + 冒充 Unity SDK 命名空间 `com.unity3d.services.notification.GamingNotifyService` 隐藏 A4 通知使用权 + `InMemoryDexClassLoader` + 零亮度 WebView 静默订购）

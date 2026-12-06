@@ -33,3 +33,9 @@ ThreatFabric 2024 年 9 月披露 Octo2（ExobotCompact 演进版）借 Zombinde
 
 ## 5. 权威一手信源
 - [ThreatFabric: Octo2 European Banks Under Attack](https://www.threatfabric.com/blogs/octo2-european-banks-already-under-attack-by-new-malware-variant)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] Octo_com.palm.grab_09dcc7dc.md`](./samples/%5Bsample%5D%20Octo_com.palm.grab_09dcc7dc.md) — 2025-02 实测样本（`Android Debug` 证书冒充 `Chrome` + 三大特权齐挂 + **3 项小米安全中心专属权限** + `libvixt.so` 与 157 KB 伪装密文 `assets/xBI.json` + 勿扰静音黑屏接管）

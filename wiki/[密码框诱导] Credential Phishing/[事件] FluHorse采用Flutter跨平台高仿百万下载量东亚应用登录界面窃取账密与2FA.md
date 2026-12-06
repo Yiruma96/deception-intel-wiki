@@ -31,5 +31,11 @@ Check Point Research 披露专攻东亚市场的安卓恶意软件 FluHorse：�
 ## 4. 3B Agent 端侧防御与检测要点
 端侧强化 Flutter 自绘引擎（`libflutter.so`）应用的包名/签名证书校验，结合视觉截图与 OCR 检测克服传统 XML 视图树无法解析 Flutter 控件的盲区。
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `FluHorse` / `com.dsfdgfd.sdfsdf` | `0a577ee60ca676e4...` | Flutter AOT 自绘（`libapp.so` 3.52 MB）+ 零无障碍仅 7 权限 + 实测提取 `sms_flutter/api/login.dart`、`webifrview.dart` 与 `IncomingSmsReceiver` 2FA 拦截 | [查看完整逆向](./samples/%5Bsample%5D%20FluHorse_com.dsfdgfd.sdfsdf_0a577ee6.md) |
+
 ## 5. 权威一手信源
 - [Check Point Research: Eastern Asian Android Assault - FluHorse](https://research.checkpoint.com/2023/eastern-asian-android-assault-fluhorse/)

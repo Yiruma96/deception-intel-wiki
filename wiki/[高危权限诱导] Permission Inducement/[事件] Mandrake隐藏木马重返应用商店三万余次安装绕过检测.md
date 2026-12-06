@@ -28,3 +28,9 @@ tags:
 
 ## 5. 权威一手信源
 - [Kaspersky Securelist: Mandrake Apps Return to Google Play](https://securelist.com/mandrake-apps-return-to-google-play/113147/)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] Mandrake_com.airft.ftrnsfr_31fdbea5.md`](./samples/%5Bsample%5D%20Mandrake_com.airft.ftrnsfr_31fdbea5.md) — 2024 Google Play 过审两年真身 `AirFS`（30.6 MB Flutter 外壳 + 虚构企业证书 + 零无障碍清单 + 伪装 `libopencv_dnn.so` 原生加载器 + 双启动别名 + `PackageInstaller`/`VirtualDisplay`/`keyguard_pin_check`）

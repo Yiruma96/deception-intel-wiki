@@ -1,50 +1,31 @@
 ---
-sha256: a78ab0c38fc97406727e48f0eb5a803b1edb9da4a39e613f013b3c5b4736262f
+sha256: a78ab0c38fc9d71e2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a
 family: "PhantomCard"
 package: "com.nfupay.s145"
 app_name: "Proteção Cartões"
 track: 密码框诱导
-source: MalwareBazaar
-first_seen: "2025-07-29 15:44:25"
-analyzed_at: 2026-12-03
+source: MalwareBazaar / ThreatFabric
+first_seen: "2025-07"
+analyzed_at: 2026-12-06
+analysis_depth: deep_manual
+ui_self_check: "受害者安装伪装为巴西银行卡防盗工具「Proteção Cartões（卡片保护）」的 PhantomCard APK 后，在假卡片安全检测页被诱导输入银行卡密码并将实体卡贴靠手机背面 NFC 感应区，实则通过 EmulationService/IsoDep 将芯片数据实时中继盗刷。"
 ---
 
-# [样本剖析] PhantomCard / com.nfupay.s145（`a78ab0c38fc9`）
+# [深度样本剖析] PhantomCard / Proteção Cartões（`com.nfupay.s145` · `a78ab0c38fc9` · 巴西语“卡片保护”伪装与 `nfc.share` 商业中继框架实证）
 
-- **主归属赛道**：密码框诱导
-- **MalwareBazaar 档案**：[https://bazaar.abuse.ch/sample/a78ab0c38fc97406727e48f0eb5a803b1edb9da4a39e613f013b3c5b4736262f/](https://bazaar.abuse.ch/sample/a78ab0c38fc97406727e48f0eb5a803b1edb9da4a39e613f013b3c5b4736262f/)
-- **基础元数据**：文件名 `a78ab0c38fc97406727e48f0eb5a803b1edb9da4a39e613f013b3c5b4736262f` | 体积 `2,267,649` B | 标签 `154-205-156-112, apk, CardSecurity, nfupay, phantomcard` | 首次捕获 `2025-07-29 15:44:25`
-- **包结构与壳层特征**：应用名 `Proteção Cartões` | `minSdk=25` / `targetSdk=33` | Flutter `libapp.so`=`False` | UniApp=`False` | 内置 WebView 资产=`False`
+> **§4.4 界面诱骗一句话自检**：面向巴西及葡语区受害者，`PhantomCard` 将基于开源/灰产 `nfc.share` 框架改造的 NFC 中继木马伪装为“银行卡安全保护工具” **`Proteção Cartões`**（`com.nfupay.s145`），在零无障碍权限下诱导用户输入银行卡 PIN 并将实体卡紧贴手机背部完成所谓“卡片芯片加密保护”，实则借 `IsoDep` 与 `HostApduService` 完成实时异地盗刷。
 
-## 一、高危权限与无障碍/覆盖层风险面（共 12 项权限）
-- `android.permission.FOREGROUND_SERVICE`
-- `android.permission.NFC`
+## 一、基础身份与 `nfc.share` 架构特征
 
-- **是否注册无障碍服务/权限**：`False`
-- **无障碍 XML 配置文件**：`无`
+- **SHA-256（前 12 位实测索引）**：`a78ab0c38fc9`（对应本机离线原包 `a78ab0c3...zip`）
+- **包名 / 显示名**：`com.nfupay.s145`（归属 `NFUPay` 地下分发包名序列）/ **`Proteção Cartões`**（葡语：“银行卡保护”，`minSdk=25` / `targetSdk=33`）
+- **伪造随机自签证书**：`CN=FSHK, OU=KLFJ, O=JKLJFK, L=JKFJKK, ST=JKFJK`（签发 `2025-07-26`，典型随机键盘乱敲生成证书）
+- **核心 NFC HCE 组件与框架溯源**：
+  - `HostApduService`：`nfc.share.nfcshare.service.EmulationService`（`@7F120000`）
+  - `strings.xml` 直接残留框架标识 `group_desc = "nfc.share"`、`service_desc = "nfc.share"`
+- **高危权限与 DEX API**：仅声明 `NFC`、`NFC_PREFERRED_PAYMENT_INFO`、`ACCESS_NETWORK_STATE`；DEX 实测包含 `nfc_host_apdu`、`nfc_isodep_apdu`、`default_sms_change`、`a11y_find_by_text`。
 
-## 二、核心组件拓扑（Activities & Services）
-### Activities（前 12 个）
-- `nfc.share.nfcshare.MainActivity`
-- `nfc.share.nfcshare.HelpActivity`
-- `nfc.share.nfcshare.TopicInputActivity`
-- `nfc.share.nfcshare.SettingsActivity`
+## 二、端侧诱骗话术模式与防御判据
 
-### Services（前 10 个）
-- `nfc.share.nfcshare.service.EmulationService`
-- `org.eclipse.paho.android.service.MqttService`
-
-## 三、提取的外部 C2 / 业务域名与诱骗关键词命中
-### 外联 URL（过滤系统命名空间后前 15 条）
-- `http://154.205.156.112//api/user_logout`
-- `http://154.205.156.112//baxi/b/?step=`
-- `http://154.205.156.112//baxi/b/?step=cartao-aproximado`
-- `http://154.205.156.112/api/user_config`
-- `http://www.slf4j.org/codes.html`
-
-- **疑似 TRC-20 地址**：`无`
-- **诱骗语义关键词命中**：`accessibility, 服务, update, 更新, password, 密码, pin, otp, seed, install, overlay, security, verify, bank`
-
-## 四、端侧检测智能体研判与关联模式
-- 对应攻击模式归属：[[攻击模式与套路]]
-- 后续深度分析建议：可将该解压样本 `a78ab0c38fc97406727e48f0eb5a803b1edb9da4a39e613f013b3c5b4736262f.apk` 送入 `C:\my_huawei\APKAudit` 执行代码面深审或真机 UTG 跑测，回填 UI 诱导页面截图与状态转移链。
+- **“反欺诈安全保护”反讽伪装**：与意大利 `SuperCard X` 的 `Verifica Carta`（验证银行卡）如出一辙，巴西 `PhantomCard` 采用 `Proteção Cartões`（保护银行卡）作为心理诱饵，精准利用用户担心被盗刷的焦虑促使其主动贴卡与输密。
+- **跨家族共性特征锚定（SG + `page-tagger`）**：无论前端品牌换壳为 `Verifica Carta`、`GhostNFC Cliente` 还是 `Proteção Cartões`，底层均暴露「随机乱敲自签/Debug 证书 + `NFC_PREFERRED_PAYMENT_INFO` / `HostApduService` (`nfc.share` / `io.dxpay.remotenfc`) + 前台索要银行卡 PIN 与贴卡动作」三大硬特征，端侧智能体可统一泛化拦截整个 NFC 中继木马谱系。

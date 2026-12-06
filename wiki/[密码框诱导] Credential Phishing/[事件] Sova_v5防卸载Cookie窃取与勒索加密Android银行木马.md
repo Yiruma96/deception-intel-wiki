@@ -16,3 +16,9 @@
 ### 汇聚信源与样本
 * [Cyble: SOVA Android Banking Trojan Technical Analysis](https://cyble.com/blog/nexus-the-latest-android-banking-trojan-with-sova-connections/)
 * [Cleafy Labs: SOVA v4 & v5 Evolution — Protections, Cookie Theft & Ransomware](https://www.cleafy.com/cleafy-labs/nexus-a-new-android-botnet)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] Sova_com.help.marine_724a5617.md`](./samples/%5Bsample%5D%20Sova_com.help.marine_724a5617.md) — 罕见脱壳全明文 `dump.apk`（15 项 DEX 行为 API 全命中 + 双离线 HTML 教学 `assets/chrome.html` & 含 `AC_NAME_HERE` 模板 `assets/unique.html` + 4 语种数据保护话术 + Trust Wallet 助记词爬取 + `assets/npci/npci_otp_rules.json` OTP 正则库）

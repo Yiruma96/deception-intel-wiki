@@ -13,6 +13,12 @@
 | **3. 端内强迫交互** | • **本地 VPN 黑洞屏蔽防护**：MR ROBOT 启动 `ApkShieldVpnService` 建立本地 VPN 黑洞阻断安全连接，同时请求短信、通话与无障碍权限；SpyMax 婚礼请柬变种还诱导将自身设为「默认主屏幕（Home App）」驻留；<br>• **小额验证套取 UPI PIN**：GhostBat 与 MR ROBOT 展示 ₹1–₹10 卢比小额交通罚单核验页，强迫输入 Aadhaar/PAN、银行卡号及 **UPI 交易 PIN 码**。 | **【小额核验与拖延安抚话术】**<br>按钮显示「Pay now」，提交卡密与 PIN 后界面提示：<br>「You will receive email confirmation within 48 hours」 |
 | **4. 盗刷/收割** | 木马通过高优先级广播拦截短信 OTP 回传至暴露的 Firebase RTDB 或 Telegram，并静默拨打 `*21*<号码>#` 开启无条件呼叫转移屏蔽银行风控回访电话；部分 GhostBat 与假信用卡变种还在后台通过 `ProcessBuilder` 静默运行 XMRig 挖矿。 | — |
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `NetshieldVPN` / `app.yeyvy.vmbf.wh65` | `3b55697f406c8e0c...` | A8 本地 `VpnService`（`TunnelService`）+ 印地语婚礼祝福 `Shubh Aarambh` 诱设默认桌面 + 假 Google Play 更新页 + `InMemoryDexClassLoader` | [查看完整逆向](./samples/%5Bsample%5D%20NetshieldVPN_app.yeyvy.vmbf.wh65_3b55697f.md) |
+
 ### 汇聚信源与样本
 * [CloudSEK: Inside "MR ROBOT" — Anatomy of a MaaS Operation Targeting Indian Bank Customers (2026-10-28)](https://www.cloudsek.com/blog/inside-mr-robot-malware-as-a-service-targeting-indian-bank-customers)
 * [Cyble: GhostBat RAT — Inside the Resurgence of RTO-Themed Android Malware (2025-10-14)](https://cyble.com/blog/ghostbat-rat-inside-the-resurgence-of-rto-themed-android-malware/)

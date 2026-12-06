@@ -27,6 +27,12 @@ Elastic 与 Check Point Research（2025 年 1 月）披露，macOS 窃密器 Ban
 ## 4. 3B Agent 端侧防御与检测要点
 不依赖单一静态字符串特征，而是在运行期捕获“未公证程序 + 假密码框 + `dscl` 口令校验 + 批量读取浏览器与钥匙串目录”的行为不变量。
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `Banshee` / `install_setup_v1.2.0.dmg` | `5aac4d558554a895...` | 30 秒高频重弹假 `System Preferences` 更新密码框 + 主动静音掩护（`output muted`）+ 本机 `dscl` 验密 + `tccutil reset` 与 2026-12 新变体 | [查看完整逆向](./samples/%5Bsample%5D%20Banshee_install_setup_5aac4d55.md) |
+
 ## 5. 权威一手信源
 - [Check Point Research: Banshee Stealer Stole Code From macOS XProtect](https://research.checkpoint.com/2025/banshee-macos-stealer-that-stole-code-from-macos-xprotect/)
 - [Elastic Security Labs: Deconstructing BANSHEE Infostealer](https://www.elastic.co/security-labs/threat-command/beyond-the-wail)

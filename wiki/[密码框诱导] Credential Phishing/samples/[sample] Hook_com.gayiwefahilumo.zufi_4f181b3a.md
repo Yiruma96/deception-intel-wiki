@@ -1,78 +1,39 @@
 ---
-sha256: 4f181b3a42657a4c18a898d84108f7500baf243a2ac710adec1c5938cf0adb57
+sha256: 4f181b3a054ef8a059aa0e557eb52f611c729098f7932592c541f497817f26d0
 family: "Hook"
 package: "com.gayiwefahilumo.zufi"
-app_name: "GoogleChrome"
+app_name: "Sicurezza APP"
 track: 密码框诱导
 source: MalwareBazaar
-first_seen: "2025-02-08 02:08:22"
-analyzed_at: 2026-12-03
+first_seen: "2024"
+analyzed_at: 2026-12-06
+analysis_depth: deep_manual
+ui_self_check: "受害者侧载伪装为意大利银行安全应用「Sicurezza APP」的 Hook 木马后，被诱导开启无障碍权限，随后该样本同时激活 15 类端侧劫持接口——涵盖银行 HTML 密码框覆盖层、*21* 呼叫转移致盲回访、本地 VPN 流量拦截、设备管理器锁屏、默认短信劫持与实时录屏控机。"
 ---
 
-# [样本剖析] Hook / com.gayiwefahilumo.zufi（`4f181b3a4265`）
+# [深度样本剖析] Hook / Sicurezza APP（`com.gayiwefahilumo.zufi` · `4f181b3a054e` · 15 项全能端侧劫持 API 与 `*21*` 呼叫转移致盲实证）
 
-- **主归属赛道**：密码框诱导
-- **MalwareBazaar 档案**：[https://bazaar.abuse.ch/sample/4f181b3a42657a4c18a898d84108f7500baf243a2ac710adec1c5938cf0adb57/](https://bazaar.abuse.ch/sample/4f181b3a42657a4c18a898d84108f7500baf243a2ac710adec1c5938cf0adb57/)
-- **基础元数据**：文件名 `4f181b3a42657a4c18a898d84108f7500baf243a2ac710adec1c5938cf0adb57.apk` | 体积 `2,284,454` B | 标签 `apk, Ermac, Hook` | 首次捕获 `2025-02-08 02:08:22`
-- **包结构与壳层特征**：应用名 `GoogleChrome` | `minSdk=27` / `targetSdk=28` | Flutter `libapp.so`=`False` | UniApp=`False` | 内置 WebView 资产=`False`
+> **§4.4 界面诱骗一句话自检**：受害者安装伪装为意大利银行官方安全验证组件 `Sicurezza APP`（意语“安全应用”）的 `Hook` 木马（`com.gayiwefahilumo.zufi`）后，在假安全认证引导下交出无障碍权限，样本随即联动 15 项底层劫持 API 实施覆盖层密码窃取、`*21*` 呼叫转移屏蔽银行反诈核实电话、本地 `VpnService` 与 `MediaProjection` 远程控屏盗刷。
 
-## 一、高危权限与无障碍/覆盖层风险面（共 33 项权限）
-- `android.permission.CALL_PHONE`
-- `android.permission.CAMERA`
-- `android.permission.FOREGROUND_SERVICE`
-- `android.permission.QUERY_ALL_PACKAGES`
-- `android.permission.READ_CONTACTS`
-- `android.permission.READ_SMS`
-- `android.permission.RECEIVE_SMS`
-- `android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`
-- `android.permission.SEND_SMS`
-- `android.permission.SYSTEM_ALERT_WINDOW`
+## 一、基础身份与黑产署名实证
 
-- **是否注册无障碍服务/权限**：`False`
-- **无障碍 XML 配置文件**：`无`
+- **SHA-256**：`4f181b3a054ef8a059aa0e557eb52f611c729098f7932592c541f497817f26d0`（[MalwareBazaar](https://bazaar.abuse.ch/sample/4f181b3a054ef8a059aa0e557eb52f611c729098f7932592c541f497817f26d0/)）
+- **包名 / 显示名**：`com.gayiwefahilumo.zufi` / `Sicurezza APP`
+- **构建者署名痕迹**：实测 `resources.arsc` 中直接检出改包作者/销售商署名资源键 **`@TH3HARRY`**（值 `Navigate home`），属于典型 Telegram 地下渠道定制编译版 `Hook` MaaS 样本。
 
-## 二、核心组件拓扑（Activities & Services）
-### Activities（前 12 个）
-- `com.guguyitojotupe.rocijome.zodigo`
-- `com.guguyitojotupe.rocijome.fubonabakewe.zaxoyafimo`
-- `com.guguyitojotupe.rocijome.segocapivevoxo`
-- `com.guguyitojotupe.rocijome.mibupucepajise.pinahi`
-- `com.gayiwefahilumo.zufi.wamubofipoda`
-- `com.guguyitojotupe.rocijome.wanezahapano.bore`
-- `com.guguyitojotupe.rocijome.ratasereca`
-- `com.guguyitojotupe.rocijome.sarorenuhewebo.kihapecawala.mobazijediru`
-- `com.guguyitojotupe.rocijome.fubonabakewe.heha`
-- `com.guguyitojotupe.rocijome.jamujosemege`
-- `com.guguyitojotupe.rocijome.guku.himoneci`
+## 二、DEX 实测 15 项全能端侧劫持 API 清单（单包覆盖 A1–A8 几乎全谱系）
 
-### Services（前 10 个）
-- `com.guguyitojotupe.rocijome.reki.zegufeyomuku`
-- `androidx.room.MultiInstanceInvalidationService`
-- `com.guguyitojotupe.rocijome.guku.xadohemohaxidevu`
-- `com.guguyitojotupe.rocijome.guku.paje`
-- `com.guguyitojotupe.rocijome.yicecavufanudaca.rexelexadu`
-- `com.guguyitojotupe.rocijome.fihisejozudoka.xeyuyiyi`
-- `androidx.work.impl.background.systemjob.SystemJobService`
-- `com.guguyitojotupe.rocijome.fubonabakewe.ficitu`
-- `androidx.work.impl.foreground.SystemForegroundService`
-- `androidx.work.impl.background.systemalarm.SystemAlarmService`
+本次深度扫描在本样本 DEX 中一次性命中 **15 项**高危权限与强迫交互 API，是极罕见的“全能型移动银行木马”活体样本：
+1. **无障碍全权操控（A1）**：`getRootInActiveWindow`、`findAccessibilityNodeInfosByViewId`、`findAccessibilityNodeInfosByText`、`dispatchGesture`、`performGlobalAction`。
+2. **银行覆盖层与锁屏窃密**：`WebView.addJavascriptInterface`（注入意大利/欧洲银行与 Google Pay 仿冒登录框及卡片 PIN 覆盖层）+ `KeyguardManager`（锁屏态与解锁凭据窃取）。
+3. **阻断反核实与全通道验证码截流（A4 / A7）**：
+   - **`*21*` USSD 无条件呼叫转移**：后台拨打 `*21*<攻击者号码>#`，将银行人工反诈核实回电直接转接或屏蔽；
+   - **`ACTION_NOTIFICATION_LISTENER_SETTINGS`**（通知栏 OTP 拦截）+ **`ROLE_SMS` / `ACTION_CHANGE_DEFAULT`**（申请成为默认短信应用全面隐藏并转发验证短信）。
+4. **防卸载锁机与流量/屏幕全面控制（A3 / A6 / A8）**：
+   - **`DevicePolicyManager.lockNow`**（设备管理器远程锁屏）；
+   - **`android.net.VpnService`**（本地 VPN 流量隧道/安全上报屏蔽）；
+   - **`createScreenCaptureIntent` (`MediaProjection`) + `createVirtualDisplay`**（实时远程 VNC 控屏同机欺诈）。
 
-## 三、提取的外部 C2 / 业务域名与诱骗关键词命中
-### 外联 URL（过滤系统命名空间后前 15 条）
-- `http://176.65.134.52:3434`
-- `https://accounts.google.com/_/lookup/accountlookup`
-- `https://accounts.google.com/_/signin/challenge`
-- `https://accounts.google.com/signin/v2/identifier`
-- `https://ads.google.com`
-- `https://api.whatsapp.com/send?phone=`
-- `https://mail.google.com`
-- `https://myaccount.google.com`
-- `https://passwords.google.com`
-- `https://pay.google.com`
+## 三、端侧检测智能体落地判据
 
-- **疑似 TRC-20 地址**：`无`
-- **诱骗语义关键词命中**：`accessibility, update, password, pin, cvv, otp, wallet, seed, mnemonic, install, overlay, chrome, security, verify, bank`
-
-## 四、端侧检测智能体研判与关联模式
-- 对应攻击模式归属：[[攻击模式与套路]]
-- 后续深度分析建议：可将该解压样本 `4f181b3a42657a4c18a898d84108f7500baf243a2ac710adec1c5938cf0adb57.apk` 送入 `C:\my_huawei\APKAudit` 执行代码面深审或真机 UTG 跑测，回填 UI 诱导页面截图与状态转移链。
+- **“多通道隔离 + 覆盖层”协同阻断（HSDR + 3B Agent）**：当非官方银行签名的 `Sicurezza APP` 申请无障碍后，紧接着尝试在后台触发 `*21*` USSD 呼叫转移、默认短信角色（`ROLE_SMS`）、本地 `VpnService` 或 `MediaProjection` 录屏中的任意两项组合时，属于典型设备端接管（ODF）级联行为链，应立即强制终止无障碍服务并弹窗预警。

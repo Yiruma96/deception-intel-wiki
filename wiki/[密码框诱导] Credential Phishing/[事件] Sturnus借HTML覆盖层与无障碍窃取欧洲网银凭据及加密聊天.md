@@ -35,6 +35,12 @@ tags:
 
 端侧检测到金融应用前台被第三方WebView覆盖或无障碍服务高频读取敏感应用UI树时，应立即终止覆盖窗口并告警。
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `Sturnus` / `com.uvxuthoq.noscjahae` | `0cf970d2ee94c444...` | 伪装 `Preemix Box` 且证书冒充 `Google Chrome` + 三重特权服务 + 实测提取 `assets/black.html` 假系统更新黑屏页与 `overlay.html` + 13 项高危 API | [查看完整逆向](./samples/%5Bsample%5D%20Sturnus_com.uvxuthoq.noscjahae_0cf970d2.md) |
+
 ## 5. 一手核验信源
 
 1. [ThreatFabric: Sturnus: Mobile Banking Malware bypassing WhatsApp, Telegram and Signal Encryption](https://www.threatfabric.com/blogs/sturnus-banking-trojan-bypassing-whatsapp-telegram-and-signal)

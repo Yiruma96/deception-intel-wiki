@@ -39,3 +39,9 @@ tags:
 
 1. [Google Play Apps Drop Anubis, Use Motion-based Evasion - Trend Micro](https://www.trendmicro.com/en/research/19/a/google-play-apps-drop-anubis-banking-malware-use-motion-based-evasion-tactics.html)
 2. [What You Need To Know About the Banking Trojan Anubis - Lookout](https://www.lookout.com/threat-intelligence/article/anubis-targets-hundreds-of-financial-apps)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] Anubis_ivo.baxkjggmgror.itiukv_2d8c7e26.md`](./samples/%5Bsample%5D%20Anubis_ivo.baxkjggmgror.itiukv_2d8c7e26.md) — 全明文源码 + 真机 UTG 实测（桌面 `MX Player` vs 无障碍 `Google Play Protect` 双轨分裂 + `setCancelable(false)` 假故障索要使用情况统计 + 700ms 定时强跳 + 真机拒权后 `+2.0s` 级联补刀电池优化白名单 + `System Error 495` 防卸载）

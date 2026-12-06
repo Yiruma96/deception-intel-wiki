@@ -41,6 +41,12 @@ ThreatFabric 与 NCC Group（2024-04）披露的 Android 银行木马 Vultur 演
 
 - HSDR: 检测非官方渠道安装的假安全软件动态解密载荷并请求无障碍+录屏控机；3B Agent: 拦截“短信回拨后发新链接装杀毒软件”混合社工。
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `Vultur` / `com.wsandroid.suite` | `14f8c7b4b5ccbc4c...` | 木马化全仿 `McAfee Security`（AOSP `android@android.com` 测试密钥重签）+ 保留数据泄露恐吓文案与动效 + 11 项 DEX 高危 API | [查看完整逆向](./samples/%5Bsample%5D%20Vultur_com.wsandroid.suite_14f8c7b4.md) |
+
 ## 六、一手权威信源
 
 - [NCC Group Fox-IT Releases New Tech Blog Analyzing Vultur Android Malware](https://www.nccgroup.com/newsroom/ncc-groups-fox-it-releases-new-tech-blog-analyzing-the-vultur-android-malware/)

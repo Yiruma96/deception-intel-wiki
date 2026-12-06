@@ -31,5 +31,11 @@ ThreatFabric 2025 年 7 月披露 Anatsa 在 Play 商店以干净 PDF 阅读器�
 ## 4. 3B Agent 端侧防御与检测要点
 对工具类应用更新后突然弹出外部 APK 下载与无障碍授权请求触发增量高危拦截。
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `Anatsa` / `com.clnvyokcv.bgvpowkic` | `262e1c40fb33a329...` | 伪装 `PDF Reader: Update` + 伪声明 `isAccessibilityTool=true` + 全事件手势无障碍 + 塞入新浪/快手资源碎片反静态分类 | [查看完整逆向](./samples/%5Bsample%5D%20Anatsa_com.clnvyokcv.bgvpowkic_262e1c40.md) |
+
 ## 5. 权威一手信源
 - [ThreatFabric: Anatsa Targets North America](https://www.threatfabric.com/blogs/anatsa-targets-north-america-uses-proven-mobile-campaign-process)

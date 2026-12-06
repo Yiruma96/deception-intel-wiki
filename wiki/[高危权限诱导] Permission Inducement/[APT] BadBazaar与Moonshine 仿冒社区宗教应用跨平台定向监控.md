@@ -26,5 +26,11 @@ tags:
 ## 4. 3B Agent 端侧防御与检测要点
 仅从可信官方渠道获取社交与工具应用；端侧 Agent 识别群聊直传 APK 及低知名度社区应用请求录音/定位/文件全权的高危组合。
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `BadBazaar (APT15)` / `nhbujt.ekapci.vfsctg` | `9a88f276ccd15e93...` | 真木马化 `Telegram`（自签证书 `CN=zhzc / hx1693612945712` + 6 套官方图标别名全仿 + 19 项后台定位/通话/通讯录/录音权限；已人工排雷误标正版） | [查看完整逆向](./samples/%5Bsample%5D%20BadBazaar_nhbujt.ekapci.vfsctg_9a88f276.md) |
+
 ## 5. 权威一手信源
 - [NCSC / FBI IC3 Joint Advisory (2025): BadBazaar and Moonshine](https://www.ic3.gov/CSA/2025/250409.pdf)

@@ -31,6 +31,13 @@ Cleafy 与 Malwarebytes 2025 年底披露快速崛起的安卓远控银行木马
 ## 4. 3B Agent 端侧防御与检测要点
 page-tagger 精准识别浏览器中伪装成 `play.google.com` 商店界面却触发本地 `.apk` 下载的假商店落地页，阻断新装未知应用立即请求 `REQUEST_INSTALL_PACKAGES` 的二阶段释放链。
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `Albiriox` / `net.nccjus.kedkgbv` | `8703ee8685a47d40...` | 2026-07 BadPack ZIP 畸形头 + `assets/index.html` 多语种无障碍仿真页 + 华为/荣耀受保护应用与小米电池优化专项绕过话术 + 9 项高危 DEX API | [查看完整逆向](./samples/%5Bsample%5D%20Albiriox_net.nccjus.kedkgbv_8703ee86.md) |
+
+| `Albiriox` / `com.nmz.nmz` | `3269a0116ce0915a...` | 伪装 `TikTok 18+` + 无障碍防撤权原话 `An inspection is in progress, please do not turn off.` + 德/英双语假密码框 `Passwort eingeben für %1$s` | [查看完整逆向](./samples/%5Bsample%5D%20Albiriox_com.nmz.nmz_3269a011.md) |
 ## 5. 权威一手信源
 - [Malwarebytes: Albiriox Android Malware Controls Phone and Drains Bank Account](https://www.malwarebytes.com/blog/news/2025/12/new-android-malware-lets-criminals-control-your-phone-and-drain-your-bank-account)
 - [Cleafy Labs Research Index: Albiriox Exposed](https://www.cleafy.com/labs)

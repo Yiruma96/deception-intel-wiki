@@ -23,7 +23,7 @@
 
 | 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |
-| `PhantomCard` / `com.nfupay.s145` | `a78ab0c38fc97406...` | 高危权限: `FOREGROUND_SERVICE`, `NFC` | [查看完整逆向](./samples/%5Bsample%5D%20PhantomCard_com.nfupay.s145_a78ab0c3.md) |
+| `PhantomCard` / `com.nfupay.s145` | `a78ab0c38fc9d71e...` | 巴西语 `Proteção Cartões` 伪装 + `nfc.share.nfcshare.service.EmulationService` + `NFC_PREFERRED_PAYMENT_INFO` + 零无障碍贴卡窃 PIN | [查看完整逆向](./samples/%5Bsample%5D%20PhantomCard_com.nfupay.s145_a78ab0c3.md) |
 
 ### 汇聚信源与样本
 * [启明星辰 ADLab（安全内参）：警惕“NFC 欺诈幽灵”——针对中国区用户的 NFC 中继攻击及恶意软件深度分析 (2026-01-23)](https://www.secrss.com/articles/87289)

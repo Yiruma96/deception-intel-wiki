@@ -44,3 +44,9 @@ tags:
 ## 六、一手权威信源
 
 - [Takedown of SMS-based FluBot spyware infecting Android phones - Europol](https://www.europol.europa.eu/media-press/newsroom/news/takedown-of-sms-based-flubot-spyware-infecting-android-phones)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] FluBot_com.sina.weibo_a778818c.md`](./samples/%5Bsample%5D%20FluBot_com.sina.weibo_a778818c.md) — 静态拆包 + 真机 UTG 双证（盗用新浪微博包名 + 34 个 Weex 噪声资源 + AOSP 测试密钥 + 878 KB `Zw6IGlco.ppt` 加密二阶段 + 真机解密 `Action Required` 弹窗与 `RELAUNCHED_LURE_DIALOG` 拒权死循环）

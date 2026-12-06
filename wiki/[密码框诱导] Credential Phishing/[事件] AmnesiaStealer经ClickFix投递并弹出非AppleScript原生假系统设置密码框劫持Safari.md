@@ -31,5 +31,11 @@ Jamf Threat Labs 2026 年 8 月深度披露新型 macOS 窃密器 AmnesiaStealer
 ## 4. 3B Agent 端侧防御与检测要点
 端侧不可仅依赖监控 `osascript` 检测假密码框，需在窗口服务层校验任何渲染“Installer wants to make changes”与系统设置图标的进程是否具备苹果官方平台签名，并拦截非备份工具调用 `tmutil localsnapshot` + `mount_apfs`。
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `AmnesiaStealer` / `macos-hybrid-stealer` | `5cabc30fd1bd2f90...` | Rust 原生 `NSAlert.rs` 跳过 `osascript` + 读取官方 `SystemSettings.icns` + `dscl -authonly` / `sudo -S` + `/tmp/.snap_tcc` APFS 快照绕过 TCC 窃 Safari Cookies | [查看完整逆向](./samples/%5Bsample%5D%20AmnesiaStealer_macos-hybrid-stealer_5cabc30f.md) |
+
 ## 5. 权威一手信源
 - [Jamf Threat Labs: AmnesiaStealer macOS Infostealer & Native Password Prompt](https://www.jamf.com/blog/amnesia-stealer-macos-infostealer-clickfix/)

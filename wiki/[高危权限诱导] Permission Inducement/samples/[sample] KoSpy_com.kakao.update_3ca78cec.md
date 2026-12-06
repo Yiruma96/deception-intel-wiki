@@ -1,0 +1,38 @@
+---
+sha256: 3ca78cecb854ac65760f875c726a062c3dbfd9570adbaed473125c5c61c2ab21
+family: "KoSpy (APT37)"
+package: "com.kakao.update"
+app_name: "카카오 보안"
+track: 高危权限诱导
+source: MalwareBazaar / Lookout
+first_seen: "2025-03-14 10:19:19"
+analyzed_at: 2026-12-06
+analysis_depth: deep_manual
+ui_self_check: "受害者安装朝鲜 APT37 伪装为韩国国民聊天软件安全组件「카카오 보안（Kakao Security）」的 KoSpy APK 后，冷启动直接被假系统安全权限窗阻塞，被迫连续授予所有文件管理、短信收发及屏幕录制等高危权限。"
+---
+
+# [深度样本剖析] KoSpy（朝鲜 APT37） / 카카오 보안（`com.kakao.update` · `3ca78cecb854` · 仿 Kakao 安全组件假权限阻塞窗 × 录屏与短信全量收割实证）
+
+> **§4.4 界面诱骗一句话自检**：与商店白壳版 `Software Update Utility` 不同，本实测 APT37 `KoSpy` 样本公然仿冒韩国国民社交应用 KakaoTalk 的官方安全组件（包名 `com.kakao.update`，显示名 **`카카오 보안`** / Kakao Security），没有任何真实业务功能，冷启动即停留在伪造系统安全检查窗口，强迫受害者连续批准 `MANAGE_EXTERNAL_STORAGE`、全量短信读写发送以及 `MediaProjection` 录屏权限。
+
+## 一、基础身份与高危权限实测指纹（对比白壳版 `75d9353c`）
+
+| 维度 | 实测逆向提取结果 | 对比研判 |
+| :--- | :--- | :--- |
+| **SHA-256** | `3ca78cecb854ac65760f875c726a062c3dbfd9570adbaed473125c5c61c2ab21`（[MalwareBazaar](https://bazaar.abuse.ch/sample/3ca78cecb854ac65760f875c726a062c3dbfd9570adbaed473125c5c61c2ab21/)） | Lookout 报告特别点名“无真实功能、卡在假权限弹窗页”的 Kakao Security 实测原包 |
+| **包名 / 显示名** | `com.kakao.update` / **`카카오 보안`**（Kakao Security，`minSdk=26` / `targetSdk=32`） | 精准仿冒韩国最高频国民通信品牌 `Kakao` 官方更新/安全插件 |
+| **高危权限面（强侵略性）** | **`MANAGE_EXTERNAL_STORAGE`**（全盘文件读写）、**`READ_SMS`**、**`RECEIVE_SMS`**、**`SEND_SMS`**、**`WRITE_SMS`**、`READ_EXTERNAL_STORAGE`、`WRITE_EXTERNAL_STORAGE`、`RECEIVE_BOOT_COMPLETED` | 面向鱼叉/定向侧载投放，直接铺满全量短信与全盘文件高危权限 |
+| **DEX 实测交互与加载 API** | **`createScreenCaptureIntent`（`MediaProjection` 录屏）**、**`createVirtualDisplay`**、**`PackageInstaller$Session`**、**`InMemoryDexClassLoader`**、`DexClassLoader` | 具备实时截屏/录屏 + 内存动态插件加载能力 |
+| **独立 Firebase 云控 ID** | `google_app_id`: **`1:279310321202:android:746eb2eafb4eb03e985e2b`** | 与 `com.tool.updater`（`552019718209`）分属两套独立 Firebase 项目，体现 APT 行动分池隔离管理 |
+
+## 二、端侧界面诱导与四阶段行为链
+
+1. **鱼叉消息/仿冒安全提醒投递**：向韩国目标发送仿冒 KakaoTalk 安全升级/账号保护链接，诱导侧载 `com.kakao.update`（`카카오 보안`）。
+2. **冷启动假系统安全窗强迫索权**：结合 Lookout 实测拆解，该变体无任何正常功能页，启动即弹出伪装系统安全检测的阻塞界面，连续索取「所有文件访问（`MANAGE_EXTERNAL_STORAGE`）」、「短信读取/接收/发送」以及通过 `createScreenCaptureIntent` 弹出的系统「开始录制或投射」模态框。
+3. **Firebase 双阶段云控开关**：连接 Firebase 项目 `279310321202` 拉取加密开关与二阶段 C2，上报已获授权清单（`pref`）并规避模拟器。
+4. **全维度定向窃密**：利用 `MediaProjection + VirtualDisplay` 实时窃取受害者真实 KakaoTalk / 邮件聊天屏幕画面，配合短信全量窃取、全盘文档扫描与内存动态插件实现长期持久化情报搜集。
+
+## 三、端侧检测智能体落地判据
+
+- **国民社交品牌仿冒 + 冷启动无业务直弹多高危权限（SG + 3B Agent）**：包名为 `com.kakao.update`（非 Kakao 官方签名证书），显示名宣称安全更新却在零主业务界面下连续拉起 `MANAGE_EXTERNAL_STORAGE` + `SMS` + `MediaProjection` 录屏弹窗，并携带 `InMemoryDexClassLoader`，直接满足最高置信端侧阻断判据。
+- **反“分池多包”跨样本泛化**：两份 APT37 实测包分用不同 Firebase 项目但共用同一套 `InMemoryDexClassLoader + PackageInstaller$Session + Firebase Firestore` 架构，HSDR 监测“非官方品牌更新包 + 运行期 Firebase 拉配置后内存加载 DEX + 录屏/无障碍”可实现跨行动变体泛化检出。

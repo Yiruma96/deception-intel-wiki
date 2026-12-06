@@ -31,6 +31,12 @@ Group-IB 披露针对越南逾 50 家金融机构的 GoldDigger 及 GoldDiggerPl
 ## 4. 3B Agent 端侧防御与检测要点
 page-tagger 识别侧载政务类应用索取无障碍权限及“账户异常解冻/联系客服”阻塞弹窗语义；3B Agent 结合 SG 监控模拟点击自授权与抢占金融包名前台栈顶行为并阻断。
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `GoldDigger` / `org.swmuv.cfikb` | `2de18464e34b76e9...` | 伪装 `Avianca` 航空却残留简体中文校验提示 + 路径穿越型 `res/xml/..xml` 混淆 + `isAccessibilityTool=true` 与增强网页无障碍 | [查看完整逆向](./samples/%5Bsample%5D%20GoldDigger_org.swmuv.cfikb_2de18464.md) |
+
 ## 5. 权威一手信源
 - [Group-IB: Dissecting Android Trojan GoldDigger](https://www.group-ib.com/blog/golddigger-fraud-matrix/)
 - [Group-IB: GoldFactory & GoldDiggerPlus Analysis](https://www.group-ib.com/blog/goldfactory-ios-trojan/)

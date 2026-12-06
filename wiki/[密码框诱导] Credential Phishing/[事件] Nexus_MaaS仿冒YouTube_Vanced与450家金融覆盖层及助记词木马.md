@@ -16,3 +16,9 @@
 ### 汇聚信源与样本
 * [Cleafy Labs: Nexus — A New Android Botnet Derived from SOVA](https://www.cleafy.com/cleafy-labs/nexus-a-new-android-botnet)
 * [Cyble: Nexus — The Latest Android Banking Trojan with SOVA Connections](https://cyble.com/blog/nexus-the-latest-android-banking-trojan-with-sova-connections/)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] Nexus_com.help.marine_376d13af.md`](./samples/%5Bsample%5D%20Nexus_com.help.marine_376d13af.md) — SOVA 同源分支加壳实证（与 `724a5617` 共享 `com.tapston.burgerking` 骨架、双离线 HTML 与 `npci_otp_rules.json`，以 `Android Debug` 证书与 `dynamic_dex_loader` 将明文 DEX API 从 15 项压至 2 项并附加 `GBWhatsApp` 诱饵）

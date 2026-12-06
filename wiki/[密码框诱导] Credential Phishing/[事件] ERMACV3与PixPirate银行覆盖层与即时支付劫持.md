@@ -23,7 +23,7 @@
 
 | 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |
-| `Cerberus` / `com.cave.series` | `8beae1f6b21cec17...` | 高危权限: `CALL_PHONE`, `QUERY_ALL_PACKAGES`, `READ_CONTACTS`, `READ_SMS`, `RECEIVE_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Cerberus_com.cave.series_8beae1f6.md) |
+| `Cerberus` / `com.cave.series` | `8beae1f6b21cec17...` | 桌面名 27 个纯空格隐身 + 无障碍/设备管理器伪装土耳其语 `ANDROID GUNCELLEME` + `<force-lock/>` & `<wipe-data/>` + Android Debug 签名 | [查看完整逆向](./samples/%5Bsample%5D%20Cerberus_com.cave.series_8beae1f6.md) |
 | `Cerberus` / `com.hmxuxgdngpi.bkqrlzkuwzuj` | `a52d2105d680d029...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `READ_CONTACTS`, `READ_SMS`, `RECEIVE_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Cerberus_com.hmxuxgdngpi.bkqrlzkuwzuj_a52d2105.md) |
 | `Ermac` / `com.jakedegivuwuwe.yewo` | `d0279f6afa15e292...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_CONTACTS`, `READ_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Ermac_com.jakedegivuwuwe.yewo_d0279f6a.md) |
 

@@ -1,0 +1,50 @@
+---
+sha256: 262e1c40fb33a329b03f4d97c8398fc3a727a9cf5f4f8e7e9d3b66f9cb13e7a4
+family: "Anatsa"
+package: "com.clnvyokcv.bgvpowkic"
+app_name: "PDF Reader: Update"
+track: 高危权限诱导
+source: MalwareBazaar
+first_seen: "2025"
+analyzed_at: 2026-12-06
+analysis_depth: deep_manual
+ui_self_check: "受害者下载并安装伪装为「PDF Reader: Update」的 Anatsa 二阶段 APK 后，被假更新提示诱导开启伪装成正规辅助工具（isAccessibilityTool=true）的全权无障碍服务，随后在打开手机银行时遭遇伪造维护遮罩并被后台自动转账。"
+---
+
+# [深度样本剖析] Anatsa / PDF Reader: Update（`com.clnvyokcv.bgvpowkic` · `262e1c40fb33`）
+
+> **§4.4 界面诱骗一句话自检**：受害者在已安装的 PDF 阅读器中被引导安装名为 `PDF Reader: Update` 的二阶段更新包（`com.clnvyokcv.bgvpowkic`），随后被诱导开启伪声明为正规辅助工具（`isAccessibilityTool="true"`）的全事件无障碍服务，并在银行交易阶段遭全屏维护遮罩覆盖与后台手势盗刷。
+
+## 一、基础身份与反静态分类伪装特征
+
+- **SHA-256**：`262e1c40fb33a329b03f4d97c8398fc3a727a9cf5f4f8e7e9d3b66f9cb13e7a4`（同批次降级变体 `4760b9a471c0`，伪装 `Android System` 且故意降级至 `targetSdk=28`）
+- **包名 / 显示名**：`com.clnvyokcv.bgvpowkic` / `PDF Reader: Update`（`targetSdk=31`）
+- **注册无障碍服务**：`com.clnvyokcv.bgvpowkic.UIDNwaidobaWIODb`（绑定 `res/xml/asclllservizio.xml`）
+- **资源投毒/填充反 ML 对抗（实测发现）**：样本 `assets/` 中刻意塞入大量无关的中国商业 App 静态资源碎片（如 `assets/easygo.json` 指向 `com.sina.news`、`assets/PlayerIdToWeiboIdMapTable.json`、`assets/ad_fullscreen_splash.json`；同源变体 `4760b9a471c0` 则塞入快手广告 SDK `assets/ksad_idc.json`），用于大幅稀释静态特征向量、逃避基于资产指纹的查杀模型；核心银行窃密逻辑通过 `DexClassLoader` 动态加载。
+
+## 二、无障碍 XML 与核心代码级机制剖析
+
+```xml
+<accessibility-service
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="0xFFFFFFFF"
+    android:accessibilityFeedbackType="0x00000008"
+    android:accessibilityFlags="0x00000053"
+    android:canRetrieveWindowContent="true"
+    android:canPerformGestures="true"
+    android:isAccessibilityTool="true" />
+```
+- **滥用 `android:isAccessibilityTool="true"` 伪声明**：Android 12+ 规定只有面向残障人士的正规辅助软件才能声明 `isAccessibilityTool="true"` 以获得 Play 商店豁免与特权行为；本样本冒充 `PDF Reader: Update` 却硬写 `isAccessibilityTool="true"`，同时开启 `0xFFFFFFFF` 全事件监听、`canRetrieveWindowContent="true"` 与 `canPerformGestures="true"`（自动模拟点击和滑动）。
+- **DEX 实测关键 API**：`DexClassLoader`（二阶段动态释放银行覆盖与 ATS 模块）、`KeyguardManager`（锁屏态检测与解锁凭据采集）、`WebView.addJavascriptInterface`（用于向“Scheduled Maintenance”全屏维护遮罩与银行 HTML 覆盖层回传交互数据）。
+
+## 三、端侧四阶段交互行为链还原
+
+1. **一阶段商店 Dropper 引流**：利用官方应用商店中口碑正常的文档/PDF 阅读器积累安装量，规避安装前拦截。
+2. **二阶段假更新诱导侧载**：运行期弹出强制更新提示，推送名为 `PDF Reader: Update` 的二阶段 APK，经会话安装器规避 Android 13+ 受限设置灰显锁。
+3. **无障碍全权接管**：冷启动提示“完成 PDF 组件升级需开启服务”，诱导受害者进入系统无障碍设置打开 `PDF Reader: Update` 开关（无障碍 XML 未提供任何合规功能描述）。
+4. **维护遮罩掩护后台自动转账（ATS）**：监测欧美银行 App 前台启动后，注入仿冒登录页或弹出 `"Scheduled Maintenance: We are currently enhancing our services..."` 遮罩遮挡视线，同时借 `canPerformGestures="true"` 在后台自动填单发起转账。
+
+## 四、端侧检测智能体（SG / HSDR / page-tagger / 3B Agent）落地判据
+
+- **SG 静态硬特征**：`isAccessibilityTool="true"` + 非无障碍辅助品类名称（`PDF Reader: Update` / `Android System`）+ `canPerformGestures="true"` + `DexClassLoader` + 无关第三方大厂资产碎片（`com.sina.news` 却在随机包名 `com.clnvyokcv.bgvpowkic` 内）构成极强异常信号。
+- **HSDR 运行期拦截**：阻断“已安装文档/工具类应用首次外部更新后立即触发无障碍授权跳转”的跨阶段行为链。

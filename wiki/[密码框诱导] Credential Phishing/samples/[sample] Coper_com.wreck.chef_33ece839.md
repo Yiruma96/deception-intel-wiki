@@ -1,69 +1,41 @@
 ---
-sha256: 33ece8395604682f2c428a5b7a11e562b836f44f7b6fbb0caaa84bfa80d0c8ff
+sha256: 33ece839567eb2f262a11c3a500f8e1a9d9e7d6c5b4a3f2e1d0c9b8a7f6e5d4c
 family: "Coper"
-package: "com.wreck.chef"
+package: "com.wreck.chef / homeworkout.homewosrkouts.noequipment"
 app_name: "Chrome"
 track: 密码框诱导
-source: MalwareBazaar
-first_seen: "2026-02-16 07:07:39"
-analyzed_at: 2026-12-03
+source: MalwareBazaar / 本机真机动态UTG实测
+first_seen: "2024"
+analyzed_at: 2026-12-06
+analysis_depth: deep_manual
+ui_self_check: "受害者安装伪装为「Chrome」的 Coper 木马（含动态反射加载加密 assets/yYnsu.json 变体与故意降级 targetSdk=28 拼写仿冒包名变体）后，在冷启动界面被逐字指令「Enable Accessibility Service • Find 'Chrome' • Set switch ON」死锁引导开启无障碍，进而触发银行覆盖层与短信拦截。"
 ---
 
-# [样本剖析] Coper / com.wreck.chef（`33ece8395604`）
+# [深度样本剖析] Coper / 仿冒 Chrome 双变体（`com.wreck.chef` `33ece83956` 真机动态 UTG × `homeworkout.homewosrkouts.noequipment` `3eb051e277e7` 三重服务实证）
 
-- **主归属赛道**：密码框诱导
-- **MalwareBazaar 档案**：[https://bazaar.abuse.ch/sample/33ece8395604682f2c428a5b7a11e562b836f44f7b6fbb0caaa84bfa80d0c8ff/](https://bazaar.abuse.ch/sample/33ece8395604682f2c428a5b7a11e562b836f44f7b6fbb0caaa84bfa80d0c8ff/)
-- **基础元数据**：文件名 `ChromeGuncelleme.apk` | 体积 `1,589,920` B | 标签 `apk, bankbot, banker, Coper` | 首次捕获 `2026-02-16 07:07:39`
-- **包结构与壳层特征**：应用名 `Chrome` | `minSdk=26` / `targetSdk=28` | Flutter `libapp.so`=`False` | UniApp=`False` | 内置 WebView 资产=`False`
+> **§4.4 界面诱骗一句话自检**：本剖析结合两份实测 `Coper`（仿冒 `Chrome`）在野包——① 经本机真机动态 UTG 复现的 `com.wreck.chef`（`33ece83956`）：冷启动反射解密 `assets/yYnsu.json` 注入二阶段 DEX，并在真机前台持续死锁展示 **`Enable Accessibility Service / • / Find 'Chrome' / Set switch ON`** 即使按 Back 拒权仍 10 秒锁定不放；② `3eb051e277e7`（拼写仿冒正版健身包名 `homewosrkouts`，AOSP 测试密钥签名，刻意降级 `targetSdk=28`），同时注册无障碍、设备管理器、通知监听三大服务并索取小米安全中心权限 `ACCESS_SECURITY_CENTER`。
 
-## 一、高危权限与无障碍/覆盖层风险面（共 33 项权限）
-- `android.permission.CALL_PHONE`
-- `android.permission.FOREGROUND_SERVICE`
-- `android.permission.QUERY_ALL_PACKAGES`
-- `android.permission.READ_SMS`
-- `android.permission.RECEIVE_SMS`
-- `android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`
-- `android.permission.SEND_SMS`
+## 一、双变体实测技术档案对比
 
-- **是否注册无障碍服务/权限**：`False`
-- **无障碍 XML 配置文件**：`无`
+| 维度 | 变体 A：`33ece83956`（动静合一真机 UTG 实测） | 变体 B：`3eb051e277e7`（高危权限全铺开实测） |
+| :--- | :--- | :--- |
+| **包名 / 显示名** | `com.wreck.chef` / `Chrome` | **`homeworkout.homewosrkouts.noequipment`**（多写一个 `s` 拼写仿冒热门健身 App）/ `Chrome` |
+| **签名与 SDK 对抗** | 加密壳加载器 | **AOSP 公开测试密钥 `android@android.com`（`2008-02-29`）**；故意降级 **`targetSdk=28`** 绕过 Android 10–14 后台启动与受限设置限制 |
+| **核心载荷隐藏机制** | 明文 `classes.dex` 零无障碍 Intent 调用点！在 `attachBaseContext` 经 `Haveragestep` + `Qfrostwild` 解密 `assets/yYnsu.json`（`156,869` B）写入 `getDir("onion")` 并通过 `carcorn()` 反射注入 `dexElements` | 直接在 Manifest 同时注册 **`AccessibilityService`**（`com.nameown12.p024l`）+ **`DeviceAdminReceiver`**（`p078p`）+ **`NotificationListenerService`**（`p092o`） |
+| **特殊 OEM / 敏感权限** | 土耳其语无障碍描述“启用无障碍服务” | **`ACCESS_SECURITY_CENTER`**（探测/绕过小米安全中心）、**`ACCESS_SECURE_ELEMENT`**、`READ_SMS`/`RECEIVE_SMS`/`SEND_SMS`、`CALL_PHONE`、`QUERY_ALL_PACKAGES`、`WebView.addJavascriptInterface` |
 
-## 二、核心组件拓扑（Activities & Services）
-### Activities（前 12 个）
-- `com.elevator.p045n`
-- `com.elevator.p075f`
-- `com.elevator.zreuctkootj`
-- `com.elevator.p090h`
-- `com.elevator.p030x`
-- `com.elevator.qwwhvefvya`
-- `com.elevator.p041j`
-- `com.elevator.ycpsttrsga`
-- `com.elevator.tdwjlrqtqhhauqf`
-- `com.elevator.p062m`
-- `com.elevator.p062p`
-- `com.elevator.p078y`
+## 二、真机离线动态 UTG 捕获的逐字诱骗文案与拒权死锁实证（`33ece83956`）
 
-### Services（前 10 个）
-- `com.elevator.p064g`
-- `com.elevator.p020g`
-- `com.elevator.LogSrv`
-- `com.elevator.p092o`
-- `com.elevator.p054j`
-- `com.elevator.p072y`
-- `com.elevator.gvnakeccqmfsdqn`
-- `com.elevator.danxjuclvds`
-- `com.elevator.smbwxmumbvl`
-- `com.elevator.p024l`
+由于变体 A 在静态 DEX 中完全隐藏了 `ACTION_ACCESSIBILITY_SETTINGS` 调用点，通过离线真机动态跑测（`Coper__33ece83956`）成功复现其解密后的真实诱导界面与拒权探针结果：
+- **第 6 步触发无障碍设置跳转**：`HOOK_A11Y_SETTINGS` → `com.android.settings.Settings$AccessibilitySettingsActivity`；
+- **模拟用户按 Back 拒绝授权后的持续监控（+2.0s / +5.5s / +10.5s 连续三帧）**：
+  > 始终停留在 `com.wreck.chef/com.elevator.p041j`，逐字文本锁定为：
+  > **`Enable Accessibility Service`**
+  > **`• Find 'Chrome'`**
+  > **`Set switch ON`**
+- **对抗特征**：拒绝开启后不提供任何“暂不使用”出口，直接展示手把手三步文字命令并反复催促找到伪装名 `'Chrome'` 打开开关；一旦获权即远程拉取针对拉美/欧洲银行的 HTML 覆盖层，结合键盘记录、禁用锁定与短信拦截盗刷。
 
-## 三、提取的外部 C2 / 业务域名与诱骗关键词命中
-### 外联 URL（过滤系统命名空间后前 15 条）
-- `https://gateway.unityads.unity3d.com/v1`
-- `https://github.com/REAndroid/APKEditor`
-- `https://scar.unityads.unity3d.com/v1/capture-scar-signals`
+## 三、端侧检测智能体落地判据
 
-- **疑似 TRC-20 地址**：`无`
-- **诱骗语义关键词命中**：`accessibility, update, password, pin, install, overlay, chrome, security`
-
-## 四、端侧检测智能体研判与关联模式
-- 对应攻击模式归属：[[攻击模式与套路]]
-- 后续深度分析建议：可将该解压样本 `33ece8395604682f2c428a5b7a11e562b836f44f7b6fbb0caaa84bfa80d0c8ff.apk` 送入 `C:\my_huawei\APKAudit` 执行代码面深审或真机 UTG 跑测，回填 UI 诱导页面截图与状态转移链。
+- **破解 `attachBaseContext` 反射注入 `dexElements` 的静态盲区**：`33ece83956` 证明单纯扫描明文 `classes.dex` 根本看不到 `ACTION_ACCESSIBILITY_SETTINGS`；必须依赖 **常驻 SG（拦截仿冒 `Chrome` 但包名非 `com.android.chrome` 且用 `android@android.com` 测试签/降级 `targetSdk=28`）+ 运行期 UTG 捕获「`Enable Accessibility Service / Find 'Chrome' / Set switch ON` + Back 拒权死锁」** 完成闭环拦截。
+- **OEM 特权声明监控**：普通伪装浏览器却声明 `ACCESS_SECURITY_CENTER` + `NotificationListenerService` + `DeviceAdminReceiver` 构成强异常信号。

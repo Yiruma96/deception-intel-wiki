@@ -22,7 +22,7 @@
 
 | 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |
-| `GodFather` / `com.alphainventor.filemanager` | `75cc07a1af57d9d2...` | 高危权限: `BIND_ACCESSIBILITY_SERVICE`, `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_CONTACTS` | [查看完整逆向](./samples/%5Bsample%5D%20GodFather_com.alphainventor.filemanager_75cc07a1.md) |
+| `GodFather` / `com.alphainventor.filemanager` + `com.motivities.grubroot` | `75cc07a1af57d9d2...` | 逐字插入 9 个 `U+200E` LRM 方向符混淆 + 空标签 `Ayarlar` + 冒充 `com.viber.voip.InputService` + `TYPE_ACCESSIBILITY_OVERLAY` 绕过悬浮窗权限 | [查看完整逆向](./samples/%5Bsample%5D%20GodFather_com.alphainventor.filemanager_75cc07a1.md) |
 | `GodFather` / `com.motivities.grubroot` | `a6ed100ae42e4fda...` | 高危权限: `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | [查看完整逆向](./samples/%5Bsample%5D%20GodFather_com.motivities.grubroot_a6ed100a.md) |
 | `GodFather` / `com.parcellize.unmatrimonial` | `c2bccfc8b3bdf2da...` | 高危权限: `QUERY_ALL_PACKAGES`, `REQUEST_INSTALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20GodFather_com.parcellize.unmatrimonial_c2bccfc8.md) |
 | `GodFather` / `com.snaperfect.inframe1` | `3d4f63fc88ec8a4d...` | 高危权限: `BIND_ACCESSIBILITY_SERVICE`, `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_CONTACTS` | [查看完整逆向](./samples/%5Bsample%5D%20GodFather_com.snaperfect.inframe1_3d4f63fc.md) |

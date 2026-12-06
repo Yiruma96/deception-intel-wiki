@@ -27,6 +27,12 @@ Jamf 与 Huntress 持续追踪发现，AMOS 退出后 Odyssey（2026 上半年�
 ## 4. 3B Agent 端侧防御与检测要点
 结合本库 `[[[样本] macOS行为1B-自绘与跨平台框架假密码框UTG空文本对抗（实测样本与比例分析）]]`，对 SwiftUI/自绘假密码框与 ClickFix `curl | sh` 链路同步实施二档视觉与命令拦截。
 
+### 实测在野样本逆向剖析（直接挂载）
+
+| 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
+| :--- | :--- | :--- | :--- |
+| `MacSync` / `stage3_93f095b9.applescript` | `93f095b96d962f0a...` | 2026-11 实测 106 KB 源码：AppleScriptObjC 原生 `NSAlert+NSSecureTextField` + ASCII 混淆 + 5 段拼接 `dscl` + TCC FDA 深链 + Ledger/Trezor `app.asar` 本地篡改重签 | [查看完整逆向](./samples/%5Bsample%5D%20MacSync_stage3.applescript_93f095b9.md) |
+
 ## 5. 权威一手信源
 - [Jamf Threat Labs: Uncovering New Insights on Odyssey Infostealer](https://www.jamf.com/blog/signed-and-stealing-uncovering-new-insights-on-odyssey-infostealer/)
 - [Huntress: Reverse Engineering MacSync Stealer and RAT](https://www.huntress.com/blog/macsync-stealer-rat-reverse-engineering)

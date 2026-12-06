@@ -25,6 +25,7 @@
 | :--- | :--- | :--- | :--- |
 | `GoldDigger` / `com.aa.bb` | `bba9bc21a322ea0e...` | 高危权限: `BIND_ACCESSIBILITY_SERVICE`, `CALL_PHONE`, `CAMERA`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20GoldDigger_com.aa.bb_bba9bc21.md) |
 
+| `GoldPickaxe` / `com.lsewzhl.evzhtsy` | `b72d9a6bd2c39e14...` | 伪装泰国官方 `Digital Pension` + 抄袭会计总署泰语政务长文掩护 `com.ojbk.mookno.service.HelpService` 无障碍与刷脸活体采集 | [查看完整逆向](./samples/%5Bsample%5D%20GoldPickaxe_com.lsewzhl.evzhtsy_b72d9a6b.md) |
 ### 汇聚信源与样本
 * [Group-IB: GoldFactory — First iOS Trojan Collecting Facial Recognition Data (2024-02-15)](https://www.group-ib.com/blog/goldfactory-ios-trojan/)
 * [Group-IB: Beyond Tax Returns — Shared GoldFactory Infrastructure & Taotie in Indonesia Coretax (2026-02-19)](https://www.group-ib.com/blog/indonesia-tax-impersonation-goldfactory-malware/)
