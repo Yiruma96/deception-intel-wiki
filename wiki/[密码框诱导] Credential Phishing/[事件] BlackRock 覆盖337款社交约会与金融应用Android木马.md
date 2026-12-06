@@ -44,6 +44,7 @@ ThreatFabric 披露的 BlackRock 打破传统银行木马仅盯金融 App 的局
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_BlackRock_Install_19Perms_AccesServiceResetPwd_cb3bc745|[sample] Android_BlackRock_Install_19Perms_AccesServiceResetPwd_cb3bc745（BlackRock 337应用覆盖木马实样Install：19权限+三英文词包名leg.tilt.rocket+无障碍AccesService+黑屏改密）]]（`sha256:cb3bc74583a9` · 本地实样已落盘）
 - [[samples/[sample] Android_Cerberus_RawPkgLabelWhatsApp_e43ef02e|[sample] Android_Cerberus_RawPkgLabelWhatsApp_e43ef02e（Cerberus 18权限加壳样本：直接将包名字符串com.whatsapp设为可见桌面名与无障碍标签）]]（`sha256:e43ef02e91e3` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_Cerberus_XiaomiRC4Loop_6291192d|[sample] Android_Cerberus_XiaomiRC4Loop_6291192d（Cerberus面向小米设备RC4加密WebView样本Google/Update：导出服务1秒死循环重拉+防撤权）]]（`sha256:6291192d0c2f` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_Anubis_GoogleStartProtect700ms_88eb93c0|[sample] Android_Anubis_GoogleStartProtect700ms_88eb93c0（Anubis银行木马Uber外壳：一词之差伪造Google Start Protect+700ms不可逃逸重跳循环）]]（`sha256:88eb93c07cfb` · 本地APK与审计目录已落盘）

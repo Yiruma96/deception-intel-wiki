@@ -34,3 +34,7 @@ FBI 警报与 Unit 42 披露 Silent Ransom Group（Luna Moth / UNC3753）针对�
 ## 5. 权威一手信源
 - [Unit 42: Luna Moth Callback Phishing Campaign](https://unit42.paloaltonetworks.com/luna-moth-callback-phishing/)
 - [FBI Cyber Alert: Silent Ransom Group Targeting Law Firms (PDF)](https://www.fbi.gov/file-repository/cyber-alerts/silent-ransom-group-targeting-law-firms-052325.pdf/view)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] WinMSI_AteraRMM_BrazilFraud_FakeAdobeFlashMSI_99943cbf|[sample] WinMSI_AteraRMM_BrazilFraud_FakeAdobeFlashMSI_99943cbf（巴西金融欺诈武器化Atera MSI实样Adobeflash.msi：冒充Adobe Flash安装包静默部署合法AteraAgent接管网银）]]（`sha256:99943cbf5119` · 本地实样已落盘）
+- [[samples/[sample] WinMSI_AteraRMM_2025Aug_ItalianCartaIdentita_SignedMSI_d9db8018|[sample] WinMSI_AteraRMM_2025Aug_ItalianCartaIdentita_SignedMSI_d9db8018（2025-08-22 合法签名AteraAgent MSI实样：仿意大利身份证cartaidentita投毒+硬编码黑产租户ID 001Q30000015af2IAA）]]（`sha256:d9db8018bb65` · 本地实样已落盘）

@@ -47,6 +47,8 @@ Zscaler 与 Trend Micro（2025）披露 Vidar Stealer 既伪装 Windows 11 下�
 - [TikTok Videos Promise Pirated Apps, Deliver Vidar and StealC Infostealers - Trend Micro (2025)](https://www.trendmicro.com/es_es/research/25/e/tiktok-videos-infostealers.html)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] WinVBS_NeedleHDRAT_2026Dec_8MB_BloatedVBS_d174c91d|[sample] WinVBS_NeedleHDRAT_2026Dec_8MB_BloatedVBS_d174c91d（2026-12-04 NeedleHDRAT 8.59MB超级膨胀VBS实样ss_vbs.vbs：巨量文本填充规避网关+curl与提权释放远控窃密）]]（`sha256:d174c91d9c22` · 本地实样已落盘）
+- [[samples/[sample] WinBAT_DCRat_2026Nov_EDRMarker_BatchPSPolyglot_ff34caae|[sample] WinBAT_DCRat_2026Nov_EDRMarker_BatchPSPolyglot_ff34caae（2026-11-20 DCRat 2.53MB批处理多态体edr_marker(1).bat：复现<# : @echo off自复制update.ps1双语骨架窃密）]]（`sha256:ff34caae4b69` · 本地实样已落盘）
 - [[samples/[sample] WinZIP_MetaStealer_750MB_BloatBomb_Video0045_ecb97da9|[sample] WinZIP_MetaStealer_750MB_BloatBomb_Video0045_ecb97da9（MetaStealer 750MB膨胀炸弹实样Video_0045.mp4.zip：2.27MB高压缩比伪视频归档解压膨胀至750MB击穿杀软体积上限）]]（`sha256:ecb97da92850` · 本地实样已落盘）
 - [[samples/[sample] WinPS1_SaberLoader_2026Dec_SslipIo_ElectronCollector_71729e6e|[sample] WinPS1_SaberLoader_2026Dec_SslipIo_ElectronCollector_71729e6e（2026-12-05 SaberLoader窃密脚本实样：伪装ghfarm/Electron-loader+滥用sslip[.]io通配DNS+计划任务+全量窃取Chrome/钱包/Telegram/Discord）]]（`sha256:71729e6e707a` · 本地实样已落盘）
 - [[[sample] MacStealer_SteamTelegramDualDDR_e2b2f428]] — 101 KB Universal Fat macOS 窃密加载器（Ad-Hoc 标识 `3becfb33...UBF-5555...`），罕见同时集成 **Steam 社区个人主页**（`steamcommunity[.]com/id/phefuckxia`）与 **Telegram 机器人**（`t[.]me/phefuckxiabot`）双死信箱（DDR）动态解析活动 C2，随后拉起 `osascript` 假密码框并写入持久化。

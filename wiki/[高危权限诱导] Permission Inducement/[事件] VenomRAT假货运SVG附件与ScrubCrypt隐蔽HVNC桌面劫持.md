@@ -18,6 +18,7 @@
 * [FortiGuard Labs: ScrubCrypt Deploys VenomRAT with an Arsenal of Plugins](https://www.fortinet.com/fr/blog/threat-research/scrubcrypt-deploys-venomrat-with-arsenal-of-plugins)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] WinPS1_VenomRAT_2026Oct_AesManagedEncrypted_925b2e20|[sample] WinPS1_VenomRAT_2026Oct_AesManagedEncrypted_925b2e20（2026-10-09 VenomRAT极简2.5KB AES加密内存加载器encrypted.ps1：AesManaged动态解密规避静态查杀执行HVNC远控）]]（`sha256:925b2e20881a` · 本地实样已落盘）
 - [[samples/[sample] WebSVG_GoogleRedirectDiscordCDN_8f37fe69|[sample] WebSVG_GoogleRedirectDiscordCDN_8f37fe69（2025-02 314KB劳动法庭传票SVG串联Google开放跳转与Discord CDN双合法信誉域分发木马）]]（`sha256:8f37fe69bb04` · 本地实样已落盘）
 - [[samples/[sample] WebSVG_BitbucketJudicialDrop_c663e71e|[sample] WebSVG_BitbucketJudicialDrop_c663e71e（2025-06 996KB司法传票SVG滥用合法Bitbucket Downloads直链分发恶意载荷与随机UUID防重）]]（`sha256:c663e71ee3a5` · 本地实样已落盘）
 - [[samples/[sample] WebSVG_DCRat_2MBJudicialBlob_c924fc4c|[sample] WebSVG_DCRat_2MBJudicialBlob_c924fc4c（2025-09 2.42MB巨型哥伦比亚民事法庭传票SVG：离线Blob整包走私DCRat远控木马）]]（`sha256:c924fc4c8bb8` · 本地实样已落盘）

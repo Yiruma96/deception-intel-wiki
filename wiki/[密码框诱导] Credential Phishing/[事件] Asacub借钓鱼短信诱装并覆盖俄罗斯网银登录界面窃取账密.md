@@ -41,6 +41,7 @@ tags:
 2. [Trojan-Banker.AndroidOS.Asacub - Kaspersky Threats](https://threats.kaspersky.com/en/threat/Trojan-Banker.AndroidOS.Asacub/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Cerberus_TurkishAndroidGuncelleme_OverlayPin_a78eb5e0|[sample] Android_Cerberus_TurkishAndroidGuncelleme_OverlayPin_a78eb5e0（Cerberus土耳其语系统更新实样Android Güncelleme：28权限+悬浮窗+黑屏+锁屏窃PIN+WebView银行注入）]]（`sha256:a78eb5e01531` · 本地实样已落盘）
 - [[samples/[sample] Android_Asacub_FakeDeleteToasts_78sLoop_4FieldHomoglyph_eabc604f|[sample] Android_Asacub_FakeDeleteToasts_78sLoop_4FieldHomoglyph_eabc604f（Asacub银行木马СМС - Послaние：仅12权限+3连假已删除Toast隐标伪装自毁+78秒延迟后台10秒无限死循环弹窗+全4字段西里尔拉丁同形字混排）]]（`sha256:eabc604fe6b5` · 本地实样已落盘）
 - [[samples/[sample] Android_Svpeng_AESRussianToastPlayGoogle_3427862a|[sample] Android_Svpeng_AESRussianToastPlayGoogle_3427862a（俄罗斯银行木马Svpeng假Avito：AES加密俄语完全安全Toast+倒序伪装Play Google无障碍循环）]]（`sha256:3427862a88b3` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_Asacub_10sLockBypassHomoglyph_87ffec0f|[sample] Android_Asacub_10sLockBypassHomoglyph_87ffec0f（俄罗斯银行木马Asacub 12权限样本：CМС-Пoслание混排同形字+每10.47秒越锁屏强弹故障窗）]]（`sha256:87ffec0fe0e7` · 本地APK与审计目录已落盘）

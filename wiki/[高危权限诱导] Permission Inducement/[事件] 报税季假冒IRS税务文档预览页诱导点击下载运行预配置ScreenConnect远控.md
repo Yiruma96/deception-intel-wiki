@@ -35,4 +35,5 @@ CyberProof 与 Huntress 等披露报税季高发的 IRS 主题 ScreenConnect 滥
 - [CyberProof: ConnectWise ScreenConnect IRS-Themed Phishing Attacks](https://www.cyberproof.com/blog/connectwise-screenconnect-attacks-part-2-irs-themed-attacks/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] WinMSI_ConnectWise_2026Dec_SignedScreenConnectRMM_4c5ee2ea|[sample] WinMSI_ConnectWise_2026Dec_SignedScreenConnectRMM_4c5ee2ea（2026-12-04 合法DigiCert签名武器化ConnectWise ScreenConnect MSI实样：10.26MB WiX CustomAction预配置中继接管）]]（`sha256:4c5ee2ea8c44` · 本地实样已落盘）
 - [[samples/[sample] WinLNK_ConnectWise_2026Dec_RMMProject_4cb1b4f9|[sample] WinLNK_ConnectWise_2026Dec_RMMProject_4cb1b4f9（2026-12-05 滥用合法远控ConnectWise/ScreenConnect项目概览LNK：静默部署合规签名远控）]]（`sha256:4cb1b4f922d3` · 本地实样已落盘）

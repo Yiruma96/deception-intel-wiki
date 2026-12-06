@@ -30,3 +30,6 @@ CERT-FR、ESET 与 Proofpoint 2025 年连续披露伊朗关联组织 MuddyWater�
 ## 5. 权威一手信源
 - [CERT-FR / ANSSI: Cyber Threat Overview 2025 (PDF)](https://cert.cyber.gouv.fr/uploads/CERTFR-2026-CTI-003.pdf)
 - [Proofpoint: State-Sponsored Actors Try ClickFix (TA450)](https://www.proofpoint.com/jp/blog/threat-insight/around-world-90-days-state-sponsored-actors-try-clickfix)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] ClickFix_MuddyWater_2026May_ChainShellTsundereBot_JS_bedb882c|[sample] ClickFix_MuddyWater_2026May_ChainShellTsundereBot_JS_bedb882c（2026-05-10 伊朗MuddyWater APT ChainShell/TsundereBot 207KB混淆JS实样sysuu2etiprun.js：国家级鱼叉与脚本投递链）]]（`sha256:bedb882c6e2c` · 本地实样已落盘）

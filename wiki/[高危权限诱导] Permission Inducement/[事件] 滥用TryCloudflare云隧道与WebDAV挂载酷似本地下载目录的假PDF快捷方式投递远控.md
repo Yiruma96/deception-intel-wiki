@@ -35,6 +35,7 @@ Proofpoint 披露滥用一次性 TryCloudflare 临时隧道结合 WebDAV 远程�
 - [Proofpoint: Threat Actor Abuses Cloudflare Tunnels & WebDAV to Deliver RATs](https://www.proofpoint.com/us/blog/threat-insight/threat-actor-abuses-cloudflare-tunnels-deliver-rats)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] WinURL_WebDAV_2026Jun_TermsConditions_EdgeIconPort80_4679ac1b|[sample] WinURL_WebDAV_2026Jun_TermsConditions_EdgeIconPort80_4679ac1b（2026-06-09 法务条款Terms_Conditions.pdf.url实样：伪装Edge PDF第11号图标+裸IP@80端口WebDAV共享绕过SMB封禁）]]（`sha256:4679ac1b5a27` · 本地实样已落盘）
 - [[samples/[sample] WinBAT_AzaleaRAT_2026Dec_TryCloudflareAdobeCredUISideload_1a87bd59|[sample] WinBAT_AzaleaRAT_2026Dec_TryCloudflareAdobeCredUISideload_1a87bd59（2026-12-03 AzaleaRAT双源落盘脚本t.bat：TryCloudflare与裸IP双兜底下载Adobe白文件adobe_licensing_wf.exe侧加载credui.dll）]]（`sha256:1a87bd5904bf` · 本地实样已落盘）
 - [[samples/[sample] WinURL_TryCloudflare_2026Jun_InvoicePdfWshWebDAV_8b35a9b2|[sample] WinURL_TryCloudflare_2026Jun_InvoicePdfWshWebDAV_8b35a9b2（2026-06-15 财务发票Invoice.PDF.url：TryCloudflare UNC WebDAV三重伪装直指Scan_*.pdf.wsh脚本控制文件）]]（`sha256:8b35a9b27ff4` · 本地实样已落盘）
 - [[samples/[sample] WinURL_NetSupport_2026Jun_ReleaseFormEdgeIconWebDAV_f141db13|[sample] WinURL_NetSupport_2026Jun_ReleaseFormEdgeIconWebDAV_f141db13（2026-06-30 NetSupport远控RELEASE FORM.pdf.url：伪装Edge PDF图标+裸IP@80端口WebDAV共享投放）]]（`sha256:f141db13721b` · 本地实样已落盘）

@@ -18,6 +18,7 @@
 * [SentinelOne: XLoader's Latest Trick — New macOS Variant Disguised as Signed OfficeNote App](https://www.sentinelone.com/blog/xloaders-latest-trick-new-macos-variant-disguised-as-signed-officenote-app/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] WinWSF_Formbook_2026Nov_TurkishConveyorQuote_6KMK6_04f0c842|[sample] WinWSF_Formbook_2026Nov_TurkishConveyorQuote_6KMK6_04f0c842（2026-11-25 Formbook KMK团伙工业输送机询价.wsf：疑似LLM整洁注释+拉取mebel-leningradka[.]ru/6KMK6.ps1窃密）]]（`sha256:04f0c8428b09` · 本地实样已落盘）
 - [[samples/[sample] WinZIP_MetaStealer_InstallZip_DGAXyz_9ae74fca|[sample] WinZIP_MetaStealer_InstallZip_DGAXyz_9ae74fca（MetaStealer通用安装压缩包install.zip实样：2.56MB关联随机.xyz域csyeywqwyikqaiim[.]xyz投递凭据窃密器）]]（`sha256:9ae74fca4c5b` · 本地实样已落盘）
 - [[samples/[sample] WinZIP_MetaStealer_2025Sep_AnydeeskInk_FilePumpedMicrosoft_8e6473c2|[sample] WinZIP_MetaStealer_2025Sep_AnydeeskInk_FilePumpedMicrosoft_8e6473c2（2025-09-12 MetaStealer仿微软microsoft.zip实样：经双e拼写仿冒域anydeesk[.]ink投递+文件膨胀file-pumped对抗杀软）]]（`sha256:8e6473c26b95` · 本地实样已落盘）
 - [[samples/[sample] WinJS_MetaStealer_2026Apr_5MB_DocumentPDF72_31ef50ba|[sample] WinJS_MetaStealer_2026Apr_5MB_DocumentPDF72_31ef50ba（2026-04-01 MetaStealer 5.92MB巨型双扩展名脚本Document.PDF_72.js：内嵌巨量Base64壳体规避网络查杀窃取凭据）]]（`sha256:31ef50baf936` · 本地实样已落盘）

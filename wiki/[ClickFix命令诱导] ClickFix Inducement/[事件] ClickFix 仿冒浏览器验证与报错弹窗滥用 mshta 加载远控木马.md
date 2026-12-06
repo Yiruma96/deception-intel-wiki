@@ -39,3 +39,7 @@ tags:
 
 1. [ClickFix Malware & Social Engineering Threat Grows - Proofpoint](https://www.proofpoint.com/us/blog/threat-insight/security-brief-clickfix-social-engineering-technique-floods-threat-landscape)
 2. [Unveiling Fake CAPTCHA and ClickFix Attacks - Splunk](https://www.splunk.com/ja_jp/blog/security/unveiling-fake-captcha-clickfix-attacks.html)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] ClickFix_2026Dec_SMPackage_GlobalThisVMObfJS_ba44ca2e|[sample] ClickFix_2026Dec_SMPackage_GlobalThisVMObfJS_ba44ca2e（2026-12-05 最新ClickFix混淆JScript实样smpackage.js：165KB globalThis虚拟化混淆+XMLHTTP二阶段投递）]]（`sha256:ba44ca2e7aaa` · 本地实样已落盘）
+- [[samples/[sample] ClickFix_MoneyLoader_2026Dec_CloudflareWARP_AdoptiumJRE_4520efe1|[sample] ClickFix_MoneyLoader_2026Dec_CloudflareWARP_AdoptiumJRE_4520efe1（2026-12-06 最新ClickFix二阶段deploy.ps1：伪装Cloudflare WARP安全更新+加Defender白名单+从GitHub直下官方OpenJDK 17运行恶意JAR）]]（`sha256:4520efe170d8` · 本地实样已落盘）

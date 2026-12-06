@@ -47,4 +47,5 @@ SentinelOne（2024）披露合法商业软件 Remcos RAT 被大规模恶意滥�
 - [Analysis: New Remcos RAT Arrives Via Phishing Email - Trend Micro](https://www.trendmicro.com/en/research/19/h/analysis-new-remcos-rat-arrives-via-phishing-email.html)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] WinHTA_RemcosRAT_2026Dec_CaseRandomizedHiddenHTA_0770df32|[sample] WinHTA_RemcosRAT_2026Dec_CaseRandomizedHiddenHTA_0770df32（2026-12-05 RemcosRAT 492KB大小写随机混淆隐身HTA实样：<Hta:APplicaTiON ShOWinTaSkbaR="NO">绕过大小写敏感规则）]]（`sha256:0770df32caae` · 本地实样已落盘）
 - [[samples/[sample] WinHTA_RemcosRAT_2026Dec_SystemUptimeHiddenHTA_738c0c31|[sample] WinHTA_RemcosRAT_2026Dec_SystemUptimeHiddenHTA_738c0c31（2026-12-05 RemcosRAT隐身HTA Cleanest.hta：伪装System Uptime无边框最小化隐藏任务栏释放远控）]]（`sha256:738c0c3109d8` · 本地实样已落盘）

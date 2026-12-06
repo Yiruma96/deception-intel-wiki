@@ -28,3 +28,6 @@ McAfee披露RoamingMantis团伙借快递短信传播MoqHao木马，启动后先�
 
 ## 5. 权威一手信源
 - [MoqHao evolution: New variants start automatically right after installation | McAfee Blog](https://www.mcafee.com/blogs/other-blogs/mcafee-labs/moqhao-evolution-new-variants-start-automatically-right-after-installation/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_MoqHao_2026Apr_SagawaH_SDK36_ZeroA11ySMS_238eeea5|[sample] Android_MoqHao_2026Apr_SagawaH_SDK36_ZeroA11ySMS_238eeea5（2026-04-15 Android 16 SDK 36 日本佐川快递木马MoqHao Sagawa-H：18权限免无障碍短信劫持+单字段C=AR畸形证书）]]（`sha256:238eeea51b2d` · 本地实样已落盘）

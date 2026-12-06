@@ -20,6 +20,7 @@
 
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_AndroRAT_2026Nov_GoogleServiceFramework_ZeroA11y_9fed0201|[sample] Android_AndroRAT_2026Nov_GoogleServiceFramework_ZeroA11y_9fed0201（2026-11-18 AndroRAT伪Google Service Framework实样：免无障碍清单却内置录屏/虚拟屏/锁屏全套DEX原语）]]（`sha256:9fed0201321e` · 本地实样已落盘）
 - [[samples/[sample] Android_GoogleInstaller_2026Nov_ZeroA11y_UnsignedCert_e01da32b|[sample] Android_GoogleInstaller_2026Nov_ZeroA11y_UnsignedCert_e01da32b（2026-11-17 仿Google Service免无障碍侧载木马com.google.installer：无V1证书+39项通话录音与装包权限）]]（`sha256:e01da32b9a20` · 本地实样已落盘）
 - [[samples/[sample] Android_SpyNote_BareJumpZeroUI_AndroidLabel_0f0f86e0|[sample] Android_SpyNote_BareJumpZeroUI_AndroidLabel_0f0f86e0（SpyNote零文案裸跳实样Android：冷启动即finish闪退直甩无障碍设置+无标签无描述裸服务伪装系统提示）]]（`sha256:0f0f86e025dd` · 本地实样已落盘）
 - [[samples/[sample] Android_Hawkshaw_SystemSettings_OnActivityResultOEMAutoStart_cb1cbb2c|[sample] Android_Hawkshaw_SystemSettings_OnActivityResultOEMAutoStart_cb1cbb2c（Hawkshaw仿System Settings：onActivityResult五连环回调含厂商自启动页+零描述无障碍键录+获权隐标）]]（`sha256:cb1cbb2cadb2` · 本地实样已落盘）

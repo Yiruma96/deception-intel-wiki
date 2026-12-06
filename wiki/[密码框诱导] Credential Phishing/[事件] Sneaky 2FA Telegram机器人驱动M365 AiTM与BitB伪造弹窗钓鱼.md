@@ -47,4 +47,5 @@ Sekoia 与 Push Security 披露，由全自动 Telegram 机器人售卖的 Sneak
 - [Sneaky 2FA Phishing Kit Adds BitB Pop-ups - The Hacker News / Push Security](https://thehackernews.com/2025/11/sneaky-2fa-phishing-kit-adds-bitb-pop.html)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] WebHTML_PhishKit_2026May_BackupUK71_CFFTelegram_5a5e9db9|[sample] WebHTML_PhishKit_2026May_BackupUK71_CFFTelegram_5a5e9db9（2026-05-07 控制流平坦化HTML钓鱼套件Backup_UK__71.html：124KB空静态DOM+整数数组动态解码+Telegram外传）]]（`sha256:5a5e9db94cd2` · 本地实样已落盘）
 - [[samples/[sample] WebHTML_PhishKit_2026May_CoreJournalCFFTelegram_a0e40b9c|[sample] WebHTML_PhishKit_2026May_CoreJournalCFFTelegram_a0e40b9c（2026-05-08 控制流平坦化HTML钓鱼套件Core_Journal_Office_2028.html：数值数组动态解码+Telegram sendMessage凭据外传）]]（`sha256:a0e40b9c3895` · 本地实样已落盘）

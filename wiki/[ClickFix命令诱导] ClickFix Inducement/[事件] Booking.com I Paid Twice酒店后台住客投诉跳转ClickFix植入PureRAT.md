@@ -33,3 +33,6 @@ Sekoia 披露 2025 年 4–10 月波及全球酒店业的 "I Paid Twice" 行动�
 
 ## 5. 权威一手信源
 - [Sekoia: 'I Paid Twice' Phishing Targeting Booking.com Hotels](https://www.sekoia.com/blog/phishing-campaigns-i-paid-twice-targeting-booking-com-hotels-and-customers)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] ClickFix_Booking_2026Mar_BkngIdDomain_Surosystem_df31bc86|[sample] ClickFix_Booking_2026Mar_BkngIdDomain_Surosystem_df31bc86（2026-03-28 仿Booking订单号域bkng-id2958572165912.com.html ClickFix实样：假人机验证剪贴板投毒与surosystem[.]net外传）]]（`sha256:df31bc866298` · 本地实样已落盘）

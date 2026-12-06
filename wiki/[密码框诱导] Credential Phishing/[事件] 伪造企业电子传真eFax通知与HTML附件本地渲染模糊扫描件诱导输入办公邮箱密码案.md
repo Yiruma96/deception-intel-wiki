@@ -31,6 +31,7 @@ Proofpoint与Cofense披露高频针对高校与企业财务法务的电子传真
 - [Phishing Attack Targets Microsoft Users Via HTML Attachment - Cofense](https://cofense.com/blog/phishing-attack-targets-microsoft-users-via-html-attachment)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] WebHTML_HTMLSmuggling_MalformedTag_MixedHexBinary_287691ad|[sample] WebHTML_HTMLSmuggling_MalformedTag_MixedHexBinary_287691ad（127KB畸形标签HTML走私实样：</script/script><script ~~~>抗解析器语法+十六进制与二进制混合数组编码规避静态检测）]]（`sha256:287691ade84c` · 本地实样已落盘）
 - [[samples/[sample] WebHTM_HTMLSmuggling_2026Jun_ItalianBonificoZip_2dee3209|[sample] WebHTM_HTMLSmuggling_2026Jun_ItalianBonificoZip_2dee3209（2026-06-22 意大利银行转账回单Bonifico_Bancario.htm：308KB HTML走私前端Blob动态拼装并自动触发下载ZIP）]]（`sha256:2dee3209d21d` · 本地实样已落盘）
 - [[samples/[sample] WebPhish_DruckDiscountOrder_143f262b|[sample] WebPhish_DruckDiscountOrder_143f262b（仿德国印刷电商DruckDiscount24订单11086381发票附件HTML钓鱼样本）]]（`sha256:143f262b1a6b` · 本地实样已落盘）
 - [[samples/[sample] WebPhish_CrystalReportRuRedirect_57ada9fe|[sample] WebPhish_CrystalReportRuRedirect_57ada9fe（德语Crystal Report Viewer财务账单钓鱼HTML导向俄域dsprostov.ru追踪链接）]]（`sha256:57ada9fecec0` · 本地实样已落盘）
