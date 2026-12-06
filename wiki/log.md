@@ -162,3 +162,7 @@
 ## 2026-12-06 — Hop 94A–94B（Android 与 macOS【高危权限诱导】第九轮里程碑批次，+16 篇 100% §0 专案，高危权限目录突破 700 篇达 704 篇，全库突破 1,700 页达 1,700 篇）
 
 - **双端高危机制双破里程碑**：围绕 `Tiny SMS / Asacub` 局部留孔覆盖层（遮盖风险正文露出原生确认键）、`Acecard` 诱导拍摄手持身份证自拍照、`BusyGasper` 触控坐标局部截屏推算密码、`RedDrop` 53 款真实工具暗拉 7 子包、`Exodus` 25 款假运营商助手潜伏 Play 商店、`FurBall`/`BouldSpy`/`TikTok Pro`，以及 macOS `WireLurker` 467 款木马化 Mac 应用跨 USB 诱导 iOS 信任企业描述文件、`Search Marquis / Search Baron` 恶意描述文件锁定浏览器“由组织管理”模式、仿冒 `Homebrew` ClickFix 结合 `dscl authonly` 死循环验密投放 `Cuckoo`、`PureLand` 假链游 PKG 触发钥匙串窃取 `Zoom` 库、`AppleJeus` 无证书 DMG 警告绕过与 `iWorkServices`/`JaskaGO`/`Adwind`，零重复落盘 **`+16` 篇**正式档案（新增 **`+20` 条**一手权威深链，全库达 **2,538** 条信源 / **750** 个独立域名，`Missing files: 0`）。
+
+## 2026-12-06 — Hop 95A–95B（Android 与 macOS【高危权限诱导】第十轮敏捷批次，+14 篇 100% §0 专案，高危权限目录达 718 篇，全库达 1,714 篇）
+
+- **双端前沿绕过机制持续入库**：围绕 `Drinik` 假退税应用无障碍+`MediaProjection` 实时录屏、2026 四地先行强制侧载开发者校验与 `Obtainium` 会话源化解受限设置摩擦、`SilkBean/DoubleAgent/CarbonSteal` 全功能重打包生活应用、`Dendroid` 弹窗索密与 `BambaPurple`/`SmsHider`，以及 macOS `AMOS` 利用 `applescript://` 脚本编辑器深链绕过 `Tahoe 26.4` 终端粘贴警告、`Mac.c/MacSync` 虚构钱包 `Toria` DMG 结合 `iCloud` 中转、`.terminal` 配置文件 `CommandString` 继承终端全盘访问 TCC、`CVE-2021-30853` `.inetloc` 访达双击零警告绕过、`XcodeSpy` 篡改开源工程 `Run Script`、`AdLoad SearchQuest` `/var/root/.mitmproxy` + `8080` SOCKS5 + 锁定描述文件与 `XAgentOSX`/`OSX.KitM`，零重复落盘 **`+14` 篇**正式档案（新增 **`+16` 条**一手权威深链，全库达 **2,554** 条信源 / **754** 个独立域名，`Missing files: 0`）。

@@ -6,15 +6,16 @@ updated: "2026-12-06"
 
 # [总览] 端侧诱骗APT行动总索引（MOC）
 
-> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **242** 篇，最后更新：`2026-12-06`，覆盖至 `Hop-94B`）。
+> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **246** 篇，最后更新：`2026-12-06`，覆盖至 `Hop-95B`）。
 
 ## [金融欺诈] Financial Fraud（0 篇）
 
 
-## [高危权限诱导] Permission Inducement（91 篇）
+## [高危权限诱导] Permission Inducement（95 篇）
 
 - [[[APT] APT-C-23（Arid Viper）伪装加密聊天与邀请码商店SpyC23间谍软件]]
 - [[[APT] APT28组织OSX.Komplex将木马封装为航天规划PDF图标应用包诱导双击展示真文档掩护驻留案]]
+- [[[APT] APT28组织XAgentOSX后门配合诱饵文档驻留Mac终端开启键盘监听并窃取本地iPhone全量备份案]]
 - [[[APT] APT29假冒外交官借加密聊天诱骗输入微软设备码劫持云账号]]
 - [[[APT] APT32组织OSX.OceanLotus与KerrDown伪装Word公文图标与Flash安装器诱导双击展示掩护文档案]]
 - [[[APT] APT33冒充波音等航空防务名企发送高薪招聘邮件诱导点击运行职位描述HTA加载后门案]]
@@ -73,9 +74,11 @@ updated: "2026-12-06"
 - [[[APT] OSX WindTail伪装政府会议公文图标诱导点击打开确认框持久化窃密案]]
 - [[[APT] OSX.Crisis商业监控木马伪装AdobeFlashPlayer跨平台Java小程序弹出安装授权框植入隐藏Rootkit案]]
 - [[[APT] OSX.Janicab利用Unicode右至左反转符将应用包伪装成文档后缀诱导双击放行并录屏录音案]]
+- [[[APT] OSX.KitM持有真实Apple开发者ID签名零警告穿透Gatekeeper在目标Mac后台定时抓拍屏幕截图案]]
 - [[[APT] Sandworm APT44 投毒KMS激活工具与假Windows更新定向投放]]
 - [[[APT] Scattered Spider (Octo Tempest UNC3944) IT服务台语音重置MFA与RMM勒索]]
 - [[[APT] Secret Blizzard劫持网络强制门户弹出伪装卡巴斯基证书安装向导诱导驻外使团点击提权案]]
+- [[[APT] SilkBean与DoubleAgent及CarbonSteal重打包民族音乐医药电商应用保留完整功能骗授权限监控案]]
 - [[[APT] Skygofree仿冒移动运营商网络提速页面诱装监控端诱导无障碍与受控无线网连接案]]
 - [[[APT] SnatchCrypto投递伪装求职沟通资料的木马化应用捆绑包诱导区块链员工运行远控案]]
 - [[[APT] Stealth Mango与Tangelo借社交蜜罐诱装伪装通讯工具首屏骗取全套管理员与音视频权限案]]
@@ -94,6 +97,7 @@ updated: "2026-12-06"
 - [[[APT] Void Rabisu搭建像素级克隆开源办公与通讯软件官网诱导下载运行木马安装器案]]
 - [[[APT] WolfRAT针对东南亚目标伪装谷歌服务组件循环跳转设置页诱导通知监听与设备管理器窃密案]]
 - [[[APT] WyrmSpy与DragonEgg APT41仿冒系统通知与聊天应用安卓监控]]
+- [[[APT] XcodeSpy篡改开源iOS动画工程Run Script诱导Mac开发者编译植入EggShell弹密码框与录屏窃听案]]
 - [[[APT] 伊朗关联组织AppMilad伪装免费虚拟专网与接码应用投放RatMilad诱导高危权限窃密案]]
 - [[[APT] 假冒加密风投机构与行业记者通过克隆Calendly预约页诱导授权及植入木马盗币案]]
 - [[[APT] 南亚Confucius组织SunBird与Hornbill伪装谷歌安全框架诱授设备管理员与无障碍抓取WhatsApp聊天与通知案]]
