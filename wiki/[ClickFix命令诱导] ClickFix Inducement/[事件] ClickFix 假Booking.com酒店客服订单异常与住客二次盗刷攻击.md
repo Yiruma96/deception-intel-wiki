@@ -46,5 +46,6 @@ tags:
 - [Phishing campaign impersonates Booking.com, delivers a suite of credential-stealing malware - Microsoft](https://www.microsoft.com/en-us/security/blog/2025/03/13/phishing-campaign-impersonates-booking-com-delivers-a-suite-of-credential-stealing-malware/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] ClickFix_202603_Booking_FakeCaptcha_DynamicServerCmd_d4e28d5c|ClickFix 2026-03 Booking 假人机校验页（服务端动态下发剪贴板指令 + 全局 copy 事件劫持实样）]]（`d4e28d5cfe20`，`Windows`，永久落盘验证）
 - [[samples/[sample] ClickFix_Booking_2026Mar_WikimediaSVGHotlink_Gaowvdoxh_91132067|[sample] ClickFix_Booking_2026Mar_WikimediaSVGHotlink_Gaowvdoxh_91132067（2026-03-31 仿Booking.com假人机验证ClickFix实样：盗链维基百科官方Booking SVG徽标+剪贴板注入+gaowvdoxh[.]com）]]（`sha256:911320677000` · 本地实样已落盘）
 - [[samples/[sample] ClickFix_Vidar_2026May_BookingCopyEventHijack_08e2c3c6|[sample] ClickFix_Vidar_2026May_BookingCopyEventHijack_08e2c3c6（2026-05-23 Booking.com ClickFix Vidar实样captcha.htm：俄语开发者源码注释+拦截copy事件强制覆写剪贴板+动态接口/get_captcha_text）]]（`sha256:08e2c3c69cb7` · 本地实样已落盘）

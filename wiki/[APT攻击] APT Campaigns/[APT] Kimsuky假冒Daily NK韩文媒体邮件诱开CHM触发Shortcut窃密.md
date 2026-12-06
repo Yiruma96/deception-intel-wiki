@@ -33,3 +33,7 @@ SentinelOne 披露朝鲜 APT43（Kimsuky）冒充 Daily NK 首席执行官发送
 
 ## 5. 权威一手信源
 - [SentinelOne Labs: Kimsuky Tailored Reconnaissance Toolkit](https://www.sentinelone.com/labs/kimsuky-ongoing-campaign-using-tailored-reconnaissance-toolkit/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_Kimsuky_AesJs_CaesarEncoded_Stager_PS1_202606_c7a188ab|朝鲜 Kimsuky APT 2026-06 轻量级过渡加载器（%TEMP%\aes.js 释放 + 凯撒混淆 -EncodedCommand 实样）]]（`c7a188ab2668`，`Windows`，永久落盘验证）
+- [[samples/[sample] APT_Kimsuky_CaesarAntiVM_Recon_Backdoor_PS1_202606_e54f95f0|朝鲜 Kimsuky APT 2026-06 凯撒位移反虚拟机侦察脚本 5vyvx4z1.mhq.ps1（40KB 动态反沙箱与 ROT13 协议实样）]]（`e54f95f0bc43`，`Windows`，永久落盘验证）

@@ -40,3 +40,6 @@ Broadcom 2025 年 11 月《AI 安全报告》披露，老牌窃密木马 LokiBot
 ## 五、一手权威信源
 
 - [Broadcom AI Security Report (November 2025, PDF)](https://sed-cms.broadcom.com/sites/default/files/2025-11/2025_11_AI_Security.pdf)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Web_HTML_May2026_CleanJS_NumericCipher_Smuggling_202605_2c132f6b|Web 2026-05 Berlin_Template_Daily_40.html（195KB 类工程命名数值解码数组 HTML Smuggling 工业化集群代表实样）]]（`2c132f6be7d3`，`Web`，永久落盘验证）

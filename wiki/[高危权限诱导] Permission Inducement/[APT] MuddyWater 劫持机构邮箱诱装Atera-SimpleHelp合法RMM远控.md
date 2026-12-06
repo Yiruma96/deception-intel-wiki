@@ -46,3 +46,6 @@ Check Point（2024）与 Unit 42 披露伊朗 MOIS 旗下 MuddyWater 频繁利�
 
 - [New BugSleep Backdoor Deployed in Recent MuddyWater Campaigns - Check Point Research](https://research.checkpoint.com/2024/new-bugsleep-backdoor-deployed-in-recent-muddywater-campaigns/)
 - [Boggy Serpens Threat Assessment - Unit 42](https://unit42.paloaltonetworks.com/boggy-serpens-threat-assessment/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_SimpleHelp_RMM_WordIcon_UNC_WSF_HTA_202604_b0caf70b|Windows 2026-04 SimpleHelp 合法 RMM 滥用 Document.hta（高仿 Word 图标加载动画 + UNC 远程执行 run.wsf 实样）]]（`b0caf70b59a8`，`Windows`，永久落盘验证）

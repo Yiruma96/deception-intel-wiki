@@ -49,6 +49,9 @@ CISA 与美韩联合公告深度披露朝鲜 Kimsuky 标志性“无毒破冰”
 - [North Korea Using Social Engineering to Enable Hacking of Think Tanks, Academia, and Media - US/ROK Joint CSA](https://media.defense.gov/2023/Jun/01/2003234055/-1/-1/0/JOINT_CSA_DPRK_SOCIAL_ENGINEERING.PDF)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_Kimsuky_CropProposal_HancomPDF_XOR_Tar_Polyglot_LNK_202607_625f912f|朝鲜 Kimsuky APT 2026-07 农资提案多态 LNK（内嵌真 Hancom PDF + XOR 0xBF Tar 载荷 + 16 分钟计划任务自毁实样）]]（`625f912f4bdb`，`Windows`，永久落盘验证）
+- [[samples/[sample] APT_Kimsuky_Insurance_INS20260910_DomadoFruit_LNK_202611_7978e6f4|朝鲜 Kimsuky APT 2026-11 保单诱饵 INS_20260910_No84729103.lnk（conhost --headless + domado=fruit 同源双层 Hex 实样）]]（`7978e6f49f87`，`Windows`，永久落盘验证）
+- [[samples/[sample] APT_Kimsuky_HealthCheckup_ConhostHeadless_DoubleHex_LNK_202611_399cc615|朝鲜 Kimsuky APT 2026-11 韩文体检报告诱饵 건강검진.lnk（conhost --headless + 双层十六进制 PowerShell 实样）]]（`399cc61557f4`，`Windows`，永久落盘验证）
 - [[samples/[sample] APT_Kimsuky_2026Nov_8MBPolyglotLNK_18e8b4e0|[sample] APT_Kimsuky_2026Nov_8MBPolyglotLNK_18e8b4e0（2026-11-06 朝鲜Kimsuky 8.91MB巨型膨胀多态LNK ATTACH_83920174.lnk：超长载体夹带诱饵与脚本反沙箱）]]（`sha256:18e8b4e09db3` · 本地实样已落盘）
 - [[samples/[sample] APT_Kimsuky_2026Nov_TaxNoticeNotepadIcon_fb0be85c|[sample] APT_Kimsuky_2026Nov_TaxNoticeNotepadIcon_fb0be85c（2026-11-29 朝鲜Kimsuky同源退税LNK：伪装记事本notepad.exe图标与conhost最小化静默执行）]]（`sha256:fb0be85cb7a4` · 本地实样已落盘）
 - [[samples/[sample] APT_Kimsuky_2026Dec_KoreanTaxRefundLNK_62fd766e|[sample] APT_Kimsuky_2026Dec_KoreanTaxRefundLNK_62fd766e（2026-12-03 朝鲜Kimsuky韩文国税退税通知快捷方式국세환급금지급통지서.lnk：最小化窗口+conhost隐身拉起PowerShell）]]（`sha256:62fd766e66c1` · 本地实样已落盘）

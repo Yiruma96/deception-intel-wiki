@@ -28,3 +28,6 @@ ui_self_check: "受害者安装伪装银行积分兑换的APK后立即看到高�
 
 ## 5. 权威一手信源
 - [Deconstructing a Stealthy Android Trojan Android/Spy.VpnHijacker: Phishing WebView and VpnService Wiretap - Medium](https://medium.com/@sohankanna/deconstructing-a-stealthy-android-trojan-a-case-study-in-phishing-and-evasion-3b8a00ed18d3)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Veltrix_MparivahanNextGen_SDK35_VpnService_InMemoryDex_202612_6c7ef8fc|Android 2026-12 Veltrix 仿印度交通政务 Mparivahan NextGen（SDK 35 + 零无障碍 VpnService + 内存 DEX 加载实样）]]（`6c7ef8fcfa14`，`Android`，永久落盘验证）

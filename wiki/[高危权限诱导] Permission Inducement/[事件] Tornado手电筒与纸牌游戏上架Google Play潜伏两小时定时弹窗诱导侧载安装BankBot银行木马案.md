@@ -28,3 +28,6 @@ ESET与Avast联合披露突破Google Play自动化沙箱审查的双波次BankBo
 
 ## 5. 权威一手信源
 - [New Campaigns Spread BankBot Banking Malware Through Google Play Timer Droppers](https://www.welivesecurity.com/2017/11/21/new-campaigns-spread-banking-malware-google-play/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_BankBot_Fotograf_8Perm_Compose_SessionDropper_202603_cadcce6d|Android 2026-03 BankBot 土耳其相册诱饵 Fotoğraf（8 权限 Jetpack Compose Session 投放器实样）]]（`cadcce6d4088`，`Android`，永久落盘验证）

@@ -45,3 +45,6 @@ Unit 42（2026-08）与 Trend Micro 持续追踪 macOS 头号商业窃密器 AMO
 
 - [Atomic macOS (AMOS) Stealer Activity - Unit 42](https://unit42.paloaltonetworks.com/atomic-macos-amos-stealer-activity/)
 - [An MDR Analysis of the AMOS Stealer Campaign - Trend Micro](https://www.trendmicro.com/ja_jp/research/25/i/an-mdr-analysis-of-the-amos-stealer-campaign.html)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] ClickFix_macOS_GitHubDarkMode_DMG_or_Bash_AMOS_202509_0cc15a50|ClickFix 2025-09 macOS 高仿 GitHub 暗黑下载页（DMG 与一键复制 Base64 Bash 双轨投递 AMOS 实样）]]（`0cc15a5078a1`，`macOS`，永久落盘验证）

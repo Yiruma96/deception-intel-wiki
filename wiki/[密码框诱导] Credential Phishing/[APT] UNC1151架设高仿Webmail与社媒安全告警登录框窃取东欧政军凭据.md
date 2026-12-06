@@ -40,3 +40,6 @@ tags:
 
 1. [Mandiant: Cyber Espionage Group UNC1151 Likely Conducts Ghostwriter Influence Activity](https://services.google.com/fh/files/misc/ghostwriter_update_report.pdf)
 2. [Censys: UNC1151 Phishing Email Targeting Belarusian Politician Points to Multi-National Campaign](https://censys.com/blog/unc1151-phishing-email-campaign/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Web_HTML_Zimbra_INE_Portugal_SmartForms_SaaS_Exfil_202502_f138eca5|Web 2025-02 葡萄牙国家统计局 Zimbra 邮箱高仿钓鱼页（直链官网 CSS + 滥用 smartforms[.]dev 无服务表单外传实样）]]（`f138eca5b997`，`Web`，永久落盘验证）

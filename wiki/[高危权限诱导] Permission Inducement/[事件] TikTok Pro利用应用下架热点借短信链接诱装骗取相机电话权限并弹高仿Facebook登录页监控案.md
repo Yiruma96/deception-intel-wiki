@@ -28,3 +28,6 @@ Zscaler威胁实验室剖析紧蹭热门短视频平台下架传闻传播的安�
 
 ## 5. 权威一手信源
 - [Detailed Analysis of TikTok Pro Android Spyware & Fake Facebook Login Lure - Zscaler](https://www.zscaler.com/tw/blogs/security-research/tiktok-spyware)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_FantasyHub_TikTok18_Homoglyph_SessionDropper_202602_2a5f808f|Android 2026-02 FantasyHub 西里尔同形字 ТikТоk18.（9 权限零无障碍 PackageInstaller Session 投放器实样）]]（`2a5f808f3053`，`Android`，永久落盘验证）

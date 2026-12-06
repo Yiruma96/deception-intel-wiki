@@ -32,6 +32,7 @@ Group-IB 披露针对越南逾 50 家金融机构的 GoldDigger 及 GoldDiggerPl
 page-tagger 识别侧载政务类应用索取无障碍权限及“账户异常解冻/联系客服”阻塞弹窗语义；3B Agent 结合 SG 监控模拟点击自授权与抢占金融包名前台栈顶行为并阻断。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Ajina_MyGovUZ_UzbekGov_A11y_SMS_202612_df42eaee|Android 2026-12 Ajina 仿乌兹别克国家政务门户 MyGov.uz（SDK 34 + MT Manager 混淆无障碍短信劫持实样）]]（`df42eaeee459`，`Android`，永久落盘验证）
 
 | 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |

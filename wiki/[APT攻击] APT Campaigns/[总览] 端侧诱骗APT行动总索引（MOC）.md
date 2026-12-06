@@ -6,12 +6,12 @@ updated: "2026-12-07"
 
 # [总览] 端侧诱骗APT行动总索引（MOC）
 
-> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **272** 篇，最后更新：`2026-12-07`，覆盖至 `Hop-106B`）。
+> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **274** 篇，最后更新：`2026-12-07`，覆盖至 `Hop-107B`）。
 
 ## [金融欺诈] Financial Fraud（0 篇）
 
 
-## [高危权限诱导] Permission Inducement（113 篇）
+## [高危权限诱导] Permission Inducement（115 篇）
 
 - [[[APT] APT-C-23（Arid Viper）伪装加密聊天与邀请码商店SpyC23间谍软件]]
 - [[[APT] APT28组织OSX.Komplex将木马封装为航天规划PDF图标应用包诱导双击展示真文档掩护驻留案]]
@@ -48,6 +48,7 @@ updated: "2026-12-07"
 - [[[APT] DoNot Team伪装南亚安全聊天应用弹窗诱导开启安卓无障碍权限窃密]]
 - [[[APT] Earth Berberoka伪造博彩客户端与Flash安装界面跨平台投毒]]
 - [[[APT] Earth Empusa水坑投递ActionSpy伪装热门视频应用Ekran诱导开启无障碍虚拟按钮窃取微信与QQ聊天案]]
+- [[[APT] Evasive Panda祈愿法会水坑注入jQuery渲染假Chrome崩溃修复按钮投递新签证书macOS包剥离隔离驻留SafariBrower案]]
 - [[[APT] Exodus伪装意大利电信运营商客服助手上架商店诱导网络与设备权限建立反向隧道案]]
 - [[[APT] Exodus间谍平台伪装二十五款移动运营商客服助手潜伏Google Play三年骗授权限拉取二阶段提权后门案]]
 - [[[APT] FIN7虚构Bastion Secure网络安全公司远程面试诱导求职者关闭杀软运行伪装评估工具案]]
@@ -119,6 +120,7 @@ updated: "2026-12-07"
 - [[[APT] 朝鲜AppleJeus后续波次运营Kupay与UnionCrypto假官网诱导Mac交易员忽略无证书警告装入隐藏root更新器案]]
 - [[[APT] 朝鲜Contagious Interview假招聘官诱导开发者挂载MiroTalk与FreeConference视频会议DMG窃取钥匙串案]]
 - [[[APT] 朝鲜Contagious Interview跨出开发工具投递未公证macOS假安装器诱导清除隔离属性释放OtterCookie案]]
+- [[[APT] 朝鲜关联DeceptiveDevelopment针对自由职业开发者诱跑求职项目部署InvisibleFerret并静默下发正版AnyDesk远控Mac案]]
 - [[[APT] 朝鲜关联macOS.Gaslight内嵌三十八条伪造系统报错对AI分析智能体实施提示词注入心理操控并窃取钥匙串案]]
 - [[[APT] 朝鲜关联macOS.NimDoor结合虚假更新与AppleScript诱饵利用进程注入及终止信号钩子驻留盗取钥匙串案]]
 - [[[APT] 朝鲜关联团伙假冒Web3风投邀约Zoom会议投递伪造音频补丁盗币]]

@@ -33,3 +33,6 @@ Trend Micro 2026 年 5 月深度分析 ClearFake 最新跨平台演变：网页�
 
 ## 5. 权威一手信源
 - [Trend Micro: ClearFake Smart Contracts & Cross-Platform Terminal Lure](https://www.trendmicro.com/en_us/research/26/e/smart-contracts-for-command-and-control.html)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] ClickFix_reCAPTCHA_AlibabaCloud_OSS_Payload_1882cd2a|ClickFix 假 Google reCAPTCHA 弹窗（滥用阿里云新加坡 OSS 托管二阶段 PowerShell 载荷实样）]]（`1882cd2a1c88`，`Windows`，永久落盘验证）

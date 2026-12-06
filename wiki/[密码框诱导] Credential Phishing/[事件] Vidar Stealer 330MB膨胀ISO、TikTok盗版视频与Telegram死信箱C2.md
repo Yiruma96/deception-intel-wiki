@@ -47,6 +47,7 @@ Zscaler 与 Trend Micro（2025）披露 Vidar Stealer 既伪装 Windows 11 下�
 - [TikTok Videos Promise Pirated Apps, Deliver Vidar and StealC Infostealers - Trend Micro (2025)](https://www.trendmicro.com/es_es/research/25/e/tiktok-videos-infostealers.html)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_MetaStealer_Msiexec_RemoteURL_Silent_LNK_202510_c9392773|Windows 2025-10 MetaStealer msiexec.exe.lnk（远程 URL 静默安装 /qn + Azure AD 开发者 SID 暴露实样）]]（`c93927732655`，`Windows`，永久落盘验证）
 - [[samples/[sample] WinVBS_NeedleHDRAT_2026Dec_8MB_BloatedVBS_d174c91d|[sample] WinVBS_NeedleHDRAT_2026Dec_8MB_BloatedVBS_d174c91d（2026-12-04 NeedleHDRAT 8.59MB超级膨胀VBS实样ss_vbs.vbs：巨量文本填充规避网关+curl与提权释放远控窃密）]]（`sha256:d174c91d9c22` · 本地实样已落盘）
 - [[samples/[sample] WinBAT_DCRat_2026Nov_EDRMarker_BatchPSPolyglot_ff34caae|[sample] WinBAT_DCRat_2026Nov_EDRMarker_BatchPSPolyglot_ff34caae（2026-11-20 DCRat 2.53MB批处理多态体edr_marker(1).bat：复现<# : @echo off自复制update.ps1双语骨架窃密）]]（`sha256:ff34caae4b69` · 本地实样已落盘）
 - [[samples/[sample] WinZIP_MetaStealer_750MB_BloatBomb_Video0045_ecb97da9|[sample] WinZIP_MetaStealer_750MB_BloatBomb_Video0045_ecb97da9（MetaStealer 750MB膨胀炸弹实样Video_0045.mp4.zip：2.27MB高压缩比伪视频归档解压膨胀至750MB击穿杀软体积上限）]]（`sha256:ecb97da92850` · 本地实样已落盘）

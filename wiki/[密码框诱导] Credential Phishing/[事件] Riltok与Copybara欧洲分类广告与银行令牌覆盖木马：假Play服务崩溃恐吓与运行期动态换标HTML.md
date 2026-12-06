@@ -12,6 +12,7 @@ updated: 2026-12-06
 欧洲活跃的 **Riltok**（冒充 Aviasales/Leboncoin 分类广告，后台循环弹出假“Google Play Services 已停止”恐吓弹窗）与 **Copybara**（2025 年高发，冒充 BBVA Codigo、My BNL 等银行令牌，运行期用自身应用名与 Base64 图标动态替换本地 HTML 模板中的 Chrome 占位符）共同构成泛欧网银凭据覆盖层窃密主力集群。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_BankBot_Chrome_11LauncherAliases_NP_202512_e4acebba|Android 2025-12 BankBot 仿 Chrome（11 个伪装桌面入口别名 + 33 权限三高危组件 + NP 加壳实样）]]（`e4acebbaf100`，`Android`，永久落盘验证）
 - [[samples/[sample] Android_Copybara_2024CertificatoHYPE_8b6d047c|[sample] Android_Copybara_2024CertificatoHYPE_8b6d047c（2024 Copybara意大利数字银行Certificato HYPE：动态换标HTML+3秒Toast循环+inj_dnlader加载器）]]（`sha256:8b6d047c9a19` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_Riltok_AvitoPaySystemSecurity_6e995d68|[sample] Android_Riltok_AvitoPaySystemSecurity_6e995d68（Riltok俄语分类广告支付木马Avito Pay：冷启动秒藏图标+循环俄语系统严重故障弹窗逼开系统安全服务）]]（`sha256:6e995d68c724` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_Copybara_2025ISPTokenBank_f717e944|[sample] Android_Copybara_2025ISPTokenBank_f717e944（2025 Copybara意大利联合圣保罗银行ISP Token：运行期动态换标HTML+3秒Toast循环催促）]]（`sha256:f717e9449835` · 本地APK与审计目录已落盘）
