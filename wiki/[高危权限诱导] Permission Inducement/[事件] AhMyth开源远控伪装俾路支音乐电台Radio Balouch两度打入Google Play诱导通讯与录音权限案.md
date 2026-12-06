@@ -28,3 +28,6 @@ ESET披露首款成功绕过审查打入Google Play官方商店的开源AhMyth�
 
 ## 5. 权威一手信源
 - [AhMyth-based Android Spyware Radio Balouch Twice Found on Google Play Store](https://www.welivesecurity.com/deutsch/2019/08/22/android-spyware-google-play-store/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [AhMyth (`ahmyth.mine.king.ahmyth` / `bfc577ea`) — 2026-03 降级targetSdk=18绕过运行时弹窗的270KB极简窃听木马实测逆向](samples/[sample]%20AhMyth_targetSdk18_bfc577ea.md)

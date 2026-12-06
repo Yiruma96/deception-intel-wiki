@@ -28,3 +28,6 @@ ui_self_check: "受害者在安装伪装成Flash播放器的安卓应用并触�
 
 ## 5. 权威一手信源
 - [Cerberus - A new banking Trojan from the underworld - Threat Fabric](https://www.threatfabric.com/blogs/cerberus-a-new-banking-trojan-from-the-underworld)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [Cerberus 2023 (`com.framull.test` / `4defa1f7`) — 吞掉返回与菜单键全屏AlertDialog+多语种模板引导与获权自动反卸载实测逆向](samples/[sample]%20Cerberus_AccessActivity_4defa1f7.md)

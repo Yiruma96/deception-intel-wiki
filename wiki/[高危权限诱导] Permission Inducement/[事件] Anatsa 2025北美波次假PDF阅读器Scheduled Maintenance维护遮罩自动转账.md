@@ -39,3 +39,4 @@ ThreatFabric 2025 年 7 月披露 Anatsa 在 Play 商店以干净 PDF 阅读器�
 
 ## 5. 权威一手信源
 - [ThreatFabric: Anatsa Targets North America](https://www.threatfabric.com/blogs/anatsa-targets-north-america-uses-proven-mobile-campaign-process)
+- [Anatsa (`com.kazdahlus.wnzomrdkv` / `90c41e52`) — 2024-01 假PDF AI插件+华为HMS配置诱饵与双匿名无障碍动态加载实测逆向](samples/[sample]%20Anatsa_PDFAI_Addon_com.kazdahlus_90c41e52.md)

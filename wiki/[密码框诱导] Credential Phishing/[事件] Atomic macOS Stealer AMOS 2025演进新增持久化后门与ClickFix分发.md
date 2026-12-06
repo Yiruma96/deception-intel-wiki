@@ -30,3 +30,6 @@ Moonlock 与 Darktrace 2025 年披露 Atomic macOS Stealer（AMOS）已从一次
 ## 5. 权威一手信源
 - [Moonlock: 2025 macOS Threat Report](https://moonlock.com/2025-macos-threat-report)
 - [Darktrace: Atomic Stealer Investigation](https://www.darktrace.com/blog/atomic-stealer-darktraces-investigation-of-a-growing-macos-threat)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [AMOS (`CoreImageAgent-1.4.137` / `3a1ef9d0`) — 2026-12-06 6.7MB通用胖二进制Mach-O仿冒Apple守护进程与Ad-Hoc签名实测逆向](samples/[sample]%20AMOS_CoreImageAgent_3a1ef9d0.md)

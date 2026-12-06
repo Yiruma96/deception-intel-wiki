@@ -1,5 +1,5 @@
 ---
-sha256: c59222cc8ef42f7f38dc8f7822e4e49a80e469492f7e817713e112c38f865d86
+sha256: c59222cc8ef4a068e2a97c97227e43105863a4b2c507d24c88625f853cf74711
 family: "Crocodilus"
 package: "sizing.catsup.thriving"
 app_name: "Chrome"
@@ -9,8 +9,8 @@ first_seen: "2026-12-03 20:37:54"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者安装伪装为「Chrome」或波兰银行「IKO」的 Crocodilus 二阶段载荷后，被诱导开启全事件无障碍服务与设备管理器强制锁屏权，随后遭遇「12 小时内未备份助记词将失去钱包访问权」的倒计时恐吓弹窗并被无障碍直接窃取 12/24 位助记词。"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\c59222cc8ef4a068\\c59222cc8ef4a068e2a97c97227e43105863a4b2c507d24c88625f853cf74711.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\c59222cc8ef4a068e2a97c97227e43105863a4b2c507d24c88625f853cf74711.zip"
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\c59222cc8ef4a068\\c59222cc8ef4a068e2a97c97227e43105863a4b2c507d24c88625f853cf74711.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\c59222cc8ef4a068e2a97c97227e43105863a4b2c507d24c88625f853cf74711.zip"
 sample_on_disk: true
 ---
 

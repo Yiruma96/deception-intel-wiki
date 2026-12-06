@@ -19,3 +19,6 @@
 * [Microsoft Security Blog: AI vs. AI — Detecting an AI-Obfuscated SVG Phishing Campaign (2025-09-24)](https://www.microsoft.com/en-us/security/blog/2025/09/24/ai-vs-ai-detecting-an-ai-obfuscated-phishing-campaign/)
 * [Kaseya / INKY: SVG Smuggling Voicemail Phishing Campaign Hits 5,527 Organizations (2026)](https://www.kaseya.com/blog/svg-smuggling-voicemail-phishing-campaign/)
 * [Huntress: Attackers Turn Rippling & Hexnode MDM Enrollment via Fake DocuSign into Remote Access (2026-10)](https://www.huntress.com/blog/attackers-turn-mdm-into-remote-access)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [SVG HTML走私钓鱼 (`DEMANDA_JUDICIAL_900124005.svg` / `d2f80aec`) — 2026-10 司法传票foreignObject+明文解压密码与showSaveFilePicker绕过实测逆向](samples/[sample]%20SVG_Smuggling_DemandaJudicial_d2f80aec.md)

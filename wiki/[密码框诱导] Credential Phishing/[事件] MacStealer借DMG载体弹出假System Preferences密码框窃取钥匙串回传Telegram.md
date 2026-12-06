@@ -34,3 +34,6 @@ Uptycs 与 Objective-See 披露以 Telegram Bot 为回传通道的 MacStealer �
 ## 5. 权威一手信源
 - [Uptycs: Unveiling MacStealer macOS Malware](https://www.uptycs.com/blog/threat-research-report-team/macstealer-command-and-control-c2-malware)
 - [Objective-See: The Mac Malware of 2023](https://objective-see.org/blog/blog_0x77.html)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [MacStealer (`genovaw.com` / `2a3a49a0`) — 2026-09 与MacSync同源MaaS脚本框架实证(远程dynamic管道osascript+osalogging.zip)实测逆向](samples/[sample]%20MacStealer_genovaw_zsh_2a3a49a0.md)

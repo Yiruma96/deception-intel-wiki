@@ -33,3 +33,4 @@ date_updated: 2026-12-06
 ### 实测在野样本逆向剖析（直接挂载）
 
 - [`[sample] RuMMS_ru.sailor.energy_3814d170.md`](./samples/%5Bsample%5D%20RuMMS_ru.sailor.energy_3814d170.md) — **全明文源码 + 真机动态 UTG 双证样本**（`ru.sailor.energy` / `MМS - Послaние` → `Oсновной процесc`，逐字符实证拉丁-西里尔同形字混排、`973ms/9761ms` 轮询透明跳板 `IdeologySword` 及真机拒权 `+5.5s` 自动重拉无障碍设置）
+- [RuMMS (`com.tower.revolution` / `22b04368`) — 19KB极简同形字Фoтo伪装+908ms线程轮询与10秒俄语假系统故障直跳实测逆向](samples/[sample]%20RuMMS_Foto_Homoglyph_22b04368.md)

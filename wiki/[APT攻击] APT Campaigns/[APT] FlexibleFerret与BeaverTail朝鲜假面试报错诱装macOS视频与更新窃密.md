@@ -36,3 +36,4 @@ tags:
 ## 5. 权威一手信源
 - [SentinelOne: macOS FlexibleFerret DPRK Malware Variants](https://www.sentinelone.com/blog/macos-flexibleferret-further-variants-of-dprk-malware-family-unearthed/)
 - [Unit 42: Contagious Interview BeaverTail & InvisibleFerret](https://unit42.paloaltonetworks.com/north-korean-threat-actors-lure-tech-job-seekers-as-fake-recruiters/)
+- [BeaverTail / DPRK Contagious Interview (`9b80897b`) — 759KB esbuild打包Node.js跨平台钥匙串/Solana私钥/200配置档窃密器实测逆向](samples/[sample]%20BeaverTail_DPRK_NodeStealer_9b80897b.md)

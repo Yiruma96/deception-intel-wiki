@@ -1,5 +1,5 @@
 ---
-sha256: 8703ee8685a47d4085b737b29aa027e22e68582680f9b6f0f0206df8a21b5c08
+sha256: 8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e
 family: "Albiriox"
 package: "net.nccjus.kedkgbv"
 app_name: "System Service"
@@ -9,8 +9,8 @@ first_seen: "2026-07-22 11:26:17"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者在 Albiriox 伪装成 System Service 的应用内，被内置多语种仿真教程页（assets/index.html）及针对华为/荣耀「受保护应用」与小米电池优化的专项引导话术，诱导进入系统无障碍设置并开启完整控屏与录屏权限。"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\8703ee8685a47d40\\8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e.zip"
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\8703ee8685a47d40\\8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e.zip"
 sample_on_disk: true
 ---
 
@@ -26,7 +26,7 @@ sample_on_disk: true
 
 | 维度 | 实测逆向提取结果 | 端侧对抗意图研判 |
 | :--- | :--- | :--- |
-| **SHA-256** | `8703ee8685a47d4085b737b29aa027e22e68582680f9b6f0f0206df8a21b5c08`（[MalwareBazaar](https://bazaar.abuse.ch/sample/8703ee8685a47d4085b737b29aa027e22e68582680f9b6f0f0206df8a21b5c08/)） | 2026-07-22 最新在野样本 |
+| **SHA-256** | `8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e`（[MalwareBazaar](https://bazaar.abuse.ch/sample/8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e/)） | 2026-07-22 最新在野样本 |
 | **包名 / 显示名** | `net.nccjus.kedkgbv` / `System Service`（清单标签 `archive`，`strings.xml` 主名 `System Service`） | 随机生成包名 + 通用系统组件伪装名降低警觉 |
 | **SDK 版本** | `minSdk=24` / `targetSdk=34`（Android 14） | 针对高版本安卓受限设置与前台服务策略适配 |
 | **ZIP 畸形头对抗（BadPack）** | **`BadPack = True`**（`Corrupt extra field 0x2822, size=23287`） | 故意破坏 ZIP Extra Field 使标准 Python/传统静态扫描引擎解析报错，而 Android `libziparchive` 仍可正常安装运行 |

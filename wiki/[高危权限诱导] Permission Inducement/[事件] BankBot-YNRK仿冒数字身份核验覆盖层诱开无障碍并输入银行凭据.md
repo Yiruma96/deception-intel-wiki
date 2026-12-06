@@ -39,3 +39,5 @@ Cyfirma 2025 年 10 月披露 BankBot-YNRK 仿冒印尼数字身份政务应用�
 ### 实测在野样本逆向剖析（直接挂载）
 
 - [`[sample] BankBot_com.tumuluses.gastrocnemius_d921e4c5.md`](./samples/%5Bsample%5D%20BankBot_com.tumuluses.gastrocnemius_d921e4c5.md) — 2026 强加壳 + 真机破壳 UTG 双证（9.6 MB XOR `0x4F` 损坏头 DEX + 700+ 阿拉伯变音符同形方法 + 仅 2 项权限 + 真机捕获单按钮 `ALLOW`、伪 `Play Store` 空通知背书与 `RELAUNCHED_LURE_DIALOG`）
+- [BankBot 2026 (`com.quadrigeminate.hydrocatalysis` / `a0610f08`) — 逐字符插入U+200B零宽空格名Müzik+极简2权限与GIF禁返回引导实测逆向](samples/[sample]%20BankBot_Muzik_U200B_a0610f08.md)
+- [BankBot 2026 (`com.starryheaded.defrauds` / `decf0f2e`) — 零宽空格Müzik+先强制通知权后三星私有无障碍深链高亮实测逆向](samples/[sample]%20BankBot_Muzik_SamsungDeepLink_decf0f2e.md)

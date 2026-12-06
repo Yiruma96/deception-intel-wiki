@@ -23,3 +23,4 @@
 * [Palo Alto Unit 42: Atomic macOS (AMOS) Stealer Activity Tracking (2026)](https://unit42.paloaltonetworks.com/atomic-macos-amos-stealer-activity/)
 * [Hunt.io: Odyssey Stealer & AMOS Hit macOS Developers with Fake Homebrew Sites](https://hunt.io/blog/macos-odyssey-amos-malware-campaign)
 * [Trend Micro: MDR Analysis of the AMOS Stealer Campaign (2025)](https://www.trendmicro.com/ja_jp/research/25/i/an-mdr-analysis-of-the-amos-stealer-campaign.html)
+- [AtomicStealer (`99410c62`) — 2026-10 链接Security与CoreGraphics框架的1.23MB双架构Ad-Hoc窃密Mach-O实测逆向](samples/[sample]%20AtomicStealer_MachO_SecurityFW_99410c62.md)

@@ -30,3 +30,6 @@ Malwarebytes 与 Jamf 披露 Poseidon（由 RodStealer 演化）作为 AMOS 竞�
 ## 5. 权威一手信源
 - [Malwarebytes: Poseidon Mac Stealer Distributed via Google Ads](https://www.malwarebytes.com/blog/news/2024/06/poseidon-mac-stealer-distributed-via-google-ads)
 - [Jamf: Security 360 2025 Mac Report (PDF)](https://media.jamf.com/documents/white_papers/security-360-2025-Mac.pdf)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [Poseidon (`unix001.bin` / `9447e664`) — 2026-08 双架构C++ filesystem批量遍历与system()派生密码框窃密Mach-O实测逆向](samples/[sample]%20Poseidon_unix001_MachO_9447e664.md)

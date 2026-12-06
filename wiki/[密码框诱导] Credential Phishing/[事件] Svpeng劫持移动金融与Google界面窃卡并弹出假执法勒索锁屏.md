@@ -45,3 +45,4 @@ tags:
 ### 实测在野样本逆向剖析（直接挂载）
 
 - [`[sample] Svpeng_yzl.nctvmz_74cd5726.md`](./samples/%5Bsample%5D%20Svpeng_yzl.nctvmz_74cd5726.md) — 全明文源码 + 真机 UTG 双证（盗用 2,200+ 字 Google 服务条款全文充当无障碍标签与描述物理挤出警告 + 200ms 定时器暴力重跳 + 真机实证 `RELAUNCHED_A11Y_SETTINGS`）
+- [Svpeng (`com.seoadvice.swentoday` / `0c4ec6b4`) — 伪装俄语二手平台Авито+冒名Google Play无障碍安全承诺Toast死循环实测逆向](samples/[sample]%20Svpeng_Avito_GooglePlayToast_0c4ec6b4.md)

@@ -37,3 +37,5 @@ Jamf 与 Huntress 持续追踪发现，AMOS 退出后 Odyssey（2026 上半年�
 - [Jamf Threat Labs: Uncovering New Insights on Odyssey Infostealer](https://www.jamf.com/blog/signed-and-stealing-uncovering-new-insights-on-odyssey-infostealer/)
 - [Huntress: Reverse Engineering MacSync Stealer and RAT](https://www.huntress.com/blog/macsync-stealer-rat-reverse-engineering)
 - [`[sample] MacSync_AppleLake_M1B-01_f668ba17.md`](./samples/%5Bsample%5D%20MacSync_AppleLake_M1B-01_f668ba17.md) — 2026 实测复合包（`SPAM.zip` 多层 `base64|gunzip|eval` + `AppleLake` DMG + `LockedIcon.icns` 150 秒单按钮 `Continue` 无限循环假密码框 + `dscl . authonly` + Chrome 钥匙串）
+- [Odyssey (`ATTActiveArmor` / `873bbc32`) — 2026-12-03 冒充AT&T安全软件+C++编译期模板crypt<37211>解密整段脚本直入system()实测逆向](samples/[sample]%20Odyssey_ATTActiveArmor_873bbc32.md)
+- [MacSync (`seohumanoid_curl_loader.zsh` / `4e2698b6`) — 2026-11 Base64+Gzip无文件远程拉取AppleScript弹假密码框与10MB分片外传实测逆向](samples/[sample]%20MacSync_seohumanoid_zsh_4e2698b6.md)

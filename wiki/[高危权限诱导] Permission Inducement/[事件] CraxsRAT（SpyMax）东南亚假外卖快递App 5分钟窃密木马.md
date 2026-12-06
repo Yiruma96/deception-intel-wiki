@@ -41,3 +41,6 @@ Group-IB 披露 CraxsRAT 在马来西亚及亚太地区借虚假快递、外卖�
 
 - [CraxsRAT Malware Analysis - Group-IB](https://www.group-ib.com/blog/craxs-rat-malware/)
 - [CraxsRAT Targeting Malaysia - Group-IB](https://www.group-ib.com/blog/craxs-rat-malaysia/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [SpyMax (`fight.participate.messenger` / `ee7cc851`) — 2025-02 南京NP证书+OPPO/OPLUS国产权限与14项全栈劫持API(含抹机与VPN)实测逆向](samples/[sample]%20SpyMax_fight.participate.messenger_ee7cc851.md)

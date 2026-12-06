@@ -44,3 +44,5 @@ tags:
 ### 实测在野样本逆向剖析（直接挂载）
 
 - [`[sample] BasBanke_igr.manobom.inla_0821c5c2.md`](./samples/%5Bsample%5D%20BasBanke_igr.manobom.inla_0821c5c2.md) — 全明文 B4A 源码 + 真机 UTG 双证（`canRetrieveWindowContent=False` 仍借窗口监听+悬浮窗窃巴西网银 + TTS 语音播报 + 伪 `Google Informa:` Toast + 1 秒重跳 + 假「省电 32%」遮罩）
+- [BasBanke (`coy.newring.fcb` / `0e983d5c`) — 伪Facebook访客查看器+假Google Informa Toast与1秒Timer拒权循环实测逆向](samples/[sample]%20BasBanke_FacebookVisitor_coy.newring.fcb_0e983d5c.md)
+- [BasBanke (`camilo.whienal.coyzim` / `4ed7fdf5`) — 假Outback餐券折扣+TTS语音播报与Google Informa Toast循环诱开无障碍实测逆向](samples/[sample]%20BasBanke_OutbackTicket_camilo.whienal_4ed7fdf5.md)

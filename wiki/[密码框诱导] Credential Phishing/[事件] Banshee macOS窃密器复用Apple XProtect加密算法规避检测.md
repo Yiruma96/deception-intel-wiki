@@ -36,3 +36,4 @@ Elastic 与 Check Point Research（2025 年 1 月）披露，macOS 窃密器 Ban
 ## 5. 权威一手信源
 - [Check Point Research: Banshee Stealer Stole Code From macOS XProtect](https://research.checkpoint.com/2025/banshee-macos-stealer-that-stole-code-from-macos-xprotect/)
 - [Elastic Security Labs: Deconstructing BANSHEE Infostealer](https://www.elastic.co/security-labs/threat-command/beyond-the-wail)
+- [Banshee (`Chrome_6.53` / `f3309b78`) — 2026-12-03 仿冒Chrome Ad-Hoc双架构极简Mach-O全密文窃密器实测逆向](samples/[sample]%20Banshee_Chrome653_MachO_f3309b78.md)

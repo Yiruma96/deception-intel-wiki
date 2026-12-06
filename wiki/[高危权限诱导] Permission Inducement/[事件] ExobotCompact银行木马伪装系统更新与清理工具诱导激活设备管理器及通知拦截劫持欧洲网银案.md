@@ -28,3 +28,6 @@ ui_self_check: "受害者在启动伪装系统安全更新、录屏或清理加�
 
 ## 5. 权威一手信源
 - [Look out for Octo's tentacles! A new on-device fraud Android Banking Trojan with a rich legacy - Threat Fabric](https://www.threatfabric.com/blogs/octo-new-odf-banking-trojan)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [Exobot (`com.darklittler` / `21a68223`) — 仿奥地利BAWAG PSK银行安全组件+先电池白名单后强弹无障碍与拒权循环实测逆向](samples/[sample]%20Exobot_BAWAG_PSK_com.darklittler_21a68223.md)
