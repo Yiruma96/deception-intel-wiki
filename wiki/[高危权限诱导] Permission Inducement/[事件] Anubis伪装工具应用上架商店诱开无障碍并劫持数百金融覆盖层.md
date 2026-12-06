@@ -1,0 +1,41 @@
+---
+title: "[事件] Anubis伪装工具应用上架商店诱开无障碍并劫持数百金融覆盖层"
+category: "[高危权限诱导] Permission Inducement"
+prefix: "[事件]"
+hop: "Hop-58A"
+region: "全球（欧/亚/美/土/印等）"
+date: "2019-01"
+created: "2026-12-06"
+tags:
+  - "高危权限诱导"
+  - "Hop-58A"
+  - "端侧界面诱骗"
+---
+
+# [事件] Anubis伪装工具应用上架商店诱开无障碍并劫持数百金融覆盖层
+
+## 0. §四.4 界面诱骗一句话自检
+
+> 受害者在伪装成汇率换算或省电工具的安卓应用引导弹窗中，被诱导开启无障碍服务权限，随后在银行与钱包应用前台被弹出高仿登录覆盖层诱导输入账号密码。
+
+## 1. 事件与界面诱骗概述
+
+- **所属批次**：`Hop-58A` ｜ **活跃地区**：全球（欧/亚/美/土/印等） ｜ **时间**：`2019-01`
+- **核心摘要**：Anubis银行木马伪装成汇率换算与省电工具上架应用商店，诱骗用户授予无障碍权限后，针对数百款银行与加密钱包弹出动态假登录覆盖层窃密，并可锁屏勒索。
+
+## 2. 端侧用户诱导行为链（四步法）
+
+1. 伪装汇率换算或省电工具上架商店诱导安装 → 2. 通过反复引导弹窗诱骗用户开启无障碍服务权限 → 3. 监测前台目标金融应用并实时叠加伪造登录界面窃取凭据 → 4. 拦截短信验证码并在部分变种中弹出勒索锁屏
+
+## 3. 一手通报与诱骗话术原话
+
+> The Anubis client uses this response to craft an overlay screen which it injects on top of the launched app in an attempt to trick the user into giving up their credentials.
+
+## 4. 端侧检测与防御建议（SG + HSDR + Page-Tagger + 3B Agent）
+
+端侧应拦截非辅助类应用高频引导开启无障碍权限的行为，并对金融应用前台突发跨进程覆盖窗口进行阻断告警。
+
+## 5. 一手核验信源
+
+1. [Google Play Apps Drop Anubis, Use Motion-based Evasion - Trend Micro](https://www.trendmicro.com/en/research/19/a/google-play-apps-drop-anubis-banking-malware-use-motion-based-evasion-tactics.html)
+2. [What You Need To Know About the Banking Trojan Anubis - Lookout](https://www.lookout.com/threat-intelligence/article/anubis-targets-hundreds-of-financial-apps)

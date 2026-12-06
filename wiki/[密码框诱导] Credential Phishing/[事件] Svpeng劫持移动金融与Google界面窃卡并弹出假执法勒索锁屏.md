@@ -1,0 +1,41 @@
+---
+title: "[事件] Svpeng劫持移动金融与Google界面窃卡并弹出假执法勒索锁屏"
+category: "[密码框诱导] Credential Phishing"
+prefix: "[事件]"
+hop: "Hop-58A"
+region: "俄罗斯/欧美"
+date: "2017-07"
+created: "2026-12-06"
+tags:
+  - "密码框诱导"
+  - "Hop-58A"
+  - "端侧界面诱骗"
+---
+
+# [事件] Svpeng劫持移动金融与Google界面窃卡并弹出假执法勒索锁屏
+
+## 0. §四.4 界面诱骗一句话自检
+
+> 受害者在Google与多国网银应用前台被Svpeng弹出的钓鱼覆盖层诱导输入信用卡与网银凭据，或在全屏假执法罚单锁屏界面被胁迫支付赎金。
+
+## 1. 事件与界面诱骗概述
+
+- **所属批次**：`Hop-58A` ｜ **活跃地区**：俄罗斯/欧美 ｜ **时间**：`2017-07`
+- **核心摘要**：Svpeng银行木马既可针对Google应用及英德土等多国网银弹出钓鱼覆盖层窃取银行卡与账户凭据，也能在部分变种中弹出全屏伪造执法警告锁屏界面勒索赎金。
+
+## 2. 端侧用户诱导行为链（四步法）
+
+1. 借恶意广告或假冒更新诱导用户在安卓设备安装APK → 2. 诱导开启无障碍或设备管理权限以获取界面控制能力 → 3. 在目标银行、PayPal或Google应用前台叠加伪造窗口窃取账密与卡号 → 4. 部分变种弹出全屏假执法罚单界面锁定屏幕索要赎金
+
+## 3. 一手通报与诱骗话术原话
+
+> Like most mobile bankers, Svpeng overlays some Google apps to steal credit card details.
+
+## 4. 端侧检测与防御建议（SG + HSDR + Page-Tagger + 3B Agent）
+
+保持系统与浏览器更新并拒绝非官方渠道安装包，端侧应对高危覆盖层及锁定屏幕类全屏置顶窗口实施异常检测与阻断。
+
+## 5. 一手核验信源
+
+1. [A new era in mobile banking Trojans - Kaspersky Securelist](https://securelist.com/a-new-era-in-mobile-banking-trojans/79198/)
+2. [Svpeng.q Trojan infects Android devices from Google AdSense - Kaspersky](https://www.kaspersky.com/blog/advertising-svpeng/13423/)
