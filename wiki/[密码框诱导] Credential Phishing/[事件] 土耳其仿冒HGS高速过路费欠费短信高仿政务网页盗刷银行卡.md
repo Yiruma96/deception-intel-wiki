@@ -1,0 +1,40 @@
+---
+title: "[事件] 土耳其仿冒HGS高速过路费欠费短信高仿政务网页盗刷银行卡"
+category: "[密码框诱导] Credential Phishing"
+prefix: "[事件]"
+hop: "Hop-64A"
+region: "土耳其"
+date: "2026-03"
+created: "2026-12-06"
+tags:
+  - "密码框诱导"
+  - "Hop-64A"
+  - "端侧界面诱骗"
+---
+
+# [事件] 土耳其仿冒HGS高速过路费欠费短信高仿政务网页盗刷银行卡
+
+## 0. §四.4 界面诱骗一句话自检
+
+> 受害者在高仿土耳其HGS高速收费或政务机构网页，被存在未缴HGS高速过路费欠款的话术诱导输入个人身份信息、银行卡号及安全验证码。
+
+## 1. 事件与界面诱骗概述
+
+- **所属批次**：`Hop-64A` ｜ **活跃地区**：土耳其 ｜ **时间**：`2026-03`
+- **核心摘要**：土耳其警察总局EGM发布反诈预警，不法分子群发谎称存在未缴HGS高速过路费欠款的钓鱼短信，诱导车主点击链接进入高仿公共机构缴费网页，套取银行卡、信用卡及个人信息实施盗刷。
+
+## 2. 端侧用户诱导行为链（四步法）
+
+1. 诈骗者向车主群发声称存在未缴HGS过路费欠款的钓鱼短信 → 2. 诱导点击短信内可疑链接跳转高仿公共机构与HGS缴费网页 → 3. 页面以逾期罚款或法律追责施压要求在线填卡结清欠费 → 4. 窃取受害者银行卡与信用卡信息及验证码完成未授权扣款
+
+## 3. 一手通报与诱骗话术原话
+
+> Ödenmemiş HGS borcunuz bulunmaktadır, hediye çeki kazandınız gibi içeriklerin oltalama amaçlı olabileceğini unutmayınız.
+
+## 4. 端侧检测与防御建议（SG + HSDR + Page-Tagger + 3B Agent）
+
+切勿点击短信中的HGS欠费催缴链接，应直接通过官方e-Devlet政务门户或PTT正规渠道查询过路费账单。
+
+## 5. 一手核验信源
+
+1. [Emniyetten vatandaşlara siber dolandırıcılık uyarısı (Anadolu Ajansı / EGM)](https://www.aa.com.tr/tr/gundem/emniyetten-vatandaslara-siber-dolandiricilik-uyarisi/3882863)

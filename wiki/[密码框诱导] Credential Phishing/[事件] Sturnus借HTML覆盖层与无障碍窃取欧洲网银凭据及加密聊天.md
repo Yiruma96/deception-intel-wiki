@@ -1,0 +1,40 @@
+---
+title: "[事件] Sturnus借HTML覆盖层与无障碍窃取欧洲网银凭据及加密聊天"
+category: "[密码框诱导] Credential Phishing"
+prefix: "[事件]"
+hop: "Hop-63A"
+region: "南欧与中欧"
+date: "2025-11"
+created: "2026-12-06"
+tags:
+  - "密码框诱导"
+  - "Hop-63A"
+  - "端侧界面诱骗"
+---
+
+# [事件] Sturnus借HTML覆盖层与无障碍窃取欧洲网银凭据及加密聊天
+
+## 0. §四.4 界面诱骗一句话自检
+
+> 受害者在开启欧洲银行应用时弹出的高仿HTML登录覆盖层及此前权限引导界面，被正常网银登录与授权话术诱导授予无障碍权限并输入账号密码及PIN，导致木马窃取网银凭据、实时读取加密聊天明文并黑屏后台转账。
+
+## 1. 事件与界面诱骗概述
+
+- **所属批次**：`Hop-63A` ｜ **活跃地区**：南欧与中欧 ｜ **时间**：`2025-11`
+- **核心摘要**：2025年11月ThreatFabric披露针对南欧与中欧银行的安卓木马Sturnus，利用HTML钓鱼覆盖层与无障碍UI树监听窃取网银凭据及解锁PIN，并直接读取WhatsApp、Telegram与Signal解密内容。
+
+## 2. 端侧用户诱导行为链（四步法）
+
+1. 诱导侧载安装并获取无障碍与设备管理权限 → 2. 监测银行应用启动并弹出定制HTML WebView覆盖层 → 3. 拦截输入的网银凭据、解锁PIN及加密通讯明文 → 4. 借黑屏遮罩与远程控屏在后台隐蔽发起转账
+
+## 3. 一手通报与诱骗话术原话
+
+> The malware relies on two tightly integrated mechanisms—HTML overlays and accessibility-based keylogging—to capture and exfiltrate user credentials and other sensitive data.
+
+## 4. 端侧检测与防御建议（SG + HSDR + Page-Tagger + 3B Agent）
+
+端侧检测到金融应用前台被第三方WebView覆盖或无障碍服务高频读取敏感应用UI树时，应立即终止覆盖窗口并告警。
+
+## 5. 一手核验信源
+
+1. [ThreatFabric: Sturnus: Mobile Banking Malware bypassing WhatsApp, Telegram and Signal Encryption](https://www.threatfabric.com/blogs/sturnus-banking-trojan-bypassing-whatsapp-telegram-and-signal)
