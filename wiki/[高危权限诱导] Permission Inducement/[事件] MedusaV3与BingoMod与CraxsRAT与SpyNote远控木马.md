@@ -20,6 +20,7 @@
 
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_SpyNote_2026BlockchainExtraComp_3dc24332|[sample] Android_SpyNote_2026BlockchainExtraComp_3dc24332（2026 SpyNote假Blockchain：反模拟器+EXTRA_COMPONENT_NAME直达开关+透明空格别名+省略号描述）]]（`sha256:3dc24332f897` · 本地APK与审计目录已落盘）
 
 | 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |

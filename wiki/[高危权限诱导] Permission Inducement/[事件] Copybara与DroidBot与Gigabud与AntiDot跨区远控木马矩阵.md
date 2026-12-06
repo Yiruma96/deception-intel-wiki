@@ -20,3 +20,6 @@
 * [Cleafy Labs: DroidBot — Insights from a New Turkish MaaS Fraud Operation (2024-12-04)](https://www.cleafy.com/cleafy-labs/droidbot-insights-from-a-new-turkish-maas-fraud-operation)
 * [Zimperium: Coordinated Gigabud & SpyNote Campaign Targeting 50+ Banking Apps (2024-09-12)](https://zimperium.com/resources/zimperium-identifies-coordinated-mobile-malware-campaign-targeting-banking-apps-worldwide)
 * [PRODAFT GitHub IOC: AntiDot Android 3-in-1 MaaS Botnet Analysis & 12 SHA-256 Hashes](https://github.com/prodaft/malware-ioc/blob/master/AntiDot/README.md)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Copybara_2026StarPatcherDualLang_5fc08b4c|[sample] Android_Copybara_2026StarPatcherDualLang_5fc08b4c（2026 Copybara Star Patcher跨语种变脸HTML：意语伪装Chrome更新、英语伪装Shizuku集成）]]（`sha256:5fc08b4c4197` · 本地APK与审计目录已落盘）

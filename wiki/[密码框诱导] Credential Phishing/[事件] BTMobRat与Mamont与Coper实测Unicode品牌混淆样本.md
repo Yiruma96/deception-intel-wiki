@@ -19,6 +19,7 @@
 
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Octo_Base64MultiLangChrome_0a2f1bde|[sample] Android_Octo_Base64MultiLangChrome_0a2f1bde（Octo银行木马假Google Chrome：DEX内Base64多语种四步教学HTML+土语无障碍描述）]]（`sha256:0a2f1bdec6df` · 本地APK与审计目录已落盘）
 
 | 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |

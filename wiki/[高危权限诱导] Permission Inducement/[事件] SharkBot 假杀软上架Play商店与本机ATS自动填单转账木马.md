@@ -42,6 +42,7 @@ Cleafy 与 NCC Group 披露的 SharkBot 借假杀软清理 Dropper 上架 Google
 - HSDR: 阻断非系统应用利用无障碍在金融 App 中执行自动文本填充与确认按钮点击序列。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_SharkBot_AtomCleanerTypos_20e86887|[sample] Android_SharkBot_AtomCleanerTypos_20e86887（SharkBot假杀毒清理Atom Clean-Booster：单按钮Grant Now+多处错拼反警告描述+伪Google签名）]]（`sha256:20e8688726e8` · 本地APK与审计目录已落盘）
 
 | 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |

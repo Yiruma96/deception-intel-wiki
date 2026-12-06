@@ -29,3 +29,6 @@ ThreatFabric 2025 年 3 月披露的 Crocodilus 借助专有释放器绕过 Andr
 
 ## 5. 权威一手信源
 - [ThreatFabric: Exposing Crocodilus Android Device Takeover Malware](https://www.threatfabric.com/blogs/exposing-crocodilus-new-device-takeover-malware-targeting-android-devices)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Crocodilus_2025Magicstyle33Class_b9ddc7c5|[sample] Android_Crocodilus_2025Magicstyle33Class_b9ddc7c5（2025 Android 15 Crocodilus 33类极简投放壳Magicstyle：AES解密encroc*.enc+十余随机别名）]]（`sha256:b9ddc7c5f9ad` · 本地APK与审计目录已落盘）

@@ -28,3 +28,6 @@ Riltok（Real Token）移动银行木马借二手交易钓鱼短信伪装成Avit
 
 ## 5. 权威一手信源
 - [Riltok mobile Trojan: A banker with global reach](https://securelist.com/mobile-banker-riltok/91374/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Riltok_GoogleServisesTypoLoop_bbc268ca|[sample] Android_Riltok_GoogleServisesTypoLoop_bbc268ca（Riltok仿Play Market木马：拼写混淆Google Servises+1500ms循环假Google Play崩溃窗）]]（`sha256:bbc268ca63ee` · 本地APK与审计目录已落盘）

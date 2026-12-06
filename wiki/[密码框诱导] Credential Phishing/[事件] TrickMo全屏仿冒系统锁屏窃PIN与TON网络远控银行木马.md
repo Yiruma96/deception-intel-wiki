@@ -19,6 +19,7 @@
 * [Zimperium: Expanding the Investigation — Deep Dive into Latest TrickMo Samples](https://zimperium.com/blog/expanding-the-investigation-deep-dive-into-latest-trickmo-samples)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_TrickMo_2026FakeA11yTool_6eb52510|[sample] Android_TrickMo_2026FakeA11yTool_6eb52510（2026 TrickMo银行木马Google services：伪造isAccessibilityTool=true抑制高危警告+全空字段证书+JSBridge）]]（`sha256:6eb525100f54` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_DoubleLocker_TripleIdPinRansom_79e602a0|[sample] Android_DoubleLocker_TripleIdPinRansom_79e602a0（DoubleLocker三重伪装无障碍勒索木马：Flash外壳+Google Play services无障碍+默认桌面强改PIN锁机）]]（`sha256:79e602a062d0` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_SpyAgent_FBPROSelfHideJump_59aa5297|[sample] Android_SpyAgent_FBPROSelfHideJump_59aa5297（SpyAgent/FBPRO零话术L0直跳木马：跳无障碍设置前先自毁桌面图标并全量回传应用文本至ddns.net）]]（`sha256:59aa5297b983` · 本地APK与审计目录已落盘）
 - [[[sample] TrickMo_GoogleServicesSmartClick_17fc5d1c]] — 2025 年反沙箱未自动触发池实测 TrickMo 样本（`Google services`），内嵌多语言本地 HTML 分步教学（`Activate services for the Google Play services`）配一键 `openAccessibilitySettings` JS 桥与伪造 `isAccessibilityTool="true"`，获权后直连 `smartclickhub[.]eu` 收割短信、锁屏 PIN 与银行凭据。

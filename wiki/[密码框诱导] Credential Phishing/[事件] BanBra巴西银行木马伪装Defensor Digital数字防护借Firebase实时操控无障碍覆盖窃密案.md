@@ -20,6 +20,8 @@ platform: "Android"
 - ESET WeLiveSecurity (2020-05-22): *Insidious Android malware gives up all malicious features but one to gain stealth* (`hxxps://www[.]welivesecurity[.]com/2020/05/22/insidious-android-malware-gives-up-all-malicious-features-but-one-gain-stealth/`)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Brata_6PermWhatsAppUpdateLoop_53959369|[sample] Android_Brata_6PermWhatsAppUpdateLoop_53959369（BRATA极简6权限假WhatsApp 2.5更新：伪Google Inc.签名+每秒轮询+45秒自重启死循环）]]（`sha256:5395936963df` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_Ghimob_10PermAdobeCipherARSC_b015c99a|[sample] Android_Ghimob_10PermAdobeCipherARSC_b015c99a（巴西银行木马Ghimob 10权限假Adobe reader：resources.arsc全串自定义编码+onActivityResult 333→20死循环）]]（`sha256:b015c99ad510` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_Brata_VivoFreeNet8Perm_dcdcacaf|[sample] Android_Brata_VivoFreeNet8Perm_dcdcacaf（巴西银行远控BRATA 8权限极简样本：假Vivo免费上网+5秒延迟单按钮逼权+假卸载提示藏图标）]]（`sha256:dcdcacafacb1` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_Ghimob_FontResourceCipher_80c29c90|[sample] Android_Ghimob_FontResourceCipher_80c29c90（巴西银行木马Ghimob 7权限极简包：字符串伪装abc_font_family字体资源加密并直跳无障碍服务页）]]（`sha256:80c29c908818` · 本地APK与审计目录已落盘）
 - [BanBra (`com.brazil.android.free` / `b5a64791`) — Defensor Digital极简弹窗+Firebase实时远控与FakeLock全屏GIF叠层实测逆向](samples/[sample]%20BanBra_com.brazil.android.free_b5a64791.md)

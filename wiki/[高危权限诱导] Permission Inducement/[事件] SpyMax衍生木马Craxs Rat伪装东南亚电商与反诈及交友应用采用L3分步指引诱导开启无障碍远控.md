@@ -31,4 +31,5 @@ ui_self_check: "受害者安装伪装成新加坡购物优惠、反诈中心或�
 - [CraxsRAT: Android Remote Access malware strikes in Malaysia | Group-IB Blog](https://www.group-ib.com/blog/craxs-rat-malaysia/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_SpyMax_BitmaskGP10010Transparent_0b16d4a6|[sample] Android_SpyMax_BitmaskGP10010Transparent_0b16d4a6（SpyMax透明入口位掩码远控：@string/gp=10010驱动无界面死循环跳无障碍并静默装内嵌APK）]]（`sha256:0b16d4a64734` · 本地APK与审计目录已落盘）
 - [[[sample] SpyMax_CNCBET4PermDropper_c684dd97]] — 仅申请 **4 项权限**、零无障碍的 SpyMax 一阶段释放器（包名 `com.appd.instll.load`，桌面名 `CNCBET` 冒充线上博彩应用），以双 Launcher 入口配合 `package_installer_session`、`type_accessibility_overlay` 与 `keyguard_pin_check` 投放二阶段远控。

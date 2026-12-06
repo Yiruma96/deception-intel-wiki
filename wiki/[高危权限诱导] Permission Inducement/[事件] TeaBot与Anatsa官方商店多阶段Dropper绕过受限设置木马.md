@@ -21,6 +21,7 @@
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_TeaBot_Blank9ActivitiesNPCert_47bb7f85|[sample] Android_TeaBot_Blank9ActivitiesNPCert_47bb7f85（TeaBot/Anatsa二维码插件马甲：南京NP证书+9个业务Activity全部空label+无描述全权无障碍）]]（`sha256:47bb7f855cdf` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_FileVoyager_SessionDropper_618ee1e7|[sample] Android_FileVoyager_SessionDropper_618ee1e7（FileVoyager 17权限零无障碍Session投放器：伪造Google Inc.签名+PackageInstaller会话绕过受限设置）]]（`sha256:618ee1e79a92` · 本地实样已落盘）
 
 - [`[sample] TeaBot_com.stone.observe_767c218b.md`](./samples/%5Bsample%5D%20TeaBot_com.stone.observe_767c218b.md) — 静态反射注入壳 + 真机 UTG 实测（`BaseDexClassLoader.pathList` 注入 + `res/xml/asclllservizio.xml` 空白描述 + 真机曝光一比一克隆三星 One UI 无障碍菜单假页；并对照 2023-06 变体 `554e71b4` NP Manager 南京证书与 QQ 邮箱/HMS 诱饵资源）

@@ -22,6 +22,7 @@ platform: "Android"
 - 360 Threat Intelligence Center (2019): *StealJob: New Android Malware Used by DoNot APT Group* (`hxxps://ti[.]360[.]net/blog/articles/stealjob-new-android-malware-used-by-donot-apt-group-en/`)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_DoNot_InstantAppsSingleBtn_89209624|[sample] APT_DoNot_InstantAppsSingleBtn_89209624（南亚DoNot APT-C-35实样：冒用Google Play Services Instant Apps单按钮逼开跨应用键录无障碍）]]（`sha256:89209624cd35` · 本地APK与审计目录已落盘）
 - [[samples/[sample] APT_DoNot_HaldiramGooglePlaySpoof_5e8f9569|[sample] APT_DoNot_HaldiramGooglePlaySpoof_5e8f9569（南亚DoNot APT-C-35实样：印度零食品牌Haldiram证书签发Google Play Service伪装体+获权自删快捷方式）]]（`sha256:5e8f956911ea` · 本地APK与审计目录已落盘）
 - [StealJob / DoNot APT-C-35 (`com.update.gooqle` / `d86e5400`) — 包名形近字仿冒Google更新单按钮弹窗与拒权自隐身实测逆向](samples/[sample]%20StealJob_com.update.gooqle_d86e5400.md)
 - [[[sample] APT_StealJob_FakeAutoUninstallTrap_745fdbf7]] — **DoNot APT-C-35 StealJob** 心理陷阱教科书样本（`com.update.android.v2.test3`，`Update Service`）：冷启动先演 3.5 秒 `Checking <机型> Compatibility` 假兼容检测，再原地变脸逼开无障碍，返回后一律弹出**“机型不支持、正在自动卸载”**假界面并在 2 秒后隐藏桌面图标，令受害者深信已卸载实则无障碍持续后台窃密。

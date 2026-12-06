@@ -12,6 +12,8 @@ updated: 2026-12-06
 欧洲活跃的 **Riltok**（冒充 Aviasales/Leboncoin 分类广告，后台循环弹出假“Google Play Services 已停止”恐吓弹窗）与 **Copybara**（2025 年高发，冒充 BBVA Codigo、My BNL 等银行令牌，运行期用自身应用名与 Base64 图标动态替换本地 HTML 模板中的 Chrome 占位符）共同构成泛欧网银凭据覆盖层窃密主力集群。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_BankBot_WillhabenFakeProcess_98f3a0e8|[sample] Android_BankBot_WillhabenFakeProcess_98f3a0e8（BankBot奥地利分类广告马甲Willhaben：假Google Play停止崩溃框+伪造com.googleplay进程名）]]（`sha256:98f3a0e89f6d` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_Copybara_2025MyPosteRuntimeSwap_61d38064|[sample] Android_Copybara_2025MyPosteRuntimeSwap_61d38064（2025 Copybara意大利邮政银行My Poste：运行期动态replace替换Chrome教程与appiconhere图标）]]（`sha256:61d380641598` · 本地APK与审计目录已落盘）
 - [[[sample] Riltok_AviasalesPlayStopped_0497b600]] — Pool-02 实测 **Riltok** 银行木马（`com.aviasalea`，`Aviasales`），后台定时器反复拉起不可取消的“Google Play 服务已停止，请在菜单中自行启用”假崩溃框，诱开零描述的 `Google Services` 无障碍与 `Play Market` 设备管理器，甚至将弹窗进程名伪造成 `com.googleplay.acti...`。
 - [[[sample] Riltok_LeboncoinPlayStopped_e3f77ff0]] — 面向法国用户的 **Riltok** 变体（`com.pandar`，`Leboncoin` 二手交易外壳），由常驻服务 `StDlgSrs` 反复弹出假 Google Play Services 崩溃框，获权即回馈“Google Services 已成功启用”把用户踢回桌面并自动代点防撤权。
 - [[[sample] Copybara_BBVACodigoBase64Icon_bdae3cc9]] — 2025 年 Pool-02 实测西班牙银行令牌 **Copybara** 样本（`BBVA Codigo`），HTML 源码藏有 `Chrome Update` 占位符与 `appiconhere` 插槽，运行期动态替换为 `BBVA Codigo` 及 Base64 图标，以西语“系统病毒防护”掩饰全权无障碍并每 5 秒振动通知强拉设置页。

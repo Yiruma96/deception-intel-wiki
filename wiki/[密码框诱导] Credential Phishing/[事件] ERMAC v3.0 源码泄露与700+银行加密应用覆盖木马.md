@@ -44,6 +44,9 @@ Hunt.io 披露 ERMAC v3.0 源码包（`Ermac 3.0.zip`）泄露细节，该 MaaS 
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Ermac_6MBEncryptedQRScanner_fd7e7e23|[sample] Android_Ermac_6MBEncryptedQRScanner_fd7e7e23（ERMAC 6.2MB加密资产二维码马甲QR CreatorScanner：AOSP测试密钥+DexClassLoader反射藏诱导链）]]（`sha256:fd7e7e23db5f` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_EventBot_ItalianPEC2003Overlay_64b9f199|[sample] Android_EventBot_ItalianPEC2003Overlay_64b9f199（EventBot意大利法定邮箱PEC马甲：TYPE_SYSTEM_ALERT 2003悬浮HTML教程+获权即半透明全屏覆盖）]]（`sha256:64b9f19911c2` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_EventBot_FontTTFPayload12Perm_80854d5c|[sample] Android_EventBot_FontTTFPayload12Perm_80854d5c（EventBot 12权限金融窃密木马：RC4载荷伪装assets/fonts/default.ttf+15秒循环系统级弹窗）]]（`sha256:80854d5c3571` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_Escobar_EmptyHTMLTrigger_a9d1561e|[sample] Android_Escobar_EmptyHTMLTrigger_a9d1561e（2022 Escobar/Aberebot伪装McAfee：字符串拼接绕静检+空HTML页面信号触发跳转无障碍）]]（`sha256:a9d1561ed0d2` · 本地APK与审计目录已落盘）
 
 - [`[sample] Ermac_nusku.ermacv2.apk_7a4238fc.md`](./samples/%5Bsample%5D%20Ermac_nusku.ermacv2.apk_7a4238fc.md) — 2024 实测样本 + 真机 UTG 双证（10 大巨头品牌休眠 `activity-alias` 动态图标顶替 + Base64 30 语种假系统无障碍列表 HTML 借 `TYPE_APPLICATION_OVERLAY=2038` 压栈 + 锁死 `onBackPressed` 与拒权 `+2.0s` 反拽 `RELAUNCHED_A11Y_SETTINGS`）

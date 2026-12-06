@@ -35,6 +35,7 @@ tags:
 - [Kaspersky: Attacks on Smartphones Increased in H1 2025](https://www.kaspersky.com/about/press-releases/kaspersky-report-attacks-on-smartphones-increased-in-the-first-half-of-2025)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Coper_2026QSTileZeroLauncher_6406d67b|[sample] Android_Coper_2026QSTileZeroLauncher_6406d67b（2026 Coper无桌面图标加壳样本：借快捷设置磁贴QS_TILE与IA_SETTINGS伪入口+res/raw/piiyq加密DEX）]]（`sha256:6406d67b9abe` · 本地APK与审计目录已落盘）
 - [[[sample] Coper_GoogleChrome_faa77497]] — 2026-02-03 捕获的 Coper 银行木马（SDK 33，1.18 MB），以 `Android Debug` 证书签发并冒充 `Google Chrome`，申请 41 项高危权限并同时注册无障碍、设备管理器与通知监听组件，DEX 深度加壳致静态行为串归零。
 - [[[sample] Coper_ChromeExcludeRecents_b8e8b584]] — 2025 年真机 UTG 实测 Coper 样本（`com.upon.front`），桌面与无障碍服务共用 `@7F030001` 冒充 `Chrome` 且刻意缺失 `android:description`，启动入口设 `excludeFromRecents=true` 隐藏最近任务痕迹，真实引导界面全由动态解密载荷运行期推送。
 - [[[sample] Coper_ChromeServisileriTypo_fd1b4b38]] — 2025 年 Pool-02 实测 Coper 样本（`com.nameown12`，`Chrome`），冷启动经透明无界面入口调用 `setClassName` 直跳无障碍页并辅以 WebView JS 桥，其土耳其语无障碍描述拼写错误 `Servisileri` 与同池 Octo 样本一字不差，实证两大家族复用同一套土耳其语加壳构建器。

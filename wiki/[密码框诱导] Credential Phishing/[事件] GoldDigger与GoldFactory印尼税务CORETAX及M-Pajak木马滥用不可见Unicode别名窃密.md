@@ -12,6 +12,7 @@ updated: 2026-12-06
 华语背景的 GoldFactory/GoldDigger 银行木马集群在 2025–2026 年持续深耕东南亚政务与财税诱饵，批量仿冒印度尼西亚税务总局官方门户 `CORETAX` 与 `M-Pajak`，内置 `FocusService` 无障碍服务、`DeviceReceiver` 设备管理器及 `libgod.so`/Tencent Matrix 原生库，休眠桌面别名刻意使用不可见 Unicode 字符 `U+2064`（Invisible Plus）实现隐匿切换，并遗留简体中文输入校验规则明文。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_GoldDigger_2025ManifestPollution_1f2cd026|[sample] Android_GoldDigger_2025ManifestPollution_1f2cd026（2025菲律宾政务马甲eGOVph GoldDigger：Manifest伪造属性名污染反解析+DPT壳+录屏摄麦窃密）]]（`sha256:1f2cd0269f8c` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_GoldDigger_MPajakTax_704b519e|[sample] Android_GoldDigger_MPajakTax_704b519e（GoldDigger/GoldFactory 18.4MB印尼税务M-Pajak木马：同源CN=Th随机MD5证书与49权限无障碍窃密）]]（`sha256:704b519e1ec9` · 本地实样已落盘）
 - [[samples/[sample] Android_GoldDigger_DigitalPension_174ef805|[sample] Android_GoldDigger_DigitalPension_174ef805（GoldDigger/GoldFactory 16.6MB假政务养老金应用Digital Pension：49权限+无障碍+CN=Th同源构建指纹）]]（`sha256:174ef805f089` · 本地实样已落盘）
 - [[[sample] GoldDigger_CoretaxU2064_cd265fdd]] — 18.1 MB GoldDigger 印尼税务木马（伪装官方新税制门户 `CORETAX`，47 权限），休眠桌面别名 `AliasTmpActivity` 刻意采用不可见 Unicode 字符 `U+2064`（Invisible Plus）实现无名隐藏，内嵌 `libgod.so` 与加密串 `[.WBh]`，并泄露简体中文密码提示 `'请输入6–12位，最少1个字母+数字组合'`。
