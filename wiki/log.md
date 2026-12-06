@@ -170,3 +170,13 @@
 ## 2026-12-07 — Hop 96A–96B（Android 与 macOS【高危权限诱导】第十一轮专项推进 + 本地新增逆向样本卡结清，+16 篇高危权限专案，目录达 735 篇，全库达 1,741 篇 / 456 张样本卡）
 
 - **双端薄弱子方向精准补齐与工作区暂存样本一并结清**：围绕 Android `A8` 本地 VPN 黑洞与代理（CSIRO 283 款 Google Play `BIND_VPN_SERVICE` 应用 TLS 根证书劫持与电商流量注入实证、免费加速器/听歌返现应用暗植住宅代理跳板、`MuddyWater` 趁断网危机散布 `starlink_vpn` 卫星 VPN 诱饵窃取 WhatsApp）、`A4/A7` 通知监听与默认短信（`Tria Stealer` 电子婚礼请柬诱开 `NotificationListenerService` 劫持 WhatsApp/邮箱、`Corona Updates` 五大加密 IM 通知预览窃听、`Joker Enjoy SMS` 伪装 `libphonenumber` 诱设默认短信自动订购 WAP 增值服务）、`A1/A2/A6` 定向伪装客户端（`PJobRAT` `SangaalLite/CChat`、`CapraTube` 伪装 YouTube WebView、`Bitter Dracarys` 混入 Signal 源码重编译），以及 macOS `M4/M2/M3/M1/M5`（2026 新型 `CrashStealer` 仿冒 `CrashReporter.app` + PIN 码安装器骗取钥匙串密码库、`ChromeLoader` DMG + AppleScript 强挂恶意扩展、`PyMafka` 与 `CrateDepression` 终端构建期释放 `OSX.Zuru` 同源信标与 `Mythic Poseidon`、`CVE-2020-9934` 重定向 `HOME` 挂载伪造 `TCC.db` 零弹窗夺权、`iXintpwn` 与 `Fake checkra1n` 恶意 `.mobileconfig` 锁死卸载开关劫持 DNS、`OSX.FakeFileOpener` 抢注两百余种文件类型关联弹窗导流），零重复新增 **`+16` 篇**正式档案，并同步结清工作区新增本地逆向样本卡至 **456** 张（新增 **`+21` 条**一手权威深链，全库达 **2,575** 条信源 / **759** 个独立域名，`Missing files: 0`）。
+
+## [2026-12-07 00:09] overnight-wave-20 | +24 实测跨平台凭据钓鱼、HTA与macOS样本（密码框诱导突破200份、独立实测样本达456份、manifest达484份）
+
+- **本轮聚焦**：冲刺 **密码框诱导 200 份里程碑**（与高危权限诱导达成近 1:1 平衡），结合本地 `malwarebazaar/` macOS 窃密件与实时拉取落盘的 2026 年在野 Web/HTML/HTA/ClickFix/iOS EK 样本，共计完成 **24 份** 一样一文个案逆向剖析（密码框诱导 `+15`、高危权限诱导 `+4`、APT攻击 `+3`、ClickFix `+2`），全部保留本地原始实样与归档并写入点击路径链接。
+- **关键实测发现**：
+  - **硬件钱包替换双阶段闭环实证**：实测二阶段特洛伊化 macOS `io.trezor.TrezorSuite`（`3dafc00c`），与第 15 波 `jmpbowl[.]space/trezor` AppleScript 加载器（`81b40952`）端到端闭环，验证“整包替换合法客户端窃取助记词/密码”的零系统弹窗攻击链。
+  - **俄语键盘 CIS 地理围栏与 AppleScript 凭据窃取**：`63f6dcab` 显式读取 `com.apple.HIToolbox.plist` 俄语布局规避 CIS 地区；`ShareFile 2026.4` 商业化 HTA 套件（`236a5409`）利用 `PREP_MS`/`UAC_TIMEOUT_MS` 将假解密进度条与 `msiexec` UAC 提权框精准时序同步。
+  - **2026 Q4 德语区邮件会话劫持 + 屏外隐身 HTA 批处理多态体**：两份 OMML 财务回复链劫持样本（`8c4ce7b0`/`42381393`）与三份 2026-12 `EXIT /b + resizeTo(0,0) + moveTo(-32000,-32000)` HTA 载荷（`ce28f64b`/`c19ea9b6`/`6ecbb803`）。
+  - **中文 WePoker/USDT 强切 Safari 水坑与诚实 UI 边界**：配对剖析 `Coruna` 中文引流页（`d3c3542a`，强制诱导切换原生 Safari）与零 UI 二阶段漏洞加载器（`6dc9369b`，诚实标定为 `Out-of-Scope-UI-Boundary`）；同步纳入 `TA488` 语言保护学术简报鱼叉（`6897b649`）、111 KB 全真 WebRTC 仿 Google Meet ClickFix（`293addd9`）及假 Chrome 严重漏洞 ClickFix（`d12447bc`）。
+- **质量与完整性核验**：`audit_repo_strict.py`：`SAMPLE_MDS=456 ON_DISK=455 FAILS=0`；`manifest.json`：`484` 份（`NONE_TRACK=0, MISSING_ON_DISK=0`）；`build_index.py`：`1,725 篇`；`check_wiki.py`：`Missing files: 0`。
