@@ -20,6 +20,8 @@
 
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_202504_Anubis_TrojanizedTurkishFinance_FakeGoogleCert_9fc2e5d3|Android 2025-04 Anubis 重打包土耳其金融应用 Döviz Altın Borsa（伪造 Google Inc. 证书 + 重置锁屏密码原语实样）]]（`9fc2e5d32b4a` · `Android` · 本地实样已落盘）
+- [[samples/[sample] Android_Ermac_CrpyoCollector_TypoCrypto_11Aliases_4ccf02c8|Android Ermac 拼写错误加密钱包诱饵 CrpyoCollector（34 权限 + 11 别名 + 黑屏窃密实样）]]（`4ccf02c87de6`，`Android`，永久落盘验证）
 - [[samples/[sample] Android_TeaBot_VoiceMail_17Perms_KeyguardWebView_b88e7421|[sample] Android_TeaBot_VoiceMail_17Perms_KeyguardWebView_b88e7421（TeaBot/Anatsa银行木马仿VoiceMail：仅17权限+三英文随机词包名angry.grant.doll+泄露AOSP密钥+锁屏与WebView覆盖）]]（`sha256:b88e7421bc61` · 本地实样已落盘）
 
 | 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |

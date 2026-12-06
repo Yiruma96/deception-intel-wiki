@@ -29,3 +29,6 @@ TAG-110（UAC-0063）定向攻击中亚及欧亚 11 国政府、科研与外交�
 ## 5. 权威一手信源
 - [Recorded Future: TAG-110 Targets Asia and Europe](https://www.recordedfuture.com/research/russia-aligned-tag-110-targets-asia-and-europe)
 - [Recorded Future: TAG-110 Targets Tajikistan with Macro-Enabled Docs](https://www.recordedfuture.com/research/russia-aligned-tag-110-targets-tajikistan-with-macro-enabled)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_202404_UAC0050_UkrainianLegalClaim_DoubleExtChmLnk_Remcos_2e7aa640|APT 2024-04 UAC-0050（首次入库组织）乌克兰法律索赔函双扩展名 LNK Форма претензії.chm.lnk（双载荷拉取 RemcosRAT 实样）]]（`2e7aa640b2da` · `Windows` · 本地实样已落盘）

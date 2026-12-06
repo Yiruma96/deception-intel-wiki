@@ -21,5 +21,6 @@ updated: 2026-12-06
 - **3B-Agent 语义研判**：核验“离线 HTML 附件要求输入企业邮箱密码解密 PDF”这一架构矛盾（真实 AIP 加密文档不会经由离线 HTML 表单向第三方表单服务提交明文口令）。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Web_PDF_PurchaseOrder_CompromisedBR_OutlookO365_Phish_2b2185b4|Web 采购订单 PO.pdf 凭据钓鱼（滥用被黑巴西网站路径伪装 mail.outlookoffice365.com.html 实样）]]（`2b2185b4b4e1`，`Web`，永久落盘验证）
 - [[samples/[sample] Web_HTML_SpanishOrderSpec_334KB_HexObf_Smuggling_d9fab11c|Web 西班牙语外贸订单规范 334KB 重度混淆 HTML Smuggling 实样（desckvbrat[.]com[.]br / d9fab11c）]]（`d9fab11ca456`，`Web`，永久落盘验证）
 - [[[sample] WebPhish_AzureAIP_Outlook_0e1d84f7]] — 2.62 MB 定向外交 HTML 附件，预填匈牙利外交部官员邮箱，先播放 3 秒 Outlook 登录过渡动画再以模糊 PDF 文档诱骗在假 Azure AIP 密码框输入口令，借合法表单平台 `formcarry[.]com` 外传并在收到确认后取消模糊以掩盖窃密。

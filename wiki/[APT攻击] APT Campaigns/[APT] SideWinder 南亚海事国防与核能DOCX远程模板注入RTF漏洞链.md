@@ -47,3 +47,6 @@ tags:
 
 - [SideWinder targets the maritime and nuclear sectors with an updated toolset - Securelist](https://securelist.com/sidewinder-apt-updates-its-toolset-and-targets-nuclear-sector/115847/)
 - [SideWinder Utilizes New Infrastructure to Target Ports and Maritime Facilities - Arctic Wolf](https://arcticwolf.com/resources/blog/sidewinder-targets-ports-and-maritime-facilities-in-the-mediterranean-sea/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_SideWinder_202502_DOCX_RemoteTemplateInjection_RTF_CVE20170199_15cf5271|南亚 SideWinder APT 2025-02 DOCX 远程模板注入实样（document.xml.rels 外链 gso2[.]mail163[.]info/Profile.rtf）]]（`15cf5271c7b9`，`Windows`，永久落盘验证）

@@ -28,3 +28,6 @@ Alien木马伪装疫情追踪与邮政服务工具，诱导开启无障碍服务
 
 ## 5. 权威一手信源
 - [ThreatFabric: Alien - the story of Cerberus' demise](https://www.threatfabric.com/blogs/alien_the_story_of_cerberus_demise)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Alien_AndroidUpdate_10of10_DEX_USSD_DefaultSMS_92961b73|Android Alien 仿 Android-UPDATE（18 权限内集齐 10/10 满配 DEX 原语：USSD 呼叫转移+默认短信+锁屏实样）]]（`92961b73092e`，`Android`，永久落盘验证）

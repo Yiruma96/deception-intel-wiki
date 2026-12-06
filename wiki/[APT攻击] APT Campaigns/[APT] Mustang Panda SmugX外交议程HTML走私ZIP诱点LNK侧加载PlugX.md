@@ -33,3 +33,6 @@ Check Point 披露 Mustang Panda 发起的 SmugX 行动针对欧洲外交部与�
 
 ## 5. 权威一手信源
 - [Check Point Research: SmugX HTML Smuggling Targeting Europe](https://research.checkpoint.com/2023/chinese-threat-actors-targeting-europe-in-smugx-campaign/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_MustangPanda_202605_TehranEnergy_ZipOffset795_Tar_ErsChk_LNK_a95e3857|Mustang Panda APT 2026-05 德黑兰能源局势简报 LNK（偏移 795 切出 1.51MB 归档 + tar 解包 ErsChk.exe + 掩护 PDF 实样）]]（`a95e3857e2f3`，`Windows`，永久落盘验证）

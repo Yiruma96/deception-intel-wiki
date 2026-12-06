@@ -43,4 +43,5 @@ tags:
 3. [EclecticIQ: Three Cases of Cyber Attacks on the Security Service of Ukraine by Gamaredon](https://blog.eclecticiq.com/three-cases-of-cyber-attacks-on-the-security-service-of-ukraine-and-nato-allies-likely-by-russian-state-sponsored-gamaredon)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_Gamaredon_Pterodo_202511_105KB_JunkLoop_RegRead_VBS_18b2956c|俄 FSB 关联 Gamaredon / Pterodo APT 2025-11 105KB 垃圾循环与注册表读取 payload.vbs 实样]]（`18b2956ceea0`，`Windows`，永久落盘验证）
 - [[samples/[sample] APT_Gamaredon_2025Dec_GamaWiperLoaderVBS_695943de|[sample] APT_Gamaredon_2025Dec_GamaWiperLoaderVBS_695943de（2025-12-19 俄Gamaredon APT GamaWiper-Loader VBS实样：26.2KB定制HTTP请求头校验+碎片拼接多态加载器）]]（`sha256:695943de9ea4` · 本地实样已落盘）

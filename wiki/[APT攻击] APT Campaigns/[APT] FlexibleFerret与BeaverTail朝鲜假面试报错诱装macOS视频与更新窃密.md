@@ -28,6 +28,7 @@ tags:
 任何在线面试网页要求下载安装外部“摄像头修复/视频插件”均属极高危诱骗；3B Agent 识别“面试报错 + 引导安装外部 DMG/插件”高危交互链并强拦截。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_Lazarus_FlexibleFerret_MacPatchSh_SplitPlistKeys_4faf5672|朝鲜 Lazarus FlexibleFerret macpatch.sh（Objective-See 双架构分流 + 字符串拼接 RunAtLoad/KeepAlive 绕过实样）]]（`4faf567238e2`，`macOS`，永久落盘验证）
 - [[samples/[sample] APT_Lazarus_BeaverTail_ConfigJS_InterleavedC2_XOR_Stealer_40645f90|朝鲜 Lazarus BeaverTail config.js（6KB 纯 Node.js 10 字节交织切片 C2 与 slice(1) 异或窃密实样）]]（`40645f9052e0`，`Cross-Platform`，永久落盘验证）
 - [[samples/[sample] APT_Lazarus_BeaverTail_SandwichBot_Uniswap_MEV_Repo_104926c2|朝鲜 Lazarus BeaverTail sandwich_bot（伪装 Uniswap MEV 夹子机器人代码库暗植跨平台窃密实样）]]（`104926c2c937`，`Cross-Platform`，永久落盘验证）
 - [[samples/[sample] APT_ContagiousInterview_2025Dec_MeetLab_FakeMeetingDMG_23008119|[sample] APT_ContagiousInterview_2025Dec_MeetLab_FakeMeetingDMG_23008119（2025-12-10 假视频面试客户端MeetLab.dmg：5.02MB无公证DMG高度契合朝鲜Contagious Interview假会议投毒剧本）]]（`sha256:230081198d15` · 本地实样已落盘）

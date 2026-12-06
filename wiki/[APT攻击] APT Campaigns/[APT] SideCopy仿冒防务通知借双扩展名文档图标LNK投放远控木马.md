@@ -42,4 +42,6 @@ tags:
 2. [Seqrite Whitepaper: Operation SideCopy](https://www.seqrite.com/documents/en/white-papers/Seqrite-WhitePaper-Operation-SideCopy.pdf)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_202602_Pakistan_APT36_MshtaPercent2EHostnameBypass_167MB_LNK_52943356|APT 2026-02 巴基斯坦 APT36（Transparent Tribe）1.67 MB 膨胀 LNK（mshta.exe 域名百分号编码 %2E 绕过正则实样）]]（`529433564560` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] APT_202505_SideCopy_IndiaPakBlackoutDrill_AdvInstaller_MSI_38384baa|APT 2025-05 巴基斯坦 SideCopy（首次入库组织）印巴停电演习热点诱饵 BlackoutRehearsalPlan.msi（Advanced Installer 19.9 实样）]]（`38384baa0c86` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] APT_SideCopy_2025May_IndiaBlackoutDrillLNK_90118833|[sample] APT_SideCopy_2025May_IndiaBlackoutDrillLNK_90118833（2025-05-07 南亚SideCopy APT蹭印度全国防空停电演习热点LNK Blackout-Rehearsal-Plan.pdf.lnk：Edge PDF图标+脱字符^逐字混淆msiexec远端静默安装）]]（`sha256:9011883354ae` · 本地实样已落盘）

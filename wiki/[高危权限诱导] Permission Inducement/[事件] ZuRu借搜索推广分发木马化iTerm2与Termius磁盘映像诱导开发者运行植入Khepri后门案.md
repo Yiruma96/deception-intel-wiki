@@ -29,3 +29,6 @@ macOS.ZuRu长期针对研发运维群体实施搜索引擎广告投毒，将恶�
 ## 5. 权威一手信源
 - [macOS.ZuRu Resurfaces: Modified Khepri C2 Hides Inside Doctored Termius App](https://www.sentinelone.com/blog/macos-zuru-resurfaces-modified-khepri-c2-hides-inside-doctored-termius-app/)
 - [Jamf Threat Labs Discovers Pirated macOS Apps Similar to ZuRu Malware](https://www.jamf.com/blog/jtl-malware-pirated-applications/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_ZuRu_Trojanized_iTerm2_UltraEdit_LibCrypto2_DylibHijack_2c269ff4|macOS ZuRu 木马化 iTerm2 / UltraEdit 劫持动态库 libcrypto.2.dylib（Objective-See 百度竞价投毒 + TCC 继承实样）]]（`2c269ff4216d`，`macOS`，永久落盘验证）

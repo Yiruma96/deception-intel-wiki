@@ -47,3 +47,9 @@ Check Point 与 Unit 42 披露伊朗 APT34 持续通过 LinkedIn 私信冒充 IT
 
 - [Iran's APT34 Returns with an Updated Arsenal - Check Point Research](https://research.checkpoint.com/2021/irans-apt34-returns-with-an-updated-arsenal/)
 - [OilRig Targets Technology Service Provider and Government Agency with QUADAGENT - Unit 42](https://unit42.paloaltonetworks.com/unit42-oilrig-targets-technology-service-provider-government-agency-quadagent/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_202602_Iran_MuddyWater_FakeDocxOLE2_GoogleC2PAAIImage_167d5ab7|APT 2026-02 伊朗 MuddyWater 伪 .docx 1.97 MB OLE2 诱饵（内嵌带 Google C2PA AI 生成溯源证书的伪装图片铁证）]]（`167d5ab70f55` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] APT_202605_Iran_MuddyWater_901KB_HexShift_Obfuscated_JS_c8589ca9|APT 2026-05 伊朗 MuddyWater 901 KB 高强度多函数偏移混淆加载器 VfZUSQi6oerKau.js 实样]]（`c8589ca99952` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] APT_202506_Iran_APT35_TriplePolyglot_LNK_PDF_ZIP_OdbcConf_PS1_9acff7d8|APT 2025-06 伊朗 APT35 三重多态加载器 APT35.PS1（LNK 切出 PDF+ZIP 双面文件 + odbcconf regsvr LOLBin 实样）]]（`9acff7d8ab65` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] APT_202608_CharmingKitten_APT35_PlinkReverseSSH443_Runspace_PS1_2447a57c|APT 2026-08 伊朗 CharmingKitten（APT35）iis.ps1（伪装 Java Update Services 的 Plink 443 反向 SSH 隧道与并发 Runspace 实样）]]（`2447a57cee38` · `Windows` · 本地实样已落盘）

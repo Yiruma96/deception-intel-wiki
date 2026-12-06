@@ -35,6 +35,8 @@ Proofpoint 披露滥用一次性 TryCloudflare 临时隧道结合 WebDAV 远程�
 - [Proofpoint: Threat Actor Abuses Cloudflare Tunnels & WebDAV to Deliver RATs](https://www.proofpoint.com/us/blog/threat-insight/threat-actor-abuses-cloudflare-tunnels-deliver-rats)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_URL_CompromisedSaipemMy_WebDAV_EdgePDFIcon_VBS_202606_94bf3096|Windows 2026-06 失陷能源企业域 saipem[.]my WebDAV 假 PDF 图标 .url（file:/// 远程执行 .pdf.vbs 实样）]]（`94bf3096bc61`，`Windows`，永久落盘验证）
+- [[samples/[sample] Windows_DoubleExt_DocPdfWSF_SiblingUpdateBat_Launcher_202612_620ef0eb|Windows 2026-12 极简双扩展名 doc.pdf.wsf（300 字节同目录静默拉起隐藏 update.bat 实样）]]（`620ef0eb301b`，`Windows`，永久落盘验证）
 - [[samples/[sample] WinURL_WebDAV_2026Jun_TermsConditions_EdgeIconPort80_4679ac1b|[sample] WinURL_WebDAV_2026Jun_TermsConditions_EdgeIconPort80_4679ac1b（2026-06-09 法务条款Terms_Conditions.pdf.url实样：伪装Edge PDF第11号图标+裸IP@80端口WebDAV共享绕过SMB封禁）]]（`sha256:4679ac1b5a27` · 本地实样已落盘）
 - [[samples/[sample] WinBAT_AzaleaRAT_2026Dec_TryCloudflareAdobeCredUISideload_1a87bd59|[sample] WinBAT_AzaleaRAT_2026Dec_TryCloudflareAdobeCredUISideload_1a87bd59（2026-12-03 AzaleaRAT双源落盘脚本t.bat：TryCloudflare与裸IP双兜底下载Adobe白文件adobe_licensing_wf.exe侧加载credui.dll）]]（`sha256:1a87bd5904bf` · 本地实样已落盘）
 - [[samples/[sample] WinURL_TryCloudflare_2026Jun_InvoicePdfWshWebDAV_8b35a9b2|[sample] WinURL_TryCloudflare_2026Jun_InvoicePdfWshWebDAV_8b35a9b2（2026-06-15 财务发票Invoice.PDF.url：TryCloudflare UNC WebDAV三重伪装直指Scan_*.pdf.wsh脚本控制文件）]]（`sha256:8b35a9b27ff4` · 本地实样已落盘）

@@ -30,6 +30,7 @@ macOS端高发捆绑投放家族InstallCore与SilverInstaller通过假Flash更�
 - [The Year in Mac Security: InstallCore and SilverInstaller Fake Flash Updates](https://www.intego.com/mac-security-blog/the-year-in-mac-security-2016/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_InstallCap_Signed_AppleMacDev_4HZ2C7YSFQ_CrackedApp_73db41f3|macOS InstallCap（持有真实 Apple Mac Developer 证书 4HZ2C7YSFQ 伪装破解版 Little Snitch/Paragon NTFS 实样）]]（`73db41f31814`，`macOS`，永久落盘验证）
 - [[samples/[sample] macOS_ViaCrackSite_ApplicationV11_DMG_08ff8a65|[sample] macOS_ViaCrackSite_ApplicationV11_DMG_08ff8a65（2024-02-14 盗版破解站投毒application_v1.1.dmg实样：662KB无公证通用安装镜像诱导绕过拦截投放窃密木马）]]（`sha256:08ff8a6500d6` · 本地实样已落盘）
 - [[samples/[sample] macOS_Adware_PiratedAdobeIllustrator2022_141KBDMG_60792845|[sample] macOS_Adware_PiratedAdobeIllustrator2022_141KBDMG_60792845（盗版Adobe Illustrator 2022超轻141KB伪装DMG实样：正版数GB却仅141KB诱导绕过拦截植入广告与二阶段木马）]]（`sha256:60792845a108` · 本地实样已落盘）
 - [[samples/[sample] macOS_Evilcrackz_PlayerSetup_CrackSiteDMG_b46c7add|[sample] macOS_Evilcrackz_PlayerSetup_CrackSiteDMG_b46c7add（盗版破解站Evilcrackz投毒PlayerSetup.dmg实样：418KB伪媒体播放器镜像诱导绕过拦截装马）]]（`sha256:b46c7add864f` · 本地实样已落盘）

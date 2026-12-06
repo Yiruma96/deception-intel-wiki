@@ -33,3 +33,6 @@ page-tagger 对包含“Master Password / Secret Key / Web Vault”特征的页�
 
 ## 5. 权威一手信源
 - [Malwarebytes: Google Sponsored Ads Target Password Managers](https://www.malwarebytes.com/blog/threat-intel/2023/01/google-sponsored-ads-malvertising-targets-password-manager)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_202302_Joker_AIArt_13Perm_ZeroA11y_AgentWeb_ForgedGoogleCert_8734e253|Android 2023-02 Joker 恶意计费/短信木马 Divergent imagination-AI Art（仅 13 权限零无障碍 + 伪造 Google Inc. 证书 + AgentWeb 实样）]]（`8734e2533ae5` · `Android` · 本地实样已落盘）

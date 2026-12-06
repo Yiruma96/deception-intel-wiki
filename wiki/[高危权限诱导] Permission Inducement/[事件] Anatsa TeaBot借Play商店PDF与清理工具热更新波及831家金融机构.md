@@ -35,6 +35,7 @@ ThreatFabric 与 Zscaler 2024–2025 年持续追踪 Anatsa（TeaBot）多波次
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_TeaBot_PDF_AI_TextRecogniser_AMapPadding_A11y_9f2d916b|Android TeaBot 伪装工具应用 PDF AI: TEXT RECOGNISER（17 权限无障碍 + 高德定位 SDK 降噪伪装实样）]]（`9f2d916b1e0e`，`Android`，永久落盘验证）
 
 - [`[sample] Anatsa_AndroidCoreOS_e6e4ae66.md`](./samples/%5Bsample%5D%20Anatsa_AndroidCoreOS_e6e4ae66.md) — 2024-01 实测样本（AOSP + NP Manager 南京双签名 + `res/xml/asclllservizio.xml` 空白描述 + 31 份淘宝/支付宝/芒果 TV 中文噪声配置文件）
 - [[[sample] Anatsa_PDF8PermDropper_7231546e]] — 19.6 MB Play 商店型 Anatsa 一阶段释放器（`PDF Reader & Editor`，`moh.filemanagerrespdf`），Manifest 仅 **8 项权限、零无障碍与特殊组件**，表面具备真实 PDF 转换与加密码说明，DEX 却内埋 `dynamic_dex_loader`、`flag_secure_check`、`keyguard_pin_check` 与 `type_accessibility_overlay` 准备拉起二阶段银行木马。

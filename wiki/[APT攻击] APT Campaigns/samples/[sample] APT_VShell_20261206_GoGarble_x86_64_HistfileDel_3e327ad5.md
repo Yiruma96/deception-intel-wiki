@@ -1,0 +1,57 @@
+---
+title: "VShell APT 2026-12-06 macOS x86_64 Go 远控实样（Garble 包名混淆 + HISTFILE=/tmp/.del 反取证 + 115[.]89[.]98[.]94）"
+type: sample_analysis
+track: "APT攻击"
+platform: "macOS"
+family: "VShell"
+sha256: "3e327ad58e7738129e41ded156d204fe655cee7e7e163232ee4b4303f26aec8c"
+first_seen: "2026-12-06"
+source_pool: "live_malwarebazaar"
+parent_event: "[APT] VShell 跨平台Go远控后门macOS与Linux定向渗透及持久化驻留.md"
+sample_on_disk: true
+local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\3e327ad58e773812\3e327ad58e7738129e41ded156d204fe655cee7e7e163232ee4b4303f26aec8c.macho"
+local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\3e327ad58e7738129e41ded156d204fe655cee7e7e163232ee4b4303f26aec8c.zip"
+attack_surface: ["macOS-Go-APT-Backdoor", "macOS-Launchd-Persistence"]
+coercion_mechanisms: ["post-compromise-or-lure-delivered-backdoor"]
+evasion_techniques: ["go-garble-package-obfuscation", "histfile-tmp-del-anti-forensics", "5.5mb-go-static-binary"]
+solvable_layers: ["SG", "HSDR", "3B-Agent"]
+---
+
+# VShell APT 2026-12-06 macOS x86_64 Go 远控实样（Garble 包名混淆 + HISTFILE=/tmp/.del 反取证 + 115[.]89[.]98[.]94）
+
+> **实测定位**：Wave 39 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
+
+## 1. 样本身份与本地落盘台账
+
+| 字段 | 实测核验值 |
+|---|---|
+| **样本 SHA-256** | `3e327ad58e7738129e41ded156d204fe655cee7e7e163232ee4b4303f26aec8c` |
+| **原始交付文件名 / 归档** | `vshell_115_89_98_94_d64_3e327ad58e77.macho` |
+| **归属家族 / 赛道** | `VShell` / **APT攻击**（`macOS`） |
+| **首次捕获 / 归档日期** | `2026-12-06`（来源：`live_malwarebazaar`） |
+| **实测样本大小** | `5,636,096` 字节 |
+| **本地落盘路径（永久留存）** | [3e327ad58e7738129e41ded156d204fe655cee7e7e163232ee4b4303f26aec8c.macho](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/3e327ad58e773812/3e327ad58e7738129e41ded156d204fe655cee7e7e163232ee4b4303f26aec8c.macho) |
+| **本地归档路径** | [3e327ad58e7738129e41ded156d204fe655cee7e7e163232ee4b4303f26aec8c.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/3e327ad58e7738129e41ded156d204fe655cee7e7e163232ee4b4303f26aec8c.zip) |
+| **父级事件档案** | [[[APT] VShell 跨平台Go远控后门macOS与Linux定向渗透及持久化驻留]] |
+
+## 2. 核心发现摘要
+
+2026-12-06 当日最新捕获的跨平台 APT 常用远控后门 **`VShell`** macOS `x86_64` Go 版本（5.50 MB，关联 C2 `115[.]89[.]98[.]94`，同日配对 ARM64 变种 `5cd648be` 连向 `119[.]91[.]208[.]61`）。样本采用 Go 混淆器 **Garble** 将自定义与标准库子包名替换为随机串（如 `Bv8s0uBqAhP.http2ErrCode`），内置反取证命令环境 **`HISTFILE=/tmp/[.]del`** 抹除交互式 Shell 历史记录，并命中 `launchd` 与 `wallet` 行为指标。
+
+## 3. 逆向与静态结构实证
+
+- Garble 混淆与反取证铁证：符号段检出随机化包前缀 `*Bv8s0uBqAhP.http2ErrCode`（典型 `garble` Go 编译混淆特征）以及交互 Shell 历史销毁变量 **`HISTFILE=/tmp/[.]del`**，确保攻击者执行横向渗透命令不留 `~/.zsh_history`/`~/.bash_history` 痕迹。
+- 双架构并行投放印证：2026-12-06 同日捕获 `x86_64`（5.50 MB Go `3e327ad5`）与 `ARM64`（1.73 MB 精简裁剪 `5cd648be`），与 Wave 37 `2026-11-14` `Snowlight`（UNC5174 初始加载器）共同完整覆盖 `Snowlight -> VShell` 2026 Q4 macOS 定向渗透双阶段兵器库。
+- 持久化与窃密：命中 `launchd` 与 `wallet` 指标且零 Apple 开发者签名。
+
+## 4. 完整诱导与攻击链还原
+
+由前置社工、ClickFix 或 `Snowlight` 初始加载器落地 `VShell` -> 建立 `LaunchAgents` 驻留并连回 `115[.]89[.]98[.]94` -> 开启交互式反向 Shell 时自动注入 `HISTFILE=/tmp/.del` 隐藏操作记录并持续搜集主机/开发凭据。
+
+## 5. 端侧四层防御可解决性映射（面向评审委员会）
+
+- **可解决层级**：`SG`, `HSDR`, `3B-Agent`
+- **攻击面标签**：`macOS-Go-APT-Backdoor`, `macOS-Launchd-Persistence`
+- **诱导心理机制**：`post-compromise-or-lure-delivered-backdoor`
+- **对抗逃逸特征**：`go-garble-package-obfuscation`, `histfile-tmp-del-anti-forensics`, `5.5mb-go-static-binary`
+- **分层落地判定**：`SG` 针对无签名 Go Mach-O 同时出现 Garble 随机标准库前缀 + `HISTFILE=/tmp/.del` 反取证字符串设立高精准 APT 规则；`HSDR` 在未知后台进程创建伪终端（PTY）并篡改 `HISTFILE` 环境变量或直连裸 IP 隧道时实时阻断；`3B-Agent` 关联 `VShell` 行为图谱告警。

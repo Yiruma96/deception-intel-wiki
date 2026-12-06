@@ -19,6 +19,7 @@
 
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_202607_NGate_NFCRelay_DropstabBrana_8Perm_ZeroA11y_945d7a6e|Android 2026-07 NGate NFC 贴卡中继木马 Dropstab brana（仅 8 权限零无障碍却内置 IsoDep APDU + 斯洛伐克/波兰双语卡片窃密实样）]]（`945d7a6eb3ef` · `Android` · 本地实样已落盘）
 - [[samples/[sample] Android_SuperCard_CBRFCardProtect10Perm_f788b353|[sample] Android_SuperCard_CBRFCardProtect10Perm_f788b353（俄罗斯央行银行卡防护Защита Карт ЦБРФ 10权限零无障碍SuperCard X+ HCE中继木马）]]（`sha256:f788b3536222` · 本地实样已落盘）
 - [[samples/[sample] Android_SuperCard_Gosuslugi8Perm_e95e642a|[sample] Android_SuperCard_Gosuslugi8Perm_e95e642a（俄罗斯国家级政务门户Госуслуги 8权限零无障碍SuperCard X+ HCE卡中继木马）]]（`sha256:e95e642a99f9` · 本地实样已落盘）
 - [[samples/[sample] Android_SuperCard_RussianFNS_8Perm_0e2aee7b|[sample] Android_SuperCard_RussianFNS_8Perm_0e2aee7b（俄罗斯联邦税务局ФНС 8权限零无障碍SuperCard X+ HCE卡仿真中继木马）]]（`sha256:0e2aee7b6cf5` · 本地实样已落盘）

@@ -29,3 +29,6 @@ Confucius APT 借“监控软件安全警报”或军政内部文件等高紧迫
 ## 5. 权威一手信源
 - [FortiGuard Labs: Confucius Espionage From Stealer to Backdoor](https://www.fortinet.com/blog/threat-research/confucius-espionage-from-stealer-to-backdoor)
 - [Trend Micro: Confucius Uses Spyware-Related Lures](https://www.trendmicro.com/en/research/21/h/confucius-uses-pegasus-spyware-related-lures-to-target-pakistani.html)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_202108_Confucius_PegasusList_AES256Encrypted_Docm_dacf7868|APT 2021-08 南亚 Confucius（首次入库组织）热点诱饵 Pegasus_List.docm（AES-256 邮件口令加密绕过网关扫描实样）]]（`dacf7868a714` · `Windows` · 本地实样已落盘）

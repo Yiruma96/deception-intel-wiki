@@ -46,4 +46,11 @@ tags:
 - [Disrupting Lumma Stealer: Microsoft leads global action against favored cybercrime tool - Microsoft DCU](https://blogs.microsoft.com/on-the-issues/2025/05/21/microsoft-leads-global-action-against-favored-cybercrime-tool/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202604_MetaStealer_WiX404_EnvBroadcast_MSI_79f7b67c|Windows 2026-04 MetaStealer WiX 4.0.4 安装包 inst24.msi（WixBroadcastEnvironmentChange 环境篡改实样）]]（`79f7b67ce8b3` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202612_FunStealer_FakeBehringerUSBAudio_NoRemoveMSI_6ebbbb7b|Windows 2026-12 FunStealer（首次入库家族）假声卡驱动 Set-up.msi（冒充 Behringer USB Audio + 三重防卸载锁定实样）]]（`6ebbbb7b5184` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202612_WARDENStealer_10KB_MicroMSI_FakeEdgeUpdSvc_ServerXMLHTTP_dc138598|Windows 2026-12 WARDENStealer 10.7 KB 极简微型 MSI（伪装 Microsoft Systems Inc EdgeUpdSvc + 内联 VBS 上报实样）]]（`dc138598ffae` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202612_PureLogsStealer_USD511K_SelfSizeAntiTruncate_BAT_82648f44|Windows 2026-12 PureLogsStealer 大额汇款诱饵 USD 511,283.05.bat（if %~z0 lss 1647989 自校验防截断壳实样）]]（`82648f44dc02` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202607_MetaStealer_ITJobInterview_DualAction_MsEdge_LNK_c0b2ad27|Windows 2026-07 MetaStealer IT 面试指南双动作 LNK（前台 msedge 弹真指南 PDF + 后台同步窃密实样）]]（`c0b2ad27cbc8` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202612_PureLogsStealer_PerUserNoUAC_WiX_MSI_29f8fc3a|Windows 2026-12 PureLogsStealer 零 UAC 单用户静默安装 MSI（ALLUSERS=2 + MSIINSTALLPERUSER=1 落地 LocalAppData 实样）]]（`29f8fc3a8ee3` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_LummaStealer_202611_DualFile_Base64PE_Dat_PS1_3afbba77|Windows 2026-11 LummaStealer 双文件内嵌脚本 w42351.ps1（148KB 落地 videoframezkx.exe + channelzkx.dat 实样）]]（`3afbba775a0b`，`Windows`，永久落盘验证）
 - [[samples/[sample] WinLNK_LummaStealer_2026DefenseGitHub_6afa4283|[sample] WinLNK_LummaStealer_2026DefenseGitHub_6afa4283（2026-11-27 LummaStealer防务研讨会LNK：伪装PDF图标+滥用GitHub Raw直链拉取VBS窃密载荷）]]（`sha256:6afa4283b216` · 本地实样已落盘）

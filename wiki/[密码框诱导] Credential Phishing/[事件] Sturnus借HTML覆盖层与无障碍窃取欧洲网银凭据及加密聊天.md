@@ -36,6 +36,7 @@ tags:
 端侧检测到金融应用前台被第三方WebView覆盖或无障碍服务高频读取敏感应用UI树时，应立即终止覆盖窗口并告警。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Alien_GymFitnessTrainer_BlackScreen_WebViewJS_d0c32e4c|Android Alien 仿健身应用 Gym and Fitness Trainer（28 权限三高危组件 + 黑屏 + WebView JS 注入实样）]]（`d0c32e4c17de`，`Android`，永久落盘验证）
 
 | 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |

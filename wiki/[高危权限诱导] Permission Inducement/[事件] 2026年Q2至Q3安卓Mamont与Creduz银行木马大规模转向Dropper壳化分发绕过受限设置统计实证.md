@@ -29,3 +29,15 @@ Kaspersky在2026年8月与11月连续发布的《2026年Q2 / Q3 移动威胁统�
 ## 5. 权威一手信源
 - [Mobile Threat Report for Q3 2026: Surge in Packaged Banking Droppers (Mamont & Creduz) - Securelist](https://securelist.com/malware-report-q3-2026-mobile-statistics/121844/)
 - [Q2 2026 Android Threat Landscape: Creduz Iteration and Trojan-Dropper Packaging Shift - Securelist](https://securelist.com/malware-report-q2-2026-mobile-statistics/120948/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_202612_XYRO012_CorruptedAXML_AntiAndroguard_InMemoryDEX_43b12498|Android 2026-12 畸形 AXML 致盲静态解析器实样 XYRO-012.apk（Manifest 损坏致权限/包名解析归零却含内存 DEX 与改密原语）]]（`43b124981f4d` · `Android` · 本地实样已落盘）
+- [[samples/[sample] Android_202612_WeddingInvitation_FakePlayUpdate_InMemoryDEX_NBCUCert_50482811|Android 2026-12 社交婚礼请柬木马 Wedding Invitation（零无障碍 15 权限 + 假 Google Play 更新页 + 内存 DEX + 伪 NBC Universal 证书实样）]]（`50482811406a` · `Android` · 本地实样已落盘）
+- [[samples/[sample] Android16_SDK36_UzbekWedding8_EvangelionDropper_PolyARSC_AOSP_6929dc1f|Android 16（SDK 36）2026-12 乌兹别克婚礼照 To'ydan arxivi (8).jpeg 一阶段投放器（#l88Y7*5r6# 超长密文 ARSC + AOSP 测试钥实样）]]（`6929dc1f530b` · `Android` · 本地实样已落盘）
+- [[samples/[sample] Android16_SDK36_UzbekWedding10_Dropper_EncryptedARSC_ShenzhenCert_a96be0f7|Android 16（SDK 36）2026-12 乌兹别克婚礼照 Tօ ’ ʏdan arxivi(10).jpeg 一阶段投放器（=d2bm+jw= 加密 ARSC + 深圳青戈科技签名实样）]]（`a96be0f707bc` · `Android` · 本地实样已落盘）
+- [[samples/[sample] Android_202612_WWVPN_Stage2_30Perm_A11y_Notif_VPN_AmneziaDecoy_99800101|Android 2026-12 WWVPN 二阶段隐身主体（30 权限无障碍+通知+VPN + 零图标 + 仿开源 AmneziaVPN 实样）]]（`99800101105d` · `Android` · 本地实样已落盘）
+- [[samples/[sample] Android15_SDK35_WWVPN_Stage1_11Perm_SessionDropper_202612_4bd98941|Android 15（SDK 35）2026-12 WWVPN 一阶段零无障碍投放器（11 权限 PackageInstaller Session + 多语安装进度伪装实样）]]（`4bd98941a6fd` · `Android` · 本地实样已落盘）
+- [[samples/[sample] Android_202612_GolosRu_QuadrupleCrown_43Perm_14DEX_DecoyAPI_e33e0e62|Android 2026-12 俄语投票 GolosRu（四冠权限 a11y+admin+notif+vpn + 43 权限 14 项全栈 DEX + 假白域 API 混淆实样）]]（`e33e0e623528` · `Android` · 本地实样已落盘）
+- [[samples/[sample] Android15_SDK35_GolosRu_11Perm_ZeroA11y_VPN_SessionDropper_202612_799636d7|Android 15（SDK 35）2026-12 俄语 GolosRu 零无障碍 11 权限投放器（VpnService + Session 实样）]]（`799636d72b0b`，`Android`，永久落盘验证）
+- [[samples/[sample] Android_202612_BestVPN_Stage2_30Perm_A11y_Notif_VPN_ZeroLauncher_4fc57cbb|Android 2026-12 BestVPN 二阶段隐身主体（30 权限无障碍+通知+VPN+来电筛选 + 零桌面图标实样）]]（`4fc57cbb6911`，`Android`，永久落盘验证）
+- [[samples/[sample] Android15_SDK35_BestVPN_Stage1_ZeroA11y_SessionDropper_202612_a2ca87cf|Android 15（SDK 35）2026-12 BestVPN 一阶段零无障碍投放器（11 权限 PackageInstaller Session + 俄英双语更新催促实样）]]（`a2ca87cf4506`，`Android`，永久落盘验证）

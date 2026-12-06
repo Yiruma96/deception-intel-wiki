@@ -44,6 +44,7 @@ ThreatFabric 披露的经典 MaaS Android 银行木马 Cerberus（典型包名 `
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Cerberus_YoutubeVanced_37Perm_TripleAuth_28cf23f7|Android Cerberus 仿 YouTube Vanced（37 权限无障碍+设备管理+通知监听三件套实样）]]（`28cf23f76582`，`Android`，永久落盘验证）
 - [[samples/[sample] Android_Cerberus_2024Sep_GoodbyeGoogle_MTManagerTelegram_c19cf001|[sample] Android_Cerberus_2024Sep_GoodbyeGoogle_MTManagerTelegram_c19cf001（2024-09 Cerberus挑衅包名GOOD.BYE.GOOGLE实样：仿Android Telegram+MT管理器重打包键MT_Bin_dup+51权限无障碍与设备管理）]]（`sha256:c19cf001efb8` · 本地实样已落盘）
 
 - [`[sample] Cerberus_com.cable.liar_047e3ecd.md`](./samples/%5Bsample%5D%20Cerberus_com.cable.liar_047e3ecd.md) — 2025-01 土耳其更新变体实测（AOSP 测试密钥 + 收敛无障碍事件掩码 `0x820` + 65 份 PicsArt 大厂良性动画噪声灌水 + `wipe-data` 设备管理）

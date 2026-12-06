@@ -16,3 +16,6 @@
 ### 汇聚信源与样本
 * [Proofpoint & Team Cymru: Latrodectus — This Spider Bytes Like Ice (2024-04-04)](https://www.proofpoint.com/us/blog/threat-insight/latrodectus-spider-bytes-ice)
 * [Elastic Security Labs: Spring Cleaning with LATRODECTUS — Replacement for IcedID (2024-05-15)](https://www.elastic.co/security-labs/threat-command/spring-cleaning-with-latrodectus)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] ClickFix_202612_FakeCaptcha_SkinFrame_ExchangeActiveSync_WiX_MSI_12fe6129|ClickFix 2026-12 FakeCaptcha / SkinFrame 伪装 Exchange ActiveSync Invoker 3.42MB WiX MSI 实样]]（`12fe61296e87`，`Windows`，永久落盘验证）

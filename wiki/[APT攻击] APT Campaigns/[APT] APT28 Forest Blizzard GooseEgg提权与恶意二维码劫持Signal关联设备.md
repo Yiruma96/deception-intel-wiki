@@ -30,3 +30,6 @@ tags:
 ## 5. 权威一手信源
 - [Microsoft Security Blog: Forest Blizzard GooseEgg Tool](https://www.microsoft.com/en-us/security/blog/2024/04/22/analyzing-forest-blizzards-custom-post-compromise-tool-for-exploiting-cve-2022-38028-to-obtain-credentials/)
 - [Google GTIG: Russia Targeting Signal Messenger via QR Codes](https://cloud.google.com/blog/topics/threat-intelligence/russia-targeting-signal-messenger)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT28_202603_WindowsUpdateDiagnostic_XML_LNK_54c6c97c|俄 GRU APT28 2026-03 诊断快捷方式 WindowsUpdateDiagnostic.xml.LNK（滥用 Windows 诊断索引 XML 实样）]]（`54c6c97c1349`，`Windows`，永久落盘验证）

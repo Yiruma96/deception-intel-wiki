@@ -40,3 +40,8 @@ tags:
 
 1. [SentinelOne Labs: Kimsuky Evolves Reconnaissance Capabilities in New Global Campaign (ReconShark)](https://www.sentinelone.com/labs/kimsuky-evolves-reconnaissance-capabilities-in-new-global-campaign/)
 2. [Palo Alto Networks Unit 42: New BabyShark Malware Targets U.S. National Security Think Tanks](https://unit42.paloaltonetworks.com/new-babyshark-malware-targets-u-s-national-security-think-tanks/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202501_ReverseShell_141MB_Docm_StartupDrop_BacktickDnsSystem_221292a9|Windows 2025-01 1.41 MB 反弹 Shell 宏文档（AutoOpen+Document_Open 双触发 + 反引号混淆写入 Startup/DnsSystem.exe 实样）]]（`221292a9f77f` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202506_QuasarRAT_PO061225_Docm_GitHubRawZip_WScript_c2b78e27|Windows 2025-06 QuasarRAT 采购单宏文档 PO061225.docm（VBA 直拉 GitHub Raw microsoft.zip 并调 wscript 实样）]]（`c2b78e277970` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_XWorm_202607_EquipmentAnalysis_DocumentOpen_DOCM_9e1c3817|Windows 2026-07 XWorm 设备分析宏文档 qm_equipment_analysis_v2-0002.docm（1.24MB Document_Open + ADODB 实样）]]（`9e1c3817c2b4`，`Windows`，永久落盘验证）

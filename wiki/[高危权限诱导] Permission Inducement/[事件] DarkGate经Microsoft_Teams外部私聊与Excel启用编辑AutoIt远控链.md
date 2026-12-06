@@ -17,3 +17,6 @@
 * [Palo Alto Unit 42: DarkGate Excel Lure to Public Samba Infection Chain (2024-07-10)](https://unit42.paloaltonetworks.com/ja/darkgate-malware-uses-excel-files/)
 * [Trend Micro: Vishing via Microsoft Teams Facilitates DarkGate Intrusion (2024-12-13)](https://www.trendmicro.com/en/research/24/l/darkgate-malware.html)
 * [Microsoft Security Blog: Disrupting Threats Targeting Microsoft Teams (2025-10-07)](https://www.microsoft.com/en-us/security/blog/2025/10/07/disrupting-threats-targeting-microsoft-teams/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_QuasarRAT_202610_SpanishPaymentProof_WorkbookOpen_XLSM_f0699a95|Windows 2026-10 QuasarRAT 西语付款凭证宏表格 Comprobante.de.Pago.xlsm（Workbook_Open + ADODB/XMLHTTP 实样）]]（`f0699a95fc39`，`Windows`，永久落盘验证）

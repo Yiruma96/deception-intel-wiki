@@ -47,3 +47,6 @@ ESET 与 Genians 披露 APT37（Operation ToyBox Story 等）以真实涉朝学�
 
 - [A rigged game: ScarCruft compromises gaming platform in a supply-chain attack - ESET](https://www.eset.com/blog/en/research/rigged-game-scarcruft-compromises-gaming-platform-supply-chain-attack/)
 - [Analysis of APT37 Attack Case: Operation ToyBox Story - Genians](https://www.genians.co.kr/en/blog/threat_intelligence/toybox-story)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT37_ScarCruft_ROKRAT_202512_NKHumanRights_FakeTooltip_LNK_4f2617a9|朝鲜 APT37（ScarCruft）ROKRAT 2025-12 涉朝人权讲题诱饵 LNK（伪造 PDF 悬停属性提示 + PowerShell 块注释混淆实样）]]（`4f2617a971b9`，`Windows`，永久落盘验证）

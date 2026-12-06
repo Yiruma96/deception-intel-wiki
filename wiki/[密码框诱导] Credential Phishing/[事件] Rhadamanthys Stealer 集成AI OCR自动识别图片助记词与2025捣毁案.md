@@ -45,3 +45,6 @@ Recorded Future 与 Proofpoint 披露 C++ 模块化窃密器 Rhadamanthys（v0.7
 
 - [Rhadamanthys Stealer Adds Innovative AI Feature in Version 0.7.0 - Recorded Future](https://www.recordedfuture.com/research/rhadamanthys-stealer-adds-innovative-ai-feature-version)
 - [Operation Endgame Quakes Rhadamanthys - Proofpoint](https://www.proofpoint.com/us/blog/threat-insight/operation-endgame-quakes-rhadamanthys)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202602_Rhadamanthys_ForgedSig_BlogspotMultiSlash_JS_31030324|Windows 2026-02 Rhadamanthys 假发票 JS（伪造 // SIG // 签名块 + Google Blogspot 多斜杠假 PDF 载荷托管实样）]]（`31030324a813` · `Windows` · 本地实样已落盘）

@@ -6,12 +6,12 @@ updated: "2026-12-07"
 
 # [总览] 端侧诱骗APT行动总索引（MOC）
 
-> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **274** 篇，最后更新：`2026-12-07`，覆盖至 `Hop-107B`）。
+> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **276** 篇，最后更新：`2026-12-07`，覆盖至 `Hop-109B`）。
 
 ## [金融欺诈] Financial Fraud（0 篇）
 
 
-## [高危权限诱导] Permission Inducement（115 篇）
+## [高危权限诱导] Permission Inducement（117 篇）
 
 - [[[APT] APT-C-23（Arid Viper）伪装加密聊天与邀请码商店SpyC23间谍软件]]
 - [[[APT] APT28组织OSX.Komplex将木马封装为航天规划PDF图标应用包诱导双击展示真文档掩护驻留案]]
@@ -114,6 +114,7 @@ updated: "2026-12-07"
 - [[[APT] 中亚Sandcat关联间谍软件BoneSpy与两阶段PlainGnome伪装本地应用诱导获取通知与通话录音及截屏监控案]]
 - [[[APT] 乌克兰政务水坑关联后门ChillyHell借四年未吊销Apple公证签名零告警穿透Gatekeeper并三路驻留爆破本机账户密码案]]
 - [[[APT] 伊朗关联组织AppMilad伪装免费虚拟专网与接码应用投放RatMilad诱导高危权限窃密案]]
+- [[[APT] 俄关联Sandworm旗下Infamous Chisel间谍组件Deblind以系统级身份强开开发者模式、ADB与无障碍并静默抹除安全警告弹窗案]]
 - [[[APT] 假冒加密风投机构与行业记者通过克隆Calendly预约页诱导授权及植入木马盗币案]]
 - [[[APT] 南亚Confucius组织SunBird与Hornbill伪装谷歌安全框架诱授设备管理员与无障碍抓取WhatsApp聊天与通知案]]
 - [[[APT] 巴基斯坦定向间谍行动GhostChat借正版交友图标诱开未知来源权限窃密及假国防部网页二维码诱导绑定WhatsApp关联设备案]]
@@ -123,6 +124,7 @@ updated: "2026-12-07"
 - [[[APT] 朝鲜关联DeceptiveDevelopment针对自由职业开发者诱跑求职项目部署InvisibleFerret并静默下发正版AnyDesk远控Mac案]]
 - [[[APT] 朝鲜关联macOS.Gaslight内嵌三十八条伪造系统报错对AI分析智能体实施提示词注入心理操控并窃取钥匙串案]]
 - [[[APT] 朝鲜关联macOS.NimDoor结合虚假更新与AppleScript诱饵利用进程注入及终止信号钩子驻留盗取钥匙串案]]
+- [[[APT] 朝鲜关联UNK_DeadDrop伪造猎头代码评审诱骗近百家机构开发者在macOS安装恶意VS Code扩展.vsix部署Overlord远控案]]
 - [[[APT] 朝鲜关联团伙假冒Web3风投邀约Zoom会议投递伪造音频补丁盗币]]
 - [[[APT] 朝鲜关联组织伪造MiroTalk与FreeConference视频会议页诱装远控木马]]
 - [[[APT] 朝鲜关联组织借区块链合作诱饵投递伪装评估应用包部署SpectralBlur后门案]]

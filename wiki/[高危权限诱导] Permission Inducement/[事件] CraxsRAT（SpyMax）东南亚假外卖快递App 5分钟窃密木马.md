@@ -43,6 +43,7 @@ Group-IB 披露 CraxsRAT 在马来西亚及亚太地区借虚假快递、外卖�
 - [CraxsRAT Targeting Malaysia - Group-IB](https://www.group-ib.com/blog/craxs-rat-malaysia/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_202611_SpyNote_WeChatPkgMasquerade_99Perm_A11y_ZeroLauncher_fb66eb76|Android 2026-11 SpyNote 冒充微信包名 com.tencent.mm（99 项极限权限 + 无障碍 + 零桌面图标 + 印度斋浦尔自签实样）]]（`fb66eb769214` · `Android` · 本地实样已落盘）
 - [[samples/[sample] Android_CraxsApp_2026Nov_20Perms_TripleA11yAdminVPN_18f4cc72|[sample] Android_CraxsApp_2026Nov_20Perms_TripleA11yAdminVPN_18f4cc72（2026-11-18 CraxsRAT新实样：仅20权限集齐无障碍+设备管理+VPN三件套+ARSC伪装System Keyboard+10项全能DEX原语+手机号绑定诱导）]]（`sha256:18f4cc720254` · 本地实样已落盘）
 - [[samples/[sample] Android_SpyMax_CoronaLive_PassiveEventAllZeroXML_8b48c125|[sample] Android_SpyMax_CoronaLive_PassiveEventAllZeroXML_8b48c125（SpyMax疫情主题corona live 1.1：零引导纯静默无障碍+缺失XML元数据全事件监听eventTypes=-1+内嵌二阶段APK）]]（`sha256:8b48c12522aa` · 本地实样已落盘）
 - [SpyMax (`fight.participate.messenger` / `ee7cc851`) — 2025-02 南京NP证书+OPPO/OPLUS国产权限与14项全栈劫持API(含抹机与VPN)实测逆向](samples/[sample]%20SpyMax_fight.participate.messenger_ee7cc851.md)

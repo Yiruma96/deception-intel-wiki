@@ -14,6 +14,7 @@
 | **4. 盗刷/收割** | 解锁 Apple Keychain、窃取浏览器密码/Cookie、Telegram 与 Apple Notes，并克隆替换本机 `/Applications/Ledger Live.app` 持久窃取助记词。 | — |
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_AMOS_v2_UniversalFat_AdHoc_StealerV2_202612_6cbcd5c5|macOS 2026-12 AMOS Universal Fat 实样（706KB C++ 链接器签名直接暴露 macos-stealer-v2-55554944）]]（`6cbcd5c5b3c1`，`macOS`，永久落盘验证）
 - [[samples/[sample] macOS_AppleScript_20Digit_Polymorphic_PwdModal_202603_2b528e87|macOS 2026-03 同日 20 位随机标识符多态混淆 AppleScript 假密码框实样（xxx59361 / 3 倍膨胀）]]（`2b528e876b77`，`macOS`，永久落盘验证）
 - [[samples/[sample] macOS_AppleScript_SingleButton_Helper_PwdModal_Plain_202603_91bd5c7c|macOS 2026-03 明文 AppleScript 单按钮假密码框窃密实样（xxx89413 / C2 172[.]94[.]9[.]250）]]（`91bd5c7ce5da`，`macOS`，永久落盘验证）
 - [[samples/[sample] macOS_AMOS_PasswordInFilename_AppPassword123Zip_126bb2ee|[sample] macOS_AMOS_PasswordInFilename_AppPassword123Zip_126bb2ee（AMOS文件名明示解压密码实样App_Password_123.zip：506KB加密归档借口令123绕过邮件与云端静态扫描）]]（`sha256:126bb2ee2004` · 本地实样已落盘）

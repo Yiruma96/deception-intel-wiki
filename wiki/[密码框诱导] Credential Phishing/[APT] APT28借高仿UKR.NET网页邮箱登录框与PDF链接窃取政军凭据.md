@@ -40,3 +40,6 @@ tags:
 
 1. [Recorded Future: BlueDelta's Persistent Campaign Against UKR.NET](https://www.recordedfuture.com/research/bluedeltas-persistent-campaign-against-ukrnet)
 2. [Recorded Future: GRU-Linked BlueDelta Evolves Credential Harvesting](https://www.recordedfuture.com/research/gru-linked-bluedelta-evolves-credential-harvesting)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT28_UKRNET_ClonedWebmail_Base64DataIframe_Phish_reportHTML_8d6a24ea|俄 GRU APT28 定向乌克兰 UKR.NET 邮箱钓鱼页 report.html（60KB Base64 data:text/html Iframe 本地克隆登录框实样）]]（`8d6a24eac7a9`，`Web`，永久落盘验证）

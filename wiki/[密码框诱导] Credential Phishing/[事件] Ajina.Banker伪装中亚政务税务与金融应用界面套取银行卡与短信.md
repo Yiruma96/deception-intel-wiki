@@ -33,3 +33,6 @@ Group-IB 披露席卷乌兹别克斯坦等中亚地区的安卓银行木马 Ajin
 
 ## 5. 权威一手信源
 - [Group-IB: Ajina.Banker Uzbek Android Pandemic](https://www.group-ib.com/blog/ajina-malware/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_202507_Ajina_SDK34_Video_ZeroA11y_ZeroLauncher_TashkentCert_8b5cfe53|Android 2025-07 Ajina 银行木马 Video（SDK 34 零无障碍零图标却含 6 项 DEX 原语 + 塔什干随机证书实样）]]（`8b5cfe53c6b3` · `Android` · 本地实样已落盘）

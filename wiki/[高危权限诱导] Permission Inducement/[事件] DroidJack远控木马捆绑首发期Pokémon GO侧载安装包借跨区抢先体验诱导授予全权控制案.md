@@ -28,3 +28,6 @@ Proofpoint披露在Pokémon GO首发72小时内，攻击者针对尚未开放下
 
 ## 5. 权威一手信源
 - [DroidJack Uses Side-Load: Backdoored Pokemon GO Android App Found](https://www.proofpoint.com/us/threat-insight/post/droidjack-uses-side-load-backdoored-pokemon-go-android-app)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_DroidJack_AgenziaEntrate_ItalianTaxGov_24Perm_21d178e0|Android DroidJack 仿意大利税务局 AgenziaEntrate（net.droidjack.server + 24 权限 SDK 17 实样）]]（`21d178e0688a`，`Android`，永久落盘验证）

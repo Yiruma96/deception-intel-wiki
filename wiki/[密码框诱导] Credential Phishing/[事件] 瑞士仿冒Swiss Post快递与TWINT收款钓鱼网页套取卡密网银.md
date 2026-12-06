@@ -39,3 +39,6 @@ tags:
 
 1. [Week 42: New hotel booking phishing scam targets TWINT accounts - NCSC/BACS](https://www.bacs.admin.ch/en/26w42-en)
 2. [Week 34: Phishing text messages about fake parcel notifications - NCSC/BACS](https://www.bacs.admin.ch/en/25w34-en)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Hook_TWINT_SwissPayment_ZeroLauncher_33Perm_2da37752|Android 2024-12 Hook 仿瑞士国民支付 TWINT（33 权限零桌面图标 + 三高危组件网银覆盖实样）]]（`2da377529967`，`Android`，永久落盘验证）

@@ -31,3 +31,8 @@ Zscaler 与 Mandiant 2024 年披露俄 SVR 关联组织 APT29（Cozy Bear）针�
 ## 5. 权威一手信源
 - [Zscaler: European Diplomats Targeted by APT29 WINELOADER](https://www.zscaler.com/jp/blogs/security-research/european-diplomats-targeted-apt29-cozy-bear-wineloader)
 - [Mandiant: APT29 WINELOADER Targeting German Political Parties](https://cloud.google.com/blog/topics/threat-intelligence/apt29-wineloader-german-political-parties)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_202611_UNC4057_Hungarian_BP_PS_OctalURI_PDF_6ee17554|APT 2026-11 UNC4057 匈牙利语定向诱饵 BP_PS_kapcsolata.pdf（八进制转义 /URI 规避邮件网关静态提取实样）]]（`6ee17554545e` · `Cross-Platform` · 本地实样已落盘）
+- [[samples/[sample] APT29_RootSaw_GermanPoliticalDinner_InviteHTA_a0f183ea|俄 SVR APT29 RootSaw 德国政党晚宴定向鱼叉 invite.hta（德语晚宴着装要求诱饵 + 混淆解包实样）]]（`a0f183ea54cb`，`Windows`，永久落盘验证）
+- [[samples/[sample] APT29_MidnightBlizzard_WINELOADER_Stage1_WinePDF_3739b2ea|俄 SVR APT29（Midnight Blizzard）外交品酒会 WINELOADER 一阶段 wine.pdf（/OpenAction -> seeceafcleaners[.]co[.]uk/wine.php 实样）]]（`3739b2eae11c`，`Windows`，永久落盘验证）

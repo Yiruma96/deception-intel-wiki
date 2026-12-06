@@ -31,3 +31,6 @@ Check Point 与 ESET 披露伊朗 MOIS 关联组织 APT34（OilRig）长期瞄�
 ## 5. 权威一手信源
 - [ESET Research: OilRig Cloud-Service-Powered Downloaders](https://www.welivesecurity.com/en/eset-research/oilrig-persistent-attacks-cloud-service-powered-downloaders/)
 - [Check Point Research: APT34 SideTwist Arsenal](https://research.checkpoint.com/2021/irans-apt34-returns-with-an-updated-arsenal/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT34_OilRig_FireEyeVBS_UseDefaultCredentials_ProxyBypass_704360d7|伊朗 OilRig（APT34）侦察落地脚本 fireeye.vbs（UseDefaultCredentials 穿透企业代理 + googleupdate[.]download 实样）]]（`704360d765f6`，`Windows`，永久落盘验证）

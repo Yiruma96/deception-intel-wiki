@@ -41,3 +41,6 @@ tags:
 
 - [Coper / Octo: A Conductor for Mobile Mayhem with Eight Limbs - Team Cymru](https://www.team-cymru.com/post/coper-octo-a-conductor-for-mobile-mayhem-with-eight-limbs)
 - [Octo2: European Banks Already Under Attack by New Malware Variant - ThreatFabric](https://www.threatfabric.com/blogs/octo2-european-banks-already-under-attack-by-new-malware-variant)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Octo_FakeGooglePlay_ProtectDevice_A11y_45dbfe5c|Android Octo 仿 Google Play 商店（25 权限三高危组件 + Protect your device 无障碍诱导实样）]]（`45dbfe5c6e12`，`Android`，永久落盘验证）

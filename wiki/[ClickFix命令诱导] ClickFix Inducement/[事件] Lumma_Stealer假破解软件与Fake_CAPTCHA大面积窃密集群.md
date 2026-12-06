@@ -17,3 +17,6 @@
 * [Microsoft Security Blog: Lumma Stealer — Breaking Down Delivery Techniques & 394,000+ Infections (2025-05-21)](https://www.microsoft.com/en-us/security/blog/2025/05/21/lumma-stealer-breaking-down-the-delivery-techniques-and-capabilities-of-a-prolific-infostealer/)
 * [Palo Alto Unit 42: Preventing ClickFix Attack Vector Delivering Lumma Stealer](https://unit42.paloaltonetworks.com/ja/preventing-clickfix-attack-vector/)
 * [Proofpoint: ClickFix Social Engineering Technique Floods Threat Landscape](https://www.proofpoint.com/jp/blog/threat-insight/security-brief-clickfix-social-engineering-technique-floods-threat-landscape)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] ClickFix_LummaStealer_FakeHCaptcha_AliOSS_Pennicle_HTML_93e3d9f2|ClickFix LummaStealer 假 hCaptcha 人机验证页（三大主流 CAPTCHA 全覆盖 + 阿里云新加坡 OSS 托管载荷实样）]]（`93e3d9f27acf`，`Windows`，永久落盘验证）

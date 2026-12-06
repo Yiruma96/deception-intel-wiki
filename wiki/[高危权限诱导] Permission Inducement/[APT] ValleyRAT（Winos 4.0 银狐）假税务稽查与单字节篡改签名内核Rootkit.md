@@ -47,3 +47,7 @@ Check Point Research（2025-08）与 Sekoia 深度拆解中文财务远控黑产
 - [Cracking ValleyRAT: From Builder Secrets to Kernel Rootkits - Check Point Research](https://research.checkpoint.com/2025/cracking-valleyrat-from-builder-secrets-to-kernel-rootkits/)
 - [Chasing the Silver Fox: Cat & Mouse in Kernel Shadows - Check Point Research](https://research.checkpoint.com/2025/silver-fox-apt-vulnerable-drivers/)
 - [Silver Fox: The only Tax Audit Where Fine Print Installs Malware - Sekoia](https://www.sekoia.com/blog/silver-fox-the-only-tax-audit-where-the-fine-print-installs-malware)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_ValleyRAT_202611_SOA_PowerISO_MotWBypass_665MB_01154a77|银狐 ValleyRAT 2026-11 对账单 SOA.iso（6.65MB PowerISO 打包光盘镜像绕过 MotW 投放 PE 实样）]]（`01154a7727e5`，`Windows`，永久落盘验证）
+- [[samples/[sample] Windows_ValleyRAT_SilverFox_TaxNotice_ISO_UDF_FakeDMG_202607_5823135e|银狐 ValleyRAT 2026-07 税务通知跨扩展名伪装镜像 Notice from Tax Departmen.dmg（实为 ISO-9660/UDF 内嵌 PE 实样）]]（`5823135e1fae`，`Windows`，永久落盘验证）

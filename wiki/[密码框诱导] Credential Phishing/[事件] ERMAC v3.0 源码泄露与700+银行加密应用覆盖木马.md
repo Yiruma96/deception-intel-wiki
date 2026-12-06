@@ -44,6 +44,7 @@ Hunt.io 披露 ERMAC v3.0 源码包（`Ermac 3.0.zip`）泄露细节，该 MaaS 
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Ermac_GoogleChrome_11Aliases_BlackScreen_38Perm_c5996e7a|Android Ermac 仿 Google Chrome 银行覆盖木马（38 权限 + 11 桌面入口别名 + 屏幕亮度归零黑屏掩护实样）]]（`c5996e7a701f`，`Android`，永久落盘验证）
 - [[samples/[sample] Android_EventBot_12PermFlashUpdateTTF_07897d02|[sample] Android_EventBot_12PermFlashUpdateTTF_07897d02（EventBot 12权限Flash Update：15秒TYPE_SYSTEM_ALERT循环+RC4伪字体载荷+获权自动点击电池豁免）]]（`sha256:07897d02689c` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_TeaBot_BookReader1_2MBPacked_4067054f|[sample] Android_TeaBot_BookReader1_2MBPacked_4067054f（TeaBot 18权限电子书马甲BookReader：1.2MB加密载荷+随机大小写组件FkaANaoAwiNapL0~L16）]]（`sha256:4067054f202c` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_TeaBot_TinkerHotPatchQR_8856ac19|[sample] Android_TeaBot_TinkerHotPatchQR_8856ac19（TeaBot/Anatsa 17权限二维码插件：滥用微信Tinker热修复框架加载加密银行DEX+南京NP证书+空标签无障碍）]]（`sha256:8856ac19f179` · 本地APK与审计目录已落盘）

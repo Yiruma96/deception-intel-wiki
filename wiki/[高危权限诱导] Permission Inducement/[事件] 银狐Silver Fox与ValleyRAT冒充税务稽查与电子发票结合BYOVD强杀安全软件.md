@@ -31,3 +31,6 @@ Check Point 与 Fortinet 2025 年披露银狐（Silver Fox / Winos 4.0）密集�
 ## 5. 权威一手信源
 - [Check Point Research: Silver Fox Vulnerable Drivers (BYOVD)](https://research.checkpoint.com/2025/silver-fox-apt-vulnerable-drivers/)
 - [Fortinet: Massive Winos 4.0 / ValleyRAT Campaigns](https://www.fortinet.com/blog/threat-research/massive-winos-40-campaigns-target-taiwan)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_SilverFox_ValleyRAT_202603_ChineseTaxAudit_PDF_TencentCOS_e2b75bae|国内银狐 SilverFox / ValleyRAT 2026-03 税务抽查涉税企业名单 PDF（直链腾讯云广州 COS 桶下载 7z 与木马实样）]]（`e2b75baeb7ed`，`Windows`，永久落盘验证）

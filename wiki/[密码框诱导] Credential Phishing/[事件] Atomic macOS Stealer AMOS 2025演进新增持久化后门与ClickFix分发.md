@@ -32,6 +32,13 @@ Moonlock 与 Darktrace 2025 年披露 Atomic macOS Stealer（AMOS）已从一次
 - [Darktrace: Atomic Stealer Investigation](https://www.darktrace.com/blog/atomic-stealer-darktraces-investigation-of-a-growing-macos-threat)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_202612_AMOS_515MB_Base64Padded_DsclTccCurl_MachO_76ead2b7|macOS 2026-12 AMOS 5.15 MB Base64 膨胀窃密 Mach-O（dscl 密码验真 + TCC/curl/zsh 全套原语实样）]]（`76ead2b7aeae` · `macOS` · 本地实样已落盘）
+- [[samples/[sample] macOS_202608_AtomicStealer_MdworkerShared_SpotlightSpoof_FatMachO_ec0d13eb|macOS 2026-08 AtomicStealer 冒充系统 Spotlight 守护进程 mdworker_shared（全加密无明文 C++ 胖二进制实样）]]（`ec0d13eb92a2` · `macOS` · 本地实样已落盘）
+- [[samples/[sample] macOS_202612_AmosStealer_CppFatMachO_EncryptedStrings_DirCrawler_c69dfd8e|macOS 2026-12 AmosStealer C++ 通用胖二进制 Mach-O（全编译期字符串加密 + std::filesystem 递归遍历窃密实样）]]（`c69dfd8e46eb` · `macOS` · 本地实样已落盘）
+- [[samples/[sample] macOS_202612_AMOS_UniversalFatMachO_495MB_Base64Pad_dscl_1dccd851|macOS 2026-12 AMOS 通用胖二进制 Mach-O（4.95 MB Base64 膨胀载荷 + dscl/TCC/curl 全架构窃密实样）]]（`1dccd851525d` · `macOS` · 本地实样已落盘）
+- [[samples/[sample] macOS_202611_MacSync_Zsh_GzipBase64_FilelessCurlOsascript_cd86aee4|macOS 2026-11 MacSync .zsh 窃密器（Gzip+Base64 脱壳 + curl | osascript 无文件云端流式弹窗实样）]]（`cd86aee4882b` · `macOS` · 本地实样已落盘）
+- [[samples/[sample] macOS_AMOS_20261206_48MB_Base64Padded_UniversalFat_b6fb9958|macOS 2026-12-06 AMOS 4.8MB 大体量加密块填充 Universal Fat 实样（b6fb9958）]]（`b6fb99589ce2`，`macOS`，永久落盘验证）
+- [[samples/[sample] macOS_AmosStealer_GoRewrite_ARM64_UploadPayload_202609_08cd5eae|macOS 2026-09 Go 语言重写版 AmosStealer Apple Silicon ARM64（osascript 假密码框 + 钱包/FDA 诱导 + 107[.]189[.]27[.]223 实样）]]（`08cd5eaea6bf`，`macOS`，永久落盘验证）
 - [[samples/[sample] macOS_AmosStealer_FullStack_Keychain_Sudo_DMG_202503_7b380357|macOS AmosStealer 全栈窃密 DMG（2025-03 解压直证 osascript + xattr + sudo + 钱包窃取）]]（`7b3803579334`，`macOS`，永久落盘验证）
 - [[samples/[sample] macOS_AMOS_2025Mar_InstallerV154_5MBDMG_22dc8953|[sample] macOS_AMOS_2025Mar_InstallerV154_5MBDMG_22dc8953（2025-03-22 AMOS 5.61MB逼真体量镜像Installer_v.1.54.dmg：模拟正规桌面安装包体积诱骗绕过拦截窃密）]]（`sha256:22dc8953d4ce` · 本地实样已落盘）
 - [[samples/[sample] macOS_AMOS_2026Apr_15MB_BloatedHelperFat_5d522023|[sample] macOS_AMOS_2026Apr_15MB_BloatedHelperFat_5d522023（2026-04-07 AMOS 15.55MB超级膨胀双架构实样helper：体量扩增30倍+Ad-Hoc setup签名+全量静态脱敏对抗查杀）]]（`sha256:5d52202388cd` · 本地实样已落盘）

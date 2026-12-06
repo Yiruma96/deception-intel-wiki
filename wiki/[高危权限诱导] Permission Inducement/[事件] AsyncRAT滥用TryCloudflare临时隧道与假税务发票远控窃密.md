@@ -18,6 +18,7 @@
 * [Proofpoint: Security Brief — Threat Actors Take Taxes Into Account (2025-01)](https://www.proofpoint.com/us/blog/threat-insight/security-brief-threat-actors-take-taxes-account)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202604_GermanInvoice_TryCloudflare_WebDAV_URLShortcut_04b2be89|Windows 2026-04 德语假发票 TryCloudflare WebDAV 快捷方式 Rechnung_2026_04.pdf.url（寄生 Cloudflare 临时隧道挂载远程目录实样）]]（`04b2be899ff4` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] WinVBS_DCRat_2026Nov_4MB_OOPCoverageValidator_c69c9c88|[sample] WinVBS_DCRat_2026Nov_4MB_OOPCoverageValidator_c69c9c88（2026-11-19 DCRat 4.49MB面向对象伪装脚本sostener1.vbs：疑似LLM编写Class CoverageValidator测试类掩护巨量Base64远控）]]（`sha256:c69c9c88311a` · 本地实样已落盘）
 - [[samples/[sample] WinJS_AsyncRAT_2026Dec_BanorteBank_FakeGodotLicense_e9ffa7f6|[sample] WinJS_AsyncRAT_2026Dec_BanorteBank_FakeGodotLicense_e9ffa7f6（2026-12-04 墨西哥Banorte银行诱饵BANORTE.js：120KB JScript伪造Godot游戏引擎MIT开源代码头掩护分块拼接与AsyncRAT投递）]]（`sha256:e9ffa7f653e2` · 本地实样已落盘）
 - [[samples/[sample] WinBAT_AsyncRAT_2026Nov_Refunds_BatchPSPolyglot_dba0606b|[sample] WinBAT_AsyncRAT_2026Nov_Refunds_BatchPSPolyglot_dba0606b（2026-11-29 AsyncRAT退款主题多态脚本9848945839Refunds.bat：2.56MB Batch-PowerShell双语多态体+自复制update.ps1+System Update窗口伪装）]]（`sha256:dba0606bc7d4` · 本地实样已落盘）

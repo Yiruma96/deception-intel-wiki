@@ -29,3 +29,6 @@ DarkGate 恶意软件广泛利用被入侵的外部合作方 Teams 或 Skype 账
 ## 5. 权威一手信源
 - [Trend Micro: DarkGate Opens Organizations via Skype & Teams](https://www.trendmicro.com/en_us/research/23/j/darkgate-opens-organizations-for-attack-via-skype-teams.html)
 - [Unit 42: DarkGate Malware Uses Excel Files](https://unit42.paloaltonetworks.com/ja/darkgate-malware-uses-excel-files/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_DarkGate_PureCrypter_StolenDigiCert_FujiFurukawa_MSI_630acefe|Windows DarkGate / PureCrypter 盗用越南富士古河工程 DigiCert 代码签名 6.72MB MSI 实样（630acefe）]]（`630acefe136e`，`Windows`，永久落盘验证）

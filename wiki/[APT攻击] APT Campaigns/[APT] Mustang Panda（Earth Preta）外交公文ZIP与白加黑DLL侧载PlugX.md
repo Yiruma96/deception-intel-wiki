@@ -44,3 +44,6 @@ Trend Micro（2025）与 Unit 42 追踪显示 Mustang Panda 持续以涉外/政�
 - [Earth Preta Updated Stealthy Strategies - Trend Micro](https://www.trendmicro.com/zh_hk/research/23/c/earth-preta-updated-stealthy-strategies.html)
 - [Earth Preta Mixes Legitimate and Malicious Components to Sidestep Detection - Trend Micro (2025)](https://www.trendmicro.com/ja_jp/research/25/c/earth-preta-mixes-legitimate-and-malicious-components-to-sidestep-detection.html)
 - [Cyberespionage Attacks Against Southeast Asian Government Linked to Stately Taurus - Unit 42](https://unit42.paloaltonetworks.com/stately-taurus-attacks-se-asian-government/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_MustangPanda_202606_AnkaraSummit_AliceRufo_ZipOffset_LNK_2e879dd6|Mustang Panda APT 2026-06 安卡拉峰会简报诱饵 LNK（跨目录反搜父 ZIP 偏移 1029 字节切片提取实样）]]（`2e879dd65f29`，`Windows`，永久落盘验证）

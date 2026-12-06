@@ -21,6 +21,8 @@
 * [Huntress: Attackers Turn Rippling & Hexnode MDM Enrollment via Fake DocuSign into Remote Access (2026-10)](https://www.huntress.com/blog/attackers-turn-mdm-into-remote-access)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Web_SVG_202503_Onload_HexToString_VectorPath_Redirect_d7c17b9e|Web 2025-03 含真实矢量路径掩护的 onload + hexToString 解码跳转 SVG 钓鱼实样（d7c17b9e）]]（`d7c17b9e274b`，`Web`，永久落盘验证）
+- [[samples/[sample] Web_SVG_202503_Receipt_KratosKit_AzSharePoint_Prefill_fa0f8f21|Web 2025-03 Receipt_.svg 凭据钓鱼（Kratos 套件隐藏锚点 + 仿 Azure SharePoint 预填企业邮箱实样）]]（`fa0f8f2150a1`，`Web`，永久落盘验证）
 - [[samples/[sample] WebSVG_ClickBlobTab_2026Apr_InteractiveBlobPhish_837a3d2d|[sample] WebSVG_ClickBlobTab_2026Apr_InteractiveBlobPhish_837a3d2d（2026-04-13 1.04MB交互触发式SVG钓鱼载体：点击事件动态合成Blob text/html并window.open新标签页规避无头沙箱）]]（`sha256:837a3d2da109` · 本地实样已落盘）
 - [[samples/[sample] WebSVG_PhishSmuggling_2026Apr_ColombianCarteraIndetectable_a7e5ec1c|[sample] WebSVG_PhishSmuggling_2026Apr_ColombianCarteraIndetectable_a7e5ec1c（2026-04-20 西语司法催收SVG实样PDF COMPROBANTE DE ACCION DE CARTERA_indetectable.svg：海量透明图元噪音伪装+CDATA加密Blob走私）]]（`sha256:a7e5ec1cea5b` · 本地实样已落盘）
 - [[samples/[sample] WebSVG_EmojiPaymentConfirm_202601_ca81a4ba|[sample] WebSVG_EmojiPaymentConfirm_202601_ca81a4ba（2026-01 含Emoji符号文件名CONFIRMACION_DE_PAGO_REGISTRADO ✅💰.svg混淆加载器）]]（`sha256:ca81a4ba7e0e` · 本地实样已落盘）

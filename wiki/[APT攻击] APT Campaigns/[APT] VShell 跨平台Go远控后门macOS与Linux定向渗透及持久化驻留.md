@@ -16,6 +16,7 @@ VShell 是一款以 Go 语言编写的跨平台内存/轻量远控框架（在�
 - **HSDR 行为监控**：拦截未签名/临时签名进程写入 `LaunchAgents` 持久化项及非常规长连接外联。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_VShell_20261206_GoGarble_x86_64_HistfileDel_3e327ad5|VShell APT 2026-12-06 macOS x86_64 Go 远控实样（Garble 包名混淆 + HISTFILE=/tmp/.del 反取证 + 115[.]89[.]98[.]94）]]（`3e327ad58e77`，`macOS`，永久落盘验证）
 - [[samples/[sample] APT_UNC5174_Snowlight_ARM64_MachO_Loader_202611_b4507d1d|UNC5174 Snowlight（2026-11 33KB ARM64 Mach-O macOS 极简原生 C2 加载器实样）]]（`b4507d1dbf43`，`macOS`，永久落盘验证）
 - [[samples/[sample] APT_macOS_WSStager_DarwinARM64_34KB_8fed438e|[sample] APT_macOS_WSStager_DarwinARM64_34KB_8fed438e（macOS ARM64超轻WebSocket阶段加载器ws_stager_darwin_arm64：34.6KB精简Ad-Hoc内存加载远控跳板）]]（`sha256:8fed438ede57` · 本地实样已落盘）
 - [[samples/[sample] APT_VShell_2026Dec_macOS_ARM64_Implant_68112aee|[sample] APT_VShell_2026Dec_macOS_ARM64_Implant_68112aee（2026-12-06 最新macOS ARM64 VShell跨平台后门实样：5.77MB无签名Go/Apple框架后门+LaunchAgents持久化+双架构同源投放）]]（`sha256:68112aee7694` · 本地实样已落盘）

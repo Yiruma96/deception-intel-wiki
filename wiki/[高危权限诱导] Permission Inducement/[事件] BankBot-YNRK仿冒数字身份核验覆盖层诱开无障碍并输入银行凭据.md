@@ -37,6 +37,10 @@ Cyfirma 2025 年 10 月披露 BankBot-YNRK 仿冒印尼数字身份政务应用�
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_202111_Sova_NHS_COVID19_ZeroBrightness_A11yCoaching_1981394e|Android 2021-11 Sova 仿英国 NHS COVID-19 公共卫生应用（无障碍图文引导 + 屏幕黑屏归零 + VPN 原语实样）]]（`1981394e719b` · `Android` · 本地实样已落盘）
+- [[samples/[sample] Android_202306_Cerberus_TurkishEBA_TripleCrown_AOSP_DynamicDEX_7a65b831|Android 2023-06 Cerberus 仿土耳其教育部网课应用 EBA（三冠组件 a11y+admin+notif + AOSP 测试钥 + 动态 DEX 实样）]]（`7a65b831c9f7` · `Android` · 本地实样已落盘）
+- [[samples/[sample] Android_202611_AndroRAT_GoogleServiceFramework_SDK22_6DEX_ScreenSpy_b3ae61c0|Android 2026-11 AndroRAT 伪装 Google Service Framework（SDK 22 降级 + 录屏/虚拟屏/锁屏 PIN 6 项 DEX 原语实样）]]（`b3ae61c01e9a` · `Android` · 本地实样已落盘）
+- [[samples/[sample] Android_202612_UzbekWeddingJpeg_Homoglyph_EncryptedARSC_ForgedBT_9d0e8b4d|Android 2026-12 乌兹别克婚礼照假扩展名 APK Tօ ’ ʏdan arxivi(10).jpeg（亚美尼亚同形字 + 加密 ARSC 隐藏 Play Protect 冒充实样）]]（`9d0e8b4d5c78`，`Android`，永久落盘验证）
 - [[samples/[sample] Android_Ajina_MeningRasmlarim_Homoglyph_ZeroA11y_202612_816b10d7|Android 2026-12 Ajina 乌兹别克相册诱饵 mеning rаsmlаrim（西里尔同形字 + 13 权限零无障碍实样）]]（`816b10d7a92f`，`Android`，永久落盘验证）
 
 - [`[sample] BankBot_com.tumuluses.gastrocnemius_d921e4c5.md`](./samples/%5Bsample%5D%20BankBot_com.tumuluses.gastrocnemius_d921e4c5.md) — 2026 强加壳 + 真机破壳 UTG 双证（9.6 MB XOR `0x4F` 损坏头 DEX + 700+ 阿拉伯变音符同形方法 + 仅 2 项权限 + 真机捕获单按钮 `ALLOW`、伪 `Play Store` 空通知背书与 `RELAUNCHED_LURE_DIALOG`）

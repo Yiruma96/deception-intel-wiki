@@ -28,3 +28,6 @@ ESET研究团队揭露APT组织`Evasive Panda`（又名Bronze Highland / Daggerf
 
 ## 5. 权威一手信源
 - [Evasive Panda Leverages Monlam Festival Watering Hole Fake Chrome 'Aw, Snap!' Prompt & Signed macOS Downloader - ESET Research](https://www.welivesecurity.com/en/eset-research/evasive-panda-leverages-monlam-festival-target-tibetans/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_202612_ClickFix_RayIdSpoof_QuarantineStrip_DotAgent_SH_3678e6c4|macOS 2026-12 实时 ClickFix 终端载荷脚本 c.sh（伪 Cloudflare ?ray-id= + xattr 剥离隔离 + /tmp/.agent 隐身驻留实样）]]（`3678e6c4d433` · `macOS` · 本地实样已落盘）

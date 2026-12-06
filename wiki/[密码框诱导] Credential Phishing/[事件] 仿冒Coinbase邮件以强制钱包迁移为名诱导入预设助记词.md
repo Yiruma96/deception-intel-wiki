@@ -39,3 +39,6 @@ tags:
 
 1. [Mandatory Coinbase wallet migration? It's a phishing scam! - Bitdefender](https://www.bitdefender.com/en-us/blog/hotforsecurity/mandatory-coinbase-wallet-migration-its-a-phishing-scam)
 2. [PoisonSeed Campaign Targets CRM and Bulk Email Providers - Silent Push](https://www.silentpush.com/blog/poisonseed/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] iOS_SeaFlower_CoinbaseWallet_ZeroWidth_StolenUnivEnterpriseCert_IPA_2334e9fc|iOS SeaFlower 藏海花木马化 Coinbase Wallet IPA（零宽空格 Wallet​ + 盗用印尼大学苹果企业签 9MJG6A8RD7 + lnfura 同形域实样）]]（`2334e9fc13b6`，`iOS`，永久落盘验证）

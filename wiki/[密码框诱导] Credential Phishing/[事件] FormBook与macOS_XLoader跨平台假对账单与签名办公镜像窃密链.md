@@ -18,6 +18,20 @@
 * [SentinelOne: XLoader's Latest Trick — New macOS Variant Disguised as Signed OfficeNote App](https://www.sentinelone.com/blog/xloaders-latest-trick-new-macos-variant-disguised-as-signed-officenote-app/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202304_QakBot_ATOne_EncryptedAttachmentsClickOverlay_2b0b2a15|Windows 2023-04 QakBot 视觉遮罩 OneNote 陷阱 AT.one（伪加密附件 Click on the button below 覆盖 PE 实样）]]（`2b0b2a15f00c` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202304_QakBot_NequeOne_296MB_CalvinHobbesWikiPadding_VBS_c1a4c4ed|Windows 2023-04 QakBot 2.96 MB OneNote 陷阱 Neque.one（塞入《卡尔文与霍布斯》漫画维基百科文本稀释内嵌 VBS+PE 实样）]]（`c1a4c4ed2d09` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202607_FormBook_RTF_ObjDataObjUpdate_Exploit_upz_af71b2c0|Windows 2026-07 FormBook 144 KB RTF 复合对象漏洞文档 upz.rtf（\object + \objdata + \objupdate 自动触发实样）]]（`af71b2c0fa23` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Web_202403_Pikabot_FakeWordOnline_2pxReversedBase64DOM_HTML_7543eb88|Web 2024-03 Pikabot 高仿 Microsoft Word Online 弹窗 HTML eao4.html（2px 隐形逆序 Base64 DOM 隐写 + 真 Chrome 商店假按钮实样）]]（`7543eb88a74a` · `Web` · 本地实样已落盘）
+- [[samples/[sample] Windows_202612_GuLoader_RFQ_DynamicTokenReplace_PSBuilder_VBS_f75debc2|Windows 2026-12 GuLoader 询价单 RFQ1100221.vbs（functiCapsn 词内令牌替换拼接 PowerShell 实样）]]（`f75debc287ea` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202611_DBatLoader_SpanishPedido_ShadeBlockPadding_JS_62ffdfbe|Windows 2026-11 DBatLoader（ModiLoader，首次入库）西语订单 Pedido.JS（UTF-8 渐变方块 ░▒▓█ 膨胀注释实样）]]（`62ffdfbe4357` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202611_Arechclient2_SectopRAT_FreightBroker_Invtool_VBS_a1f020b9|Windows 2026-11 Arechclient2（SectopRAT）货运经纪协议 Broker-Carrier Agreement.vbs（动态取模状态机 + ChrW 逆序拼装实样）]]（`a1f020b9708c` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Web_202212_QakBot_SVGSmuggling_OffscreenCircle_ZIPBlob_f3c30d9b|Web 2022-12 QakBot 535 KB 矢量图走私 image.svg（画布外假绿圆掩护 + 内联 JS 合成 ZIP 触发下载实样）]]（`f3c30d9bbc84` · `Web` · 本地实样已落盘）
+- [[samples/[sample] Windows_202611_GuLoader_DanishProse_47KB_Supersized_WSF_42e0c5df|Windows 2026-11 GuLoader 47 KB 丹麦语散文混淆 WSF（<job id=Supersized> + VBScript 词典噪声壳实样）]]（`42e0c5dffa7d` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202611_FormBook_LLMStyle_CleanJScript_SarawakRFQ_WSF_768848d7|Windows 2026-11 FormBook 马来西亚石化询价单 WSF（LLM 风格整洁模块化 JScript 反启发式检测实样）]]（`768848d7997a` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_FormBook_202608_POEco_100KB_CVE201711882_RTF_2b4f7108|Windows 2026-08 FormBook 100KB 采购订单 PO_Eco-26081018EA1.rtf（CVE-2017-11882 窃密实样）]]（`2b4f71088b02`，`Windows`，永久落盘验证）
+- [[samples/[sample] Windows_AgentTesla_202611_WordWizardWIZ_CVE201711882_RTF_18ade8a2|Windows 2026-11 AgentTesla 罕见 .wiz Word 向导扩展名伪装 RTF（Purchaseorder260114318.wiz / CVE-2017-11882 实样）]]（`18ade8a2c1c7`，`Windows`，永久落盘验证）
+- [[samples/[sample] Windows_AgentTesla_202512_DocumentOpen_RemoteSignedPS1_DOCM_e193a354|Windows 2025-12 AgentTesla 宏文档 122220253214.docm（Document_Open + XMLHTTP 拉取 77[.]83[.]39[.]207/RAY/Y1.ps1 实样）]]（`e193a354d9f7`，`Windows`，永久落盘验证）
+- [[samples/[sample] Windows_AgentTesla_202612_SpanishPaymentReceipt_DictWordStuffing_JS_8fef8bca|Windows 2026-12 AgentTesla 西语付款回单 Recibo de pago.js（230KB 生僻词典单词填充混淆实样）]]（`8fef8bcab79d`，`Windows`，永久落盘验证）
 - [[samples/[sample] macOS_XLoader_Stripped_x86_64_Credential_Stealer_46adfe47|macOS XLoader（124KB 深度去符号 x86_64 Mach-O 凭据窃取与键盘记录实样）]]（`46adfe4740a1`，`macOS`，永久落盘验证）
 - [[samples/[sample] WinWSF_Formbook_2026Nov_TurkishConveyorQuote_6KMK6_04f0c842|[sample] WinWSF_Formbook_2026Nov_TurkishConveyorQuote_6KMK6_04f0c842（2026-11-25 Formbook KMK团伙工业输送机询价.wsf：疑似LLM整洁注释+拉取mebel-leningradka[.]ru/6KMK6.ps1窃密）]]（`sha256:04f0c8428b09` · 本地实样已落盘）
 - [[samples/[sample] WinZIP_MetaStealer_InstallZip_DGAXyz_9ae74fca|[sample] WinZIP_MetaStealer_InstallZip_DGAXyz_9ae74fca（MetaStealer通用安装压缩包install.zip实样：2.56MB关联随机.xyz域csyeywqwyikqaiim[.]xyz投递凭据窃密器）]]（`sha256:9ae74fca4c5b` · 本地实样已落盘）

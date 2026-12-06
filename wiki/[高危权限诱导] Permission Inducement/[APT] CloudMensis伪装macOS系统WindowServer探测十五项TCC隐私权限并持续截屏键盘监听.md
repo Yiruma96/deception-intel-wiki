@@ -31,6 +31,7 @@ ESET 披露的 `CloudMensis` 是一款面向 macOS 的定向间谍软件，主�
 - **能力级差防误报红线**：严格区分带合法公证签名、显式用户交互的录屏软件（如 `QuickRecorder`）与无主界面后台静默批量枚举 15 项 `kTCCService*` 的间谍样本。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_202612_VShell_ARM64_LaunchAgents_TCC_TmpZsh_d7351b12|macOS 2026-12 VShell ARM64 后门（LaunchAgents/LaunchDaemons 双持久化 + TCC/Cookies 探测 + /tmp/zsh 隐匿实样）]]（`d7351b123902` · `macOS` · 本地实样已落盘）
 
 | 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |

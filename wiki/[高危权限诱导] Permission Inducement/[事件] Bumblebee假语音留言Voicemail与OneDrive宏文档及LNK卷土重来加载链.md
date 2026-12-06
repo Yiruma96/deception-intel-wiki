@@ -16,3 +16,7 @@
 ### 汇聚信源与样本
 * [Proofpoint: Security Brief — Bumblebee Buzzes Back in Black (2024-02-13)](https://www.proofpoint.com/us/blog/threat-insight/bumblebee-buzzes-back-black)
 * [Netskope Threat Labs: New Bumblebee Loader Infection Chain Signals Resurgence (2024-10-18)](https://www.netskope.com/de/blog/new-bumblebee-loader-infection-chain-signals-possible-resurgence)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_202111_FluBot_Voicemail_WiFiMasterPkgSpoof_ResetPwd_36158735|Android 2021-11 FluBot 语音留言诱饵 Voicemail（冒用国内 WiFi 万能钥匙包名 com.snda.wifilocating + 改密原语实样）]]（`36158735c544` · `Android` · 本地实样已落盘）
+- [[samples/[sample] Windows_IcedID_OneNote_DoubleClickOverlay_WScriptVBS_4cdab057|Windows IcedID OneNote 陷阱 RussvetLLC_Invoice.one（首例 *double click to open 视觉遮罩隐藏 VBS 实样）]]（`4cdab0573e8b`，`Windows`，永久落盘验证）

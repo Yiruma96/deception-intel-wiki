@@ -29,3 +29,7 @@ ui_self_check: "受害者在MaskVPN与DewVPN免费不限速匿名上网界面点
 ## 5. 权威一手信源
 - [911 S5 Botnet Dismantled and Its Administrator Arrested in Coordinated International Operation](https://www.justice.gov/archives/opa/pr/911-s5-botnet-dismantled-and-its-administrator-arrested-coordinated-international-operation)
 - [Is Your Computer Part of 'The Largest Botnet Ever?'](https://krebsonsecurity.com/2024/05/is-your-computer-part-of-the-largest-botnet-ever/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_202612_TurboVPN_CoralCobra_Stage1_4Perm_ForgedMapsMe_8292c7ee|Android 2026-12 TurboVPN CoralCobra 一阶段极简 4 权限投放器（零无障碍 + 冒用莫斯科 MAPS.ME 证书实样）]]（`8292c7ee91ac` · `Android` · 本地实样已落盘）
+- [[samples/[sample] Android16_SDK36_TurboVPN_ZeroVpnService_ZeroLauncher_9DEX_202612_d0dd92b2|Android 16（SDK 36）2026-12 伪装 TurboVPN（零 VpnService 却申请 36 权限无障碍+录屏 + 零图标实样）]]（`d0dd92b217a8`，`Android`，永久落盘验证）

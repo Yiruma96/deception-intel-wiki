@@ -30,3 +30,6 @@ ESET 与 SentinelLABS 2026 年披露朝鲜 APT ScarCruft（APT37）针对研究�
 ## 5. 权威一手信源
 - [ESET Research: ScarCruft Supply-Chain Espionage](https://www.eset.com/me/about/newsroom/press-releases/press-releases/north-korea-aligned-apt-group-scarcruft-compromises-gaming-platform-in-supply-chain-espionage-attack-eset-research-finds/)
 - [SentinelLABS: ScarCruft LNK & RokRAT Targeting Researchers](https://www.sentinelone.com/labs/a-glimpse-into-future-scarcruft-campaigns-attackers-gather-strategic-intelligence-and-target-cybersecurity-professionals/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT37_ScarCruft_ROKRAT_202603_AirGapped_759KB_4Segment_Polyglot_LNK_c07e0f01|朝鲜 APT37（ScarCruft）ROKRAT 2026-03 Air-Gapped 759KB 四段拼接多态 LNK（精准切片 .bat+.ps1+756KB .exe+诱饵文档实样）]]（`c07e0f01e39a`，`Windows`，永久落盘验证）

@@ -39,3 +39,6 @@ tags:
 
 1. [Fake Mobile Apps Steal Facebook Credentials, Cryptocurrency-Related Keys - Trend Micro](https://www.trendmicro.com/zh_hk/research/22/e/fake-mobile-apps-steal-facebook-credentials--crypto-related-keys.html)
 2. [Over 200 Apps on Play Store Caught Spying on Android Users Using Facestealer - The Hacker News](https://thehackernews.com/2022/05/over-200-apps-on-play-store-caught.html)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Web_PDF_202601_FacebookAccountRecovery_TyposquatURI_Phish_b046d04b|Web 2026-01 假冒 Facebook 账号恢复支持中心 PDF 钓鱼实样（/URI -> maneger-accouintr-solutieonst[.]site）]]（`b046d04b61f3`，`Web`，永久落盘验证）

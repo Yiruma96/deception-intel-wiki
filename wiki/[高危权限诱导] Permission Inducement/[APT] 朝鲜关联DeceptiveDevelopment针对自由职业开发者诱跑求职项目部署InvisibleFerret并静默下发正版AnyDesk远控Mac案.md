@@ -28,3 +28,6 @@ ESET研究团队深度揭露与朝鲜关联的跨平台定向攻击集群`Decept
 
 ## 5. 权威一手信源
 - [DeceptiveDevelopment Targets Freelance Developers on macOS/Windows/Linux with BeaverTail, InvisibleFerret & Legitimate AnyDesk - ESET Research](https://www.welivesecurity.com/en/eset-research/deceptivedevelopment-targets-freelance-developers/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_AnyDesk_202602_BrazilianSigned_Weaponized_PSLauncher_MSI_a34d832b|Windows 2026-02 巴西葡语签名 AnyDesk 武器化 MSI（内置 PowerShellScriptLauncher.dll 提权执行脚本实样）]]（`a34d832b1049`，`Windows`，永久落盘验证）

@@ -35,6 +35,9 @@ tags:
 - [Kaspersky: Attacks on Smartphones Increased in H1 2025](https://www.kaspersky.com/about/press-releases/kaspersky-report-attacks-on-smartphones-increased-in-the-first-half-of-2025)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_202501_Hook_ChromeUpdate_33Perm_TripleCrown_ZeroLauncher_c68ac554|Android 2025-01 Hook 银行木马 Chrome Update（33 权限三冠组件 + 零桌面图标 + 汤加 TO 随机词证书实样）]]（`c68ac554dc7b` · `Android` · 本地实样已落盘）
+- [[samples/[sample] Android_202509_Coper_Chrome_TripleCrown_NanjingNP_DynamicDEX_4256c320|Android 2025-09 Coper 仿 Chrome 银行木马（30 权限三冠组件 + 南京 CN=np 壳签 + 动态 DEX 加载实样）]]（`4256c320578b` · `Android` · 本地实样已落盘）
+- [[samples/[sample] Android_Coper_Chrome_DebugSigned_ProtectDevice_A11y_6dda51e2|Android Coper 仿 Chrome（33 权限三高危组件 + Android Debug 签名 + 保护设备无障碍诱导实样）]]（`6dda51e294cc`，`Android`，永久落盘验证）
 - [[samples/[sample] Android_Coper_GoogleChrome_ZeroLauncher_DualSigned_202602_90ac6435|Android 2026-02 Coper 仿 Google Chrome（零桌面图标 + 39 权限三高危组件 + Debug/NP 双重签名实样）]]（`90ac64358498`，`Android`，永久落盘验证）
 - [[samples/[sample] Android_Coper_2026Feb_ChromeDualSignedNP_dbcf1e78|[sample] Android_Coper_2026Feb_ChromeDualSignedNP_dbcf1e78（2026-02-03 Coper仿Google Chrome银行木马：Android Debug+南京NP双签名+libuoIN.so原生加载+无障碍与设备管理）]]（`sha256:dbcf1e78a34e` · 本地实样已落盘）
 - [[samples/[sample] Android_Coper_2025NativeRawDecrypt_2cb003e8|[sample] Android_Coper_2025NativeRawDecrypt_2cb003e8（2025 Coper原生SO解密raw加密DEX：假Google Chrome土语无障碍描述与全量随机组件名）]]（`sha256:2cb003e84f12` · 本地APK与审计目录已落盘）

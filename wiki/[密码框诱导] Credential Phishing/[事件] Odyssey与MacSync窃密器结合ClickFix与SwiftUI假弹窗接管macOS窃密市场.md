@@ -28,6 +28,9 @@ Jamf 与 Huntress 持续追踪发现，AMOS 退出后 Odyssey（2026 上半年�
 结合本库 `[[[样本] macOS行为1B-自绘与跨平台框架假密码框UTG空文本对抗（实测样本与比例分析）]]`，对 SwiftUI/自绘假密码框与 ClickFix `curl | sh` 链路同步实施二档视觉与命令拦截。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_202510_OdysseyStealer_LauncherDMG_276KB_UDIF_koly_4670b878|macOS 2025-10 OdysseyStealer 完整磁盘镜像 Launcher.dmg（276 KB UDIF koly 镜像配对全加密 C++ Launcher 实样）]]（`4670b878a898` · `macOS` · 本地实样已落盘）
+- [[samples/[sample] macOS_202601_MacSync_FakeWeb3Game_OathboundLegends_UDIF_DMG_cbe6067a|macOS 2026-01 MacSync 伪造独立/Web3 游戏镜像 oathBound.dmg（113 KB UDIF koly 镜像封装 OathboundLegends 实样）]]（`cbe6067a9e1a` · `macOS` · 本地实样已落盘）
+- [[samples/[sample] macOS_202510_OdysseyStealer_Launcher_CppFatMachO_ZeroPlaintext_eb901e83|macOS 2025-10 OdysseyStealer（首次入库家族）Launcher 184 KB C++ 通用胖二进制窃密器实样]]（`eb901e83388f` · `macOS` · 本地实样已落盘）
 - [[samples/[sample] macOS_UniversalFat_Native_Libcurl_Infostealer_202510_b9ef067f|macOS 2025-10 极简 66KB Universal Fat 原生 libcurl 表单窃密载荷实样（b9ef067f）]]（`b9ef067ffa09`，`macOS`，永久落盘验证）
 - [[samples/[sample] macOS_CloudChat_Go_Trojanized_Telegram_Wallet_Stealer_b3dcc551|macOS CloudChat（Objective-See 5.47MB Go 木马化 Telegram 客户端窃密与剪贴板劫持实样）]]（`b3dcc551d655`，`macOS`，永久落盘验证）
 - [[samples/[sample] macOS_OdysseyStealer_2025Oct_V1LauncherDMG_70dfe7b8|[sample] macOS_OdysseyStealer_2025Oct_V1LauncherDMG_70dfe7b8（2025-10-13 OdysseyStealer v1 Launcher.dmg实样：285KB无公证极简DMG容器配合假验证与密码框窃密）]]（`sha256:70dfe7b8c2b4` · 本地实样已落盘）

@@ -47,6 +47,9 @@ Zscaler 与 Trend Micro（2025）披露 Vidar Stealer 既伪装 Windows 11 下�
 - [TikTok Videos Promise Pirated Apps, Deliver Vidar and StealC Infostealers - Trend Micro (2025)](https://www.trendmicro.com/es_es/research/25/e/tiktok-videos-infostealers.html)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_DarkGate_127KB_3333PngLnk_PDFViewer_Masquerade_b8a1bbd6|Windows DarkGate 127KB 畸形双扩展快捷方式 3333.png.lnk（PDF Viewer 伪装 + 大体量载荷拼接实样）]]（`b8a1bbd67a97`，`Windows`，永久落盘验证）
+- [[samples/[sample] Windows_MetaStealer_ReviewOneNote_EmbeddedFakeChromeMSI_1ad3662b|Windows MetaStealer OneNote 陷阱 review.one（3.28MB 笔记内直接封装伪造 Google Chrome 112 MSI 安装器实样）]]（`1ad3662bd1d6`，`Windows`，永久落盘验证）
+- [[samples/[sample] Windows_WARDENStealer_202612_Newfolder_IMAPI2_ISO_MotWBypass_573bf31d|Windows 2026-12 WARDENStealer Newfolder.iso（1.95MB Windows IMAPI2 制作光盘镜像绕过 MotW 窃密实样）]]（`573bf31de338`，`Windows`，永久落盘验证）
 - [[samples/[sample] Windows_MetaStealer_Msiexec_RemoteURL_Silent_LNK_202510_c9392773|Windows 2025-10 MetaStealer msiexec.exe.lnk（远程 URL 静默安装 /qn + Azure AD 开发者 SID 暴露实样）]]（`c93927732655`，`Windows`，永久落盘验证）
 - [[samples/[sample] WinVBS_NeedleHDRAT_2026Dec_8MB_BloatedVBS_d174c91d|[sample] WinVBS_NeedleHDRAT_2026Dec_8MB_BloatedVBS_d174c91d（2026-12-04 NeedleHDRAT 8.59MB超级膨胀VBS实样ss_vbs.vbs：巨量文本填充规避网关+curl与提权释放远控窃密）]]（`sha256:d174c91d9c22` · 本地实样已落盘）
 - [[samples/[sample] WinBAT_DCRat_2026Nov_EDRMarker_BatchPSPolyglot_ff34caae|[sample] WinBAT_DCRat_2026Nov_EDRMarker_BatchPSPolyglot_ff34caae（2026-11-20 DCRat 2.53MB批处理多态体edr_marker(1).bat：复现<# : @echo off自复制update.ps1双语骨架窃密）]]（`sha256:ff34caae4b69` · 本地实样已落盘）

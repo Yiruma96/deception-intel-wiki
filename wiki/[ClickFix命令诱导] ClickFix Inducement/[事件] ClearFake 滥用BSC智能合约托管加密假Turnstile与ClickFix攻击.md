@@ -44,3 +44,6 @@ Sekoia（2025-03）测绘出超 9,300 个被 ClearFake 篡改的合法 WordPress
 ## 六、一手权威信源
 
 - [ClearFake's New Widespread Variant: Increased Web3 Exploitation for Malware Delivery - Sekoia](https://www.sekoia.com/blog/clearfakes-new-widespread-variant-increased-web3-exploitation-for-malware-delivery)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Web_202604_ClickFix_Russian4Step_CSRF_DynamicAPI_Captcha_f678e909|Web 2026-04 俄语开发 4 步状态机 CSRF 保护 ClickFix HTML（/get_captcha_text 动态云端注入剪贴板命令实样）]]（`f678e909972a` · `Web` · 本地实样已落盘）

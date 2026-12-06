@@ -35,4 +35,5 @@ Check Point 披露 2025 年初 APT36 利用被攻陷的印度政府邮箱发送�
 - [Check Point Research: 2025 Untold Stories (APT36 ISO/LNK)](https://research.checkpoint.com/2026/2025-the-untold-stories-of-check-point-research/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT36_TransparentTribe_202602_CrimsonRAT_HiddenMinBat_LNK_94719581|巴基斯坦 APT36（Transparent Tribe）2026-02 CrimsonRAT 极简快捷方式 LNK（start /MIN ~\mycsd.bat + shell32 图标实样）]]（`94719581be16`，`Windows`，永久落盘验证）
 - [[samples/[sample] APT_APT36_TransparentTribe_2025Oct_PakAfghanWarVBS_d35f88dc|[sample] APT_APT36_TransparentTribe_2025Oct_PakAfghanWarVBS_d35f88dc（2025-10-18 巴基斯坦APT36/TransparentTribe地缘军政鱼叉Pak_Afghan_War_Impact_on_Northern_Border_India.vbs：多语种随机词典散文注释混淆+伪Zoho域+Telegram）]]（`sha256:d35f88dce5dc` · 本地实样已落盘）

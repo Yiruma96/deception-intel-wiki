@@ -39,3 +39,6 @@ tags:
 
 1. [Android malware finds new ways to derive current running tasks - Broadcom (Symantec)](https://community.broadcom.com/viewdocument/android-malware-finds-new-ways-to-d?CommunityKey=1ecf5f55-9545-44d6-b0f4-4e4a7f5f5e68&tab=librarydocuments)
 2. [Android Trojan Intercepts Voice Call-Based 2FA: Symantec - SecurityWeek](https://www.securityweek.com/android-trojan-intercepts-voice-call-based-2fa-symantec/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_202501_BankBot_Sberbank_RussianBank_DeviceAdmin_WebView_9d767c41|Android 2025-01 BankBot 仿俄罗斯联邦储蓄银行 Сбербанк（24 权限设备管理员 + WebView 凭据注入实样）]]（`9d767c415993` · `Android` · 本地实样已落盘）

@@ -28,3 +28,8 @@ tags:
 
 ## 5. 权威一手信源
 - [Microsoft Security Blog: Secret Blizzard's AiTM Campaign Against Diplomats](https://www.microsoft.com/en-us/security/blog/2025/07/31/frozen-in-transit-secret-blizzards-aitm-campaign-against-diplomats/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_Turla_Amadey_Ukraine_EmbeddedPE_WordPress_Exfil_PS1_d7e528b5|俄 FSB Turla / Amadey 乌克兰定向脚本 nnas.ps1（597KB 内嵌 Base64 PE 执行 av.exe + 被黑 WordPress 回传实样）]]（`d7e528b55b2e`，`Windows`，永久落盘验证）
+- [[samples/[sample] APT_Turla_MacroModifiedVBS_WMI_Win32PingStatus_DNSExfil_d2fad779|俄 FSB Turla APT 宏脚本 macro_modified.vbs（首例 WMI Win32_PingStatus 隐蔽 DNS 隧道外传实样）]]（`d2fad7792897`，`Windows`，永久落盘验证）
+- [[samples/[sample] APT_Turla_202509_174MB_SandboxieVBS_WinHttpTLS_ProcessRecon_3ecb09e6|俄 FSB Turla APT 2025-09 1.74MB 侦察脚本 Sandboxie.vbs（进程枚举 + WinHttp 忽略 TLS 校验外传实样）]]（`3ecb09e659bc`，`Windows`，永久落盘验证）

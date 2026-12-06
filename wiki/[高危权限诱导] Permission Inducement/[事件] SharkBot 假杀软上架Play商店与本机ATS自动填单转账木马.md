@@ -42,6 +42,8 @@ Cleafy 与 NCC Group 披露的 SharkBot 借假杀软清理 Dropper 上架 Google
 - HSDR: 阻断非系统应用利用无障碍在金融 App 中执行自动文本填充与确认按钮点击序列。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_SharkBot_Norton360_DualBrand_PlayProtect_A11y_8f45831b|Android SharkBot 仿冒 Norton 360 杀毒软件（桌面 Norton + 无障碍弹窗切标 Google Play Protect 双品牌欺骗实样）]]（`8f45831b1df8`，`Android`，永久落盘验证）
+- [[samples/[sample] Android_SharkBot_FakeGooglePlayProtect_Base64DGA_9DEX_4f182281|Android SharkBot 仿冒 Google Play Protect（15 权限 9 项 DEX 原语 + Base64 伪随机 C2 域实样）]]（`4f1822817690`，`Android`，永久落盘验证）
 - [[samples/[sample] Android_SharkBot_PowerfulCleaner_BlankLinePush_FakeToggle_d05fb8c6|[sample] Android_SharkBot_PowerfulCleaner_BlankLinePush_FakeToggle_d05fb8c6（SharkBot假杀毒Powerful Cleaner：多空行挤出无障碍警告+故意拼错Accessiblility+假已开启开关半透明遮罩教学+伪Google证书）]]（`sha256:d05fb8c6899c` · 本地实样已落盘）
 - [[samples/[sample] Android_SharkBot_AtomCheckedSwitchLoop_b4a031c1|[sample] Android_SharkBot_AtomCheckedSwitchLoop_b4a031c1（SharkBot清理木马Atom Clean-Booster：空行挤警告+假已开启Switch遮罩+获权自动BACK退场与云脚本点击）]]（`sha256:b4a031c10801` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_AntivirusSuperCleaner_NotifA11y_a56dacc0|[sample] Android_AntivirusSuperCleaner_NotifA11y_a56dacc0（Antivirus Super Cleaner 32权限通知清理伪装：借清理垃圾通知诱导通知监听与无障碍全局控制）]]（`sha256:a56dacc09382` · 本地实样已落盘）

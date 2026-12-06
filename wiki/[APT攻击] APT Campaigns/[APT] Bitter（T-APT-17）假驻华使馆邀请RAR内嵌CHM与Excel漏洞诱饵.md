@@ -47,3 +47,6 @@ Intezer 与 Cisco Talos 披露南亚 APT 组织 Bitter 冒充驻华使馆（如�
 
 - [Phishing Campaign Targets Chinese Nuclear Energy Industry - Intezer](https://intezer.com/blog/phishing-campaign-targets-nuclear-energy-industry)
 - [Bitter APT adds Bangladesh to their targets - Cisco Talos](https://blog.talosintelligence.com/bitter-apt-adds-bangladesh-to-their/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_202511_Bitter_SouthAsia_212thConfirmMinutes_CHM_dd057578|APT 2025-11 南亚 Bitter（T-APT-17）组织会议纪要武器化 CHM 212th_Confirm_Minutes.chm 实样]]（`dd057578e314` · `Windows` · 本地实样已落盘）

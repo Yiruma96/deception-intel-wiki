@@ -20,6 +20,10 @@
 
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_LiveNetTV_13Perm_A11y_DynamicDex_SessionDropper_e6e736df|Android 仿免费直播软件 LiveNetTV（13 权限无障碍 + 动态 DEX + PackageInstaller Session 投放实样）]]（`e6e736df1923`，`Android`，永久落盘验证）
+- [[samples/[sample] Android_PlayGamesExtension_7Perm_ZeroA11y_7DEX_202504_3055fc20|Android 2025-04 仿谷歌游戏组件 Play Games Extension（仅 7 权限零无障碍却藏 7 项高危 DEX 原语实样）]]（`3055fc207f21`，`Android`，永久落盘验证）
+- [[samples/[sample] Android_AndroRAT_202504_MyGallery_ZeroA11y_MediaProjection_Notif_d6270518|Android 2025-04 AndroRAT 仿相册应用 My Gallery（25 权限零无障碍 + 通知监听 + 录屏/虚拟显示实样）]]（`d62705186c48`，`Android`，永久落盘验证）
+- [[samples/[sample] Android_AndroRAT_202611_GoogleServiceFramework_ZeroA11y_MediaProjection_e5d144f8|Android 2026-11 AndroRAT 仿 Google Service Framework（零无障碍 16 权限 + 录屏/虚拟显示/无障碍覆盖 6 原语实样）]]（`e5d144f829df`，`Android`，永久落盘验证）
 - [[samples/[sample] Android_SpyNote_DiscordPTB_TripleCrown_A11y_Admin_VPN_202611_1ca2a4da|Android 2026-11 SpyNote 仿 DiscordPTB（无障碍+设备管理+VPN 三冠王 + 14 项 DEX 原语实样）]]（`1ca2a4da6bc6`，`Android`，永久落盘验证）
 - [[samples/[sample] Android_AndroRAT_2026Nov_GoogleServiceFramework_ZeroA11y_9fed0201|[sample] Android_AndroRAT_2026Nov_GoogleServiceFramework_ZeroA11y_9fed0201（2026-11-18 AndroRAT伪Google Service Framework实样：免无障碍清单却内置录屏/虚拟屏/锁屏全套DEX原语）]]（`sha256:9fed0201321e` · 本地实样已落盘）
 - [[samples/[sample] Android_GoogleInstaller_2026Nov_ZeroA11y_UnsignedCert_e01da32b|[sample] Android_GoogleInstaller_2026Nov_ZeroA11y_UnsignedCert_e01da32b（2026-11-17 仿Google Service免无障碍侧载木马com.google.installer：无V1证书+39项通话录音与装包权限）]]（`sha256:e01da32b9a20` · 本地实样已落盘）
