@@ -29,3 +29,6 @@ Doctor Web与安全机构披露首款同时针对Linux与macOS的跨平台窃密
 ## 5. 权威一手信源
 - [Cross-platform Wirenet Trojan targets Mac and Linux users](https://www.helpnetsecurity.com/2012/08/30/cross-platform-wirenet-trojan-targets-mac-and-linux-users/)
 - [10 macOS Malware Outbreaks from 2019: Mokes and Netwire/Wirenet](https://www.sentinelone.com/blog/macos-malware-2019-first-six-months/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] OSX_Wirenet_FakeFinderKeylog_41dfab4a]] — 真实 Objective-See `Wirenet (NetWeirdRC).zip` 实测样本（`41dfab4ade85` + 伪装包 `Finder.app`），无签名二进制冒用系统文件管理器名 `Finder`，链接 `ApplicationServices`/`Cocoa` 实施全局击键/屏幕捕获、网络配置侦测与持久化窃密。

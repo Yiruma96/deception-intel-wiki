@@ -1,0 +1,18 @@
+---
+title: "[事件] Riltok与Copybara欧洲分类广告与银行令牌覆盖木马：假Play服务崩溃恐吓与运行期动态换标HTML"
+category: 密码框诱导
+tags: [密码框诱导, Riltok, Copybara, 欧洲银行木马, 动态品牌替换, 假Play服务崩溃]
+created: 2026-12-06
+updated: 2026-12-06
+---
+
+# [事件] Riltok与Copybara欧洲分类广告与银行令牌覆盖木马：假Play服务崩溃恐吓与运行期动态换标HTML
+
+## 1. 事件与攻击范式概述
+欧洲活跃的 **Riltok**（冒充 Aviasales/Leboncoin 分类广告，后台循环弹出假“Google Play Services 已停止”恐吓弹窗）与 **Copybara**（2025 年高发，冒充 BBVA Codigo、My BNL 等银行令牌，运行期用自身应用名与 Base64 图标动态替换本地 HTML 模板中的 Chrome 占位符）共同构成泛欧网银凭据覆盖层窃密主力集群。
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] Riltok_AviasalesPlayStopped_0497b600]] — Pool-02 实测 **Riltok** 银行木马（`com.aviasalea`，`Aviasales`），后台定时器反复拉起不可取消的“Google Play 服务已停止，请在菜单中自行启用”假崩溃框，诱开零描述的 `Google Services` 无障碍与 `Play Market` 设备管理器，甚至将弹窗进程名伪造成 `com.googleplay.acti...`。
+- [[[sample] Riltok_LeboncoinPlayStopped_e3f77ff0]] — 面向法国用户的 **Riltok** 变体（`com.pandar`，`Leboncoin` 二手交易外壳），由常驻服务 `StDlgSrs` 反复弹出假 Google Play Services 崩溃框，获权即回馈“Google Services 已成功启用”把用户踢回桌面并自动代点防撤权。
+- [[[sample] Copybara_BBVACodigoBase64Icon_bdae3cc9]] — 2025 年 Pool-02 实测西班牙银行令牌 **Copybara** 样本（`BBVA Codigo`），HTML 源码藏有 `Chrome Update` 占位符与 `appiconhere` 插槽，运行期动态替换为 `BBVA Codigo` 及 Base64 图标，以西语“系统病毒防护”掩饰全权无障碍并每 5 秒振动通知强拉设置页。
+- [[[sample] Copybara_MyBNL3sNag_bf56b2f4]] — 2025 年意大利银行定向 **Copybara** 样本（`My BNL`），复用完全相同的 `_create_ui2` 动态名称/图标替换引擎，将意大利语无障碍描述伪造成银行安全防护，并在拒权后每 3 秒并发弹通知与 Toast 持续施压。

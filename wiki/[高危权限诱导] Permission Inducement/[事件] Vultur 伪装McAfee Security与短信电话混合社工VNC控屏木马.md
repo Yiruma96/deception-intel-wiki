@@ -53,3 +53,4 @@ ThreatFabric 与 NCC Group（2024-04）披露的 Android 银行木马 Vultur 演
 - [Vultur, with a V for VNC - ThreatFabric](https://www.threatfabric.com/blogs/vultur-v-for-vnc)
 - [`[sample] Vultur_PiccoloFilemanager_bca6f9f2.md`](./samples/%5Bsample%5D%20Vultur_PiccoloFilemanager_bca6f9f2.md) — 官方商店一阶段 Dropper 真身（篡改开源 Amaze File Manager + 零无障碍清单 + 伪造 Google Inc. 证书 + 死信箱 C2 `webnotes[.]pro` + `REQUEST_INSTALL_PACKAGES`）
 - [Vultur (`com.trouba.terrasse` / `e907e2a4`) — Piccolo二阶段载荷+四语种Antivirus Protection说明与假Play商店不兼容卸载诱饵实测逆向](samples/[sample]%20Vultur_PiccoloStage2_com.trouba.terrasse_e907e2a4.md)
+- [[[sample] Vultur_RecoverFilesDropper_4c950bb7]] — 3.45 MB 仅 12 权限零无障碍的 Vultur 一阶段释放器 `RecoverFiles`（`com.umac.recoverallfilepro`，`CN=Umair, L=Rwp`），以“免费恢复误删文件”为诱饵，仅在资源中显露 `general_conditions`（`By installing the update, you agree to...`）引导静默拉取二阶段完整 AlphaVNC 无障碍控屏载荷。

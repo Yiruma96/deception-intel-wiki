@@ -31,3 +31,4 @@
 * [Hunt.io: ERMAC V3.0 Banking Trojan Source Code Leak Analysis (2025)](https://hunt.io/blog/ermac-v3-banking-trojan-source-code-leak)
 * [Zimperium: Mobile Fraud in 2026 — Malware Actively Targeting Mobile Banking Apps in LATAM (PixPirate) (2026)](https://zimperium.com/blog/mobile-fraud-in-2026-malware-is-actively-targeting-mobile-banking-apps-in-latam)
 - [PixPirate (`com.dam.ninth` / `911fa473`) — 基于国产Auto.js Rhino引擎的巴西即时支付木马与TYPE_ACCESSIBILITY_OVERLAY遮蔽实测逆向](samples/[sample]%20PixPirate_com.dam.ninth_911fa473.md)
+- [[[sample] BrasDex_GoogleDocsDualBtnTrap_b1441243]] — 巴西即时支付木马 **BrasDex** 极具欺骗性的交互陷阱样本（`com.mydocs.documents`，`Google Docs`）：弹窗表面提供“继续（Continuar）”与“取消（Cancelar）”两个按钮，逆向实证**两个按钮竟绑定同一个监听器，点取消同样强制跳转系统无障碍设置**诱开 `Ativar Google Docs`。

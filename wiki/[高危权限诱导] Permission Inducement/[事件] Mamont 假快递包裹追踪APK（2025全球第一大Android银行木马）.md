@@ -41,3 +41,6 @@ tags:
 
 - [Mamont banker disguised as parcel tracking app - Securelist](https://securelist.com/mamont-banker-disguised-as-parcel-tracking-app/115006/)
 - [Mobile Threat Report 2025 - Securelist](https://securelist.com/mobile-threat-report-2025/119076/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] Mamont_Foto13SDK34_e8295e6c]] — SDK 34 极简 12 权限 Mamont 样本，甚至未改掉 Android Studio 默认模板包名 `com.example.application`，应用名伪装成私信常见文件 `'Foto(13).'`，零无障碍仅靠 `NotificationListener` + `default_sms_change` 窃取银行短信验证码，DEX 仍保留 `type_accessibility_overlay` 与 `keyguard_pin_check`。

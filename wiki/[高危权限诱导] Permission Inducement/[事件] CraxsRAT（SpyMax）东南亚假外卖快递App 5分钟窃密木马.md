@@ -44,3 +44,6 @@ Group-IB 披露 CraxsRAT 在马来西亚及亚太地区借虚假快递、外卖�
 
 ### 实测在野样本逆向剖析（直接挂载）
 - [SpyMax (`fight.participate.messenger` / `ee7cc851`) — 2025-02 南京NP证书+OPPO/OPLUS国产权限与14项全栈劫持API(含抹机与VPN)实测逆向](samples/[sample]%20SpyMax_fight.participate.messenger_ee7cc851.md)
+- [[[sample] SpyMax_Fotos4Perm360Jiagu_c0c624fa]] — 8.0 MB 极简 SpyMax 释放器 `fotos`（`rnc.rtmg.zszhhk.htcq`），全清单仅有 **4 项权限**、零特殊组件声明且双 Launcher Activity 类名皆为空白，套用 `360Jiagu` 加固与 `CN=np, L=南京` 证书，内藏 `package_installer_session`、`keyguard_pin_check` 与 `type_accessibility_overlay`。
+- [[[sample] SpyMax_FlayvrTargetSDK22_97e63e60]] — 采用极端 **`targetSdk=22`（Android 5.1）** 降级规避手法的 SpyMax 样本，劫持合法相册应用包名 `com.flayvr.flayvr`（桌面显示 `Images`），借旧版兼容模式在安装瞬间一次性静默获授 29 项敏感权限，免去所有 Android 6+ 运行时授权弹窗，同时注册无障碍服务。
+- [[[sample] SpyMax_VoidPubgHackZeroGuide_c585e17b]] — Pool-02 实测游戏外挂社工主题 SpyMax 样本（`package.name.suffix`，`'Void PubgHack'`），应用内零引导文案，依赖外部社群/视频教程诱导游戏玩家自行前往系统设置开启无描述无障碍服务，冷启动即藏图标并连 `sabanjm2[.]ddns[.]net:7771` 开启全量读屏与远程摄像头。

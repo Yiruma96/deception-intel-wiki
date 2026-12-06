@@ -43,3 +43,5 @@ tags:
 ### 实测在野样本逆向剖析（直接挂载）
 - [[[sample] BTMob_CineTV_bbc1809a]] — 2026-12-02 最新 BTMob 样本（SDK 34，9.6 MB），伪装免费影视应用 `Cine TV` 并夹带大量音视频开源许可证文件膨胀伪装，同时声明无障碍服务、`DomainBlockerVpnService`、`FOREGROUND_SERVICE_MEDIA_PROJECTION` 并通过 `InMemoryDexClassLoader` 内存解密加载真实远控核心。
 - [[[sample] BTMobRat_HomoglyphDropper_65889230]] — 2026-12-02 捕获的 SDK 35 极简一阶段释放器（17.5 MB），劫持知名清理软件包名 `com.cleanmaster.mguard`，用西里尔+科普特同形字母拼出 `'сіⲛе тѵ'`（视觉同 `Cine TV`），清单零无障碍、仅 6 项权限，专借 `REQUEST_INSTALL_PACKAGES` + `InMemoryDexClassLoader` 绕过 Android 15 受限设置静默投放二阶段无障碍木马。
+- [[[sample] BTMob_217ZeroWidth_c7944bda]] — 14.5 MB 葡语“航班提醒” BTMob 样本（`com.iit.nonfinding`），在仅 14 个可见字母的应用名 `alerta de voos` 字符缝隙中暴力插入 **217 个零宽字符（`U+200B`/`U+200C`）**，全清单仅 11 权限且无无障碍声明，却在 DEX 中残留 `type_accessibility_overlay` 与 `a11y_find_by_id`。
+- [[[sample] BTMobRat_NotificacoesSDK34_2320b50f]] — SDK 34 葡语全栈远控 BTMobRat 样本（`com.infoworks.notificationhub`），桌面直接冒充系统 `Notificações`（通知中心），采用调试证书签名、申请 40 项权限，DEX 一次性明文命中零亮度黑屏、录屏、虚拟显示、手势派发与锁屏检测全部 10 项控屏 API。

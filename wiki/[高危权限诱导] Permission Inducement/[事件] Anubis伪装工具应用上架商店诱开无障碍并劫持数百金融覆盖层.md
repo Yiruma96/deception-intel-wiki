@@ -48,3 +48,6 @@ tags:
 - [AnubisDropper (`apps.mustak.sason` / `9046270d`) — 冷启动自隐图标+500ms后台轮询居中Toast与西里尔ОК假错防撤权实测逆向](samples/[sample]%20AnubisDropper_apps.mustak.sason_9046270d.md)
 - [Anubis 2025 (`wocwvy.czyxoxmbauu.slsa` / `c7411c0d`) — Chrome更新自禁图标+1秒循环静默跳无障碍与自点击勾选防卸载实测逆向](samples/[sample]%20Anubis_ChromeGuncellemesi_c7411c0d.md)
 - [[[sample] Anubis_AndroidUpdateStego_b4bd6552]] — 2024 年真机 UTG 实测 Anubis 样本（`Android Update`），冷启动即由 `Application` 解密伪装图片资源 `image/mediumcrop` 反射加载二阶段 DEX，在无障碍列表中伪称 `Active Secure Service` 且零用途说明，强阻断诱权。
+- [[[sample] Anubis_Fattura7LangScare_c38c675a]] — 真机 UTG 实测意大利发票主题 Anubis 样本（`Fattura`），无任何业务界面、冷启动即自藏图标并借后台 `IntentService` 以 1 秒死循环配合 7 国语言系统故障恐吓弹窗、假 `Google Play Protect` 通知与空白 `excludeFromRecents` 跳板强逼开启冒名为 `Android Security` 的无障碍服务。
+- [[[sample] Anubis_FlashAlarmToast_53b6cba1]] — 真机 UTG 实测 Anubis 样本（`Flash Player`），首次启动即自禁用桌面图标转由后台 `Alarm` 周期强跳设置页并叠加云端可配居中 Toast `'Enable access for Flash Player Service'`，获权即启动全量击键记录并弹假系统错误阻断卸载。
+- [[[sample] Anubis_TikTok700ms25Loop_81446e6a]] — 真机 UTG 实测 Anubis 原始构建样本（包名直白残留 `anubis.bot.myapplication`，桌面与服务名冒充 `TikTok`），后台服务每 700ms 以 `NEW_TASK|CLEAR_TASK` 连续 25 次轰炸式强拉无障碍设置页，并借“系统故障需开启统计权限”不可取消弹窗施压。

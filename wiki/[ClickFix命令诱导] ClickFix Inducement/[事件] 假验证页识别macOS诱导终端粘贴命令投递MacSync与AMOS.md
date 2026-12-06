@@ -39,3 +39,6 @@ tags:
 
 1. [進化する悪意：ClickFix 手法と macOS を狙う情報窃取型マルウェア - Sophos](https://www.sophos.com/ja-jp/blog/evil-evolution-clickfix-and-macos-infostealers)
 2. [ClickFix活动向macOS传递AMOS - SOC Prime](https://socprime.com/zh/active-threats/amos-and-backdoors-target-macos-through-clickfix/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] ClickFix_macOS_TmpUpdateDropper_58cb0b62]] — 170 字节标准 macOS ClickFix 终端粘贴载荷，切换至临时目录后从 `54654[.]alphacinder[.]digital/apps.bin` 下载二阶段二进制存为 `update`，立即调用 `xattr -c` 清除 macOS Gatekeeper 隔离标记并赋权执行。

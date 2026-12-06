@@ -33,3 +33,5 @@ ui_self_check: "受害者在运行伪装联邦快递或浏览器更新应用的�
 ### 实测在野样本逆向剖析（直接挂载）
 - [[[sample] Ermac_HookAPP_d5ca7ba7]] — 经本地真机 UTG 完整复现的 Ermac 样本（`HookAPP`，2024-05），冷启动即弹全屏 Base64 解密 WebView 冒充 `Chrome Update Service`，伪造 `isAccessibilityTool=true` 并以 2s/3s 死循环重拉无障碍设置页叠加底部遮罩引导，同时内建 10 个大厂图标动态变脸别名。
 - [[[sample] Ermac_HookAPP_AutoClickGrant_d2b5dd74]] — 2024 年真机 UTG 实测 Ermac 变体（`HookAPP`，`Chrome Update Service`），冷启动无界面直跳系统无障碍页并叠加远端 Base64 HTML 遮罩，每 3 秒死循环重拉、伪造 `isAccessibilityTool=true` 且据已装应用动态变脸成 10 款主流社交图标，更在授权瞬间借无障碍自点确认开关。
+- [[[sample] Ermac_DataSensitiveNo_692e7b0f]] — 2024 年真机 UTG 实测 Ermac 样本（`HookAPP`），在无障碍配置中**同步伪造 `android:isAccessibilityTool="true"` 与 `accessibilityDataSensitive="no"`** 试图双重抹除 Android 13–14 系统“可查看敏感数据”警示，叠加远端 HTML 悬浮引导与 2s/3s `PendingIntent` 死循环。
+- [[[sample] Ermac_SelfHideJSBridge_fe1be052]] — 2024 年真机 UTG 实测 Ermac 变体，冷启动零步调用 `setComponentEnabledSetting` 立即自禁用桌面入口并退出，随即在系统级全屏 WebView 悬浮窗中渲染 Base64 解密的 `Chrome Update Service` 页面经 JS 桥逼开伪造 `isAccessibilityTool=true` 的 `HookAPPService`。

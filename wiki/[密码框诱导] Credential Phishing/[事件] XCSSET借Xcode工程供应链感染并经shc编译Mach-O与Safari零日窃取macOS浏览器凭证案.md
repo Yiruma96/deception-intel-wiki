@@ -17,3 +17,4 @@ XCSSET 是长期面向 macOS 开发者生态定向投毒的高危窃密家族，
 
 ### 实测在野样本逆向剖析（直接挂载）
 - [XCSSET (`ba14cfe1`) — shc编译器封装x86_64无签名Mach-O外壳与Xcode供应链浏览器窃密实测逆向](samples/[sample]%20XCSSET_shc_MachO_ba14cfe1.md)
+- [[[sample] XCSSET_XcodeHackBrowserData_12ea52c4]] — 真实 Objective-See `XCSSET.zip` 双代实测包（`XCSSET.A` 伪造 `Xcode.app` 置 `LSUIElement=True` 与编译态 `main.scpt`；`XCSSET.B` 直接内嵌 Universal Fat 开源工具 `HackBrowserData` `12ea52c4089d`），通过感染开发者 Xcode 工程供应链窃取浏览器密码、Cookie、钥匙串与音视频数据。

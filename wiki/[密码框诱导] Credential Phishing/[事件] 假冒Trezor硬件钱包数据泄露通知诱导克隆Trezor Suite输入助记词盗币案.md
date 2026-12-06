@@ -29,3 +29,6 @@ Trezor官方与BleepingComputer披露：攻击者入侵第三方邮件营销系�
 ## 5. 权威一手信源
 - [Fake Trezor data breach emails used to steal cryptocurrency wallets - BleepingComputer](https://www.bleepingcomputer.com/news/security/fake-trezor-data-breach-emails-used-to-steal-cryptocurrency-wallets/)
 - [Trezor security alert: Stay vigilant against a potential phishing attack - Trezor Blog](https://blog.trezor.io/trezor-security-update-stay-vigilant-against-potential-phishing-attack-bb05015a21f8)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] MacSync_TrojanTrezorSuite_3dafc00c]] — 与第 15 轮 AppleScript（`81b40952`）构成端到端配对铁证的二阶段木马化硬件钱包二进制（139 KB Universal Fat）：Ad-Hoc 伪造官方标识 `io.trezor.TrezorSuite`，直连同源 C2 `jmpbowl[.]space/trezor/start/a754c907...` 借原生界面套取冷钱包 24 词助记词。

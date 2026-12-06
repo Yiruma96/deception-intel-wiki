@@ -28,3 +28,6 @@ ui_self_check: "受害者访问高仿官方应用商店网页按页面安装秘�
 
 ## 5. 权威一手信源
 - [MMRat Carries Out Bank Fraud Via Fake App Stores - Trend Micro Research](https://www.trendmicro.com/en_us/research/23/h/mmrat-carries-out-bank-fraud-via-fake-app-stores.html)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] MMRat_MPajakOnePixelActivity_c2633119]] — 2025 年 Pool-02 实测 **MMRat** 样本（仿印尼税务局包名 `org.djp.user`，`M-Pajak`），罕见把权限申请与 3 秒循环催权藏入位于屏幕左上角的 **1×1 像素不可见 `OnePixelActivity`** 中，同时将无障碍服务与 `foregroundServiceType="mediaProjection"` 混用并借云控关键词自动代点设置页。

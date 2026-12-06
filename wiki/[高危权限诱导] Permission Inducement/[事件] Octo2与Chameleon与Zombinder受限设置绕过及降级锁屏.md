@@ -33,3 +33,6 @@
 - [Octo (`com.broughtbluea` / `5ad51d42`) — 伪装土耳其电商Trendyol+原生壳解密460KB全熵DEX与拒权循环重弹引导实测逆向](samples/[sample]%20Octo_Trendyol_com.broughtbluea_5ad51d42.md)
 - [[[sample] Octo_InstallApp_d079d95e]] — 2025-01-25 捕获的 Octo 样本（8.13 MB，SDK 33，`Install-app`），借 22 份国产美颜滤镜 SDK 配置文件（`vip_huanfu.json` 等）做良性资产膨胀伪装，以安全防护话术 `Enable this service to protect your device.` 诱开无障碍并经 `InMemoryDexClassLoader` 动态加载远控载荷。
 - [[[sample] Octo_ChromeLibRmzh_20124748]] — 真机 UTG 实测 Octo 样本（`com.freeroad11`），以 `Chrome` 同名注册无障碍并套用泛化安全语 `'Enable this service to protect your device'`，全部引导与银行控屏逻辑均封存于由 `libRmzh.so` 运行期解密的 450 KB 高熵二阶段载荷中。
+- [[[sample] Octo_ChromeAESProtect_5f3ccbc1]] — 真机 UTG 实测 Octo 样本（`com.earlysince27`），桌面与无障碍同名伪装 `Chrome` 并以“保护设备”泛化话术申请全屏读窗与控件 ID 权限，含空白标签 Activity（`p040j`）及 AES 加密二阶段 DEX 隐藏真实控屏流程。
+- [[[sample] Octo_ChromeTransparentJump_846a04a5]] — 真机 UTG 实测 Octo 池 01 收官样本（`com.riverfront8`），桌面与无障碍同名伪装 `Chrome`，仅以“保护您的设备”一句空话索取全窗口读取权限，启动入口采用透明不留痕跳板并由运行期解密载荷接管诱导流程。
+- [[[sample] Octo_ChromeServisileriNative_ca3da13d]] — 2024 年 Pool-02 实测 Octo 样本（`com.atlotzowj`，`Google Chrome`），经 Native 壳解密二阶段 DEX 并混淆全部类名为两字符短名，与 2025 Coper `fd1b4b38` 共享完全相同的土耳其语拼错描述 `Servisileri`。

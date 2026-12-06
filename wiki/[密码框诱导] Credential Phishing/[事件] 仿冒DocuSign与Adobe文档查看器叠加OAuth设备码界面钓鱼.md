@@ -33,3 +33,6 @@ Proofpoint 2026 年 5 月披露 EvilTokens 与 ODx 等套件大规模提供高�
 
 ## 5. 权威一手信源
 - [Proofpoint: Device Code Phishing Evolution (DocuSign/Adobe Lures)](https://www.proofpoint.com/us/blog/threat-insight/device-code-phishing-evolution-identity-takeover)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] WebPhish_AdobeSecuredPDF_8f04100e]] — 2026-07-19 捕获的 135 KB 采购发票主题离线 HTML 附件 `Purchase_Order_Invoice_1025.html`，高仿 `Adobe Security` 加密扫描件门户，将受害者企业邮箱 `gri@irbre.com` 锁定为只读 `<input readonly>` 并强迫输入密码解锁 `Scanned Document02901.pdf`。

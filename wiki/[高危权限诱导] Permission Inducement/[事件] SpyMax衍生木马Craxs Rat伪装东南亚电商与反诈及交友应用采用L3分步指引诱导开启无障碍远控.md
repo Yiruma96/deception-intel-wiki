@@ -29,3 +29,6 @@ ui_self_check: "受害者安装伪装成新加坡购物优惠、反诈中心或�
 ## 5. 权威一手信源
 - [Craxs Rat, the master tool behind fake app scams and banking fraud | Group-IB Blog](https://www.group-ib.com/blog/craxs-rat-malware/)
 - [CraxsRAT: Android Remote Access malware strikes in Malaysia | Group-IB Blog](https://www.group-ib.com/blog/craxs-rat-malaysia/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] SpyMax_CNCBET4PermDropper_c684dd97]] — 仅申请 **4 项权限**、零无障碍的 SpyMax 一阶段释放器（包名 `com.appd.instll.load`，桌面名 `CNCBET` 冒充线上博彩应用），以双 Launcher 入口配合 `package_installer_session`、`type_accessibility_overlay` 与 `keyguard_pin_check` 投放二阶段远控。

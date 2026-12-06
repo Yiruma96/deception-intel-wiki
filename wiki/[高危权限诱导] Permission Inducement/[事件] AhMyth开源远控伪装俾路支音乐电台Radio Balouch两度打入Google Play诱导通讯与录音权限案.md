@@ -31,3 +31,4 @@ ESET披露首款成功绕过审查打入Google Play官方商店的开源AhMyth�
 
 ### 实测在野样本逆向剖析（直接挂载）
 - [AhMyth (`ahmyth.mine.king.ahmyth` / `bfc577ea`) — 2026-03 降级targetSdk=18绕过运行时弹窗的270KB极简窃听木马实测逆向](samples/[sample]%20AhMyth_targetSdk18_bfc577ea.md)
+- [[[sample] AhMyth_FlashlightVendngTyposquat_1e1e23c9]] — 极具评审价值的“温和可取消弹窗”边界实样：包名精准拼写仿冒 Google Play（`com.android.vendng` 少字母 `i`），伪装 `Flashlight` 手电筒且弹窗提供正常取消按钮，但无障碍配置却定向监听 `com.whatsapp`/Facebook/Twitter 聊天窗口内容，证明不能仅靠“是否强阻断/不可取消”判定恶意。

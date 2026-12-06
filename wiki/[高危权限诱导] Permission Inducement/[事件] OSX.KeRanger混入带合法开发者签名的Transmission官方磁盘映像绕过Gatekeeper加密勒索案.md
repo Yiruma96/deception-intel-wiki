@@ -28,3 +28,6 @@ Palo Alto Unit 42披露首款实战化macOS勒索软件KeRanger入侵开源BT客
 
 ## 5. 权威一手信源
 - [New OS X Ransomware KeRanger Infected Transmission BitTorrent Client Installer](https://unit42.paloaltonetworks.com/new-os-x-ransomware-keranger-infected-transmission-bittorrent-client-installer/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] OSX_KeRanger_UPXGeneralRTF_31b6adb6]] — 真实 Objective-See `KeRanger.zip` 实测恶意载荷 `General.rtf`（`31b6adb633cf`，4.26 MB 归档），藏身被入侵的知名下载工具 Transmission 合法签名 DMG 内，实为经 UPX 加壳（`upx[.]sf[.]net`）的 Mach-O 勒索二进制，潜伏 3 天后加密全盘文件。

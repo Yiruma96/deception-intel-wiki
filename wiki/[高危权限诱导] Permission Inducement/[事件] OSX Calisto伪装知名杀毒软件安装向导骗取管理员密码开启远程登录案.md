@@ -28,3 +28,6 @@ OSX Calisto伪装知名安全厂商杀毒软件磁盘映像，展示逼真许可
 
 ## 5. 权威一手信源
 - [Calisto Trojan for macOS: the first member of the Proton malware family? - Kaspersky Securelist](https://securelist.com/calisto-trojan-for-macos/86543/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] OSX_Calisto_TCCSQLInjection_81c127c3]] — 真实 Objective-See `Calisto.zip` 实测核心二进制（`81c127c3ccea`，5.19 MB），静态直接提取出篡改系统隐私数据库的铁证 SQL：`TCC.db "INSERT or REPLACE INTO access VALUES('kTCCServiceAccessibility','com.intego.M..."`，实证攻击者借假杀毒安装器骗取管理员口令后直接改写 `TCC.db` 自授辅助功能权限并外传钥匙串至 `40[.]87[.]56[.]192`。

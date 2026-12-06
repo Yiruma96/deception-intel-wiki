@@ -28,3 +28,6 @@ OSX.VSearch（又名OperatorMac）通过恶意搜索广告与捆绑软件伪装�
 
 ## 5. 权威一手信源
 - [Remove VSearch or OSX/VSearch Search Protect Lockdown Threat on Mac](https://support.norton.com/sp/en/us/home/current/solutions/v103225891)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] OSX_VSearch_PirritPersist_008cc1f4]] — 真实 Objective-See `VSearch (Pirrit).zip` 实测守护进程（`008cc1f4dcd6`，39 KB），经搜索推广假影音安装器骗取管理员密码落地后以 LaunchDaemons/Agents 持久化，持续回传浏览轨迹至 `t[.]trkitok[.]com` 并拉取二阶段劫持脚本。

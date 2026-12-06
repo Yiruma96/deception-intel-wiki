@@ -48,3 +48,5 @@ ThreatFabric 披露的经典 MaaS Android 银行木马 Cerberus（典型包名 `
 - [`[sample] Cerberus_com.cable.liar_047e3ecd.md`](./samples/%5Bsample%5D%20Cerberus_com.cable.liar_047e3ecd.md) — 2025-01 土耳其更新变体实测（AOSP 测试密钥 + 收敛无障碍事件掩码 `0x820` + 65 份 PicsArt 大厂良性动画噪声灌水 + `wipe-data` 设备管理）
 - [Cerberus 2024 (`com.wood.area` / `501eb3e8`) — 冒充Playstore+系统无障碍服务名直写土耳其语祈使句“请授予权限”与原生脱壳恐吓实测逆向](samples/[sample]%20Cerberus_Playstore_TurImperative_501eb3e8.md)
 - [[[sample] Cerberus_TrailingSpaceUpdate_9d4ce9cc]] — 真机 UTG 实测 Cerberus 样本（`tail.curious.matrix`），桌面名采用末尾带尾随空格的 `'Android System Update '`、无障碍服务名用本地化意大利语 `Aggiornamento del sistema` 且零描述，并全部改用无关英文词（`label_meat`/`label_dress`）混淆资源键名。
+- [[[sample] Cerberus_ThEJsonUpdate_4ff95cad]] — 真机 UTG 实测 Cerberus 样本（`scissors.boss.wide`），桌面用尾随空格 `'Android System Update '`、无障碍用俄/意双语错配 `Aggiornamento del sistema` 且零说明，核心业务全藏在 `assets/ThE.json` 运行期反射注入 `DexClassLoader` 执行。
+- [[[sample] Cerberus_15SpacesBlankLabel_a8ecd437]] — 2024 年 Pool-02 实测 Cerberus 样本（`com.safe.census`），桌面应用名由 **15 个连续空格**构成实现无字隐身，搭配 4 个 `NoDisplay + excludeFromRecents` 空标签活动，而系统无障碍列表直接呈现命令式土耳其语 `'Lütfen izin Veriniz'`（请授予权限）诱骗点击。

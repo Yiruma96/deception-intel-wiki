@@ -23,3 +23,4 @@ Hqwar 是面向全球及土耳其/欧洲金融目标的多态 Android 银行木�
 - [Hqwar (`com.fqaqkdwn.uhkshvhv` / `7c2edd82`) — 高熵密文monthly.b32冒充Google Play Protect诱开无障碍实测逆向](samples/[sample]%20Hqwar_com.fqaqkdwn.uhkshvhv_7c2edd82.md)
 - [Hqwar (`com.xhqlob.doscby` / `579fe1f6`) — 土耳其语服务更新加密投放器拒权转索电池白名单实测逆向](samples/[sample]%20Hqwar_com.xhqlob.doscby_579fe1f6.md)
 - [[[sample] Hqwar_FakeAndroidSupport_d20e9a10]] — 真机 UTG 实测 Hqwar 样本，桌面与无障碍同名伪装土耳其语 `Servis Güncellemesi`（系统服务更新）且省略描述，将真实反射引导代码隐藏于仿冒官方支持库的 `android.support` 命名空间，叠加短信拦截、悬浮窗与用量统计权限。
+- [[[sample] Hqwar_PayLifeBlankActivities_89f6e2ec]] — 真机 UTG 实测 Hqwar 投放器，冒充欧洲支付安全品牌 `PayLife Kartensicherheit`，Manifest 声明零描述的 `PayLife` 无障碍服务与十余个空标签 `excludeFromRecents/singleTask` 隐蔽跳板 Activity，真实实现类由启动时字节数组解密反射装载。

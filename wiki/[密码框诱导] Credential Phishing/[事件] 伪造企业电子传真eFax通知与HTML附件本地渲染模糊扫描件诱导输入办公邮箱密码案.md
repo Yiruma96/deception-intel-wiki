@@ -29,3 +29,10 @@ Proofpoint与Cofense披露高频针对高校与企业财务法务的电子传真
 ## 5. 权威一手信源
 - [Preventing Vendor Email Compromise and Advanced Phishing (eFax Lures) - Proofpoint](https://www.proofpoint.com/us/blog/email-and-cloud-threats/preventing-vendor-email-compromise-advanced-phishing)
 - [Phishing Attack Targets Microsoft Users Via HTML Attachment - Cofense](https://cofense.com/blog/phishing-attack-targets-microsoft-users-via-html-attachment)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] WebPhish_InvoiceAES_Telegram_db7d62a6]] — 72 KB 离线发票钓鱼文件 `INVOICE.HTML`，利用 `CryptoJS.AES.decrypt` 在浏览器端运行期动态解密 `SIGN IN TO VIEW DOCUMENT` 密码表单（预填目标 `mars@mv.ru`），先查 `api[.]ipify[.]org` 与 `ip-api[.]com` 富化受害者 IP 地理信息，再将凭据直传硬编码 Telegram Bot 接口。
+- [[[sample] WebPhish_BayesianLuxuryNews_7dbfcd67]] — 2026-09-29 捕获的双扩展名钓鱼附件 `Payment Slip.pdf.html`，在正文塞入大段关于东南亚奢侈品消费的真实新闻文本实施**贝叶斯/NLP 文本投毒**，底层 JS 用 `Uint8Array([107,117,107])` + `TextDecoder` 定位锚点并解码 Base64 跳转至 `audviser[.]eu/images/POO.html` 窃密页。
+- [[[sample] WebPhish_ReplyChainOETSV_8c4ce7b0]] — 2026-11-30 捕获的真实往来邮件劫持（Thread Hijacking）HTML 样本 `Rechnung AR 26-6955.html`，套用 Microsoft Office OMML 格式完整内嵌奥地利协会真实转账对话上下文，借 `?u=vc5ifi44...` 唯一追踪码引流至外域 `besbolkita[.]com` 窃取财务凭据。
+- [[[sample] WebPhish_ReplyChainSpedition_42381393]] — 2026-11-09 同期德国物流公司财务会话劫持 HTML `Rechnung 32179.html`（含真实公司地址与电话签名及付款截止催促 `"Bitte bis 15.06 26 bez."`），滥用被入侵的合法 WordPress 站点 `beccamayfield[.]com/wordpress/?u=...` 跳板引流至凭据窃取页。
+- [[[sample] WebSmuggle_OLE2Base64JS_5c2a5a4f]] — 4.58 MB 巨型 JavaScript 走私样本，将完整 Microsoft OLE2 复合办公文档（Base64 标志头 `0M8R4KGxGuE...` 对应魔数 `D0 CF 11 E0 A1 B1 1A E1`）整体内联于 `var b=...` 字符串中，在客户端离线还原投放规避网关附件查杀。

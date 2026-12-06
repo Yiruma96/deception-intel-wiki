@@ -33,3 +33,6 @@ tags:
 
 ## 5. 权威一手信源
 - [Kaspersky: Mobile Banking Trojan Installers Report](https://www.kaspersky.com/about/press-releases/200000-new-mobile-banking-trojan-installers-discovered-double-the-2021)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] SharkBot_XFileManagerOEMCoach_25e2a148]] — SDK 32 Play 商店型 SharkBot 释放器 `X-File Manager`（`com.victorsoftice.llc`，17 权限零无障碍），明文内嵌面向小米/国产与原生系统的 `'Additional Settings'` / `'Advance settings'` 权限入口指引，配合 `package_installer_session` 投放二阶段自动转账木马。

@@ -22,3 +22,6 @@
 
 ### 实测在野样本逆向剖析（直接挂载）
 - [SVG HTML走私钓鱼 (`DEMANDA_JUDICIAL_900124005.svg` / `d2f80aec`) — 2026-10 司法传票foreignObject+明文解压密码与showSaveFilePicker绕过实测逆向](samples/[sample]%20SVG_Smuggling_DemandaJudicial_d2f80aec.md)
+- [[[sample] WebPhish_SVG_AzureVerify_7b440d8a]] — 2026-03-05 捕获的 6.7 KB SVG 钓鱼附件 `mcasset3.svg`，在 `<foreignObject>` 中高仿 `Microsoft Secure Document Sharing` 与 `Microsoft Azure Advanced Security` 倒计时核验页，从 URL 锚点提取 `#&chila=<目标邮箱>` 并经 Base64 解码自动重定向至预填邮箱的 M365 凭据窃取门户。
+- [[[sample] WebPhish_SVG_ContractESign_28a48666]] — 215 KB 企业定向电子签合同钓鱼 SVG（`Contract_Agreement-2025_3395SLE_e-SignatureRequired898841_395.pdf.svg`），精准定制收件人公司与邮箱 `heidi.envis@quintessencegb.com` 及截止日紧迫提示，以多变量垃圾混淆 + `atob()` 隐藏真实钓鱼表单入口。
+- [[[sample] WebPhish_SVG_GermanInvoice471B_9966344d]] — 2026-02-10 捕获的极简 **471 字节**德语发票/收据 SVG 附件（`6014_25-006327RP_Rechnung_Quittung_Gutschrift_(Normalpapier)_Firma_1.svg`），零可见文本、零图像绘制，仅靠 `<foreignObject>` 将浏览器瞬间重定向至含唯一追踪码的外部钓鱼登录站 `tomswyers[.]com/?u=...`。

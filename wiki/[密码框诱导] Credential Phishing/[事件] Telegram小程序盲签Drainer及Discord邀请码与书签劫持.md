@@ -19,3 +19,6 @@
 * [ESET Research: The Tap-estry of Threats Targeting Hamster Kombat Players (2024-07)](https://www.welivesecurity.com/en/eset-research/tap-estry-threats-targeting-hamster-kombat-players/)
 * [Check Point Research: From Trust to Threat — Hijacked Discord Invites Used for Multi-Stage Malware Delivery (2025-06)](https://research.checkpoint.com/2025/from-trust-to-threat-hijacked-discord-invites-used-for-multi-stage-malware-delivery/)
 * [Krebs on Security: Discord Admins Hacked by Malicious Bookmarks (Bookmarklet Phishing)](https://krebsonsecurity.com/2023/05/discord-admins-hacked-by-malicious-bookmarks/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] MacStealer_SafeguardLoader_6e4b8438]] — 12.2 MB Universal Fat macOS 窃密器，Ad-Hoc 临时签名直接命名为 **`Safeguard.loader`**，精准呼应 2025–2026 年席卷 Web3 社群的“假 Telegram Safeguard 入群人机验证”跨端窃密链，专攻浏览器凭据与加密钱包。

@@ -49,3 +49,4 @@ Hunt.io 披露 ERMAC v3.0 源码包（`Ermac 3.0.zip`）泄露细节，该 MaaS 
 - [`[sample] Ermac_com.tencent.mm_14b00535.md`](./samples/%5Bsample%5D%20Ermac_com.tencent.mm_14b00535.md) — 2024-11 全栈高危实测（盗用微信包名 + 10 大巨头品牌入口全部 `enabled="true"` + **16 项 DEX API** 全命中含 USSD 呼叫转移/MediaProjection/VirtualDisplay + 加密钱包与 Google 密码库靶点）
 - [Ermac (`com.gejalevubakupa.sugi` / `32e4dee5`) — 伪造isAccessibilityTool=true绕过受限设置与36语种高仿Chrome更新悬浮窗实测逆向](samples/[sample]%20Ermac_com.gejalevubakupa.sugi_32e4dee5.md)
 - [Ermac (`com.rekezapayojekubu.kebi` / `ae502f67`) — 2024-05 15项全栈DEX劫持API+伪造isAccessibilityTool与11入口HookAPP实测逆向](samples/[sample]%20Ermac_com.rekezapayojekubu.kebi_ae502f67.md)
+- [[[sample] EventBot_MSWordType2003Loop_b57d2cef]] — 原始构建包名直白保留 `com.example.eventbot` 的 **EventBot** 实测样本（冒充 `Microsoft Word`），冷启动立即 `finish()` 转由后台 `while(true)` 线程每 15 秒弹起 `setCancelable(false)` 且 `setType(2003)` 的系统悬浮 WebView 强逼开启无障碍。

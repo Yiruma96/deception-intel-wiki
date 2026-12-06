@@ -1,17 +1,17 @@
 ---
 title: "[总览] 端侧诱骗APT行动总索引（MOC）"
 category: "[APT攻击] APT Campaigns"
-updated: "2026-12-06"
+updated: "2026-12-07"
 ---
 
 # [总览] 端侧诱骗APT行动总索引（MOC）
 
-> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **246** 篇，最后更新：`2026-12-06`，覆盖至 `Hop-95B`）。
+> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **256** 篇，最后更新：`2026-12-07`，覆盖至 `Hop-96B`）。
 
 ## [金融欺诈] Financial Fraud（0 篇）
 
 
-## [高危权限诱导] Permission Inducement（95 篇）
+## [高危权限诱导] Permission Inducement（99 篇）
 
 - [[[APT] APT-C-23（Arid Viper）伪装加密聊天与邀请码商店SpyC23间谍软件]]
 - [[[APT] APT28组织OSX.Komplex将木马封装为航天规划PDF图标应用包诱导双击展示真文档掩护驻留案]]
@@ -25,6 +25,7 @@ updated: "2026-12-06"
 - [[[APT] BadBazaar木马化Signal与FlyGram上架商店诱开云同步与关联设备]]
 - [[[APT] Bahamut组织WhatsApp投递伪装SafeChat聊天应用诱开无障碍窃密]]
 - [[[APT] Bahamut组织将SoftVPN重打包为伪装应用SecureVPN诱导输入激活码并授予VpnService与无障碍权限]]
+- [[[APT] Bitter组织将Dracarys间谍模块混入Signal源码重打包诱导授予无障碍与通话录音权限案]]
 - [[[APT] Blind Eagle滥用Windows库配置文件挂载远程WebDAV目录诱导资源管理器双击木马案]]
 - [[[APT] BlueNoroff借加密投资PDF与假内部阅读器诱导放行RustBucket]]
 - [[[APT] BlueNoroff组织利用投资招聘话术诱导加密企业工程师运行ObjCShellz远程终端载荷案]]
@@ -69,12 +70,14 @@ updated: "2026-12-06"
 - [[[APT] MuddyWater 劫持机构邮箱诱装Atera-SimpleHelp合法RMM远控]]
 - [[[APT] MuddyWater借合法云盘投递伪装文件夹LNK诱导安装RMM远控]]
 - [[[APT] MuddyWater关联DCHSpy伪装反审查免费应用EarthVPN与ComodoVPN诱导授权窃密案]]
+- [[[APT] MuddyWater趁断网危机借Telegram散布Starlink卫星VPN诱饵包窃取WhatsApp数据案]]
 - [[[APT] Nomadic Octopus伪造俄文版即时通讯替代客户端与会议应用诱导安装植入木马案]]
 - [[[APT] OSX DazzleSpy与MacMa水坑投递伪装插件安装器诱导授予录音录屏权限案]]
 - [[[APT] OSX WindTail伪装政府会议公文图标诱导点击打开确认框持久化窃密案]]
 - [[[APT] OSX.Crisis商业监控木马伪装AdobeFlashPlayer跨平台Java小程序弹出安装授权框植入隐藏Rootkit案]]
 - [[[APT] OSX.Janicab利用Unicode右至左反转符将应用包伪装成文档后缀诱导双击放行并录屏录音案]]
 - [[[APT] OSX.KitM持有真实Apple开发者ID签名零警告穿透Gatekeeper在目标Mac后台定时抓拍屏幕截图案]]
+- [[[APT] PJobRAT伪装SangaalLite与CChat聊天应用诱导关闭电池优化及授予无障碍窃密案]]
 - [[[APT] Sandworm APT44 投毒KMS激活工具与假Windows更新定向投放]]
 - [[[APT] Scattered Spider (Octo Tempest UNC3944) IT服务台语音重置MFA与RMM勒索]]
 - [[[APT] Secret Blizzard劫持网络强制门户弹出伪装卡巴斯基证书安装向导诱导驻外使团点击提权案]]
@@ -89,6 +92,7 @@ updated: "2026-12-06"
 - [[[APT] TodoSwift伪装比特币投资风险研报诱导双击运行并在诱饵文档掩护下拉取远控案]]
 - [[[APT] Tortoiseshell虚构美国退伍军人招聘门户与猎头身份诱导下载求职应用及带宏表格植入后门案]]
 - [[[APT] TraderTraitor伪装加密货币智能套利桌面端诱导手动安装盗取巨额资产案]]
+- [[[APT] Transparent Tribe借恋爱社交诱导侧载CapraTube伪装YouTube网页视图客户端监控案]]
 - [[[APT] Transparent Tribe（APT36）恋爱蜜罐诱装Android间谍软件CapraRAT]]
 - [[[APT] Turla水坑劫持政务网站弹出伪造Flash更新提示框诱导安装木马]]
 - [[[APT] VajraSpy伪装巴基斯坦新闻资讯与私密聊天应用诱导授权无障碍窃取通讯隐私案]]
@@ -145,13 +149,14 @@ updated: "2026-12-06"
 - [[[APT] 朝鲜APT虚假面试与仿冒会议软件命令执行诱骗]]
 - [[[APT] 朝鲜BlueNoroff假冒Zoom深度伪造音频故障与ClickFix入侵Web3案]]
 
-## [APT攻击] APT Campaigns（121 篇）
+## [APT攻击] APT Campaigns（127 篇）
 
 - [[[APT] 2026在野iOS18.5-18.6.2 WebKit水坑多阶段JS载荷链与iPad桌面模式指纹门控案]]
 - [[[APT] Andariel（Onyx Sleet）劫持企业内部更新与医疗勒索筹资间谍链]]
 - [[[APT] APT10向日企发送伪装政务通知加密压缩包与双扩展名可执行文件诱骗点击]]
 - [[[APT] APT27投递伪装政务与行业通告归档包诱导双击展示掩护PDF植入HyperBro案]]
 - [[[APT] APT28 Forest Blizzard GooseEgg提权与恶意二维码劫持Signal关联设备]]
+- [[[APT] APT28 OSX.Komplex与定向监控CDDS及CallMe针对macOS外交与社会活动人士的间谍行动]]
 - [[[APT] APT28 XAgent macOS跨平台间谍木马窃取Firefox密码与TCC监控]]
 - [[[APT] APT28（Forest Blizzard）Operation RoundPress Webmail XSS静默窃密]]
 - [[[APT] APT29 Cozy Bear假冒外交品酒会与政党晚宴PDF诱饵投放WINELOADER后门]]
@@ -162,6 +167,8 @@ updated: "2026-12-06"
 - [[[APT] APT34以版本不兼容提示诱导点击Excel启用宏横幅植入Clayslide后门]]
 - [[[APT] APT38 BlueNoroff伪装加密新闻PDF诱饵与zshenv持久化定向渗透macOS]]
 - [[[APT] APT41（Winnti）窃取签名证书与官方软件更新供应链投毒]]
+- [[[APT] Arid Viper（APT-C-23）中东定向安卓间谍行动：SpyC23多图标变脸与GnatSpy无引导页USSD窃号]]
+- [[[APT] Bahamut组织重打包OpenVPN与AnchorFree植入MasterAccessibilityService安卓间谍行动]]
 - [[[APT] Bitter（T-APT-17）假驻华使馆邀请RAR内嵌CHM与Excel漏洞诱饵]]
 - [[[APT] BlackTech利用从右至左字符反转与公文图标伪装标书诱饵诱导双击植入PLEAD案]]
 - [[[APT] Buhtrap冒充央行与税务仲裁机构诱骗企业会计双击伪装财务公文木马案]]
@@ -210,6 +217,7 @@ updated: "2026-12-06"
 - [[[APT] Microcin在涉军论坛与邮件投放伪装防务公文诱饵自解压包植入模块化木马案]]
 - [[[APT] MirrorFace借2025大阪世博会与选举主题云盘压缩包诱导双击伪装文档LNK投递ANEL]]
 - [[[APT] Molerats借Dropbox链接与加密外交诱饵RAR及XLL插件诱导中东政务人员点击运行IronWind案]]
+- [[[APT] Monokle俄罗斯STC定向安卓间谍框架：Root静默写入与Xposed钩子免注册劫持无障碍]]
 - [[[APT] Mustang Panda Earth Preta外交议程诱饵与USB蠕虫传播ToneShell内核后门]]
 - [[[APT] Mustang Panda SmugX外交议程HTML走私ZIP诱点LNK侧加载PlugX]]
 - [[[APT] Mustang Panda（Earth Preta）外交公文ZIP与白加黑DLL侧载PlugX]]
@@ -243,6 +251,7 @@ updated: "2026-12-06"
 - [[[APT] TA2541投递云盘托管的航空零部件询价与包机行程双扩展名脚本植入AsyncRAT案]]
 - [[[APT] TA453冒充智库播客邀约先发良性带密链接脱敏再诱点加密ZIP内伪装LNK]]
 - [[[APT] TA456虚构健身网红社交账号长线建信诱导防务员工启用饮食表格宏植入Lempo案]]
+- [[[APT] TA488语言保护简报水坑与鱼叉HTML定向渗透行动]]
 - [[[APT] TA505借高仿发票与网盘共享HTML与Excel诱饵诱导启用宏投放远控]]
 - [[[APT] TA551劫持企业邮件回复链投递带密码发票压缩包诱导输密解压与启用宏加载器案]]
 - [[[APT] TAG-110 UAC-0063 中亚政务Word宏文档与HATVIBE定向渗透]]
@@ -266,5 +275,6 @@ updated: "2026-12-06"
 - [[[APT] 印度WazirX交易所二点三五亿美元多签界面差异诱导盲签失窃案]]
 - [[[APT] 外交与军政主题HTML滥用search协议重定向远程SMB共享窃密与诱点执行链]]
 - [[[APT] 日本DMM Bitcoin三亿美元失窃案朝鲜TraderTraitor借LinkedIn假招聘渗透]]
+- [[[APT] 朝鲜Lazarus与Slow Pisces跨代macOS行动（Dacls、WatchCat、GMERA、BotKing与RNStealer）]]
 - [[[APT] 朝鲜Lazarus重启Operation Dream Job借LinkedIn假航太国防猎头投递木马PDF]]
 - [[[APT] 朝鲜远程IT员工笔记本农场冒用美国公民身份渗透三百余企业创收千七百万]]

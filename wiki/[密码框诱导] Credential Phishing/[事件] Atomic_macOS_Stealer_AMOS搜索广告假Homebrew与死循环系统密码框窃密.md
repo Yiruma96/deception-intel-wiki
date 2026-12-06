@@ -24,3 +24,5 @@
 * [Hunt.io: Odyssey Stealer & AMOS Hit macOS Developers with Fake Homebrew Sites](https://hunt.io/blog/macos-odyssey-amos-malware-campaign)
 * [Trend Micro: MDR Analysis of the AMOS Stealer Campaign (2025)](https://www.trendmicro.com/ja_jp/research/25/i/an-mdr-analysis-of-the-amos-stealer-campaign.html)
 - [AtomicStealer (`99410c62`) — 2026-10 链接Security与CoreGraphics框架的1.23MB双架构Ad-Hoc窃密Mach-O实测逆向](samples/[sample]%20AtomicStealer_MachO_SecurityFW_99410c62.md)
+- [[[sample] AMOS_BrewImageTool_82a92b07]] — 2026-12-06 同期捕获的 5.32 MB AMOS 变种，特意将 Ad-Hoc 签名标识伪装为 macOS 开发者常用的 Homebrew 服务命名风格 `brew.mxcl.image_tool` 并链接 `CoreGraphics`，与 `78642c46` 共用同一套 Base64 加密打包模板。
+- [[[sample] MacStealer_TerminalDsclPwdLoop_d8740546]] — 仅 445 字节的极简高危 Bash 脚本：完全放弃 GUI `osascript` 弹窗，改在终端内用 `while true` 死循环打印仿 `sudo` 提示 `System Password: `，实时调用 `dscl . -authonly` 校验用户输入直到正确，将明文密码写入 `/tmp/.pass` 后用 `sudo -S` 静默运行远端载荷 `putuartana[.]com/ftwo/update`。

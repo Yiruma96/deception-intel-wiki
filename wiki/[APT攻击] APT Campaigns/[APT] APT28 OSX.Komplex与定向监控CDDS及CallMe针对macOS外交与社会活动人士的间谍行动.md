@@ -1,0 +1,17 @@
+---
+title: "[APT] APT28 OSX.Komplex与定向监控CDDS及CallMe针对macOS外交与社会活动人士的间谍行动"
+category: APT攻击
+tags: [APT攻击, APT28, Komplex, CDDS, CallMe, macOS定向间谍, 通讯录与网络监控]
+created: 2026-12-06
+updated: 2026-12-06
+---
+
+# [APT] APT28 OSX.Komplex与定向监控CDDS及CallMe针对macOS外交与社会活动人士的间谍行动
+
+## 1. 威胁背景与活动脉络
+涵盖多起典型非金融动机 macOS APT 定向间谍样本：APT28 的 `OSX.Komplex` 伪装航天规划 PDF 捆绑启动器部署持久化后门；`CDDS` 集成 `libpcap` 网络抓包与辅助功能/截屏监控；`CallMe` 则针对特定社会活动群体，利用 `AddressBook.framework` 与 `Security.framework` 定向收割联系人网络与凭据。
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] APT_APT28_KomplexBinder_2a06f142]] — 真实 Objective-See `Komplex.zip` 实测 APT28 macOS 捆绑器 `binder`（`2a06f142d87b`，1.29 MB），与 Wave 12 剖析的 `XAgent` 组成完整 APT28 macOS 杀伤链——打开真实航天规划 PDF 掩护的同时在后台释放持久后门。
+- [[[sample] APT_CDDS_LibpcapA11ySurveillance_623f99cb]] — 真实 Objective-See `CDDS.zip` 实测定向间谍二进制 `client`（`623f99cbe20a`，4.67 MB 归档），动态链接 `libpcap.A.dylib` 网络抓包库，同时集成 `a11y_ax_api`、`screen_or_key_capture`、`launchd_persist` 与公网 IP 探测（`cgi1[.]apnic[.]net`）。
+- [[[sample] APT_CallMe_AddressBookSpy_c4b6845e]] — 真实 Objective-See `CallMe.zip` 实测定向间谍载荷（`c4b6845e50fd`，仅 44 KB），链接 `AddressBook.framework` 与 `Security.framework`，专门在针对特定群体鱼叉渗透中静默导出本地通讯录社交图谱并持久化驻留。

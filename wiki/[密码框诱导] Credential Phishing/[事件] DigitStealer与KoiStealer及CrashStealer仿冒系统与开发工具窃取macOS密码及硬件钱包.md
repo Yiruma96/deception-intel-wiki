@@ -1,0 +1,17 @@
+---
+title: "[事件] DigitStealer与KoiStealer及CrashStealer仿冒系统与开发工具窃取macOS密码及硬件钱包"
+category: 密码框诱导
+tags: [密码框诱导, DigitStealer, KoiStealer, CrashStealer, macOS窃密, Ledger调包, 假系统组件]
+created: 2026-12-06
+updated: 2026-12-06
+---
+
+# [事件] DigitStealer与KoiStealer及CrashStealer仿冒系统与开发工具窃取macOS密码及硬件钱包
+
+## 1. 事件与攻击范式概述
+2025–2026 年新兴 macOS 窃密器集群（DigitStealer、KoiStealer、CrashStealer）高度聚焦开发者与加密资产持有者：DigitStealer 借 Cloudflare Pages 托管 Ledger 钱包调包脚本并死循环 `dscl` 验密；KoiStealer 冒充 `VisualStudioHelper` 弹窗窃密；CrashStealer 则在 Apple Silicon 上直接伪造 `com.apple.crashreporter` 系统崩溃报告进程窃取浏览器凭据。
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] DigitStealer_CloudflareLedger_498d271d]] — 真实 Objective-See `DigitStealer.zip` 实测 `1ststage.scpt`（`498d271d695e`），一次性命中 8 项高危行为：弹出单按钮 `OK` 隐藏密码框并遇错循环提示 `password. Please try again:` 经 `dscl` 核验，同时将 `ledgerScriptURL` 等多阶段载荷全数托管于 Cloudflare `*.pages[.]dev/*.aspx`。
+- [[[sample] KoiStealer_VisualStudioHelper_adde2970]] — 真实 Objective-See `KoiStealer.zip` 实测样本（`VisualStudioHelper`，`adde2970b406`，2.8 MB Universal Fat），冒充微软开发辅助工具（Ad-Hoc `update_agent-902af887...`），命中 7 项高危行为并暴露 `check_valid_pass`、`check_cron_asked` 与 `grab_folder_name` 窃密模块。
+- [[[sample] CrashStealer_FakeCrashReporter_a1966a6d]] — 真实 Objective-See `CrashStealer.zip` 实测 ARM64 窃密二进制（`CrashReporter`，`a1966a6d6f54`，15.4 MB），在 Ad-Hoc 临时签名中冒用苹果核心系统服务名 `com.apple.crashreporter` 却无任何 Apple 证书链，链接 `AppKit`/`CoreGraphics` 窃取浏览器与钱包凭据。

@@ -39,3 +39,6 @@ tags:
 
 1. [Meet DriveSurge: A New Threat Actor Using ClickFix and Fake Update Drive-By Attacks in Thousands of Compromised Sites - Silent Push](https://www.silentpush.com/blog/drivesurge/)
 2. [ClickFix: The Social Engineering Technique Hackers Use to Manipulate Victims - Group-IB](https://www.group-ib.com/blog/clickfix-the-social-engineering-technique-hackers-use-to-manipulate-victims/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] ClickFix_ChromeCriticalVuln_d12447bc]] — 2026-07-20 捕获的 40.4 KB 假浏览器漏洞 ClickFix 页面 `index(2).html`，以 `"Chrome Security Update Required | Critical Vulnerability Found"` 红色警报打开更新模态窗，向剪贴板注入隐藏窗口命令从 `panychurasc0[.]com/ORIGINAL/13.exe` 落盘伪装为 `ChromeSetup.exe` 并立即启动。

@@ -45,3 +45,6 @@ Zscaler 与 Trend Micro（2025）披露 Vidar Stealer 既伪装 Windows 11 下�
 
 - [Vidar distributed through backdoored Windows 11 downloads and abusing Telegram - Zscaler ThreatLabz](https://www.zscaler.com/jp/blogs/security-research/vidar-distributed-through-backdoored-windows-11-downloads-and-abusing)
 - [TikTok Videos Promise Pirated Apps, Deliver Vidar and StealC Infostealers - Trend Micro (2025)](https://www.trendmicro.com/es_es/research/25/e/tiktok-videos-infostealers.html)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] MacStealer_SteamTelegramDualDDR_e2b2f428]] — 101 KB Universal Fat macOS 窃密加载器（Ad-Hoc 标识 `3becfb33...UBF-5555...`），罕见同时集成 **Steam 社区个人主页**（`steamcommunity[.]com/id/phefuckxia`）与 **Telegram 机器人**（`t[.]me/phefuckxiabot`）双死信箱（DDR）动态解析活动 C2，随后拉起 `osascript` 假密码框并写入持久化。

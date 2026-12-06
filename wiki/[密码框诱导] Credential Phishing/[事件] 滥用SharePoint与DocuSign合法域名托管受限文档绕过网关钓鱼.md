@@ -29,3 +29,6 @@ tags:
 ## 5. 权威一手信源
 - [Microsoft Security Blog: File Hosting Services Misused for Identity Phishing](https://www.microsoft.com/en-us/security/blog/2024/10/08/file-hosting-services-misused-for-identity-phishing/)
 - [Proofpoint: Microsoft OAuth App Impersonation Campaign](https://www.proofpoint.com/us/blog/threat-insight/microsoft-oauth-app-impersonation-campaign-leads-mfa-phishing)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] WebPhish_SVG_PowerApps365_a7184bef]] — 32 KB 薪酬福利主题 SVG 附件 `Revised _payment_and_Benefitschart.pdf______-.svg`，用大量重复 `Padding padding padding` 稀释哈希，按移动/桌面端 UA 分流并导向托管于微软官方云域名下的仿冒登录站 `loginmicrosft365[.]powerappsportals[.]com`。

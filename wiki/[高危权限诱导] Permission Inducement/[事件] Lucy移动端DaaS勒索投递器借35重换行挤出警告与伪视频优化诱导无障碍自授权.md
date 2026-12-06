@@ -33,3 +33,7 @@ date_updated: 2026-12-06
 
 - [`[sample] Lucy_gcoojdprtw_05bbe418.md`](./samples/%5Bsample%5D%20Lucy_gcoojdprtw_05bbe418.md) — **全明文源码 + 真机动态 UTG 双证样本**（`gcoojdprtw.tsqrstjtdi.crwrnqoqur` / `Video Player`，实证 35 重换行挤出标签、500 字开源播放器伪装描述、俄语不可取消弹窗与拒权后 `+2.0s/+5.5s/+10.5s` 无限重弹）
 - [[[sample] Lucy_35NewlinesPushOffscreen_4c8f0810]] — 真机 UTG 实测 Lucy 投递器（数字混写包名 `co1m.andr53oid.gohpat`，桌面 `Video Player`），在无障碍标签 `Android Video Optimization` 后暴力填充约 **35 个连续换行符加句点**，在系统授权界面将 Android 安全警告文本物理挤出可视屏幕，并配合不可取消弹窗死循环与自藏图标完成强控。
+- [[[sample] Lucy_57NewlinesLeftEdgeAutoClick_dac40ca7]] — 真机 UTG 实测 Lucy 高对抗样本（`Video Player`），在无障碍标签 `Android Video Optimization` 后暴力填充约 **57 个连续换行符加句点**将系统安全警示彻底顶出屏幕外，并配合长篇开源播放器论述掩护读屏/手势能力，获权瞬间拉起左缘悬浮遮罩并自动点击系统授权弹窗。
+- [[[sample] Lucy_SVO30NewlinesFBIRansom_0a5a3178]] — 真机 UTG 实测 Lucy 勒索投递器（`Video Player`），以开启 `Streaming Video Optimization (SVO)` 为借口循环弹窗并在无障碍标签后填 30 余行空行与句点挤出系统警示，获权后自动点击授予悬浮窗权限以锁定屏幕弹出假 FBI 罚款勒索页。
+- [[[sample] Lucy_SVOJobSchedulerAutoOK_8f0befb9]] — 真机 UTG 实测 Lucy 变体（`Video Player`），冷启动自禁用桌面图标转借 `JobScheduler` 异步拉起 `ReqPerm` 不可取消弹窗，无障碍标签塞入约 40 个换行符挤出警告，获权后自动点击 `ALLOW/OK/DONE` 完成自授权并清空最近任务抹痕。
+- [[[sample] Lucy_SVO5sDelayLeetspeak_a4224502]] — 真机 UTG 实测 Lucy 变体（数字混写 `co1m.andr53oid.gohpat` 与 `Admin53Activity`/`Mon53itor`），冷启动自藏图标后刻意延迟 5 秒经 `JobService` 弹出 SVO 不可取消窗并配 40 行空白换行挤出系统警示，同包内置假 FBI 与美国司法部勒索页面。

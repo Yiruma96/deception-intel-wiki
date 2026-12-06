@@ -45,3 +45,6 @@ Sekoia（Phantom Meet）与 Malwarebytes（2026-07）持续追踪仿冒 Google M
 
 - [ClickFix tactic: The Phantom Meet Infostealer Campaign - Sekoia](https://www.sekoia.com/blog/clickfix-tactic-the-phantom-meet)
 - [Fake Google and Cloudflare verification pages spread multiple malware families - Malwarebytes (2026)](https://www.malwarebytes.com/blog/threat-intel/2026/07/fake-google-and-cloudflare-verification-pages-spread-multiple-malware-families)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] ClickFix_GoogleMeetWebRTC_293addd9]] — 2026-07-08 捕获的 111.5 KB 顶级拟真 ClickFix 实样 `call.html`：完整复刻包含 WebSocket `/signal` 信令、Google STUN 服务器、参会人搜索与聊天框的 **Google Meet 会议室**，再弹出音视频驱动故障诱导 `Win + R` + `Ctrl + V`，甚至在合法 `sites[.]google[.]com/view/audio-driver-fix` 搭建配套排障页增强可信度。

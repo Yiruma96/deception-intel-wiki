@@ -33,3 +33,6 @@ Cleafy 与 Zimperium 披露 Copybara 覆盖 446 款银行应用，伪装银行�
 
 ## 5. 权威一手信源
 - [Cleafy Labs: Exposing a Copybara On-Device Fraud Campaign](https://www.cleafy.com/cleafy-labs/on-device-fraud-on-the-rise-exposing-a-recent-copybara-fraud-campaign)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] Copybara_WidibaDynamicBrand8Lang_57c6896e]] — 2025 年 Pool-02 实测 **Copybara** 银行木马（`Widiba Token`），内置 8 国欧洲语言本地 HTML 模板并在 `_create_ui2` 运行期用 `Application.getLabelName()` 动态把 `Chrome Update` 替换成自身包名与图标，因含模拟器检测绕过了动态 UTG 自动触发，并靠延迟通知 `Important/Activate Permission` 持续回拉。

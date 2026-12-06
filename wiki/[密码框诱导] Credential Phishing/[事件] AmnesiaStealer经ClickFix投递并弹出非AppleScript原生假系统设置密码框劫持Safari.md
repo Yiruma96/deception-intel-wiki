@@ -39,3 +39,4 @@ Jamf Threat Labs 2026 年 8 月深度披露新型 macOS 窃密器 AmnesiaStealer
 
 ## 5. 权威一手信源
 - [Jamf Threat Labs: AmnesiaStealer macOS Infostealer & Native Password Prompt](https://www.jamf.com/blog/amnesia-stealer-macos-infostealer-clickfix/)
+- [[[sample] MacStealer_MacOSAgentUI_4e2c0396]] — 330 KB Universal Fat macOS 窃密载荷（Ad-Hoc 标识 `macos-agent-5555...`），跳过 `osascript` 改用原生 `AppKit`/`SwiftUI` 界面接口（`native_ui_dialog`）绘制假系统认证窗以绕过纯脚本监控。

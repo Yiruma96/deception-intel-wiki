@@ -39,3 +39,6 @@ tags:
 
 1. [Fake Zoom meeting "update" silently installs unauthorized version of monitoring tool abused by cybercriminals to spy on victims - Malwarebytes](https://www.malwarebytes.com/blog/scams/2026/02/fake-zoom-meeting-update-silently-installs-surveillance-software)
 2. [Fake Zoom and Google Meet scams install Teramind: A technical deep dive - Malwarebytes](https://www.malwarebytes.com/blog/threat-intel/2026/02/fake-zoom-and-google-meet-scams-install-teramind-a-technical-deep-dive)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] WebLure_FakeZoomDropboxMSI_873011c1]] — 2026-07-08 捕获的 5.4 KB 高仿视频会议拦截页 `zoom-update.html`，谎称“当前 Zoom 版本过旧不支持安全连接、必须升级 6.5.1 补丁才能入会”，加载 2 秒后自动切换进度条并从合法 **Dropbox** 直链下载 `Zoomupdateinstaller.msi`。

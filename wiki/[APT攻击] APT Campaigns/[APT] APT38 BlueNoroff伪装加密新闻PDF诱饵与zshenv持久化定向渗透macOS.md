@@ -33,3 +33,4 @@ macOS 端侧监控 `~/.zshenv`、`~/.zshrc` 等 Shell 启动文件的非预期�
 
 ### 实测在野样本逆向剖析（直接挂载）
 - [[[sample] APT_RustBucket_InternalPDFViewer_9ca914b1]] — 真实 Objective-See `RustBucket.zip` 完整三阶段套件（Stage 1 `Internal PDF Viewer.app` + Stage 3 Universal Fat Rust `9ca914b1cfa8`），借“加密投资 PDF 需用专用内部阅读器打开”诱导放行 AppleScript 应用与 AppleEvents 控制权，后台拉取 `/users/shared/1...` 并过渡至 Rust 原生持久化远控。
+- [[[sample] APT_BlueNoroff_AirmonDyldInject_ad21af75]] — 真实 Objective-See `BlueNoroff.zip` 实测 20.3 MB 综合攻击套件（核心 Universal Fat `airmond` `ad21af758af2`，Ad-Hoc `InjectWithDyldAmd64-5555...`），一次性命中 **7 项高危能力**（辅助功能 API、流氓根证书注入、截屏/击键、`osascript`、浏览器/钱包窃密、代理劫持与远程拉取）。

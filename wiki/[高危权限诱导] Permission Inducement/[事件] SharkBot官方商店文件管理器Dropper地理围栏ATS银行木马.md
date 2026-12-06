@@ -16,3 +16,6 @@
 ### 汇聚信源与样本
 * [Bitdefender Labs: Android SharkBot Droppers on Google Play Underline Platform's Security Needs](https://www.bitdefender.com/en-us/blog/labs/android-sharkbot-droppers-on-google-play-underlines-platforms-security-needs)
 * [ThreatFabric: Malware Wars — The Attack of the Droppers](https://www.threatfabric.com/blogs/the-attack-of-the-droppers)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] SharkBot_FileVoyagerDropper_900fe34d]] — 与 `X-File Manager` 高度同源的另一款批量换壳 SharkBot 文件管理器释放器 `FileVoyager`（`com.potsepko9.FileManagerApp`，SDK 32，17 权限零无障碍），实证黑产通过更换个人开发者包名批量向官方商店铺货同构 Dropper。

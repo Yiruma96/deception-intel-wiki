@@ -38,3 +38,4 @@ tags:
 - [Unit 42: Contagious Interview BeaverTail & InvisibleFerret](https://unit42.paloaltonetworks.com/north-korean-threat-actors-lure-tech-job-seekers-as-fake-recruiters/)
 - [BeaverTail / DPRK Contagious Interview (`9b80897b`) — 759KB esbuild打包Node.js跨平台钥匙串/Solana私钥/200配置档窃密器实测逆向](samples/[sample]%20BeaverTail_DPRK_NodeStealer_9b80897b.md)
 - [[[sample] BeaverTail_PreinstallSudo_247fdba5]] — 2025-09-11 捕获的朝鲜 DPRK Contagious Interview（BeaverTail/FlexibleFerret）macOS `.pkg` 预安装脚本（404 B），读取前序假密码弹窗缓存于 `~/.myvars` 中的明文系统口令并 Base64 外传至 `172[.]86[.]93[.]139:3000/pawr/`，随即滥用该口令静默 `sudo` 提权执行托管于 GitHub 的二阶段载荷 `downx64.sh`。
+- [[[sample] APT_DPRK_BeaverTailJami_0f5f0a3a]] — 真实 Objective-See `BeaverTail.zip` 实测套件（21.3 MB，含冒充开源视频会议客户端的 `Jami` `0f5f0a3ac843` 与 Python 加载器 `downloader.py`），借“技术面试视频会议软件”诱饵落地，直取 `Keychains/login.keychain-db` 与浏览器钱包并外传至 `95[.]164[.]17[.]24:1224`。

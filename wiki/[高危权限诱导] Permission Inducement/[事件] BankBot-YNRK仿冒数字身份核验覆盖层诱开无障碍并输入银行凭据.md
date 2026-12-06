@@ -42,3 +42,6 @@ Cyfirma 2025 年 10 月披露 BankBot-YNRK 仿冒印尼数字身份政务应用�
 - [BankBot 2026 (`com.quadrigeminate.hydrocatalysis` / `a0610f08`) — 逐字符插入U+200B零宽空格名Müzik+极简2权限与GIF禁返回引导实测逆向](samples/[sample]%20BankBot_Muzik_U200B_a0610f08.md)
 - [BankBot 2026 (`com.starryheaded.defrauds` / `decf0f2e`) — 零宽空格Müzik+先强制通知权后三星私有无障碍深链高亮实测逆向](samples/[sample]%20BankBot_Muzik_SamsungDeepLink_decf0f2e.md)
 - [[[sample] BankBot_SistemGuncelleme_038000aa]] — 2024 年真机 UTG 实测土耳其语 BankBot 样本，应用名与无障碍服务名双双冒充 `Sistem Güncelleştirmesi`（系统更新）且零 `description`，核心引导与设置页压栈遮罩全封存于加密 repack 二阶段，静态同样残留黑产 `com.example.root.myapplication` 模板痕迹。
+- [[[sample] BankBot_PostegroNativeCrypt_a8c0df95]] — 真机 UTG 实测土耳其区 BankBot 样本（`com.themdont25`，`Postegro`），空壳 DEX 在启动时经 Native 层解密高熵资源还原全套诱导链，无障碍描述 `hssaAnk` 仅赤裸写一句土耳其语“启用无障碍服务”而无任何功能说明。
+- [[[sample] BankBot_FlashPlayerSelfHide_e9e35896]] — 真机 UTG 实测 BankBot 样本（`Flash Player`），冷启动立即隐藏桌面图标并以 700ms–1s 循环反复强拉无障碍页叠加居中 Toast 提示，大量辅助 Activity 标签置空隐藏任务名，同步串行收割设备管理器与电池白名单。
+- [[[sample] BankBot_WAUpdate15sHide45sSuicide_48618153]] — 2025 年 Pool-02 实测葡语 BankBot 样本（`com.gelini` / 内部 `com.irifix`，`'Atualização WA [4ed5]'`），冷启动以更新 WhatsApp 为名逼开无标签 `AccService`，同时设置 **15 秒自动隐藏桌面图标、45 秒未获权自动退出自杀**对抗动态分析，获权后弹窗宣称“更新成功”完成心理闭环。

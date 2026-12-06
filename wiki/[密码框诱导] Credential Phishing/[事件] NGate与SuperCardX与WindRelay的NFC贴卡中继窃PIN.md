@@ -37,3 +37,7 @@
 * [威胁猎人：2025上半年互联网黑灰产趋势 (2025-07-22)](https://www.threathunter.cn/research/2025-h1-black-grey-industry)
 - [NGate (`com.ghostnfc.client.opop35272586` / `af56cbeb`) — 2026-10 冒充STJ司法机构Android 14纯NFC IsoDep中继实测逆向](samples/[sample]%20NGate_com.ghostnfc.client.opop35272586_af56cbeb.md)
 - [SuperCard X+ (`com.rheyhrbhxjjdjeubdec.udbxhcard` / `9b4d0782`) — 2025-08 基于开源NFCGate改造的HCE双向卡模拟中继木马实测逆向](samples/[sample]%20SuperCardX_io.dxpay.remotenfc_9b4d0782.md)
+- [[[sample] SuperCardX_GosuslugiNFC_54eac45f]] — 23.5 MB SDK 34 SuperCard X+ 实测样本，冒充俄罗斯官方电子政务验证应用 `'Гос Услуги Верификация клиента'`，全清单仅 **10 项权限且完全无无障碍服务**，内部直接夹带 `libnfcgate.so` 与开源 NFCGate 原始免责声明，借 HCE 卡模拟实时中继实体银行卡与诱骗 PIN 码。
+- [[[sample] SuperCardX_CBReserveNFC_45bba768]] — 21.1 MB SDK 34 同家族变体，将外观切换为俄罗斯央行资产保护诱饵 `'ЦБРезерв+'`（包名 `com.lvzzgakt.schovlyz`，自签 `CN=QN, O=RW`），同样保持仅 10 项权限、零无障碍与 `libnfcgate.so` + `HostApduService` 标准化流水线结构。
+- [[[sample] SuperCardX_SecCert8PermNFC_d85e9e8c]] — 比前序 10 权限版本更极致的 SDK 34 SuperCard X+ 变体（`'Сертификат Безопасности'` = 安全证书）：全清单仅 **8 项权限、既无无障碍也无通知监听**，仅凭 `HostApduService` + `libnfcgate.so` 即可完成实体卡 NFC 中继与钓鱼 PIN 收割。
+- [[[sample] SuperCardX_MirPayCB8PermNFC_31fdaa61]] — SDK 34 极简 8 权限 SuperCard X+ 变体，直接冒充俄罗斯本土非接支付品牌 **`MirPayCB`**（`com.svzqkoiy.gygflxqn`），完美合理化“打开 NFC 并贴近银行卡”操作要求，配合 `libnfcgate.so` 实时转发 APDU 盗刷。

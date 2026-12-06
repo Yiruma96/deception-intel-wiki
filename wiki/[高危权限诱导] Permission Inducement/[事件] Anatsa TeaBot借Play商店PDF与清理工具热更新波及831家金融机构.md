@@ -37,3 +37,6 @@ ThreatFabric 与 Zscaler 2024–2025 年持续追踪 Anatsa（TeaBot）多波次
 ### 实测在野样本逆向剖析（直接挂载）
 
 - [`[sample] Anatsa_AndroidCoreOS_e6e4ae66.md`](./samples/%5Bsample%5D%20Anatsa_AndroidCoreOS_e6e4ae66.md) — 2024-01 实测样本（AOSP + NP Manager 南京双签名 + `res/xml/asclllservizio.xml` 空白描述 + 31 份淘宝/支付宝/芒果 TV 中文噪声配置文件）
+- [[[sample] Anatsa_PDF8PermDropper_7231546e]] — 19.6 MB Play 商店型 Anatsa 一阶段释放器（`PDF Reader & Editor`，`moh.filemanagerrespdf`），Manifest 仅 **8 项权限、零无障碍与特殊组件**，表面具备真实 PDF 转换与加密码说明，DEX 却内埋 `dynamic_dex_loader`、`flag_secure_check`、`keyguard_pin_check` 与 `type_accessibility_overlay` 准备拉起二阶段银行木马。
+- [[[sample] Anatsa_QRScannerBlackscreen_ddabe599]] — 伪装成 `QR Code Scanner: Add-on Recognizer`（`com.rmowa.wpamz`）的 Anatsa 变体，压低 `targetSdk=28` 并采用 `CN=np, L=南京, 江苏` 加固测试签，在仅 17 项权限内直接集成无障碍、`screen_brightness_zero` 黑屏、`mediaprojection_capture` 录屏与 `keyguard_pin_check`。
+- [[[sample] Anatsa_VLCMediaPlayer_d65ae353]] — 冒充知名开源播放器 `VLC MediaPlayer`（包名 `donor.mutual.draft`，SDK 30，23 权限）的 Anatsa 样本，以通用伪造 `CN=Android` 证书签发，Manifest 注册无障碍服务并经 `dynamic_dex_loader` 加载真实远控载荷。

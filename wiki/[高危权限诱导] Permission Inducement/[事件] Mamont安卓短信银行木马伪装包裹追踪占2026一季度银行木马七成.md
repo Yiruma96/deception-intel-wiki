@@ -34,3 +34,4 @@ tags:
 
 ### 实测在野样本逆向剖析（直接挂载）
 - [[[sample] Mamont_SVOLists_334f4374]] — 2025-08-14 捕获的 Mamont 样本（3.18 MB）以高焦虑俄语军情名单 `'CBO Спиcки [2024-2025]'`（混排拉丁 `C`/`c` 与西里尔字母）诱导安装，完全不申请无障碍权限，改以冒充俄本土官方信使的通知服务 `ru.messenger.max.NotificationService` 与 Telegram 通知提示弹窗精准收割短信及银行验证码。
+- [[[sample] Mamont_Photo9SDK35_c68b29ef]] — 适配 Android 15（`targetSdk=35`）的 Mamont 样本，以社交私信高频诱饵 `'Photo (9 штук)'`（拉丁/西里尔混排）诱导侧载，完全不声明无障碍服务，专门配置通知监听元数据 `default_filter_types="ongoing|conversations|alerting"` 精准过滤并窃取银行与聊天验证码。

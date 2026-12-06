@@ -13,3 +13,4 @@ updated: 2026-12-06
 
 ### 实测在野样本逆向剖析（直接挂载）
 - [[[sample] BasBanke_CleanDroid7Banks_facb9c5a]] — 真机 UTG 实测巴西银行木马 BasBanke（`CleanDroid`），采用“点击首屏清理按钮才按需触发”规避冷启动沙箱，内置 7 家巴西银行原生钓鱼界面（`itaunormal`/`bradescoxim`/`santinha`/`brasilia1` 等）并将全部 Activity 标签伪装为 `CleanDroid`。
+- [[[sample] BasBanke_MaxCuponsMarketingFlood_aed37f5c]] — 真机 UTG 实测巴西银行木马 BasBanke（`Max Cupons`），点击首屏 `Ativar Cupom!!` 才按需触发不可取消弹窗与 `onResume` 死循环重跳，并用“每周返现 20R$~190R$、官方支持”多行营销广告条目淹没系统无障碍说明，同时将引导文案全量字节数组加密。

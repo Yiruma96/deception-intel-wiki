@@ -29,3 +29,6 @@ ui_self_check: "企业财务与办公人员在伪装成ShareFile安全加密文�
 ## 5. 权威一手信源
 - [Abnormal AI - Credential Phishing Attack Poses as a Secure Message Shared by the IRS](https://abnormal.ai/threat-intelligence/digest/credential-phishing-attack-poses-as-a-secure-message-shared-by-the-irs)
 - [MailGuard - Phishing Attempt Masquerades as Smartsheet File-Share Email](https://www.mailguard.com.au/blog/phishing-attempt-masquerades-as-smartsheet-commercial-credit-file-share-email)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] HTA_ShareFile2026UAC_236a5409]] — 2026-11-28 捕获的 46 KB 商业化高仿 Windows HTA 套件 `Documents_en028.hta`，绘制逼真的 **`ShareFile Secure Document Portal · 2026.4`** 加密文档加载进度条，源码留有 `// CHANGE THIS URL MANUALLY` 与 `var MSI_URL, PREP_MS, UAC_TIMEOUT_MS` 精确卡点配合系统 UAC 提权弹窗诱导点击“是”安装恶意 MSI。

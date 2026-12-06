@@ -33,3 +33,6 @@ Proofpoint 披露 ClickFix 早中期波及至少 300 家机构的经典模板：
 
 ## 5. 权威一手信源
 - [Proofpoint: ClickFix Social Engineering Technique Floods Landscape](https://www.proofpoint.com/us/blog/threat-insight/security-brief-clickfix-social-engineering-technique-floods-threat-landscape)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] ClickFix_SVG_ChromeAwSnap_2775c1d2]] — 2025-11-13 捕获的 2,153 字节精巧 ClickFix SVG 附件 `Court-Order.svg`，利用 `<svg><foreignObject>` 在浏览器内精准伪造 Google Chrome 经典崩溃页 `Aw, Snap!`，谎称“缺少图形驱动导致法院文件崩溃”，分步教学诱导受害者按 `Windows key + R` 并键入 `cmd` 执行远控载荷。

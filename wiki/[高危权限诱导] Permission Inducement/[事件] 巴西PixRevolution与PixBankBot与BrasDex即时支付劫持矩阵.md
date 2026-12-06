@@ -20,3 +20,7 @@
 * [ThreatFabric: Double Trouble in LATAM — BrasDex & Casbaneiro](https://www.threatfabric.com/blogs/double-trouble-in-latam)
 * [ThreatFabric: Rocinante — The Trojan Horse That Wanted to Fly (2024-08-28)](https://www.threatfabric.com/blogs/the-trojan-horse-that-wanted-to-fly-rocinante)
 * [Kaspersky Securelist: Evolution of Zanubis Banking Trojan for Android (2025-05-28)](https://securelist.com/evolution-of-zanubis-banking-trojan-for-android/116588/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] Banker_WhatsWhereAntiUninstall_1349c3c6]] — 真机 UTG 实测巴西银行木马（`service.webview.webkisz`），以“实时追踪任意 WhatsApp 号码”为社工诱饵且对外错配三个不同名称（`WhatsWhere`/`WhatsRastreio`/`WhatsLocaliza`），冷启动弹双 Toast 直跳无障碍页，获权后自动连按最近任务关闭设置、自点悬浮窗开关，并遇卸载器连按 BACK 强阻撤权。
+- [[[sample] BrazilINSS_RevolutionBlankA11y_3a59035c]] — 2026 年巴西 `PixRevolution` 关联实样（`com.fenixeye.rvl`，资源残留 `meu.inss.gov.br` 社保仿冒），将无障碍名称与描述双双置为空串导致系统列表出现空白条目，教学页却指导开启 `Revolution`，获权 800ms 即弹全屏黑遮罩自动点确屏幕共享并阻断撤权。

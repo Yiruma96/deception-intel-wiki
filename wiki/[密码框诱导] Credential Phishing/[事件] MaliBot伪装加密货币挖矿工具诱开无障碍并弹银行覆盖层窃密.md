@@ -33,3 +33,6 @@ page-tagger 识别禁用返回键的强制重登录 WebView 浮层与非桌面�
 
 ## 5. 权威一手信源
 - [F5 Labs: Investigates MaliBot Banking Trojan](https://www.f5.com/labs/articles/f5-labs-investigates-malibot)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] MaliBot_AmazonPixelLauncher_3eb7efa7]] — Pool-02 实测 **MaliBot** 银行/MFA 窃密样本（`Amazon App`），外层沿用卡车停车游戏 Application 存根解密 819 KB 加密载荷，不仅盗用“Android 无障碍问题扫描服务”话术诱权，还罕见夹带 `Launcher3` 资源并将 `PixelLauncher` 声明为 `HOME` 桌面接管入口。

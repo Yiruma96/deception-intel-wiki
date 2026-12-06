@@ -21,3 +21,4 @@ platform: "Android"
 
 ### 实测在野样本逆向剖析（直接挂载）
 - [BanBra (`com.brazil.android.free` / `b5a64791`) — Defensor Digital极简弹窗+Firebase实时远控与FakeLock全屏GIF叠层实测逆向](samples/[sample]%20BanBra_com.brazil.android.free_b5a64791.md)
+- [[[sample] BanBra_DefensorIDFirebase_bbfb6ded]] — 巴西 **BanBra** 银行木马实测样本（`com.secure.protect.world`，`DEFENSOR ID`），空壳主界面弹单按钮不可取消弹窗直跳无障碍、拒授悬浮窗即递归重跳，获权后注册为 Firebase 远控节点下发全屏 WebView GIF 假锁屏实施后台网银盗刷。

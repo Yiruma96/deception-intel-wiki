@@ -25,3 +25,5 @@
 - [Sova (`com.civil.concert` / `15eae913`) — 假Chrome更新三步图文教学+12张截图与APK Sig Block 42载荷隐藏实测逆向](samples/[sample]%20Sova_com.civil.concert_15eae913.md)
 - [Sova (`com.card.gift` / `f3fc80a8`) — 仿PancakeSwap去中心化钱包+动画鼠标高仿系统设置HTML与死链Reject按钮实测逆向](samples/[sample]%20Sova_com.card.gift_f3fc80a8.md)
 - [[[sample] Sova_ArasKargoA11yInsights_6f7e57ed]] — 真机 UTG 实测 Sova 样本，冒用土耳其快递品牌 `Aras Kargo`，空壳 Launcher 经 `DexClassLoader` 解密后先弹假系统检查框再三步教学逼开无障碍，尤为狡猾的是直接盗用微软开源工具 `Accessibility Insights` 文案充当 `android:description` 洗白权限用途。
+- [[[sample] Sova_TinderRedOverlayA11yInsights_ec5b083c]] — 真机 UTG 实测 Sova 样本，外壳冒充交友会员 `Tinder Platinum`，本地 HTML 却弹出“Chrome 浏览器更新”教学并叠加**整屏红色悬浮遮罩**，无障碍描述再次盗用微软开源 `Accessibility Insights` 合规文案洗白权限诉求。
+- [[[sample] Sova_ChromeOEM3StepUpdate_bbaf483c]] — 真机 UTG 实测 Sova 样本（`com.crop.horse` / 内部 `by.onliner.catalog`，冒充 `Chrome`），冷启动以本地 HTML 伪称“浏览器更新成功”并按不同手机厂商定制三步教学，配合“开启无障碍保护数据”恐吓弹窗与盗用“扫描无障碍问题”描述诱权。

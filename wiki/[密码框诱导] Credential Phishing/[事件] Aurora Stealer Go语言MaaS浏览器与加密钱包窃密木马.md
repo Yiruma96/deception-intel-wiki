@@ -40,3 +40,8 @@ Brandefense 分析的 Go 语言商业窃密木马 Aurora Stealer（地下按月�
 ## 五、一手权威信源
 
 - [Aurora Stealer Threat Intelligence Profile - Brandefense](https://brandefense.io/odin-research/what-is/aurora-stealer/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] MacStealer_Go124CloudMeta_f07f6f5f]] — 9.33 MB Go 1.24 编译的 macOS 凭据窃密器，静态同时包含 **AWS (`169.254.169.254`)、阿里云 (`100.100.100.200`)、Azure (`vmId`) 与 GCP (`metadata/v1/id`)** 四大公有云元数据探针，兼顾本地浏览器/钱包窃取与云端 macOS CI/CD 节点凭据收割。
+- [[[sample] MacStealer_GoDoHBrowserStealer_77938e7d]] — 7.73 MB 未签名 Go 语言 macOS 窃密载荷，链接 `Security.framework`，静态命中 `browser_or_wallet_theft`、`b64_gzip_loader` 及 DNS-over-HTTPS 查询模板 `hxxps://%s%s?name=%s&type=A` 以规避传统明文 DNS 审计。
+- [[[sample] MacStealer_GoNginxPersist_88d88b49]] — 7.68 MB 未签名 Go 语言 macOS 窃密与驻留载荷，链接 `Security.framework`，融合浏览器/钱包凭据提取与 `LaunchAgents` 持久化回连，面向同时安装开发与运维工具的 Mac 终端。

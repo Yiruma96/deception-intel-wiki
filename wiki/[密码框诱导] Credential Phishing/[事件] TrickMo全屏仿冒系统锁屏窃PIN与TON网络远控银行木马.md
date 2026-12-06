@@ -17,3 +17,8 @@
 * [ThreatFabric: New TrickMo Variant — Device Take Over Targeting Banking, Fintech, Wallet & Auth Apps](https://www.threatfabric.com/blogs/new-trickmo-variant-device-take-over-malware-targeting-banking-fintech-wallet-auth-app)
 * [Cleafy Labs: A New TrickMo Saga — From Banking Trojan to Victim's Data Leak](https://www.cleafy.com/cleafy-labs/a-new-trickmo-saga-from-banking-trojan-to-victims-data-leak)
 * [Zimperium: Expanding the Investigation — Deep Dive into Latest TrickMo Samples](https://zimperium.com/blog/expanding-the-investigation-deep-dive-into-latest-trickmo-samples)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] TrickMo_GoogleServicesSmartClick_17fc5d1c]] — 2025 年反沙箱未自动触发池实测 TrickMo 样本（`Google services`），内嵌多语言本地 HTML 分步教学（`Activate services for the Google Play services`）配一键 `openAccessibilitySettings` JS 桥与伪造 `isAccessibilityTool="true"`，获权后直连 `smartclickhub[.]eu` 收割短信、锁屏 PIN 与银行凭据。
+- [[[sample] TrickMo_BotTemplateZIPTamper_2cdfb07d]] — 2025 年 Pool-02 实测 **TrickMo** 样本（`breatham.li373.pai`，`Google services`），采用 ZIP 条目伪加密对抗传统解包分析，而本地 HTML 竟未清理地残留开发注释 `'bot template title (Android Update)'` 与 `%APP_TITLE%` 占位符，获权后同样连向 `smartclickhub[.]eu`。
+- [[[sample] TrickMo_ClickerJsonAutoGrant_11af0da9]] — 2024 年 Pool-02 实测 **TrickMo** 样本（`consnews.matt960.can`，四处标签统一冒充 `Google services` 并逐字抄袭官方描述），冷启动播放假加载动画引流三步教学，内置规则文件 **`clicker.json`** 自动代点系统确认窗与设备管理器激活，随后跳转 `xxxtik[.]com`。
