@@ -6,12 +6,12 @@ updated: "2026-12-06"
 
 # [总览] 端侧诱骗APT行动总索引（MOC）
 
-> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **190** 篇，最后更新：`2026-12-06`，覆盖至 `Hop-80B`）。
+> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **203** 篇，最后更新：`2026-12-06`，覆盖至 `Hop-84B`）。
 
 ## [金融欺诈] Financial Fraud（0 篇）
 
 
-## [高危权限诱导] Permission Inducement（48 篇）
+## [高危权限诱导] Permission Inducement（61 篇）
 
 - [[[APT] APT-C-23（Arid Viper）伪装加密聊天与邀请码商店SpyC23间谍软件]]
 - [[[APT] APT29假冒外交官借加密聊天诱骗输入微软设备码劫持云账号]]
@@ -20,9 +20,13 @@ updated: "2026-12-06"
 - [[[APT] BadBazaar与Moonshine 仿冒社区宗教应用跨平台定向监控]]
 - [[[APT] BadBazaar木马化Signal与FlyGram上架商店诱开云同步与关联设备]]
 - [[[APT] Bahamut组织WhatsApp投递伪装SafeChat聊天应用诱开无障碍窃密]]
+- [[[APT] Bahamut组织将SoftVPN重打包为伪装应用SecureVPN诱导输入激活码并授予VpnService与无障碍权限]]
 - [[[APT] Blind Eagle滥用Windows库配置文件挂载远程WebDAV目录诱导资源管理器双击木马案]]
 - [[[APT] BlueNoroff借加密投资PDF与假内部阅读器诱导放行RustBucket]]
+- [[[APT] BlueNoroff组织利用投资招聘话术诱导加密企业工程师运行ObjCShellz远程终端载荷案]]
 - [[[APT] Careto仿冒国际主流大报新闻子域名引导外交政企目标进入伪造插件升级页点击安装间谍木马案]]
+- [[[APT] Confucius组织投放Hornbill与SunBird伪装宗教及防务聊天应用诱导无障碍权限窃取WhatsApp语音案]]
+- [[[APT] Contagious Interview行动假冒猎头诱导求职者挂载伪装视频会议磁盘映像窃取钥匙串与钱包案]]
 - [[[APT] DarkHotel 高端酒店Wi-Fi实名识别与假软件更新弹窗狙击高管]]
 - [[[APT] DoNot Team伪装南亚安全聊天应用弹窗诱导开启安卓无障碍权限窃密]]
 - [[[APT] Earth Berberoka伪造博彩客户端与Flash安装界面跨平台投毒]]
@@ -43,22 +47,31 @@ updated: "2026-12-06"
 - [[[APT] MuddyWater 劫持机构邮箱诱装Atera-SimpleHelp合法RMM远控]]
 - [[[APT] MuddyWater借合法云盘投递伪装文件夹LNK诱导安装RMM远控]]
 - [[[APT] Nomadic Octopus伪造俄文版即时通讯替代客户端与会议应用诱导安装植入木马案]]
+- [[[APT] OSX DazzleSpy与MacMa水坑投递伪装插件安装器诱导授予录音录屏权限案]]
+- [[[APT] OSX WindTail伪装政府会议公文图标诱导点击打开确认框持久化窃密案]]
 - [[[APT] Sandworm APT44 投毒KMS激活工具与假Windows更新定向投放]]
 - [[[APT] Scattered Spider (Octo Tempest UNC3944) IT服务台语音重置MFA与RMM勒索]]
 - [[[APT] Secret Blizzard劫持网络强制门户弹出伪装卡巴斯基证书安装向导诱导驻外使团点击提权案]]
+- [[[APT] SnatchCrypto投递伪装求职沟通资料的木马化应用捆绑包诱导区块链员工运行远控案]]
+- [[[APT] Storm Cloud组织投递伪装日常工作应用的Gimmick木马利用云盘通道窃密案]]
 - [[[APT] Storm-2372借Teams邀请诱骗微软设备码页面授权接管账号]]
 - [[[APT] StrongPity水坑劫持分发木马化WinRAR与TrueCrypt官方安装向导诱导手动安装监控后门案]]
+- [[[APT] TodoSwift伪装比特币投资风险研报诱导双击运行并在诱饵文档掩护下拉取远控案]]
 - [[[APT] Tortoiseshell虚构美国退伍军人招聘门户与猎头身份诱导下载求职应用及带宏表格植入后门案]]
+- [[[APT] TraderTraitor伪装加密货币智能套利桌面端诱导手动安装盗取巨额资产案]]
 - [[[APT] Transparent Tribe（APT36）恋爱蜜罐诱装Android间谍软件CapraRAT]]
 - [[[APT] Turla水坑劫持政务网站弹出伪造Flash更新提示框诱导安装木马]]
 - [[[APT] VajraSpy伪装巴基斯坦新闻资讯与私密聊天应用诱导授权无障碍窃取通讯隐私案]]
 - [[[APT] ValleyRAT（Winos 4.0 银狐）假税务稽查与单字节篡改签名内核Rootkit]]
 - [[[APT] ViperRAT伪装聊天与娱乐应用上架商店诱授权限实施中东定向窃密]]
 - [[[APT] Void Rabisu搭建像素级克隆开源办公与通讯软件官网诱导下载运行木马安装器案]]
+- [[[APT] WolfRAT针对东南亚目标伪装谷歌服务组件循环跳转设置页诱导通知监听与设备管理器窃密案]]
 - [[[APT] WyrmSpy与DragonEgg APT41仿冒系统通知与聊天应用安卓监控]]
+- [[[APT] 伊朗关联组织AppMilad伪装免费虚拟专网与接码应用投放RatMilad诱导高危权限窃密案]]
 - [[[APT] 假冒加密风投机构与行业记者通过克隆Calendly预约页诱导授权及植入木马盗币案]]
 - [[[APT] 朝鲜关联团伙假冒Web3风投邀约Zoom会议投递伪造音频补丁盗币]]
 - [[[APT] 朝鲜关联组织伪造MiroTalk与FreeConference视频会议页诱装远控木马]]
+- [[[APT] 朝鲜关联组织借区块链合作诱饵投递伪装评估应用包部署SpectralBlur后门案]]
 - [[[APT] 银狐SilverFox与ValleyRAT假税务稽查与仿冒办公软件财务U盾盗刷]]
 - [[[APT] 韩国网站登录强制安全插件安装页被篡改投递伪装网银安全控件TrollAgent]]
 

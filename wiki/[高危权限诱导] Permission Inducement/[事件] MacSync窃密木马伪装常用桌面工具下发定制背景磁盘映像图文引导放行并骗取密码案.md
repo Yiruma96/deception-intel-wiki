@@ -1,0 +1,31 @@
+---
+title: "[事件] MacSync窃密木马伪装常用桌面工具下发定制背景磁盘映像图文引导放行并骗取密码案"
+schema_version: "2.3"
+entry_type: "事件"
+category: "[高危权限诱导] Permission Inducement"
+region: "全球"
+date: "2025-12"
+hop: "Hop-82B"
+ui_self_check: "受害者在伪装办公与开发工具的磁盘映像挂载窗口及伪造系统偏好设置弹窗中，被分步右键打开指引与身份验证话术诱导放行程序并输入开机密码，导致钥匙串被解密窃取。"
+---
+
+# [事件] MacSync窃密木马伪装常用桌面工具下发定制背景磁盘映像图文引导放行并骗取密码案
+
+## 0. §四.4 界面诱骗一句话自检
+> 受害者在伪装办公与开发工具的磁盘映像挂载窗口及伪造系统偏好设置弹窗中，被分步右键打开指引与身份验证话术诱导放行程序并输入开机密码，导致钥匙串被解密窃取。
+
+## 1. 事件摘要与核心载体
+MacSync窃密家族伪装常用桌面与加密工具分发大体量诱饵磁盘映像，利用内置多步图文背景引导用户右键绕过拦截，随后弹出高仿系统认证对话框骗取开机密码。
+
+## 2. 端侧交互行为链（4 阶段）
+1. 伪装热门桌面应用下发填充诱饵文件的磁盘映像 → 2. 挂载背景图分步指引受害者右键选择打开绕过安全提示 → 3. 弹出高仿系统设置认证框诱导输入并核验管理员密码 → 4. 释放混淆脚本窃取钥匙串秘钥、浏览器凭据与配置数据
+
+## 3. 权威披露原话与界面诱骗信号
+> the familiar right-click open instruction is still present in this sample
+
+## 4. 3B Agent 端侧防御与检测要点
+检测智能体应识别挂载卷内直接启动程序的异常路径，并拦截非系统进程频繁调用本地目录服务验证用户明文密码的行为。
+
+## 5. 权威一手信源
+- [MacSync Stealer Evolves: From ClickFix to Code-Signed Swift Malware - Jamf Threat Labs](https://www.jamf.com/blog/macsync-stealer-evolution-code-signed-swift-malware-analysis/)
+- [Kaspersky discovers a new version of MacSync malware stealing credentials and crypto from macOS users](https://www.kaspersky.com/about/press-releases/kaspersky-discovers-a-new-version-of-macsync-malware-stealing-credentials-and-crypto-from-macos-users)

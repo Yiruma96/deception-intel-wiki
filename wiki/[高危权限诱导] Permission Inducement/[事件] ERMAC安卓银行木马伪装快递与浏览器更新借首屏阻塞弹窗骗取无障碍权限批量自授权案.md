@@ -1,0 +1,31 @@
+---
+title: "[事件] ERMAC安卓银行木马伪装快递与浏览器更新借首屏阻塞弹窗骗取无障碍权限批量自授权案"
+schema_version: "2.3"
+entry_type: "事件"
+category: "[高危权限诱导] Permission Inducement"
+region: "波兰与欧美"
+date: "2022-05"
+hop: "Hop-83B"
+ui_self_check: "受害者在运行伪装联邦快递或浏览器更新应用的安装后首屏界面时，被必须开启系统辅助服务以完成组件初始化或查看包裹状态的强阻断弹窗话术迫使，开启了无障碍服务权限并触发四十余项运行时权限的自动批准。"
+---
+
+# [事件] ERMAC安卓银行木马伪装快递与浏览器更新借首屏阻塞弹窗骗取无障碍权限批量自授权案
+
+## 0. §四.4 界面诱骗一句话自检
+> 受害者在运行伪装联邦快递或浏览器更新应用的安装后首屏界面时，被必须开启系统辅助服务以完成组件初始化或查看包裹状态的强阻断弹窗话术迫使，开启了无障碍服务权限并触发四十余项运行时权限的自动批准。
+
+## 1. 事件摘要与核心载体
+安卓银行木马ERMAC伪装快递与浏览器更新应用，利用首屏阻塞式弹窗诱导开启无障碍服务，随后自动批量授权四十余项权限并向四百余款金融应用注入钓鱼覆盖层。
+
+## 2. 端侧交互行为链（4 阶段）
+1. 伪造快递物流与浏览器更新页面诱骗用户侧载恶意安卓应用 → 2. 首屏弹出强阻断提示诱导受害者跳转设置开启无障碍服务 → 3. 滥用无障碍接口自动启用悬浮窗并批量自授四十余项敏感权限 → 4. 隐藏桌面图标并针对四百余款网银与加密钱包弹出覆盖层窃取凭据
+
+## 3. 权威披露原话与界面诱骗信号
+> On installing the application, it prompts the user to turn on the Accessibility Service. When the victim grants this permission, it starts abusing services by auto-enabling overlay activity and auto-granting permissions.
+
+## 4. 3B Agent 端侧防御与检测要点
+安全智能体应监测无障碍服务开启后毫秒级自动点击系统权限弹窗的异常自动化序列，实时吊销其覆盖层绘制能力。
+
+## 5. 权威一手信源
+- [ERMAC Malware Back In Action: New Threats And Attack Methods - Cyble](https://cyble.com/blog/ermac-back-in-action/)
+- [ERMAC - another Cerberus reborn - Threat Fabric](https://www.threatfabric.com/blogs/ermac-another-cerberus-reborn)
