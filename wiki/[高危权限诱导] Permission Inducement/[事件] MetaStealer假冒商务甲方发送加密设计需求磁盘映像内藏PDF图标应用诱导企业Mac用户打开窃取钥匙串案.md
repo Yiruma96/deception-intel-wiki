@@ -29,3 +29,6 @@ SentinelOne披露专门针对企业与创意行业macOS用户的Go语言混淆�
 ## 5. 权威一手信源
 - [macOS MetaStealer: New Family of Obfuscated Go Infostealers Spread in Targeted Client Lures - SentinelOne](https://www.sentinelone.com/blog/macos-metastealer-new-family-of-obfuscated-go-infostealers-spread-in-targeted-attacks/)
 - [MetaStealer Malware Targeting Enterprise macOS Users via Fake Brief DMGs](https://www.helpnetsecurity.com/2023/09/13/macos-malware-enterprise-users/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_UrgentReportFinal_2025Dec_BusinessLureDMG_667e278e|[sample] macOS_UrgentReportFinal_2025Dec_BusinessLureDMG_667e278e（2025-12-08 商务紧急报告伪装DMG实样Urgent_report_final.dmg：2.83MB借文档命名封装可执行磁盘映像实施办公鱼叉）]]（`sha256:667e278ef52f` · 本地实样已落盘）

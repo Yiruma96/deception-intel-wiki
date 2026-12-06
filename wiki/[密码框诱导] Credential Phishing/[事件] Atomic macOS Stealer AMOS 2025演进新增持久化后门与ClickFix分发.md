@@ -32,6 +32,9 @@ Moonlock 与 Darktrace 2025 年披露 Atomic macOS Stealer（AMOS）已从一次
 - [Darktrace: Atomic Stealer Investigation](https://www.darktrace.com/blog/atomic-stealer-darktraces-investigation-of-a-growing-macos-threat)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_AMOS_2025Mar_InstallerV154_5MBDMG_22dc8953|[sample] macOS_AMOS_2025Mar_InstallerV154_5MBDMG_22dc8953（2025-03-22 AMOS 5.61MB逼真体量镜像Installer_v.1.54.dmg：模拟正规桌面安装包体积诱骗绕过拦截窃密）]]（`sha256:22dc8953d4ce` · 本地实样已落盘）
+- [[samples/[sample] macOS_AMOS_2026Apr_15MB_BloatedHelperFat_5d522023|[sample] macOS_AMOS_2026Apr_15MB_BloatedHelperFat_5d522023（2026-04-07 AMOS 15.55MB超级膨胀双架构实样helper：体量扩增30倍+Ad-Hoc setup签名+全量静态脱敏对抗查杀）]]（`sha256:5d52202388cd` · 本地实样已落盘）
+- [[samples/[sample] macOS_AMOS_2024Dec_KoreanKakaoTalk_141KBDMG_ffe7215f|[sample] macOS_AMOS_2024Dec_KoreanKakaoTalk_141KBDMG_ffe7215f（2024-12-18 AMOS仿韩国国民通讯软件KakaoTalk_v.7.40.dmg：141KB极简无公证DMG定向东亚Mac用户窃密）]]（`sha256:ffe7215f535e` · 本地实样已落盘）
 - [[samples/[sample] macOS_AMOS_2025Sep_BigDeals_3MBUniversalFat_e52dd701|[sample] macOS_AMOS_2025Sep_BigDeals_3MBUniversalFat_e52dd701（2025-09-05 AMOS 3.28MB膨胀双架构实样update：Ad-Hoc伪装电商促销名bigdeals+全量隐藏明文C++窃密）]]（`sha256:e52dd70113d1` · 本地实样已落盘）
 - [[samples/[sample] macOS_AMOS_2025Oct_NerwicaUpdate_UniversalFat_d266c16e|[sample] macOS_AMOS_2025Oct_NerwicaUpdate_UniversalFat_d266c16e（2025-10-09 AMOS被黑站点nerwica[.]org投递update双架构实样：479KB C++ Universal Fat+Ad-Hoc setup签名）]]（`sha256:d266c16e4cb4` · 本地实样已落盘）
 - [[samples/[sample] macOS_AMOS_2025Feb_FakeSaaSTaskTrackr_DMG_b0ce991e|[sample] macOS_AMOS_2025Feb_FakeSaaSTaskTrackr_DMG_b0ce991e（2025-02-26 AMOS虚构办公协作软件TaskTrackr.dmg：636KB无公证DMG借求职面试/项目协作诱骗Mac员工运行窃密）]]（`sha256:b0ce991e5088` · 本地实样已落盘）

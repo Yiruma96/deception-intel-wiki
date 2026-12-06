@@ -54,15 +54,15 @@
 - **四大安全顶会 + 人机交互顶会**：USENIX Security / IEEE S&P / ACM CCS / NDSS / CHI（如 `DARKFLEECE`、`UIGuard`、`AidUI`、`AppRay`、`LoanWatch`），同时与 `C:\my_research\llm_wiki` 学术主库形成互补。
 
 <!-- AUTO_STATS_START -->
-## 七、全网信源实测命中统计（自动更新于 2026-12-07 03:02）
-- 当前全库一手资料总计：**2666** 篇 | 在野样本独立剖析报告：**848** 份 | 已覆盖独立信源域名：**780** 个
+## 七、全网信源实测命中统计（自动更新于 2026-12-07 03:21）
+- 当前全库一手资料总计：**2686** 篇 | 在野样本独立剖析报告：**874** 份 | 已覆盖独立信源域名：**789** 个
 
 | 信源域名 / 来源 | 已落盘篇数 | 覆盖赛道 / 批次 |
 | :--- | :---: | :--- |
-| `securelist.com` | 89 | APT攻击、ClickFix命令诱导、Hop 22A、Hop 26B、Hop 27B 等(22项) |
-| `www.malwarebytes.com` | 71 | APT攻击、ClickFix命令诱导、Hop 22A、Hop 23B、Hop 28B 等(19项) |
+| `securelist.com` | 90 | APT攻击、ClickFix命令诱导、Hop 22A、Hop 26B、Hop 27B 等(22项) |
+| `www.malwarebytes.com` | 72 | APT攻击、ClickFix命令诱导、Hop 22A、Hop 23B、Hop 28B 等(19项) |
 | `www.trendmicro.com` | 62 | APT攻击、ClickFix命令诱导、Hop 23B、Hop 24A、Hop 24B 等(23项) |
-| `www.threatfabric.com` | 55 | Hop 22A、Hop 23A、Hop 28A、Hop-32A、Hop-37A 等(9项) |
+| `www.threatfabric.com` | 56 | Hop 22A、Hop 23A、Hop 28A、Hop-32A、Hop-37A 等(9项) |
 | `www.microsoft.com` | 53 | APT攻击、ClickFix命令诱导、Hop 22A、Hop 23B、Hop 24B 等(22项) |
 | `unit42.paloaltonetworks.com` | 48 | APT攻击、ClickFix命令诱导、Hop 23B、Hop 27A、Hop 27B 等(19项) |
 | `www.proofpoint.com` | 47 | APT攻击、ClickFix命令诱导、Hop 23B、Hop 24B、Hop 28B 等(23项) |
@@ -97,6 +97,6 @@
 | `www.intego.com` | 16 | Hop-59B、高危权限诱导 |
 | `www.sophos.com` | 15 | APT攻击、ClickFix命令诱导、Hop-40B、Hop-45B、Hop-59A 等(8项) |
 | `blog.checkpoint.com` | 15 | Hop-32B、Hop-36A、Hop-45A、Hop-48B、Hop-62B 等(8项) |
+| `www.huntress.com` | 14 | Hop 26A、Hop 28B、Hop-32A、Hop-37B、Hop-48A 等(7项) |
 | `moonlock.com` | 14 | Hop-37B、密码框诱导、金融欺诈、高危权限诱导 |
-| `www.ftc.gov` | 14 | Hop 26A、Hop-36B、Hop-41B、Hop-43B、Hop-45B 等(7项) |
 <!-- AUTO_STATS_END -->

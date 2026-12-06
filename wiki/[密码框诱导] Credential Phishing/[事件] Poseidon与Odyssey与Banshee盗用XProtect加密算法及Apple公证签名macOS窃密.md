@@ -19,4 +19,5 @@
 * [CloudSEK: Threat Actors Impersonate Microsoft Teams to Deliver Odyssey via ClickFix](https://www.cloudsek.com/blog/threat-actors-impersonate-microsoft-teams-to-deliver-odyssey-macos-stealer-via-clickfix)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_AMOS_Odyssey_2025May_FileDMG_PairedBinary_15b17ef3|[sample] macOS_AMOS_Odyssey_2025May_FileDMG_PairedBinary_15b17ef3（2025-05-12 AMOS/Odyssey同日配对File.dmg实样：402KB外层DMG与Wave 30同日169KB Odyssey File内核形成镜像-载荷完整配对）]]（`sha256:15b17ef342a4` · 本地实样已落盘）
 - [[samples/[sample] macOS_Odyssey_2025May_FileLinkerSignedFat_59c00aab|[sample] macOS_Odyssey_2025May_FileLinkerSignedFat_59c00aab（2025-05-12 Odyssey窃密器File实样：169KB极简C++双架构Mach-O与File-55554944临时签名）]]（`sha256:59c00aab2126` · 本地实样已落盘）

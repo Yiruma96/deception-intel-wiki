@@ -41,4 +41,5 @@ tags:
 2. [ClickFix活动向macOS传递AMOS - SOC Prime](https://socprime.com/zh/active-threats/amos-and-backdoors-target-macos-through-clickfix/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] ClickFix_macOS_2026Mar_Oauth3API_ShToDMG_636fa90a|[sample] ClickFix_macOS_2026Mar_Oauth3API_ShToDMG_636fa90a（2026-03-21 macOS ClickFix Shell转DMG实样Oauth3API.dmg：221KB借Web3 OAuth API认证诱骗终端命令拉取并挂载恶意镜像）]]（`sha256:636fa90aebab` · 本地实样已落盘）
 - [[[sample] ClickFix_macOS_TmpUpdateDropper_58cb0b62]] — 170 字节标准 macOS ClickFix 终端粘贴载荷，切换至临时目录后从 `54654[.]alphacinder[.]digital/apps.bin` 下载二阶段二进制存为 `update`，立即调用 `xattr -c` 清除 macOS Gatekeeper 隔离标记并赋权执行。

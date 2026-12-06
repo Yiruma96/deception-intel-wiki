@@ -29,3 +29,7 @@ Crazy Evil团伙虚构远程岗位诱导求职者下载伪装GrassCall或Zoom的
 ## 5. 权威一手信源
 - [Fake Zoom and Slack downloads are spreading the new Sonoma stealer - Moonlock](https://moonlock.com/zoom-slack-downloads-spreading-sonoma-stealer)
 - [Unmasking GrassCall Campaign: The Hackers Behind Job Recruitment Cyber Scams - Seqrite](https://www.seqrite.com/blog/unmasking-grasscall-campaign-the-hackers-behind-job-recruitment-cyber-scams/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_FakeMeetenApp_2024Nov_MeetingTrapDMG_2f516082|[sample] macOS_FakeMeetenApp_2024Nov_MeetingTrapDMG_2f516082（2024-11-21 虚构视频面试软件MeetenAppSetup.dmg：6.52MB无公证DMG关联134.209.242.56诱骗高管与Web3人员安装窃密）]]（`sha256:2f516082a8b5` · 本地实样已落盘）
+- [[samples/[sample] macOS_FakeBraveTalk_2026Nov_Web3MeetingDMG_8380cf93|[sample] macOS_FakeBraveTalk_2026Nov_Web3MeetingDMG_8380cf93（2026-11-03 仿Web3隐私视频会议BraveTalk.dmg：3.75MB无公证DMG借加密商务通话诱骗绕过Gatekeeper窃密）]]（`sha256:8380cf936959` · 本地实样已落盘）

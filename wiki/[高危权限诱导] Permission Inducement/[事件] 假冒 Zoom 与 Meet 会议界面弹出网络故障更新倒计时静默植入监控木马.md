@@ -41,5 +41,6 @@ tags:
 2. [Fake Zoom and Google Meet scams install Teramind: A technical deep dive - Malwarebytes](https://www.malwarebytes.com/blog/threat-intel/2026/02/fake-zoom-and-google-meet-scams-install-teramind-a-technical-deep-dive)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_FakeMicrosoftTeams_2025May_EnterpriseDMG_7ccf7d51|[sample] macOS_FakeMicrosoftTeams_2025May_EnterpriseDMG_7ccf7d51（2025-05-12 仿微软企业会议客户端MicrosoftTeams.dmg：4.74MB无公证DMG体积不足正版3%瞄准企业Mac办公网）]]（`sha256:7ccf7d51c42b` · 本地实样已落盘）
 - [[samples/[sample] macOS_OverLord_FakeZoomMeetings_40MB_ARM64Go_7878031f|[sample] macOS_OverLord_FakeZoomMeetings_40MB_ARM64Go_7878031f（OverLord仿ZoomMeetings 40.4MB ARM64 Go实样：Ad-Hoc a.out签名+大体积Go后门针对Apple Silicon会议社工投毒）]]（`sha256:7878031f2bd9` · 本地实样已落盘）
 - [[[sample] WebLure_FakeZoomDropboxMSI_873011c1]] — 2026-07-08 捕获的 5.4 KB 高仿视频会议拦截页 `zoom-update.html`，谎称“当前 Zoom 版本过旧不支持安全连接、必须升级 6.5.1 补丁才能入会”，加载 2 秒后自动切换进度条并从合法 **Dropbox** 直链下载 `Zoomupdateinstaller.msi`。

@@ -12,6 +12,8 @@ updated: 2026-12-06
 2025–2026 年新兴 macOS 窃密器集群（DigitStealer、KoiStealer、CrashStealer）高度聚焦开发者与加密资产持有者：DigitStealer 借 Cloudflare Pages 托管 Ledger 钱包调包脚本并死循环 `dscl` 验密；KoiStealer 冒充 `VisualStudioHelper` 弹窗窃密；CrashStealer 则在 Apple Silicon 上直接伪造 `com.apple.crashreporter` 系统崩溃报告进程窃取浏览器凭据。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_ObsidianPhishing_2024Sep_FabricatedV210DMG_46ed397a|[sample] macOS_ObsidianPhishing_2024Sep_FabricatedV210DMG_46ed397a（2024-09-09 同日并行投毒Obsidian_v.2.10.dmg：5.03MB无公证DMG虚构超前大版本号诱骗老用户抢先升级窃密）]]（`sha256:46ed397a3907` · 本地实样已落盘）
+- [[samples/[sample] macOS_ObsidianPhishing_2024Sep_V17DMG_2d52d65e|[sample] macOS_ObsidianPhishing_2024Sep_V17DMG_2d52d65e（2024-09-09 假冒知识库神器Obsidian_v.1.7.malware.dmg：4.27MB无公证DMG精准瞄准科研与研发人员窃取本地笔记与密码）]]（`sha256:2d52d65e91ea` · 本地实样已落盘）
 - [[samples/[sample] macOS_NotnullOSX_SystemClient_GoUniversalDscl_ff7f0c39|[sample] macOS_NotnullOSX_SystemClient_GoUniversalDscl_ff7f0c39（notnullOSX双架构29.1MB Go窃密后门：伪装com.system.client签名ID+dscl验密+加密钱包窃取与跨架构覆盖）]]（`sha256:ff7f0c39aa90` · 本地实样已落盘）
 - [[samples/[sample] macOS_GoSorry_DylibHijack_GitHubStegoJPEG_17b84ed0|[sample] macOS_GoSorry_DylibHijack_GitHubStegoJPEG_17b84ed0（GoSorry动态库劫持窃密实样liboptimizer.dylib：10.7MB Go恶意dylib+滥用GitHub Raw隐写JPEG拉取二阶段+钥匙串浏览器钱包全窃）]]（`sha256:17b84ed0f8bd` · 本地实样已落盘）
 - [[samples/[sample] macOS_FkCodec_SignedKeychainGenieo_979c6de8|[sample] macOS_FkCodec_SignedKeychainGenieo_979c6de8（有效Apple签名Sol Bernstain FkCodec假解码器：调用KeychainFindGenericPassword读取login.keychain）]]（`sha256:979c6de81cc0` · 本地实样已落盘）

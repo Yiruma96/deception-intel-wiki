@@ -6,12 +6,12 @@ updated: "2026-12-07"
 
 # [总览] 端侧诱骗APT行动总索引（MOC）
 
-> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **264** 篇，最后更新：`2026-12-07`，覆盖至 `Hop-101B`）。
+> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **266** 篇，最后更新：`2026-12-07`，覆盖至 `Hop-102B`）。
 
 ## [金融欺诈] Financial Fraud（0 篇）
 
 
-## [高危权限诱导] Permission Inducement（105 篇）
+## [高危权限诱导] Permission Inducement（107 篇）
 
 - [[[APT] APT-C-23（Arid Viper）伪装加密聊天与邀请码商店SpyC23间谍软件]]
 - [[[APT] APT28组织OSX.Komplex将木马封装为航天规划PDF图标应用包诱导双击展示真文档掩护驻留案]]
@@ -19,6 +19,7 @@ updated: "2026-12-07"
 - [[[APT] APT29假冒外交官借加密聊天诱骗输入微软设备码劫持云账号]]
 - [[[APT] APT32组织OSX.OceanLotus与KerrDown伪装Word公文图标与Flash安装器诱导双击展示掩护文档案]]
 - [[[APT] APT33冒充波音等航空防务名企发送高薪招聘邮件诱导点击运行职位描述HTA加载后门案]]
+- [[[APT] APT38借已获全盘访问的Finder重命名TCC目录篡改TCC.db及企业MDMOverrides.plist隐藏隐私授权盲区剖析案]]
 - [[[APT] APT43仿冒半岛政策文稿诱开恶意文档静默加载浏览器扩展SHARPEXT窃读邮件]]
 - [[[APT] Arid Viper搭建巴勒斯坦民政登记与LapizaChat聊天网诱导开启未知来源侧载AridSpy监控案]]
 - [[[APT] Arid Viper旗下GnatSpy与SpyC23伪装系统升级与交友应用针对华为小米OPPO定制保活索权窃密案]]
@@ -66,6 +67,7 @@ updated: "2026-12-07"
 - [[[APT] Lazarus组织伪装两步验证工具TinkaOTP磁盘映像重打包开源认证器植入Dacls跨平台后门案]]
 - [[[APT] LianSpy 伪装支付宝与系统服务滥用Yandex Disk截屏窃密Android间谍软件]]
 - [[[APT] LianSpy伪装系统与金融工具诱授悬浮窗及录屏权限长期监视目标设备]]
+- [[[APT] LightSpy跨平台监控框架扩展至macOS桌面端诱导运行并调用AVFoundation静默截屏拍照与搜刮钥匙串案]]
 - [[[APT] Lipizzan商业间谍软件伪装Google Play备份与清理工具两阶段诱导安装窃取通讯录音与截屏案]]
 - [[[APT] Monokle重打包流行应用诱导无障碍权限窃取聊天与锁屏密码行动]]
 - [[[APT] MoustachedBouncer劫持驻白俄罗斯使馆网络弹出伪造系统更新门户诱导安装Disco木马案]]

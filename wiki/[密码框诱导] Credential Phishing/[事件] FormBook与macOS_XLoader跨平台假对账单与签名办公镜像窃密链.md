@@ -18,6 +18,8 @@
 * [SentinelOne: XLoader's Latest Trick — New macOS Variant Disguised as Signed OfficeNote App](https://www.sentinelone.com/blog/xloaders-latest-trick-new-macos-variant-disguised-as-signed-officenote-app/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] WinZIP_MetaStealer_InstallZip_DGAXyz_9ae74fca|[sample] WinZIP_MetaStealer_InstallZip_DGAXyz_9ae74fca（MetaStealer通用安装压缩包install.zip实样：2.56MB关联随机.xyz域csyeywqwyikqaiim[.]xyz投递凭据窃密器）]]（`sha256:9ae74fca4c5b` · 本地实样已落盘）
+- [[samples/[sample] WinZIP_MetaStealer_2025Sep_AnydeeskInk_FilePumpedMicrosoft_8e6473c2|[sample] WinZIP_MetaStealer_2025Sep_AnydeeskInk_FilePumpedMicrosoft_8e6473c2（2025-09-12 MetaStealer仿微软microsoft.zip实样：经双e拼写仿冒域anydeesk[.]ink投递+文件膨胀file-pumped对抗杀软）]]（`sha256:8e6473c26b95` · 本地实样已落盘）
 - [[samples/[sample] WinJS_MetaStealer_2026Apr_5MB_DocumentPDF72_31ef50ba|[sample] WinJS_MetaStealer_2026Apr_5MB_DocumentPDF72_31ef50ba（2026-04-01 MetaStealer 5.92MB巨型双扩展名脚本Document.PDF_72.js：内嵌巨量Base64壳体规避网络查杀窃取凭据）]]（`sha256:31ef50baf936` · 本地实样已落盘）
 - [[samples/[sample] WinLNK_DarkGate_Hungary_IntegrationPdfSkype_50ab6b83|[sample] WinLNK_DarkGate_Hungary_IntegrationPdfSkype_50ab6b83（DarkGate匈牙利企业定向LNK实样Integration.pdf www.skype.com.lnk：复用PDF Viewer图标与154.216.16.83基础设施部署窃密载荷）]]（`sha256:50ab6b830ae0` · 本地实样已落盘）
 - [[samples/[sample] WinWSF_Formbook_2026Nov_TurkishElevatorTender_LLMStyle_d8911e00|[sample] WinWSF_Formbook_2026Nov_TurkishElevatorTender_LLMStyle_d8911e00（2026-11-26 Formbook外贸招标双扩展名.pdf.wsf：土耳其电梯维保标书诱饵+疑似LLM风格整洁工程注释buildContext拉取55kmk.ps1）]]（`sha256:d8911e00ee87` · 本地实样已落盘）

@@ -30,6 +30,8 @@ macOS端高发捆绑投放家族InstallCore与SilverInstaller通过假Flash更�
 - [The Year in Mac Security: InstallCore and SilverInstaller Fake Flash Updates](https://www.intego.com/mac-security-blog/the-year-in-mac-security-2016/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_ViaCrackSite_ApplicationV11_DMG_08ff8a65|[sample] macOS_ViaCrackSite_ApplicationV11_DMG_08ff8a65（2024-02-14 盗版破解站投毒application_v1.1.dmg实样：662KB无公证通用安装镜像诱导绕过拦截投放窃密木马）]]（`sha256:08ff8a6500d6` · 本地实样已落盘）
+- [[samples/[sample] macOS_Adware_PiratedAdobeIllustrator2022_141KBDMG_60792845|[sample] macOS_Adware_PiratedAdobeIllustrator2022_141KBDMG_60792845（盗版Adobe Illustrator 2022超轻141KB伪装DMG实样：正版数GB却仅141KB诱导绕过拦截植入广告与二阶段木马）]]（`sha256:60792845a108` · 本地实样已落盘）
 - [[samples/[sample] macOS_Evilcrackz_PlayerSetup_CrackSiteDMG_b46c7add|[sample] macOS_Evilcrackz_PlayerSetup_CrackSiteDMG_b46c7add（盗版破解站Evilcrackz投毒PlayerSetup.dmg实样：418KB伪媒体播放器镜像诱导绕过拦截装马）]]（`sha256:b46c7add864f` · 本地实样已落盘）
 - [[samples/[sample] macOS_MioLab_2026Nov_MacSetupDMG_2cfa236c|[sample] macOS_MioLab_2026Nov_MacSetupDMG_2cfa236c（2026-11-05 MioLab最新MacSetup.dmg实样：534KB无公证通用安装器磁盘映像诱骗绕过Gatekeeper）]]（`sha256:2cfa236c8668` · 本地实样已落盘）
 - [[samples/[sample] macOS_Xamloader_FakeInstallerDMG_11ae97b5|[sample] macOS_Xamloader_FakeInstallerDMG_11ae97b5（Xamloader伪造Mac安装器DMG实样：452KB轻量阶段加载镜像诱骗越权执行与远程投递载荷）]]（`sha256:11ae97b54188` · 本地实样已落盘）
