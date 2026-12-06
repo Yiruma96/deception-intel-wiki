@@ -1,5 +1,5 @@
 ---
-sha256: fc9960917291f0a695b30b20e4a5202d8a87e422e73a3265d6390b12714a4b3d
+sha256: fc99609172910a8fad9522b374f8bae21e5805abdf052a49029edb53620a8e8c
 family: "CraxsRAT"
 package: "com.veloxapp.speedcore"
 app_name: "Safe Russia"
@@ -26,7 +26,7 @@ sample_on_disk: true
 
 | 维度 | 实测逆向提取结果 |
 | :--- | :--- |
-| **SHA-256** | `fc9960917291f0a695b30b20e4a5202d8a87e422e73a3265d6390b12714a4b3d` |
+| **SHA-256** | `fc99609172910a8fad9522b374f8bae21e5805abdf052a49029edb53620a8e8c` |
 | **包名 / 显示名** | `com.veloxapp.speedcore` / `Safe Russia`（`targetSdk=35`，Android 15 适配） |
 | **注册高危服务（双监听）** | ① `AccessibilityService`：`com.veloxapp.speedcore.YIXjYeUTtu`；② `NotificationListenerService`：`com.veloxapp.speedcore.ZBUncPVNia`（标签直接写明 `Notification Reader`） |
 | **DEX 实测 12 项高危交互 API** | `dispatchGesture`、`performGlobalAction`、`findAccessibilityNodeInfosByViewId`、`findAccessibilityNodeInfosByText`、`getRootInActiveWindow`、`ACTION_NOTIFICATION_LISTENER_SETTINGS`、`createScreenCaptureIntent`（MediaProjection）、`createVirtualDisplay`、`screenBrightness`（零亮度黑屏）、`KeyguardManager`、`PackageInstaller$Session`、`WebView.addJavascriptInterface` |

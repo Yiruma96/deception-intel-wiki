@@ -1,5 +1,5 @@
 ---
-sha256: 9a88f276ccd15e933106f3e3b09c69850b1648341578099bc636a1f3f190773b
+sha256: 9a88f276ccd1d7e77da826cbcebfca128b96d01009795e4cffd7219e8f206e9d
 family: "BadBazaar (APT15)"
 package: "nhbujt.ekapci.vfsctg"
 app_name: "Telegram"
@@ -28,7 +28,7 @@ sample_on_disk: true
 
 | 维度 | 实测逆向提取结果 | 对比正版 Telegram 破绽 |
 | :--- | :--- | :--- |
-| **SHA-256** | `9a88f276ccd15e933106f3e3b09c69850b1648341578099bc636a1f3f190773b`（原文件名 `Messenger.org.apk`） | 经证书校验确认的真实木马化客户端 |
+| **SHA-256** | `9a88f276ccd1d7e77da826cbcebfca128b96d01009795e4cffd7219e8f206e9d`（原文件名 `Messenger.org.apk`） | 经证书校验确认的真实木马化客户端 |
 | **包名 / 显示名** | **`nhbujt.ekapci.vfsctg`** / `Telegram` | 正版包名恒为 `org.telegram.messenger(.web)`，随机 3 段字母包名为典型重打包铁证 |
 | **伪造自签证书** | `CN=zhzc, OU=hx1693612945712, O=in1693612945712, L=Mountain View, ST=California, C=US`（签发 `2023-09-02`，50 年有效期；SHA-256 `AB:F4:B7:54...`） | 与 Telegram 官方签名完全不符，OU/O 为时间戳自动生成（`1693612945712` = 2023-09-02 毫秒时间戳）且伪装加州山景城地理字段 |
 | **完整克隆 6 套桌面图标别名** | `org.telegram.messenger.DefaultIcon` / `VintageIcon` / `AquaIcon` / `PremiumIcon` / `TurboIcon` / `NoxIcon` | 完整保留正版客户端可切换图标与全部多语种 UI 资产，让受害者日常使用中完全无法察觉异样 |

@@ -29,3 +29,6 @@ ui_self_check: "受害者在Google搜索广告跳转的虚假macOS效率软件�
 ## 5. 权威一手信源
 - ['Poseidon' Mac stealer distributed via Google ads - Malwarebytes](https://www.malwarebytes.com/blog/news/2024/06/poseidon-mac-stealer-distributed-via-google-ads)
 - [Poseidon Stealer Uses Sora AI Lure to Infect macOS | eSentire](https://www.esentire.com/blog/poseidon-stealer-uses-sora-ai-lure-to-infect-macos)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] Poseidon_mdworker_43e4dfdd]] — 2026-07-14 捕获的 Poseidon 通用双架构（Universal Fat，431 KB）Mach-O 窃密载荷，文件名伪装成 Apple Spotlight 系统索引进程 `mdworker_shared`，Ad-Hoc 临时签名并高度加密字符串，仅暴露 `_popen`/`_system` 符号用于运行期唤起假密码弹窗与外传。

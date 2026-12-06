@@ -28,3 +28,6 @@ Malwarebytes（Thomas Reed）披露极具迷惑性的OSX.Proton反向心理社�
 
 ## 5. 权威一手信源
 - [OSX.Proton Spreading Through Fake Symantec Blog Promoting Fake Malware Detector](https://www.malwarebytes.com/blog/news/2017/11/osx-proton-spreading-through-fake-symantec-blog)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] OSX_Proton_HandBrake_061f0563]] — 真实 Objective-See `Proton.zip` 实测样本集（含 `Proton.B` `activity_agent.app` 与 `Proton.C` `Updater.app`），劫持开源转码器标识 `fr.handbrake.activity_agent` 并置 `LSUIElement=True`，诱骗管理员密码后以 `sudo -S` 提权转储钥匙串，并内附 `mozilla.sh` 脚本批量提取 Firefox 凭据配置。

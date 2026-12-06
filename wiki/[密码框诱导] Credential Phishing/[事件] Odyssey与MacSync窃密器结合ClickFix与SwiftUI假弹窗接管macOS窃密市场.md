@@ -39,3 +39,5 @@ Jamf 与 Huntress 持续追踪发现，AMOS 退出后 Odyssey（2026 上半年�
 - [`[sample] MacSync_AppleLake_M1B-01_f668ba17.md`](./samples/%5Bsample%5D%20MacSync_AppleLake_M1B-01_f668ba17.md) — 2026 实测复合包（`SPAM.zip` 多层 `base64|gunzip|eval` + `AppleLake` DMG + `LockedIcon.icns` 150 秒单按钮 `Continue` 无限循环假密码框 + `dscl . authonly` + Chrome 钥匙串）
 - [Odyssey (`ATTActiveArmor` / `873bbc32`) — 2026-12-03 冒充AT&T安全软件+C++编译期模板crypt<37211>解密整段脚本直入system()实测逆向](samples/[sample]%20Odyssey_ATTActiveArmor_873bbc32.md)
 - [MacSync (`seohumanoid_curl_loader.zsh` / `4e2698b6`) — 2026-11 Base64+Gzip无文件远程拉取AppleScript弹假密码框与10MB分片外传实测逆向](samples/[sample]%20MacSync_seohumanoid_zsh_4e2698b6.md)
+- [[[sample] MacSync_Stage1Zsh_bef7f2a7]] — 2026-10-20 捕获的 MacSync Zsh 加载器（1,440 B），静态解码 `PAYLOAD_m109902004914320` 再次印证与 2026-09 MacStealer、2026-11 MacSync 完全同源的 `daemon_function` + `/tmp/osalogging.zip` 无文件窃密框架。
+- [[[sample] MacStealer_JetBrainsPush_00560eae]] — 面向 macOS 开发者的 848 KB Universal Fat 窃密二进制，在 Ad-Hoc 临时签名中伪造知名 IDE 厂商标识 `io.jetbrains.push` 却无任何 JetBrains 合法证书链，静态字符串全面加密以对抗静态扫描。

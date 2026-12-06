@@ -29,3 +29,7 @@ OceanLotus（APT32）针对东南亚及周边多行业目标，惯用双扩展�
 ## 5. 权威一手信源
 - [ESET: OceanLotus External Espionage & Domestic Targeting](https://www.eset.com/blog/en/research/oceanlotus-external-espionage-domestic-targeting/)
 - [ESET White Paper: OceanLotus (PDF)](https://web-assets.esetstatic.com/wls/2018/03/ESET_OceanLotus.pdf)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] APT_OceanLotus_FlashUpdate_05e5ba08]] — 真实 Objective-See `OceanLotus.zip` 实测 APT32 macOS 样本集（`FlashUpdate.app` + Universal Fat `2nd-stage.bin` `05e5ba08be06`），在 `Info.plist` 中直接伪冒苹果系统包名 `com.apple.Application` 并置 `LSUIElement=True` 隐藏界面，清除隔离属性后长期驻留窃密。
+- [[[sample] APT_HiddenLotus_UnicodePDF_49cef22b]] — 真实 Objective-See `HiddenLotus.zip` 实测样本（`49cef22b042a`），APT32 针对越南目标将恶意 `.app` 目录命名为 `Lê Thu Hà (HAEDC).pℾf`（以 Unicode 字符 `ℾ` U+213E 伪造 `.pdf` 视觉扩展名），且携有效苹果开发者证书 `Daniele Wong (J6DX2J9UCA)` 与伪造 `com.apple.files` 标识，堪称 macOS 跨字符集文件扩展名欺诈教科书样本。

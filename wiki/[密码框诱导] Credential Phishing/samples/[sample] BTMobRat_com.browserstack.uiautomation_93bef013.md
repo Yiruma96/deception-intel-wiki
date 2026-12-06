@@ -1,5 +1,5 @@
 ---
-sha256: 93bef013bd472215c7a89660a70f6f8f5d6b7c5e3a4b2c1d0e9f8a7b6c5d4e3f
+sha256: 93bef013bd47f5c73e8d0a8a0dda731b88c1210c9d95802ac22ca88bb464730e
 family: "BTMobRat"
 package: "com.browserstack.uiautomation / app.logic.system"
 app_name: "сіⲛе тѵ (西里尔+科普特异形字) / Cine TV"

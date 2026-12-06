@@ -1,5 +1,5 @@
 ---
-sha256: fb61404d33ac3fb9f78852bb75a513b34f56b494e22b44406e8c81503516d0c9
+sha256: fb61404d33ac0737ff718c80082abdbf5bd9883ac5683c9f50dd71728d1805e3
 family: "Hydra"
 package: "com.bafraawva.tosljjouv"
 app_name: "Play Store"
@@ -24,7 +24,7 @@ sample_on_disk: true
 
 ## 一、基础身份与三合一高危配置
 
-- **SHA-256**：`fb61404d33ac3fb9f78852bb75a513b34f56b494e22b44406e8c81503516d0c9`（盘活未挂载在野实测包）
+- **SHA-256**：`fb61404d33ac0737ff718c80082abdbf5bd9883ac5683c9f50dd71728d1805e3`（盘活未挂载在野实测包）
 - **包名 / 显示名**：`com.bafraawva.tosljjouv` / `Play Store`（故意将 `targetSdk` 设为 `29` 以规避 Android 11+ 存储与权限限制）
 - **核心特权组件**：
   - `AccessibilityService`：`com.bafraawva.tosljjouv.bot.components.injects.system.InjAccessibilityService`（类名直白暴露 `bot.components.injects` 银行注入框架架构！）

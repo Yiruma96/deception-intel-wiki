@@ -37,3 +37,5 @@ Uptycs 与 Objective-See 披露以 Telegram Bot 为回传通道的 MacStealer �
 
 ### 实测在野样本逆向剖析（直接挂载）
 - [MacStealer (`genovaw.com` / `2a3a49a0`) — 2026-09 与MacSync同源MaaS脚本框架实证(远程dynamic管道osascript+osalogging.zip)实测逆向](samples/[sample]%20MacStealer_genovaw_zsh_2a3a49a0.md)
+- [[[sample] MacStealer_PackedUpdate_8e9dd132]] — 2026-05-24 捕获的 4.18 MB Universal Fat macOS 窃密载荷 `update`（Ad-Hoc 标识 `setup-5555...`），全文件仅露出 1 条系统动态库明文串，实证 2026 年原生 macOS 窃密器已普遍采用编译期全串加密对抗静态特征库。
+- [[[sample] MacStealer_AppleScript_TelegramDDR_1280cb0d]] — 2026 年在野明文 AppleScript 加载器（伪装 `Chrome/145` UA），先轮询 3 个备选 C2 域，全部失效后自动抓取 Telegram 机器人页面 `t[.]me/ax03bot` 的 `<span dir="auto">` 标题动态解析新 C2（死信箱机制），随后按 `txid` 拉取二阶段模块经内存管道直交 `osascript` 弹窗窃密。

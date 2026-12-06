@@ -29,3 +29,6 @@ ui_self_check: "受害者在运行伪装联邦快递或浏览器更新应用的�
 ## 5. 权威一手信源
 - [ERMAC Malware Back In Action: New Threats And Attack Methods - Cyble](https://cyble.com/blog/ermac-back-in-action/)
 - [ERMAC - another Cerberus reborn - Threat Fabric](https://www.threatfabric.com/blogs/ermac-another-cerberus-reborn)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] Ermac_HookAPP_d5ca7ba7]] — 经本地真机 UTG 完整复现的 Ermac 样本（`HookAPP`，2024-05），冷启动即弹全屏 Base64 解密 WebView 冒充 `Chrome Update Service`，伪造 `isAccessibilityTool=true` 并以 2s/3s 死循环重拉无障碍设置页叠加底部遮罩引导，同时内建 10 个大厂图标动态变脸别名。

@@ -33,3 +33,4 @@ Zimperium 2025 年 6 月披露 GodFather 银行木马颠覆性升级：不再依
 
 ### 实测在野样本逆向剖析（直接挂载）
 - [GodFather (`com.infosoft.docutain` / `9dfb5b4a`) — 像素级复刻Google Play Protect扫描页与三星深链定位无障碍实测逆向](samples/[sample]%20GodFather_com.infosoft.docutain_9dfb5b4a.md)
+- [[[sample] GodFather_ExpressVPN_MYTMuzik_138551cd]] — GodFather 样本（6.10 MB，SDK 31）呈现罕见的“跨品牌三重拼贴伪装”：包名劫持 `com.expressvpn.vpn`、桌面冒充土耳其音乐应用 `MYT Müzik`、无障碍服务类名劫持 `com.viber.voip.InputService`，并内嵌 `OPPO_COMPONENT_SAFE` 厂商适配与 10 类控屏/录屏/锁屏侦测 API。

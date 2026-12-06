@@ -1,5 +1,5 @@
 ---
-sha256: 1faeeec49012ef738952e3bc16f0c69c5d3a4b00334438b552095f94a53d9c09
+sha256: 1faeeec49012ef73fbe7fabcb325b0b849f64a967c9d0d777c80da9870a34b70
 family: "BingoMod"
 package: "p50f9cd20.pe806e63b.pe1a3069b"
 app_name: "Sicurezza Dispositivo"

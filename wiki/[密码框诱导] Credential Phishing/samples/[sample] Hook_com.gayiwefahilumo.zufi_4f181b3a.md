@@ -1,5 +1,5 @@
 ---
-sha256: 4f181b3a054ef8a059aa0e557eb52f611c729098f7932592c541f497817f26d0
+sha256: 4f181b3a42657a4c18a898d84108f7500baf243a2ac710adec1c5938cf0adb57
 family: "Hook"
 package: "com.gayiwefahilumo.zufi"
 app_name: "Sicurezza APP"
@@ -24,7 +24,7 @@ sample_on_disk: true
 
 ## 一、基础身份与黑产署名实证
 
-- **SHA-256**：`4f181b3a054ef8a059aa0e557eb52f611c729098f7932592c541f497817f26d0`（[MalwareBazaar](https://bazaar.abuse.ch/sample/4f181b3a054ef8a059aa0e557eb52f611c729098f7932592c541f497817f26d0/)）
+- **SHA-256**：`4f181b3a42657a4c18a898d84108f7500baf243a2ac710adec1c5938cf0adb57`（[MalwareBazaar](https://bazaar.abuse.ch/sample/4f181b3a42657a4c18a898d84108f7500baf243a2ac710adec1c5938cf0adb57/)）
 - **包名 / 显示名**：`com.gayiwefahilumo.zufi` / `Sicurezza APP`
 - **构建者署名痕迹**：实测 `resources.arsc` 中直接检出改包作者/销售商署名资源键 **`@TH3HARRY`**（值 `Navigate home`），属于典型 Telegram 地下渠道定制编译版 `Hook` MaaS 样本。
 

@@ -33,3 +33,6 @@ tags:
 
 ## 5. 权威一手信源
 - [Kaspersky: Attacks on Smartphones Increased in H1 2025](https://www.kaspersky.com/about/press-releases/kaspersky-report-attacks-on-smartphones-increased-in-the-first-half-of-2025)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] Coper_GoogleChrome_faa77497]] — 2026-02-03 捕获的 Coper 银行木马（SDK 33，1.18 MB），以 `Android Debug` 证书签发并冒充 `Google Chrome`，申请 41 项高危权限并同时注册无障碍、设备管理器与通知监听组件，DEX 深度加壳致静态行为串归零。

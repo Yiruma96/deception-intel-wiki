@@ -39,3 +39,6 @@ tags:
 
 1. [HTML smugglers turn to SVG images - Cisco Talos Blog](https://blog.talosintelligence.com/html-smugglers-turn-to-svg-images/)
 2. [An anatomy of HEAT attacks used by Qakbot campaigns - Menlo Security](https://www.menlosecurity.com/blog/an-anatomy-of-heat-attacks-used-by-qakbot-campaigns)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] HTMLSmuggling_PO10272026_c5f48ff4]] — 2026-10-27 捕获的 1.44 MB 采购单（PO）主题 HTML 走私样本，完全离线无外联请求，借“在线预览不可用”与 7 秒进度延迟伪造 `File scanned and confirmed virus free` 绿标背书，在浏览器内存中将 Base64 拼装为双扩展名可执行脚本 `PO10272026.PDF.cmd` 自动落盘并指导受害者前往下载目录双击。

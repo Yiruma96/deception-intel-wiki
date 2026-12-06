@@ -30,3 +30,6 @@ macOS 端侧监控 `~/.zshenv`、`~/.zshrc` 等 Shell 启动文件的非预期�
 
 ## 5. 权威一手信源
 - [SentinelOne Labs: BlueNoroff Hidden Risk Targets Macs With Fake Crypto News](https://www.sentinelone.com/labs/bluenoroff-hidden-risk-threat-actor-targets-macs-with-fake-crypto-news-and-novel-persistence/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] APT_RustBucket_InternalPDFViewer_9ca914b1]] — 真实 Objective-See `RustBucket.zip` 完整三阶段套件（Stage 1 `Internal PDF Viewer.app` + Stage 3 Universal Fat Rust `9ca914b1cfa8`），借“加密投资 PDF 需用专用内部阅读器打开”诱导放行 AppleScript 应用与 AppleEvents 控制权，后台拉取 `/users/shared/1...` 并过渡至 Rust 原生持久化远控。

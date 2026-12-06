@@ -48,3 +48,6 @@ ESET 与 Check Point 长期追踪的 Lazarus 旗舰社工行动 Operation Dream 
 - [Operation In(ter)ception: Aerospace and military companies in the crosshairs of cyberspies - ESET](https://www.welivesecurity.com/2020/06/17/operation-interception-aerospace-military-companies-cyberspies/)
 - [Lazarus luring employees with trojanized coding challenges - ESET](https://www.welivesecurity.com/en/eset-research/lazarus-luring-employees-trojanized-coding-challenges-case-spanish-aerospace-company/)
 - [Shattering the Dream: When a Job Offer Becomes a Zero-Day Attack - Check Point](https://research.checkpoint.com/2026/shattering-the-dream-when-a-job-offer-becomes-a-zero-day-attack/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] APT_NukeSped_CoinbaseCareers_fe336a03]] — 真实 Objective-See `NukeSped.zip` 实测样本（`Coinbase_online_careers_2022_07.pdf_`，`fe336a032b56`），朝鲜 Lazarus 延续 Operation Dream Job 经典路线，以假 Coinbase 招聘职位描述 `.pdf_` 伪装 Universal Fat 可执行后门，内嵌真实 PDF 元数据掩护并建立持久化控制。

@@ -29,3 +29,6 @@ tags:
 ## 5. 权威一手信源
 - [ThreatFabric: LightSpy Implant for iOS](https://www.threatfabric.com/blogs/lightspy-implant-for-ios)
 - [Huntress: LightSpy Variant Targeting macOS](https://www.huntress.com/blog/lightspy-malware-variant-targeting-macos)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] APT_LightSpy_macOS_KeyChains_0f66a4da]] — 真实 Objective-See `LightSpy.zip` 实测 macOS 完整插件化监控包（`0f66a4daba64`，15 项插件组件），含独立编译的钥匙串窃取动态库 `KeyChains.dylib`（`KeychainQuery:`），模块化覆盖钥匙串、音视频窃听、浏览器凭据与通讯应用数据。

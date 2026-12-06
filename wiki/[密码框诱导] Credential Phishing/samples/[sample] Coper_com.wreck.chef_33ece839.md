@@ -1,5 +1,5 @@
 ---
-sha256: 33ece839567eb2f262a11c3a500f8e1a9d9e7d6c5b4a3f2e1d0c9b8a7f6e5d4c
+sha256: 33ece8395604682f2c428a5b7a11e562b836f44f7b6fbb0caaa84bfa80d0c8ff
 family: "Coper"
 package: "com.wreck.chef / homeworkout.homewosrkouts.noequipment"
 app_name: "Chrome"

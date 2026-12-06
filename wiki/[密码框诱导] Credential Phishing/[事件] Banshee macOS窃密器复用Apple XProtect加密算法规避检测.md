@@ -37,3 +37,4 @@ Elastic 与 Check Point Research（2025 年 1 月）披露，macOS 窃密器 Ban
 - [Check Point Research: Banshee Stealer Stole Code From macOS XProtect](https://research.checkpoint.com/2025/banshee-macos-stealer-that-stole-code-from-macos-xprotect/)
 - [Elastic Security Labs: Deconstructing BANSHEE Infostealer](https://www.elastic.co/security-labs/threat-command/beyond-the-wail)
 - [Banshee (`Chrome_6.53` / `f3309b78`) — 2026-12-03 仿冒Chrome Ad-Hoc双架构极简Mach-O全密文窃密器实测逆向](samples/[sample]%20Banshee_Chrome653_MachO_f3309b78.md)
+- [[[sample] Banshee_RustStealer_dea72cdd]] — 2025-12-15 捕获的 Rust 原生重构 ARM64 macOS 窃密器 `crypto-win`（576 KB，Ad-Hoc 标识 `mac_os_stealer-0063b5638896729d`），覆盖 8 款主流浏览器凭据库与 7 款加密钱包，集成 VM/调试器检测与 `killall` 解锁数据库机制。

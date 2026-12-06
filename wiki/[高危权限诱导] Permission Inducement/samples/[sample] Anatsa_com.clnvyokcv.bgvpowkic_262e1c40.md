@@ -1,5 +1,5 @@
 ---
-sha256: 262e1c40fb33a329b03f4d97c8398fc3a727a9cf5f4f8e7e9d3b66f9cb13e7a4
+sha256: 262e1c40fb33ac2cfb766cb277505f6ebdf0851252a33a83859a3bfb3e54af8c
 family: "Anatsa"
 package: "com.clnvyokcv.bgvpowkic"
 app_name: "PDF Reader: Update"
@@ -24,7 +24,7 @@ sample_on_disk: true
 
 ## 一、基础身份与反静态分类伪装特征
 
-- **SHA-256**：`262e1c40fb33a329b03f4d97c8398fc3a727a9cf5f4f8e7e9d3b66f9cb13e7a4`（同批次降级变体 `4760b9a471c0`，伪装 `Android System` 且故意降级至 `targetSdk=28`）
+- **SHA-256**：`262e1c40fb33ac2cfb766cb277505f6ebdf0851252a33a83859a3bfb3e54af8c`（同批次降级变体 `4760b9a471c0`，伪装 `Android System` 且故意降级至 `targetSdk=28`）
 - **包名 / 显示名**：`com.clnvyokcv.bgvpowkic` / `PDF Reader: Update`（`targetSdk=31`）
 - **注册无障碍服务**：`com.clnvyokcv.bgvpowkic.UIDNwaidobaWIODb`（绑定 `res/xml/asclllservizio.xml`）
 - **资源投毒/填充反 ML 对抗（实测发现）**：样本 `assets/` 中刻意塞入大量无关的中国商业 App 静态资源碎片（如 `assets/easygo.json` 指向 `com.sina.news`、`assets/PlayerIdToWeiboIdMapTable.json`、`assets/ad_fullscreen_splash.json`；同源变体 `4760b9a471c0` 则塞入快手广告 SDK `assets/ksad_idc.json`），用于大幅稀释静态特征向量、逃避基于资产指纹的查杀模型；核心银行窃密逻辑通过 `DexClassLoader` 动态加载。

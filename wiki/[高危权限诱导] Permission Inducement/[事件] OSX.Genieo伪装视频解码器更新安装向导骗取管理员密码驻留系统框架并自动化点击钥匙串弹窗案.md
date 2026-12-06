@@ -28,3 +28,6 @@ OSX.Genieo（及InstallMac）长期伪装成Adobe Flash更新或高清视频解�
 
 ## 5. 权威一手信源
 - [Genieo macOS Browser Hijacker and Keychain Prompt Automation Technical Breakdown](https://www.iru.com/threats/genieo)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] OSX_Genieo_SignedAuthKeychain_67279cc2]] — 真实 Objective-See `Genieo (InstallMac).zip` 实测样本（`67279cc27e12`），持有有效苹果开发者证书 `Amir Kanter (N7S5HMZ5Z9)`（`com.amirk.AppAK`），借视频解码器安装向导诱导管理员提权（`AuthorizationExecuteWithPrivileges`），驻留后直接调用钥匙串接口读取凭据并劫持 Gmail/浏览器。

@@ -1,5 +1,5 @@
 ---
-sha256: b17d030bee75c749d80e0a7e4a97d2f2b4b2a840d4e21a2d4f0c8e7a6b5d3c2e
+sha256: b17d030bee752859158181d586644569e40dfe13b0fd470f124829b5fbeddc26
 family: "NGate"
 package: "com.ghostnfc.client.opop59405446"
 app_name: "GhostNFC Cliente"

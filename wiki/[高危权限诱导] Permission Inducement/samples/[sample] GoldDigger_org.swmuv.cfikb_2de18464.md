@@ -1,5 +1,5 @@
 ---
-sha256: 2de18464e34b76e99c2a256410f62d50f80a16a7031215e38c13d0b5a4d6235b
+sha256: 2de18464e34be5254a6f298e7968d9a867854321750d5e8ab2543865c2082406
 family: "GoldDigger"
 package: "org.swmuv.cfikb"
 app_name: "Avianca"
@@ -24,7 +24,7 @@ sample_on_disk: true
 
 ## 一、基础身份与反分析路径混淆手法
 
-- **SHA-256**：`2de18464e34b76e99c2a256410f62d50f80a16a7031215e38c13d0b5a4d6235b`
+- **SHA-256**：`2de18464e34be5254a6f298e7968d9a867854321750d5e8ab2543865c2082406`
 - **包名 / 显示名**：`org.swmuv.cfikb` / `Avianca`（`targetSdk=34`，Android 14 适配）
 - **注册无障碍服务**：`app.ijygr.edfwx.service.FocusService`（注意包名与服务包名分离随机化）
 - **实测三类罕见反逆向对抗手法**：

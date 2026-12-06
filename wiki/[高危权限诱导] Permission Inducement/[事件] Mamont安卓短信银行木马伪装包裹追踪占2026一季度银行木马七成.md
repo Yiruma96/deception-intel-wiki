@@ -31,3 +31,6 @@ tags:
 ## 5. 权威一手信源
 - [Kaspersky Securelist: Mamont Banker Disguised as Parcel App](https://securelist.com/mamont-banker-disguised-as-parcel-tracking-app/115006/)
 - [Kaspersky Securelist: Q1 2026 Mobile Malware Statistics](https://securelist.com/malware-report-q1-2026-mobile-statistics/119819/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] Mamont_SVOLists_334f4374]] — 2025-08-14 捕获的 Mamont 样本（3.18 MB）以高焦虑俄语军情名单 `'CBO Спиcки [2024-2025]'`（混排拉丁 `C`/`c` 与西里尔字母）诱导安装，完全不申请无障碍权限，改以冒充俄本土官方信使的通知服务 `ru.messenger.max.NotificationService` 与 Telegram 通知提示弹窗精准收割短信及银行验证码。

@@ -1,5 +1,5 @@
 ---
-sha256: 3b55697f406c8e0c762fb11c56862141a82e0b48c600b0f6c1660b86cc868d71
+sha256: 3b55697f406cca0e05da75b78f54246728d128aae028101cc97cbb8244ff4adb
 family: "NetshieldVPN / WeddingInvitation"
 package: "app.yeyvy.vmbf.wh65"
 app_name: "Wedding Invitation"
@@ -26,7 +26,7 @@ sample_on_disk: true
 
 | 维度 | 实测逆向提取结果 | 关键风险定性 |
 | :--- | :--- | :--- |
-| **SHA-256** | `3b55697f406c8e0c762fb11c56862141a82e0b48c600b0f6c1660b86cc868d71`（同源变体 `da23528bfd2f` / `net.bdvtrl.nvjas.zj90`） | 补齐 **A8 本地 VPN 黑洞**在野单包实证缺口 |
+| **SHA-256** | `3b55697f406cca0e05da75b78f54246728d128aae028101cc97cbb8244ff4adb`（同源变体 `da23528bfd2f` / `net.bdvtrl.nvjas.zj90`） | 补齐 **A8 本地 VPN 黑洞**在野单包实证缺口 |
 | **包名 / 显示名** | `app.yeyvy.vmbf.wh65` / `Wedding Invitation`（`targetSdk=34`） | 经典印度 WhatsApp 婚礼电子请柬社工壳 |
 | **核心特权组件** | **`VpnService`**：`com.netshield.vpn.service.vpn.TunnelService` | 诱导批准系统 `网络连接请求（VpnService）` 劫持流量/阻断安全上报 |
 | **DEX 动态加载与提权 API** | `InMemoryDexClassLoader`、`DexClassLoader`、`DevicePolicyManager.resetPassword`、`WebView.addJavascriptInterface` | 无文件内存加载二阶段载荷 + 锁机改密能力 |

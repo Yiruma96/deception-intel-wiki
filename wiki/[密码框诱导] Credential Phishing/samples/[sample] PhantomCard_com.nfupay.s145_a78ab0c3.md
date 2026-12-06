@@ -1,5 +1,5 @@
 ---
-sha256: a78ab0c38fc9d71e2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a
+sha256: a78ab0c38fc97406727e48f0eb5a803b1edb9da4a39e613f013b3c5b4736262f
 family: "PhantomCard"
 package: "com.nfupay.s145"
 app_name: "Proteção Cartões"

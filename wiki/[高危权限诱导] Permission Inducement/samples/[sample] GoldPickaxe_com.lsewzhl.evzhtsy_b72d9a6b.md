@@ -1,5 +1,5 @@
 ---
-sha256: b72d9a6bd2c39e14169df0f124227b67eb92c179d9e07fa4948f8f7be7916f0c
+sha256: b72d9a6bd2c350f47c06dfa443ff7baa59eed090ead34bd553c0298ad6631875
 family: "GoldPickaxe"
 package: "com.lsewzhl.evzhtsy"
 app_name: "Digital Pension"
@@ -24,7 +24,7 @@ sample_on_disk: true
 
 ## 一、基础身份与黑产开发痕迹
 
-- **SHA-256**：`b72d9a6bd2c39e14169df0f124227b67eb92c179d9e07fa4948f8f7be7916f0c`
+- **SHA-256**：`b72d9a6bd2c350f47c06dfa443ff7baa59eed090ead34bd553c0298ad6631875`
 - **包名 / 显示名**：`com.lsewzhl.evzhtsy` / `Digital Pension`（`targetSdk=32`）
 - **注册无障碍服务**：`com.ojbk.mookno.service.HelpService`（绑定 `res/xml/dmh.xml`）
   - **关键溯源指纹**：服务包名内保留中文网络用语开发痕迹 **`com.ojbk.mookno`**（与 Group-IB 披露的华语背景 `GoldFactory` 团伙高度吻合），但对外包名与图标完全本地化为泰国官方政务服务 `Digital Pension`。

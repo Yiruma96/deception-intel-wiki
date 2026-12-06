@@ -33,3 +33,6 @@ Malwarebytes 2026 年 7 月披露涉及 20 余个 SyncTDS 域名的新型 ClickF
 
 ## 5. 权威一手信源
 - [Malwarebytes: Fake Google & Cloudflare Verification Spreads Malware](https://www.malwarebytes.com/blog/threat-intel/2026/07/fake-google-and-cloudflare-verification-pages-spread-multiple-malware-families)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] ClickFix_CloudflareWinR_2425a3ad]] — 2026-09-06 捕获的 24.5 KB 多语言 ClickFix 钓鱼页（保留俄语作者注释 `НАСТРОЙКА КОМАНДЫ (СКРЫТАЯ)`），借 Google Favicon 接口动态盗用 Cloudflare 图标，伪造人机验证诱导受害者按 `Win + R` 粘贴执行落地临时文件再拉起隐藏窗口 PowerShell 远控下载链。

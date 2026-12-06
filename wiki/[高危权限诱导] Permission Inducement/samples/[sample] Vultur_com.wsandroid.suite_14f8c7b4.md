@@ -1,5 +1,5 @@
 ---
-sha256: 14f8c7b4b5ccbc4c3e08f7c4c90315a5735975153eb010e305aa45d9b677d75c0
+sha256: 14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f5050
 family: "Vultur"
 package: "com.wsandroid.suite"
 app_name: "McAfee Security"
@@ -26,7 +26,7 @@ sample_on_disk: true
 
 | 维度 | 实测逆向提取结果 | 关键鉴伪铁证 |
 | :--- | :--- | :--- |
-| **SHA-256** | `14f8c7b4b5ccbc4c3e08f7c4c90315a5735975153eb010e305aa45d9b677d75c0`（同源变体 `26f9e19c`） | 经典短信回拨（TOAD）+ 木马化 McAfee 实测在野原包 |
+| **SHA-256** | `14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f5050`（同源变体 `26f9e19c`） | 经典短信回拨（TOAD）+ 木马化 McAfee 实测在野原包 |
 | **包名 / 显示名** | `com.wsandroid.suite` / `McAfee Security`（`minSdk=24` / `targetSdk=30`） | 完全沿用 McAfee Security 官方包名与多语种资源 |
 | **致命签名破绽** | **`Email=android@android.com, CN=Android, O=Android, L=Mountain View, C=US`（签发 `2008-02-29`）** | 公开流传的 **Android AOSP `testkey`** 重签名！绝非 McAfee/Trellix 官方发布证书 |
 | **借壳保留的原生 VPN 服务** | `com.mcafee.sb.core.SafeBrowsingService`、`com.tunnelbear.vpn.PolarVpnService` | 保留正版防钓鱼与 VPN 界面外壳消除受害者疑心 |

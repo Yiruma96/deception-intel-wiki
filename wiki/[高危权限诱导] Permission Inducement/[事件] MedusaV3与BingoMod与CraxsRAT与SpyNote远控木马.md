@@ -41,3 +41,4 @@
 - [`[sample] SpyNote_com.tencent.mm_cedb29b3.md`](./samples/%5Bsample%5D%20SpyNote_com.tencent.mm_cedb29b3.md) — 2026-11 实测样本（盗用微信官方包名 `com.tencent.mm` + 完全空白应用名 `""` 视觉隐身 + 99 项全量厨房水槽式权限含后台剪贴板读取/无障碍/音量长按监听 + 非官方 `CN=astra` 印度自签证书）
 - [`[sample] SpyMax_Credito_build.ledear.ryeuy_ec856bb2.md`](./samples/%5Bsample%5D%20SpyMax_Credito_build.ledear.ryeuy_ec856bb2.md) — 2025-03 实测高配样本（15 项 DEX API + 同时申请**华为 `USE_COMPONENT` + OPPO + OPLUS** 三项国产 OEM 权限 + 无障碍 `canTakeScreenshot` + 设备管理 `wipe-data` + `VpnService` 防火墙 + 巴西 Caixa 银行 + 词表投毒 `GRESSTR`）
 - [SpyNote (`com.tencent.mm` / `61f9d847`) — 2026-11 盗用微信包名+空白应用名+99项全量权限变体实测逆向](samples/[sample]%20SpyNote_com.tencent.mm_blank_61f9d847.md)
+- [[[sample] SpyNote_WeChatBlank_cdc1ac84]] — 2026-11-19 捕获的 SpyNote/CraxsRAT 样本，直接劫持微信官方包名 `com.tencent.mm` 但采用垃圾自签证书（`CN=Hello, C=MG`），刻意置空应用展示名 `` 实现无标题隐身，压低 `targetSdk=28` 并一次性索取 99 项权限及混淆无障碍类 `genoms.filter.mega.ClassGen12`。

@@ -29,3 +29,6 @@ Objective-See（Patrick Wardle）剖析macOS端DNS与证书双劫持木马OSX/Ma
 ## 5. 权威一手信源
 - [Analyzing a New macOS DNS Hijacker and Root CA Installer: OSX/MaMi - Objective-See](https://objective-see.org/blog/blog_0x26.html)
 - [Check Point macOS Malware Encyclopedia: OSX/MaMi DNS & Root Certificate MiTM](https://macos.checkpoint.com/families/Mami/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[[sample] OSX_MaMi_RootCADNS_5586be30]] — 真实 Objective-See `MaMi.zip` 实测二进制（`5586be30d505`，191 KB），无签名 Mach-O 链接 `CoreGraphics`/`ApplicationServices`，通过操控 `System Preferences`、清除隔离属性向 `Keychains/System.keychain` 注入伪造根证书并篡改系统 DNS 实施全局中间人劫持与截屏。
