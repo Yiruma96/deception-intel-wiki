@@ -33,6 +33,9 @@ ui_self_check: "受害者在系统通知使用权设置界面中，被壁纸与�
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Joker_PlayStore5StarClickBot_81d784ee|[sample] Android_Joker_PlayStore5StarClickBot_81d784ee（Joker/Reward Clean刷榜点击木马：藏身Solitaire纸牌游戏壳+获权自动在Google Play点5星提交与安装）]]（`sha256:81d784ee65a8` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_Joker_AssistiveTouchIjiami_8194f75c|[sample] Android_Joker_AssistiveTouchIjiami_8194f75c（Joker爱加密壳仿iOS辅助触控Assistive Touch Control Centre：借悬浮球功能门槛与绝不收集数据承诺诱开无障碍）]]（`sha256:8194f75cb34b` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_Joker_FakeCheckedSwitchIjiami_861a4f41|[sample] Android_Joker_FakeCheckedSwitchIjiami_861a4f41（Joker爱加密加壳桌面启动器：clickable=false假已开启Switch遮罩+残余iTouch隐私承诺+双HOME声明）]]（`sha256:861a4f41d668` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_Joker_StarLabelIgnoreWarning_162ee177|[sample] Android_Joker_StarLabelIgnoreWarning_162ee177（Joker流氓安全工具：星号装饰★★Antivirus Security★★+说明文直教忽略系统隐私警告+2.5秒重跳）]]（`sha256:162ee177dea9` · 本地APK与审计目录已落盘）
 
 - [`[sample] Joker_com.softkv.profd.puzzle_2fa0f389.md`](./samples/%5Bsample%5D%20Joker_com.softkv.profd.puzzle_2fa0f389.md) — 2026-10 Android 16（`targetSdk=36`）实测样本（Cocos2d 游戏外壳 + 零短信权限 + 冒充 Unity SDK 命名空间 `com.unity3d.services.notification.GamingNotifyService` 隐藏 A4 通知使用权 + `InMemoryDexClassLoader` + 零亮度 WebView 静默订购）

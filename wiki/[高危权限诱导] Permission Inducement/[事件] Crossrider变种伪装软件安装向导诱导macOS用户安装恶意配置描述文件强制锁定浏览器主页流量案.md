@@ -28,3 +28,6 @@ Malwarebytes披露macOS广告与劫持木马Crossrider新变种在伪装安装�
 
 ## 5. 权威一手信源
 - [New Crossrider variant installs configuration profiles on Macs | Malwarebytes Labs](https://www.malwarebytes.com/blog/news/2018/04/new-crossrider-variant-installs-configuration-profiles-on-macs)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_MacVX_BrowserHijackInstallerDMG_c0a0c4ca|[sample] macOS_MacVX_BrowserHijackInstallerDMG_c0a0c4ca（MacVX浏览器劫持安装器DMG实样：461KB伪装插件安装镜像诱导授权篡改浏览器配置与注入广告）]]（`sha256:c0a0c4ca87d1` · 本地实样已落盘）

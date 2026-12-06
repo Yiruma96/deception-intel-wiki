@@ -20,6 +20,13 @@ platform: "Android"
 - ESET WeLiveSecurity (2020-05-22): *Insidious Android malware gives up all malicious features but one to gain stealth* (`hxxps://www[.]welivesecurity[.]com/2020/05/22/insidious-android-malware-gives-up-all-malicious-features-but-one-gain-stealth/`)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Ghimob_8PermGoogleDefender_2add8850|[sample] Android_Ghimob_8PermGoogleDefender_2add8850（巴西银行木马Ghimob 8权限假Ative o Google Defender：显式组件优先回退隐式跳转+密文资源池）]]（`sha256:2add88505e90` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_Brata_4PermAppSealingGreatVault_f9dc40a7|[sample] Android_Brata_4PermAppSealingGreatVault_f9dc40a7（BRATA 4权限商业加密壳GreatVault：AppSealing全包加密+中性协助服务无描述全权无障碍）]]（`sha256:f9dc40a7dd2a` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_Brata_4PermRemoteExpiredUpdate_4cdbd105|[sample] Android_Brata_4PermRemoteExpiredUpdate_4cdbd105（BRATA 4权限远端下发弹窗样本Out Protect：假应用已过期诱导更新实跳无障碍+int数组位运算藏串）]]（`sha256:4cdbd105ab81` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_Ghimob_8PermGoogleDocsDefender_004542ce|[sample] Android_Ghimob_8PermGoogleDocsDefender_004542ce（巴西银行木马Ghimob 8权限假Habilitar GoogleDocs：伪造settingsActivity指向GoogleDefender+30分钟通知拉回）]]（`sha256:004542ceec2e` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_Brata_4PermRecordLowOverlay_d9bc87ab|[sample] Android_Brata_4PermRecordLowOverlay_d9bc87ab（BRATA全库最低4权限无障碍银行木马Privacy Titan：5秒自消浮层+35秒循环+伪Google签名）]]（`sha256:d9bc87ab45b0` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_BrazilAmbev_SystemKeyboardRAT_9263a05f|[sample] Android_BrazilAmbev_SystemKeyboardRAT_9263a05f（巴西企业马甲ambev同源银行木马：System Keyboard伪装+设备绑定手机号不匹配诱导+手势盗刷）]]（`sha256:9263a05f6ca2` · 本地实样已落盘）
+- [[samples/[sample] Android_BrazilNubank_SystemKeyboardRAT_cb08024c|[sample] Android_BrazilNubank_SystemKeyboardRAT_cb08024c（巴西数字银行SEGURANÇA NUBANK安全包木马：内部app_name伪装System Keyboard+手势点击+设备锁）]]（`sha256:cb08024c0c1f` · 本地实样已落盘）
 - [[samples/[sample] Android_Brata_6PermWhatsAppUpdateLoop_53959369|[sample] Android_Brata_6PermWhatsAppUpdateLoop_53959369（BRATA极简6权限假WhatsApp 2.5更新：伪Google Inc.签名+每秒轮询+45秒自重启死循环）]]（`sha256:5395936963df` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_Ghimob_10PermAdobeCipherARSC_b015c99a|[sample] Android_Ghimob_10PermAdobeCipherARSC_b015c99a（巴西银行木马Ghimob 10权限假Adobe reader：resources.arsc全串自定义编码+onActivityResult 333→20死循环）]]（`sha256:b015c99ad510` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_Brata_VivoFreeNet8Perm_dcdcacaf|[sample] Android_Brata_VivoFreeNet8Perm_dcdcacaf（巴西银行远控BRATA 8权限极简样本：假Vivo免费上网+5秒延迟单按钮逼权+假卸载提示藏图标）]]（`sha256:dcdcacafacb1` · 本地APK与审计目录已落盘）

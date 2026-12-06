@@ -17,3 +17,6 @@
 * [Check Point Research: Banshee — The macOS Stealer That Stole Code From XProtect (2025)](https://research.checkpoint.com/2025/banshee-macos-stealer-that-stole-code-from-macos-xprotect/)
 * [Jamf Threat Labs: Signed and Stealing — Uncovering Apple-Notarized Odyssey Infostealer](https://www.jamf.com/blog/signed-and-stealing-uncovering-new-insights-on-odyssey-infostealer/)
 * [CloudSEK: Threat Actors Impersonate Microsoft Teams to Deliver Odyssey via ClickFix](https://www.cloudsek.com/blog/threat-actors-impersonate-microsoft-teams-to-deliver-odyssey-macos-stealer-via-clickfix)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_Odyssey_2025May_FileLinkerSignedFat_59c00aab|[sample] macOS_Odyssey_2025May_FileLinkerSignedFat_59c00aab（2025-05-12 Odyssey窃密器File实样：169KB极简C++双架构Mach-O与File-55554944临时签名）]]（`sha256:59c00aab2126` · 本地实样已落盘）

@@ -40,3 +40,6 @@ tags:
 
 1. [ESET WeLiveSecurity: Tracking Turla: New backdoor delivered via Armenian watering holes](https://www.eset.com/blog/en/research/tracking-turla-new-backdoor-armenian-watering-holes/)
 2. [ESET: Turla's watering hole campaign: An updated Firefox extension](https://www.eset.com/blog/en/research/turlas-watering-hole-campaign-updated-firefox-extension-abusing-instagram/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_TurlaSnake_InstallAdobeFlashPlayer_b8ee4556|[sample] macOS_TurlaSnake_InstallAdobeFlashPlayer_b8ee4556（俄Turla APT macOS版Snake/Uroburos实样：伪装Install Adobe Flash Player.app com.addy.InstallAdobeFlash欺骗安装提权）]]（`sha256:b8ee4556dc09` · 本地实样已落盘）

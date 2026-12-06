@@ -20,6 +20,8 @@
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Sova_Chrome_SDK31_18Perms_WipeRansom_b01b74aa|[sample] Android_Sova_Chrome_SDK31_18Perms_WipeRansom_b01b74aa（Sova银行覆盖与勒索木马仿Chrome：SDK 31仅18权限+泄露AOSP密钥+引导开启无障碍+远程擦除device_admin_wipe与Cookie窃密）]]（`sha256:b01b74aaf249` · 本地实样已落盘）
+- [[samples/[sample] Android_Sova_ChromeAccessibilityScan_7c805f51|[sample] Android_Sova_ChromeAccessibilityScan_7c805f51（Sova银行木马假Chrome：温和描述伪装无障碍安全扫描+excludeFromRecents隐藏引导+加密二阶段载荷）]]（`sha256:7c805f51ee3b` · 本地APK与审计目录已落盘）
 
 - [`[sample] Sova_com.help.marine_724a5617.md`](./samples/%5Bsample%5D%20Sova_com.help.marine_724a5617.md) — 罕见脱壳全明文 `dump.apk`（15 项 DEX 行为 API 全命中 + 双离线 HTML 教学 `assets/chrome.html` & 含 `AC_NAME_HERE` 模板 `assets/unique.html` + 4 语种数据保护话术 + Trust Wallet 助记词爬取 + `assets/npci/npci_otp_rules.json` OTP 正则库）
 - [Sova (`com.civil.concert` / `15eae913`) — 假Chrome更新三步图文教学+12张截图与APK Sig Block 42载荷隐藏实测逆向](samples/[sample]%20Sova_com.civil.concert_15eae913.md)

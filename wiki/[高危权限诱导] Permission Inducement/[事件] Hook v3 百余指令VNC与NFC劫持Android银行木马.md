@@ -45,6 +45,7 @@ Zimperium 披露的 Android 银行木马 Hook v3 集成多达 107 条远控指�
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Hook_2025Jan_ChromeUpdateBosnianCert_26db08ef|[sample] Android_Hook_2025Jan_ChromeUpdateBosnianCert_26db08ef（2025-01-09 Hook银行木马仿Chrome Update：33项权限+无障碍与设备管理器双劫持+自定义自签证书）]]（`sha256:26db08ef8084` · 本地实样已落盘）
 
 - [`[sample] Hook_com.taramasdan.cm_e29def53.md`](./samples/%5Bsample%5D%20Hook_com.taramasdan.cm_e29def53.md) — 2025-05 实测样本（内嵌 **358 帧 Lottie 矢量动画教学 `assets/guide1.json` 合成名「合成 1」** 拼接 WebP 截屏规避纯文本扫描 + `Android Debug` 证书 + 单空格设备管理标签）
 - [Hook (`com.jejisinepebuxo.cunenu` / `0968f706`) — 12品牌别名+MIUI权限编辑页+Android 13受限设置跳转与4连BACK黑屏防撤权实测逆向](samples/[sample]%20Hook_com.jejisinepebuxo.cunenu_0968f706.md)

@@ -38,3 +38,6 @@ tags:
 ## 5. 一手核验信源
 
 1. [Zimperium: Expanding the Investigation: Deep Dive into Latest TrickMo Samples](https://zimperium.com/blog/expanding-the-investigation-deep-dive-into-latest-trickmo-samples)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_TrickMo_2025_GoogleServices_EmptyCert_NoIcon_b80c00bc|[sample] Android_TrickMo_2025_GoogleServices_EmptyCert_NoIcon_b80c00bc（2025 TrickMo银行木马Google services：全空字段X.509证书+抄袭Google Play服务官方说明+伪造isAccessibilityTool+无桌面图标+黑屏窃PIN）]]（`sha256:b80c00bc987e` · 本地实样已落盘）

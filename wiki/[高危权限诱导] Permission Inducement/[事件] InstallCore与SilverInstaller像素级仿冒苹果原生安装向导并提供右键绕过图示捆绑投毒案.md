@@ -28,3 +28,8 @@ macOS端高发捆绑投放家族InstallCore与SilverInstaller通过假Flash更�
 
 ## 5. 权威一手信源
 - [The Year in Mac Security: InstallCore and SilverInstaller Fake Flash Updates](https://www.intego.com/mac-security-blog/the-year-in-mac-security-2016/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_Xamloader_FakeInstallerDMG_11ae97b5|[sample] macOS_Xamloader_FakeInstallerDMG_11ae97b5（Xamloader伪造Mac安装器DMG实样：452KB轻量阶段加载镜像诱骗越权执行与远程投递载荷）]]（`sha256:11ae97b54188` · 本地实样已落盘）
+- [[samples/[sample] macOS_MacInstaller_FakeSoftwareDMG_6e22a1d9|[sample] macOS_MacInstaller_FakeSoftwareDMG_6e22a1d9（MacInstaller伪造通用Mac安装器DMG实样：431KB轻量无签名镜像诱导挂载执行与捆绑提权）]]（`sha256:6e22a1d9f931` · 本地实样已落盘）
+- [[samples/[sample] macOS_InstallCore_PixelCloneWizard_DMG_61c94128|[sample] macOS_InstallCore_PixelCloneWizard_DMG_61c94128（InstallCore像素级仿苹果原生安装向导DMG实样：1.79MB捆绑投毒安装器诱骗管理员授权与静默下发多款流氓载荷）]]（`sha256:61c941280e3f` · 本地实样已落盘）

@@ -22,6 +22,9 @@ platform: "Android"
 - 360 Threat Intelligence Center (2019): *StealJob: New Android Malware Used by DoNot APT Group* (`hxxps://ti[.]360[.]net/blog/articles/stealjob-new-android-malware-used-by-donot-apt-group-en/`)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_Boogr_SikhNet_ForgedBrianActonWhatsAppCert_SamsungDecoy_9ef7031c|[sample] APT_Boogr_SikhNet_ForgedBrianActonWhatsAppCert_SamsungDecoy_9ef7031c（定向间谍实样Sikh Net：复用伪造WhatsApp联合创始人Brian Acton证书与Wave 27 DoNot APT同私钥+内嵌16类三星更新诱饵包+静默全局键录）]]（`sha256:9ef7031c2167` · 本地实样已落盘）
+- [[samples/[sample] APT_DoNot_StealJobGoogieTyposquat_b59675f6|[sample] APT_DoNot_StealJobGoogieTyposquat_b59675f6（南亚DoNot APT-C-35 StealJob包名拼写混淆实样：googie.comhm.carier以i替l冒充Google Play Services全量窃密）]]（`sha256:b59675f67358` · 本地APK与审计目录已落盘）
+- [[samples/[sample] APT_DoNot_BrianActonWhatsAppCert_920f18c5|[sample] APT_DoNot_BrianActonWhatsAppCert_920f18c5（南亚DoNot APT-C-35实样：证书竟盗用WhatsApp创始人Brian Acton名义签发Google Play Services静默键录木马）]]（`sha256:920f18c5ffb5` · 本地APK与审计目录已落盘）
 - [[samples/[sample] APT_DoNot_InstantAppsSingleBtn_89209624|[sample] APT_DoNot_InstantAppsSingleBtn_89209624（南亚DoNot APT-C-35实样：冒用Google Play Services Instant Apps单按钮逼开跨应用键录无障碍）]]（`sha256:89209624cd35` · 本地APK与审计目录已落盘）
 - [[samples/[sample] APT_DoNot_HaldiramGooglePlaySpoof_5e8f9569|[sample] APT_DoNot_HaldiramGooglePlaySpoof_5e8f9569（南亚DoNot APT-C-35实样：印度零食品牌Haldiram证书签发Google Play Service伪装体+获权自删快捷方式）]]（`sha256:5e8f956911ea` · 本地APK与审计目录已落盘）
 - [StealJob / DoNot APT-C-35 (`com.update.gooqle` / `d86e5400`) — 包名形近字仿冒Google更新单按钮弹窗与拒权自隐身实测逆向](samples/[sample]%20StealJob_com.update.gooqle_d86e5400.md)

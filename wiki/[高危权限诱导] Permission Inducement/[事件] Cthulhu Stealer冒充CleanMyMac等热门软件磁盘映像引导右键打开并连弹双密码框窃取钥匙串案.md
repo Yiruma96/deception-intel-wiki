@@ -28,3 +28,6 @@ Cado Security披露Go语言编写的macOS窃密即服务木马Cthulhu Stealer伪
 
 ## 5. 权威一手信源
 - [From the Depths: Analyzing the Cthulhu Stealer Malware for macOS](https://www.darktrace.com/blog/from-the-depths-analyzing-the-cthulhu-stealer-malware-for-macos)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_CthulhuStealer_FakeCleanMyMac_21MBDMG_96f80fef|[sample] macOS_CthulhuStealer_FakeCleanMyMac_21MBDMG_96f80fef（Cthulhu Stealer仿CleanMyMac 21.7MB DMG实样：伪造清理软件磁盘映像诱导右键绕过Gatekeeper并触发双密码框窃密）]]（`sha256:96f80fef3323` · 本地实样已落盘）

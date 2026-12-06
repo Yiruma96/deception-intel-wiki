@@ -32,5 +32,6 @@ Elastic、SentinelOne 与 Objective-See 披露朝鲜 Lazarus 组织针对加密�
 - [Objective-See: Mac Malware of 2024 (PDF)](https://objective-see.org/downloads/MacMalware_2024.pdf)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_Lazarus_RustyAttr_ValidDevID_TauriXattr_176e8a5a|[sample] APT_Lazarus_RustyAttr_ValidDevID_TauriXattr_176e8a5a（朝鲜Lazarus RustyAttr重磅实样：持有合法企业Apple开发者签名TANGENT TECHNOLOGIES 4JD8PRGDX9+Tauri/Rust伪造商业协同讨论文档+osascript/Keychain/钱包）]]（`sha256:176e8a5a7b67` · 本地实样已落盘）
 - [[[sample] APT_KandyKorn_HLoader_3ea2ead8]] — 真实 Objective-See `KandyKorn.zip` 实测样本（`KandyKorn/log` `3ea2ead8f3ce` + Universal Fat `HLoader-5555...`），朝鲜 Lazarus 借 Discord 冒充加密货币套利工具定向渗透区块链工程师，以 Swift 加载器 `HLoader` 隐蔽加载常驻内存的 macOS 远控模块。
 - [[[sample] APT_ToDoSwift_BitcoinPDF_f1b3ce96]] — 真实 Objective-See `ToDoSwift.zip`（2024-07-16）实测样本，将 SwiftUI 应用伪装成比特币行情研报 `Predicting Bitcoin and Altcoins Prices (2024-07-16).app` 并由有效香港公司苹果开发者证书 `Leap World Hongkong Limited (TL684RWA2X)` 签名，双击后一边从 Google Drive 展示真实诱饵 PDF 一边静默从 `buy2x[.]com` 拉取后门。

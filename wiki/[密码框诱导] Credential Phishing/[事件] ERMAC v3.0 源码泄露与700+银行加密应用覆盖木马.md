@@ -44,6 +44,10 @@ Hunt.io 披露 ERMAC v3.0 源码包（`Ermac 3.0.zip`）泄露细节，该 MaaS 
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_EventBot_12PermFlashUpdateTTF_07897d02|[sample] Android_EventBot_12PermFlashUpdateTTF_07897d02（EventBot 12权限Flash Update：15秒TYPE_SYSTEM_ALERT循环+RC4伪字体载荷+获权自动点击电池豁免）]]（`sha256:07897d02689c` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_TeaBot_BookReader1_2MBPacked_4067054f|[sample] Android_TeaBot_BookReader1_2MBPacked_4067054f（TeaBot 18权限电子书马甲BookReader：1.2MB加密载荷+随机大小写组件FkaANaoAwiNapL0~L16）]]（`sha256:4067054f202c` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_TeaBot_TinkerHotPatchQR_8856ac19|[sample] Android_TeaBot_TinkerHotPatchQR_8856ac19（TeaBot/Anatsa 17权限二维码插件：滥用微信Tinker热修复框架加载加密银行DEX+南京NP证书+空标签无障碍）]]（`sha256:8856ac19f179` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_TeaBot_PDFOCR_BiometricNotif_93880cd3|[sample] Android_TeaBot_PDFOCR_BiometricNotif_93880cd3（TeaBot/Anatsa假PDF文字识别插件：南京NP证书+生物识别+锁屏PIN+通知监听+无障碍五维窃密）]]（`sha256:93880cd38abf` · 本地实样已落盘）
 - [[samples/[sample] Android_Ermac_6MBEncryptedQRScanner_fd7e7e23|[sample] Android_Ermac_6MBEncryptedQRScanner_fd7e7e23（ERMAC 6.2MB加密资产二维码马甲QR CreatorScanner：AOSP测试密钥+DexClassLoader反射藏诱导链）]]（`sha256:fd7e7e23db5f` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_EventBot_ItalianPEC2003Overlay_64b9f199|[sample] Android_EventBot_ItalianPEC2003Overlay_64b9f199（EventBot意大利法定邮箱PEC马甲：TYPE_SYSTEM_ALERT 2003悬浮HTML教程+获权即半透明全屏覆盖）]]（`sha256:64b9f19911c2` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_EventBot_FontTTFPayload12Perm_80854d5c|[sample] Android_EventBot_FontTTFPayload12Perm_80854d5c（EventBot 12权限金融窃密木马：RC4载荷伪装assets/fonts/default.ttf+15秒循环系统级弹窗）]]（`sha256:80854d5c3571` · 本地APK与审计目录已落盘）

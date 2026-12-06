@@ -28,3 +28,6 @@ ui_self_check: "受害者点击未读彩信或语音留言短信链接侧载应�
 
 ## 5. 权威一手信源
 - [The rise of mobile banker Asacub: Default SMS and Admin Inducement](https://securelist.com/the-rise-of-mobile-banker-asacub/87591/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Asacub_FullFlowOCREvadeHomoglyph_df61a75b|[sample] Android_Asacub_FullFlowOCREvadeHomoglyph_df61a75b（Asacub全链路西里尔/拉丁同形字抗OCR样本：Пoсланиe/Cистемный прoцесс+9.7秒故障循环）]]（`sha256:df61a75b7cfa` · 本地APK与审计目录已落盘）

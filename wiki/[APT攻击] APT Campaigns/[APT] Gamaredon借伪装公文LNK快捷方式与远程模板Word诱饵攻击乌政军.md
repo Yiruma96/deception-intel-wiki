@@ -41,3 +41,6 @@ tags:
 1. [ESET: Cyberespionage the Gamaredon way](https://web-assets.esetstatic.com/wls/en/papers/white-papers/cyberespionage-gamaredon-way.pdf)
 2. [ESET WeLiveSecurity: Gamaredon group grows its game](https://www.welivesecurity.com/2020/06/11/gamaredon-group-grows-its-game/)
 3. [EclecticIQ: Three Cases of Cyber Attacks on the Security Service of Ukraine by Gamaredon](https://blog.eclecticiq.com/three-cases-of-cyber-attacks-on-the-security-service-of-ukraine-and-nato-allies-likely-by-russian-state-sponsored-gamaredon)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_Gamaredon_2025Dec_GamaWiperLoaderVBS_695943de|[sample] APT_Gamaredon_2025Dec_GamaWiperLoaderVBS_695943de（2025-12-19 俄Gamaredon APT GamaWiper-Loader VBS实样：26.2KB定制HTTP请求头校验+碎片拼接多态加载器）]]（`sha256:695943de9ea4` · 本地实样已落盘）

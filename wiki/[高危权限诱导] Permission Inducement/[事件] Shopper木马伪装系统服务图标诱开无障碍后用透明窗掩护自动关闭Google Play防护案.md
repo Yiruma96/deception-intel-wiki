@@ -28,3 +28,6 @@ ui_self_check: "受害者设备出现伪装成系统配置服务的齿轮图标�
 
 ## 5. 权威一手信源
 - [Smartphone shopaholic: Trojan-Dropper.AndroidOS.Shopper.a](https://securelist.com/smartphone-shopaholic/95544/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Mirai_2026Dec_SystemTripleFacadeSDK34_bdabc4ee|[sample] Android_Mirai_2026Dec_SystemTripleFacadeSDK34_bdabc4ee（2026-12-03 Android 14 Mirai移动僵尸木马bot.apk：伪装System+系统屏保+系统键盘+无障碍+设备管理四重系统外壳）]]（`sha256:bdabc4eef28e` · 本地实样已落盘）

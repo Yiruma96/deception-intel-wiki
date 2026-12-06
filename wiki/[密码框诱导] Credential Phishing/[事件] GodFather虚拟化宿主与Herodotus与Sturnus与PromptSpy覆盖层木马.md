@@ -19,6 +19,7 @@
 
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_GodFather_HiByMusic_7xLRM_ViberA11y_3bbef6f3|[sample] Android_GodFather_HiByMusic_7xLRM_ViberA11y_3bbef6f3（GodFather银行木马仿海贝音乐com.hiby.music：7枚U+200E零宽字符混淆DEHA Müzik+AOSP泄露密钥+伪Viber无障碍+虚拟屏覆盖全套原语）]]（`sha256:3bbef6f36e2e` · 本地实样已落盘）
 
 | 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |

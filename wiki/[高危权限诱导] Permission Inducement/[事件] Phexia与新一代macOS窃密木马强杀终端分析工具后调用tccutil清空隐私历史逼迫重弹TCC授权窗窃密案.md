@@ -31,4 +31,6 @@ Moonlock Labs与Objective-See在年度macOS威胁报告中披露以Phexia（与A
 - [2024–2025 macOS Malware Review: AppleScript hidden answer Password Spoofing - SentinelOne](https://www.sentinelone.com/blog/2024-macos-malware-review-infostealers-backdoors-and-apt-campaigns-targeting-the-enterprise/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_Systemd_Demsty_DaemonSpoof_6b379289|[sample] macOS_Systemd_Demsty_DaemonSpoof_6b379289（OSX.Systemd/Demsty 190KB无签名macOS后门：借Linux系统进程名Systemd掩护LaunchAgents驻留）]]（`sha256:6b379289033c` · 本地实样已落盘）
+- [[samples/[sample] macOS_BundleAgent_AWSS3QuarantineStrip_eafacc44|[sample] macOS_BundleAgent_AWSS3QuarantineStrip_eafacc44（macOS脚本加载器BundleAgent：变量名随机混淆+剥离Gatekeeper隔离属性+从AWS S3桶拉取驻留载荷）]]（`sha256:eafacc446669` · 本地实样已落盘）
 - [[samples/[sample] macOS_WaveShaper_AppleDaemonSpoof_92ff0877|[sample] macOS_WaveShaper_AppleDaemonSpoof_92ff0877（2026 WaveShaper窃密后门：仿Apple守护进程com.apple.act.mond与osascript采集）]]（`sha256:92ff08773995` · 本地实样已落盘）

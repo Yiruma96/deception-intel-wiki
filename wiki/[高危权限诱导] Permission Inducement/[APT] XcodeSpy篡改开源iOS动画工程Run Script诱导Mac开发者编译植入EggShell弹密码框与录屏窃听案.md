@@ -29,3 +29,6 @@ SentinelOne披露专门针对Apple软件开发者的供应链社工攻击XcodeSp
 ## 5. 权威一手信源
 - [New macOS Malware XcodeSpy Targets Xcode Developers with Custom EggShell Backdoor - SentinelLabs](https://www.sentinelone.com/labs/new-macos-malware-xcodespy-targets-xcode-developers-with-eggshell-backdoor/)
 - [iOS Developers Targeted with Trojanized TabBarInteraction Xcode Project - The Record](https://therecord.media/ios-developers-targeted-with-new-xcodespy-macos-malware)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_XcodeSpy_SecondHuobi_TCCSupplyChain_6d93a714|[sample] macOS_XcodeSpy_SecondHuobi_TCCSupplyChain_6d93a714（XcodeSpy供应链攻击实样：伪装Huobi交易所相关second_huobi编译产物+恶意Run Script继承Xcode TCC权限窃听录屏）]]（`sha256:6d93a714dd00` · 本地实样已落盘）

@@ -21,6 +21,9 @@
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_WiFiQRScanner_SDK33SessionDropper_c2d2a636|[sample] Android_WiFiQRScanner_SDK33SessionDropper_c2d2a636（WiFi QrCode Password scanner 16权限SDK 33零无障碍Session投放器：伪Google Inc.证书）]]（`sha256:c2d2a636a84e` · 本地实样已落盘）
+- [[samples/[sample] Android_XFileManager_ZeroA11ySessionDropper_b45edcbd|[sample] Android_XFileManager_ZeroA11ySessionDropper_b45edcbd（X-File Manager 17权限零无障碍Session投放器：伪Google Inc.证书+多语种隐私保险箱诱饵）]]（`sha256:b45edcbdfe9a` · 本地实样已落盘）
+- [[samples/[sample] Android_MisterCleaner_ZeroA11ySessionDropper_8f9b45c6|[sample] Android_MisterCleaner_ZeroA11ySessionDropper_8f9b45c6（Mister Phone Cleaner 21权限零无障碍Session投放器：PackageInstaller绕受限设置+动态DEX）]]（`sha256:8f9b45c674d0` · 本地实样已落盘）
 - [[samples/[sample] Android_TeaBot_Blank9ActivitiesNPCert_47bb7f85|[sample] Android_TeaBot_Blank9ActivitiesNPCert_47bb7f85（TeaBot/Anatsa二维码插件马甲：南京NP证书+9个业务Activity全部空label+无描述全权无障碍）]]（`sha256:47bb7f855cdf` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_FileVoyager_SessionDropper_618ee1e7|[sample] Android_FileVoyager_SessionDropper_618ee1e7（FileVoyager 17权限零无障碍Session投放器：伪造Google Inc.签名+PackageInstaller会话绕过受限设置）]]（`sha256:618ee1e79a92` · 本地实样已落盘）
 

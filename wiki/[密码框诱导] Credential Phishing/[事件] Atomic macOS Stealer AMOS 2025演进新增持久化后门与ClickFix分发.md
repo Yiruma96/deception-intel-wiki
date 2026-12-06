@@ -32,6 +32,9 @@ Moonlock 与 Darktrace 2025 年披露 Atomic macOS Stealer（AMOS）已从一次
 - [Darktrace: Atomic Stealer Investigation](https://www.darktrace.com/blog/atomic-stealer-darktraces-investigation-of-a-growing-macos-threat)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_AMOS_2026Dec_KextToolNimUniversalFat_48ef6835|[sample] macOS_AMOS_2026Dec_KextToolNimUniversalFat_48ef6835（2026-12-06 最新AMOS Universal Fat窃密木马：伪装kext-tool-2.0.177内核扩展工具+Nim/Clang编译+Ad-Hoc临时签名）]]（`sha256:48ef6835a267` · 本地实样已落盘）
+- [[samples/[sample] macOS_FullHouse_AdhocMacImplant_081804b4|[sample] macOS_FullHouse_AdhocMacImplant_081804b4（OSX.FullHouse 2.84MB临时签名macOS跨平台窃密与远控植入体）]]（`sha256:081804b491c7` · 本地实样已落盘）
+- [[samples/[sample] macOS_MB_AdhocGetKeyStealer_d998de6e|[sample] macOS_MB_AdhocGetKeyStealer_d998de6e（36KB极简临时签名macOS凭据提取工具getkey：ad-hoc签名轻量化密钥窃取模块）]]（`sha256:d998de6e4063` · 本地实样已落盘）
 - [[samples/[sample] macOS_Kitty_ARM64Keychain_33f0387e|[sample] macOS_Kitty_ARM64Keychain_33f0387e（Purrglar/Kitty原生Apple Silicon ARM64钥匙串与浏览器凭据窃密件）]]（`sha256:33f0387ea327` · 本地实样已落盘）
 - [AMOS (`CoreImageAgent-1.4.137` / `3a1ef9d0`) — 2026-12-06 6.7MB通用胖二进制Mach-O仿冒Apple守护进程与Ad-Hoc签名实测逆向](samples/[sample]%20AMOS_CoreImageAgent_3a1ef9d0.md)
 - [[[sample] AMOS_Stage1ZshAES_06eb5acf]] — 2026-12-06 最新 AMOS 第一阶段 Zsh 加载器（3,004 B），伪装成正常客户端更新记账脚本，通过八进制/拼接隐藏 `xxd`/`openssl`/`gunzip` 并将 6 段 AES-128-CTR 密文在内存中动态算钥解密执行，静态全文零敏感关键词。

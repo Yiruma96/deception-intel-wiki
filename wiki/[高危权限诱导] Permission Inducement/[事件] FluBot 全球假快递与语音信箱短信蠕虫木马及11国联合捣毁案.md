@@ -48,5 +48,6 @@ tags:
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_FluBot_Voicemail86_HijacksWiFiMasterKeyPkg_df5944f9|[sample] Android_FluBot_Voicemail86_HijacksWiFiMasterKeyPkg_df5944f9（FluBot语音信箱木马Voicemail86.apk：跨界盗用国产WiFi万能钥匙包名com.snda.wifilocating+16权限+改密与WebView覆盖）]]（`sha256:df5944f91906` · 本地实样已落盘）
 
 - [`[sample] FluBot_com.sina.weibo_a778818c.md`](./samples/%5Bsample%5D%20FluBot_com.sina.weibo_a778818c.md) — 静态拆包 + 真机 UTG 双证（盗用新浪微博包名 + 34 个 Weex 噪声资源 + AOSP 测试密钥 + 878 KB `Zw6IGlco.ppt` 加密二阶段 + 真机解密 `Action Required` 弹窗与 `RELAUNCHED_LURE_DIALOG` 拒权死循环）

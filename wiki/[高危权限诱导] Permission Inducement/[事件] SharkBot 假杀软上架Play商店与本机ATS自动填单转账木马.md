@@ -42,6 +42,9 @@ Cleafy 与 NCC Group 披露的 SharkBot 借假杀软清理 Dropper 上架 Google
 - HSDR: 阻断非系统应用利用无障碍在金融 App 中执行自动文本填充与确认按钮点击序列。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_SharkBot_PowerfulCleaner_BlankLinePush_FakeToggle_d05fb8c6|[sample] Android_SharkBot_PowerfulCleaner_BlankLinePush_FakeToggle_d05fb8c6（SharkBot假杀毒Powerful Cleaner：多空行挤出无障碍警告+故意拼错Accessiblility+假已开启开关半透明遮罩教学+伪Google证书）]]（`sha256:d05fb8c6899c` · 本地实样已落盘）
+- [[samples/[sample] Android_SharkBot_AtomCheckedSwitchLoop_b4a031c1|[sample] Android_SharkBot_AtomCheckedSwitchLoop_b4a031c1（SharkBot清理木马Atom Clean-Booster：空行挤警告+假已开启Switch遮罩+获权自动BACK退场与云脚本点击）]]（`sha256:b4a031c10801` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_AntivirusSuperCleaner_NotifA11y_a56dacc0|[sample] Android_AntivirusSuperCleaner_NotifA11y_a56dacc0（Antivirus Super Cleaner 32权限通知清理伪装：借清理垃圾通知诱导通知监听与无障碍全局控制）]]（`sha256:a56dacc09382` · 本地实样已落盘）
 - [[samples/[sample] Android_SharkBot_AtomCleanerTypos_20e86887|[sample] Android_SharkBot_AtomCleanerTypos_20e86887（SharkBot假杀毒清理Atom Clean-Booster：单按钮Grant Now+多处错拼反警告描述+伪Google签名）]]（`sha256:20e8688726e8` · 本地APK与审计目录已落盘）
 
 | 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |

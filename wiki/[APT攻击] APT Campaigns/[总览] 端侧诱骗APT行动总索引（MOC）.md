@@ -6,12 +6,12 @@ updated: "2026-12-07"
 
 # [总览] 端侧诱骗APT行动总索引（MOC）
 
-> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **260** 篇，最后更新：`2026-12-07`，覆盖至 `Hop-99B`）。
+> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **263** 篇，最后更新：`2026-12-07`，覆盖至 `Hop-100B` 百轮里程碑）。
 
 ## [金融欺诈] Financial Fraud（0 篇）
 
 
-## [高危权限诱导] Permission Inducement（101 篇）
+## [高危权限诱导] Permission Inducement（104 篇）
 
 - [[[APT] APT-C-23（Arid Viper）伪装加密聊天与邀请码商店SpyC23间谍软件]]
 - [[[APT] APT28组织OSX.Komplex将木马封装为航天规划PDF图标应用包诱导双击展示真文档掩护驻留案]]
@@ -93,6 +93,7 @@ updated: "2026-12-07"
 - [[[APT] TodoSwift伪装比特币投资风险研报诱导双击运行并在诱饵文档掩护下拉取远控案]]
 - [[[APT] Tortoiseshell虚构美国退伍军人招聘门户与猎头身份诱导下载求职应用及带宏表格植入后门案]]
 - [[[APT] TraderTraitor伪装加密货币智能套利桌面端诱导手动安装盗取巨额资产案]]
+- [[[APT] TraderTraitor扩展攻击非加密IT企业利用求职GitHub仓库与篡改Terraform锁文件投递FLATROOF与ROOFDECK后门案]]
 - [[[APT] Transparent Tribe借恋爱社交诱导侧载CapraTube伪装YouTube网页视图客户端监控案]]
 - [[[APT] Transparent Tribe（APT36）恋爱蜜罐诱装Android间谍软件CapraRAT]]
 - [[[APT] Turla水坑劫持政务网站弹出伪造Flash更新提示框诱导安装木马]]
@@ -109,6 +110,8 @@ updated: "2026-12-07"
 - [[[APT] 朝鲜AppleJeus后续波次运营Kupay与UnionCrypto假官网诱导Mac交易员忽略无证书警告装入隐藏root更新器案]]
 - [[[APT] 朝鲜Contagious Interview假招聘官诱导开发者挂载MiroTalk与FreeConference视频会议DMG窃取钥匙串案]]
 - [[[APT] 朝鲜Contagious Interview跨出开发工具投递未公证macOS假安装器诱导清除隔离属性释放OtterCookie案]]
+- [[[APT] 朝鲜关联macOS.Gaslight内嵌三十八条伪造系统报错对AI分析智能体实施提示词注入心理操控并窃取钥匙串案]]
+- [[[APT] 朝鲜关联macOS.NimDoor结合虚假更新与AppleScript诱饵利用进程注入及终止信号钩子驻留盗取钥匙串案]]
 - [[[APT] 朝鲜关联团伙假冒Web3风投邀约Zoom会议投递伪造音频补丁盗币]]
 - [[[APT] 朝鲜关联组织伪造MiroTalk与FreeConference视频会议页诱装远控木马]]
 - [[[APT] 朝鲜关联组织借区块链合作诱饵投递伪装评估应用包部署SpectralBlur后门案]]

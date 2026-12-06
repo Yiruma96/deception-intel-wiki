@@ -29,3 +29,6 @@ Intego披露捆绑在数十款免费Mac应用与热门屏幕保护程序安装�
 ## 5. 权威一手信源
 - [Intego Security Alert: OSX/OpinionSpy Spyware Installed by Freely Distributed Mac Screensavers](https://www.intego.com/mac-security-blog/intego-security-alert-osxopinionspy-spyware-installed-by-freely-distributed-mac-applications/)
 - [Mac Spyware Piggybacking on Free Screensavers Requests Root Password and Injects into Safari](https://www.theguardian.com/technology/blog/2010/jun/02/apple-spyware-intego-discovery)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_OpinionSpy_TrojanScreensaver_44822284|[sample] macOS_OpinionSpy_TrojanScreensaver_44822284（OSX.OpinionSpy捆绑7art_Crystal_Clock屏保安装器：IzPack Java向导骗输管理员密码root驻留监控）]]（`sha256:448222840285` · 本地实样已落盘）

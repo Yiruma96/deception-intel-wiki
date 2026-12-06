@@ -28,3 +28,6 @@ macOS红队与企业攻防研究（涵盖Mythic框架`Orthrus`代理与恶意Mic
 
 ## 5. 权威一手信源
 - [Abusing macOS MDMs as C2 via PKG-Delivered mobileconfig Enrollment (Mythic Orthrus Technique) - HackTricks](https://angelica.gitbook.io/hacktricks/macos-hardening/macos-red-teaming)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_SignedPKG_AllyDavidson_DeveloperIDInstaller_302ad164|[sample] macOS_SignedPKG_AllyDavidson_DeveloperIDInstaller_302ad164（有效Apple开发者证书签发恶意PKG实样：Developer ID Installer: Ally Davidson 4DU8QDZ7J7零警告绕过Gatekeeper）]]（`sha256:302ad1644228` · 本地实样已落盘）

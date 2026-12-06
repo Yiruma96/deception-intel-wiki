@@ -14,6 +14,7 @@
 | **4. 盗刷/收割** | 木马通过高优先级广播拦截短信 OTP 回传至暴露的 Firebase RTDB 或 Telegram，并静默拨打 `*21*<号码>#` 开启无条件呼叫转移屏蔽银行风控回访电话；部分 GhostBat 与假信用卡变种还在后台通过 `ProcessBuilder` 静默运行 XMRig 挖矿。 | — |
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_WeddingInvitation_2026Nov_ZeroA11y_NanjingNPCert_ee178473|[sample] Android_WeddingInvitation_2026Nov_ZeroA11y_NanjingNPCert_ee178473（2026-11-17 印度婚礼请柬侧载木马WEDDING INVITATION：免无障碍39权限通话录音全盘存储+南京NP证书）]]（`sha256:ee1784739318` · 本地实样已落盘）
 
 | 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |

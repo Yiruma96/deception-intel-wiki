@@ -32,6 +32,7 @@ date_updated: 2026-12-06
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_iWebUpdate_FakeAppleUpdater_3e66e664|[sample] macOS_iWebUpdate_FakeAppleUpdater_3e66e664（OSX.iWebUpdate假苹果iWeb更新器：无签名Mach-O回连iwebservicescloud.com与LaunchAgents持久化）]]（`sha256:3e66e664b05b` · 本地实样已落盘）
 - [[samples/[sample] macOS_CookieMiner_MITMRootCA_ede85868|[sample] macOS_CookieMiner_MITMRootCA_ede85868（CookieMiner整套载荷：提权植mitmproxy根证书+Wi-Fi代理劫持+Little Snitch检测+挖矿窃Cookie）]]（`sha256:ede858683267` · 本地实样已落盘）
 
 - [`[sample] SafariUpdate_M3-03_4cb531bd.md`](./samples/%5Bsample%5D%20SafariUpdate_M3-03_4cb531bd.md) — **2023 实测样本**（`SafariUpdate.dmg`，`ToolbarAdvanced.icns` + `dscl -authonly` + `"You entered invalid password."` + Chrome 钥匙串 + 6 大加密钱包 + `AlertStopIcon.icns` 假崩溃善后）

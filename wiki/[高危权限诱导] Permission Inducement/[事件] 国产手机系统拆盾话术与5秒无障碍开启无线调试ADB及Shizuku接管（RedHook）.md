@@ -18,3 +18,6 @@
 * [Group-IB: RedHook Android Banking RAT Upgraded with Shizuku & Multi-Vendor Bypass (2026-07)](https://www.group-ib.com/blog/redhook-android-rat-upgraded/)
 * [安全内参：工信部反诈专班通报涉诈远控与通联软件名单 (2026-10)](https://www.secrss.com/articles/94947)
 * [威胁猎人 ThreatHunter：零木马特征屏幕共享与无障碍 5 秒开启 ADB 接管手机银行研究报告 TH-STR-2026-07 (2026)](https://www.threathunter.cn/research/zero-malware-mobile-banking-screen-sharing-adb-takeover)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Unattr2026_MinecraftHomoglyph_BypassOverlayBlock_9e57476a|[sample] Android_Unattr2026_MinecraftHomoglyph_BypassOverlayBlock_9e57476a（2026西里尔拉丁混排Oбнoвлeниe Мinеcraft...：三步插画诱开无障碍+教唆关闭悬浮窗录屏绕过系统隐藏拦截+伪造isAccessibilityTool）]]（`sha256:9e57476abdac` · 本地实样已落盘）

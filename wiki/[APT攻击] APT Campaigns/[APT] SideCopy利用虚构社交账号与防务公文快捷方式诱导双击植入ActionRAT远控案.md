@@ -29,3 +29,6 @@ SideCopy借虚构女性账号与防务主题向南亚军政人员发压缩包，
 ## 5. 权威一手信源
 - [InSideCopy: How this APT continues to evolve its arsenal - Cisco Talos Blog](https://blog.talosintelligence.com/sidecopy/)
 - [SideCopy APT: Connecting lures to victims, payloads to infrastructure - Malwarebytes](https://www.malwarebytes.com/blog/threat-intelligence/2021/12/sidecopy-apt-connecting-lures-to-victims-payloads-to-infrastructure)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_SideCopy_PolyglotEmbeddedPDF_MshtaTarLNK_324ab6f3|[sample] APT_SideCopy_PolyglotEmbeddedPDF_MshtaTarLNK_324ab6f3（南亚SideCopy APT 1.43MB多态内嵌真PDF快捷方式Homosexuality - Reforms pdf.lnk：内嵌PDF-1.7真诱饵+远端word.ico图标+mshta与tar联合加载）]]（`sha256:324ab6f36d61` · 本地实样已落盘）

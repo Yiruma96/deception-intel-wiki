@@ -40,3 +40,8 @@ FortiGuard 披露针对西语及外贸企业的 Agent Tesla 钓鱼波次，借�
 ## 五、一手权威信源
 
 - [New Agent Tesla Campaign Targeting Spanish-Speaking People - FortiGuard Labs](https://www.fortinet.com/blog/threat-research/new-agent-tesla-campaign-targeting-spanish-speaking-people)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] WinBAT_RemcosRAT_2026Dec_MaybankPaymentAdvice_ea691f48|[sample] WinBAT_RemcosRAT_2026Dec_MaybankPaymentAdvice_ea691f48（2026-12-01 马来亚银行汇款通知双扩展名Maybank_PaymentAdviceCopy.pdf.bat：goto跳过伪装System Diagnostics演示注释段执行Remcos载荷）]]（`sha256:ea691f48de38` · 本地实样已落盘）
+- [[samples/[sample] WinVBS_GuLoader_2026Dec_TurkishWireReceipt_1eb7e8a3|[sample] WinVBS_GuLoader_2026Dec_TurkishWireReceipt_1eb7e8a3（2026-12-05 GuLoader土耳其语汇款回单Havale dekontu.vbs：混淆VBS+curl离地拉取窃密加载器）]]（`sha256:1eb7e8a3c774` · 本地实样已落盘）
+- [[samples/[sample] WinLNK_AgentTesla_2026PO_Certutil_9cd0777a|[sample] WinLNK_AgentTesla_2026PO_Certutil_9cd0777a（2026-11-12 AgentTesla外贸采购单LNK PO-12061723488.lnk：SHELL32图标+最小化cmd与certutil落盘窃密）]]（`sha256:9cd0777a512f` · 本地实样已落盘）

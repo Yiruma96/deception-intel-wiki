@@ -12,6 +12,8 @@ updated: 2026-12-06
 2025–2026 年新兴 macOS 窃密器集群（DigitStealer、KoiStealer、CrashStealer）高度聚焦开发者与加密资产持有者：DigitStealer 借 Cloudflare Pages 托管 Ledger 钱包调包脚本并死循环 `dscl` 验密；KoiStealer 冒充 `VisualStudioHelper` 弹窗窃密；CrashStealer 则在 Apple Silicon 上直接伪造 `com.apple.crashreporter` 系统崩溃报告进程窃取浏览器凭据。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_NotnullOSX_SystemClient_GoUniversalDscl_ff7f0c39|[sample] macOS_NotnullOSX_SystemClient_GoUniversalDscl_ff7f0c39（notnullOSX双架构29.1MB Go窃密后门：伪装com.system.client签名ID+dscl验密+加密钱包窃取与跨架构覆盖）]]（`sha256:ff7f0c39aa90` · 本地实样已落盘）
+- [[samples/[sample] macOS_GoSorry_DylibHijack_GitHubStegoJPEG_17b84ed0|[sample] macOS_GoSorry_DylibHijack_GitHubStegoJPEG_17b84ed0（GoSorry动态库劫持窃密实样liboptimizer.dylib：10.7MB Go恶意dylib+滥用GitHub Raw隐写JPEG拉取二阶段+钥匙串浏览器钱包全窃）]]（`sha256:17b84ed0f8bd` · 本地实样已落盘）
 - [[samples/[sample] macOS_FkCodec_SignedKeychainGenieo_979c6de8|[sample] macOS_FkCodec_SignedKeychainGenieo_979c6de8（有效Apple签名Sol Bernstain FkCodec假解码器：调用KeychainFindGenericPassword读取login.keychain）]]（`sha256:979c6de81cc0` · 本地实样已落盘）
 - [[samples/[sample] macOS_PureLand_SignedChromeKeychain_82633f6f|[sample] macOS_PureLand_SignedChromeKeychain_82633f6f（有效Apple签名MUCKE N.S. DOO PureLand窃密器：直调security命令导出Chrome Safe Storage主密钥）]]（`sha256:82633f6fec78` · 本地实样已落盘）
 - [[samples/[sample] macOS_GoPhoto_SignedKeychainHijack_a4d8367d|[sample] macOS_GoPhoto_SignedKeychainHijack_a4d8367d（有效Apple签名Cool Mirage Ltd. GoPhoto安装器：KeychainPersistence与Genieo流量劫持）]]（`sha256:a4d8367dc2df` · 本地实样已落盘）

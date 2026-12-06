@@ -33,3 +33,6 @@ Sekoia 剖析回调钓鱼（TOAD）生态指出黑产高频冒充或滥用 PayPa
 
 ## 5. 权威一手信源
 - [Sekoia: Callback Phishing (PayPal / QuickBooks / AnyDesk)](https://www.sekoia.com/glossary/callback-phishing)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] WinPS1_AnyDeskBackdoor_2025Aug_OfficialRMMTelegramExfil_6f9d22b4|[sample] WinPS1_AnyDeskBackdoor_2025Aug_OfficialRMMTelegramExfil_6f9d22b4（2025-08 武器化合法远控AnydeskBackdoor.ps1：直下官方AnyDesk.exe配置无人值守后门并经Telegram Bot外传ID与密码）]]（`sha256:6f9d22b46c85` · 本地实样已落盘）

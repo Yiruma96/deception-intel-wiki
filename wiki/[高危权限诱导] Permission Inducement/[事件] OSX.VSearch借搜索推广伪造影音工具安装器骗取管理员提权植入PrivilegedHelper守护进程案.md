@@ -30,6 +30,8 @@ OSX.VSearch（又名OperatorMac）通过恶意搜索广告与捆绑软件伪装�
 - [Remove VSearch or OSX/VSearch Search Protect Lockdown Threat on Mac](https://support.norton.com/sp/en/us/home/current/solutions/v103225891)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_FakeFileOpener_SignedTechyutils_ae00bcac|[sample] macOS_FakeFileOpener_SignedTechyutils_ae00bcac（FakeFileOpener有效签名Techyutils Software：劫持系统未知文件关联诱导付费与下载推广包）]]（`sha256:ae00bcacc594` · 本地实样已落盘）
+- [[samples/[sample] macOS_WSClient_AdhocStarhomeBackdoor_0a89ec0e|[sample] macOS_WSClient_AdhocStarhomeBackdoor_0a89ec0e（WSClient 892KB Universal Fat临时签名后门：自更新JSON热拉载荷与LaunchAgents驻留）]]（`sha256:0a89ec0e4fc1` · 本地实样已落盘）
 - [[samples/[sample] macOS_JSCoreRunner_RossetaTyposquat_63098c56|[sample] macOS_JSCoreRunner_RossetaTyposquat_63098c56（JSCoreRunner临时签名Universal Fat劫持器：codesign_id拼写混淆RossetaInfra冒充Apple Rosetta）]]（`sha256:63098c56b112` · 本地实样已落盘）
 - [[samples/[sample] macOS_Conduit_SearchProtectHijack_cc2255a9|[sample] macOS_Conduit_SearchProtectHijack_cc2255a9（Conduit/VSearch SearchProtect.app：浏览器插件注入与主页/代理防恢复锁定）]]（`sha256:cc2255a9a046` · 本地实样已落盘）
 - [[samples/[sample] macOS_AMCleaner_SignedUnPackDropper_98d64c6b|[sample] macOS_AMCleaner_SignedUnPackDropper_98d64c6b（AMCleaner有效签名隐藏下载器UnPackNw.app：LSUIElement静默拉取捆绑流氓软件）]]（`sha256:98d64c6b9836` · 本地实样已落盘）

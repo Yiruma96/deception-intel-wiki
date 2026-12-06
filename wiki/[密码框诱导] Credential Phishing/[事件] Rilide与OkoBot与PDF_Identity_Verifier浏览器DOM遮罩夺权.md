@@ -18,3 +18,6 @@
 * [Kaspersky Securelist: OkoBot — New Sophisticated Malware Framework Targets Cryptocurrency Users (2026-07-15)](https://securelist.com/okobot-framework-targets-cryptocurrency-wallets/120660/)
 * [Socket: Malicious Firefox Extension Poses as PDF Identity Verifier to Hijack Google Accounts (2026-09-23)](https://socket.dev/blog/firefox-google-account-takeover)
 * [eSentire TRU: Email Bombing, IT Impersonation, Quick Assist, and Edgecution — UNC6692 Tradecraft (2026-07-22)](https://www.esentire.com/blog/email-bombing-it-impersonation-quick-assist-and-edgecution-breaking-down-unc6692s-tradecraft)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Ztorg_EmailService_PrivacyProtection_SysDefIcon_9ecd82dd|[sample] Android_Ztorg_EmailService_PrivacyProtection_SysDefIcon_9ecd82dd（Ztorg远端插件木马EmailService：应用名与无障碍名Privacy protection矛盾+借系统默认机器人图标+冷启动无UI自毁加载远端半透明诱导遮罩）]]（`sha256:9ecd82dd6b67` · 本地实样已落盘）

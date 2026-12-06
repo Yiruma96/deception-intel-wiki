@@ -29,3 +29,6 @@ GhostClaw与MacSync伪装开发工具弹出分步指引框，调用系统设置�
 ## 5. 权威一手信源
 - [GhostClaw/GhostLoader Malware: GitHub Repositories & AI Workflow Attacks - Jamf Threat Labs](https://www.jamf.com/blog/ghostclaw-ghostloader-malware-github-repositories-ai-workflows/)
 - [Fake Claude Install Guide Leads to MacSync Stealer and RAT - Huntress](https://www.huntress.com/blog/macsync-stealer-rat-reverse-engineering)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_MacSync_2026Sep_SingleBtnFDADialogLedgerTrojan_40392d80|[sample] macOS_MacSync_2026Sep_SingleBtnFDADialogLedgerTrojan_40392d80（2026-09-25 MacSync AppleScript实样：单按钮无取消Full Disk Access弹窗强迫+18类浏览器钱包窃密+Ledger/Trezor客户端投毒替换）]]（`sha256:40392d8068a3` · 本地实样已落盘）

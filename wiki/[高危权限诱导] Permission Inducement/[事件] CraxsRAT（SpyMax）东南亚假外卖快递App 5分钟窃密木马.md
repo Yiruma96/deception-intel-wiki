@@ -43,6 +43,8 @@ Group-IB 披露 CraxsRAT 在马来西亚及亚太地区借虚假快递、外卖�
 - [CraxsRAT Targeting Malaysia - Group-IB](https://www.group-ib.com/blog/craxs-rat-malaysia/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_CraxsApp_2026Nov_20Perms_TripleA11yAdminVPN_18f4cc72|[sample] Android_CraxsApp_2026Nov_20Perms_TripleA11yAdminVPN_18f4cc72（2026-11-18 CraxsRAT新实样：仅20权限集齐无障碍+设备管理+VPN三件套+ARSC伪装System Keyboard+10项全能DEX原语+手机号绑定诱导）]]（`sha256:18f4cc720254` · 本地实样已落盘）
+- [[samples/[sample] Android_SpyMax_CoronaLive_PassiveEventAllZeroXML_8b48c125|[sample] Android_SpyMax_CoronaLive_PassiveEventAllZeroXML_8b48c125（SpyMax疫情主题corona live 1.1：零引导纯静默无障碍+缺失XML元数据全事件监听eventTypes=-1+内嵌二阶段APK）]]（`sha256:8b48c12522aa` · 本地实样已落盘）
 - [SpyMax (`fight.participate.messenger` / `ee7cc851`) — 2025-02 南京NP证书+OPPO/OPLUS国产权限与14项全栈劫持API(含抹机与VPN)实测逆向](samples/[sample]%20SpyMax_fight.participate.messenger_ee7cc851.md)
 - [[[sample] SpyMax_Fotos4Perm360Jiagu_c0c624fa]] — 8.0 MB 极简 SpyMax 释放器 `fotos`（`rnc.rtmg.zszhhk.htcq`），全清单仅有 **4 项权限**、零特殊组件声明且双 Launcher Activity 类名皆为空白，套用 `360Jiagu` 加固与 `CN=np, L=南京` 证书，内藏 `package_installer_session`、`keyguard_pin_check` 与 `type_accessibility_overlay`。
 - [[[sample] SpyMax_FlayvrTargetSDK22_97e63e60]] — 采用极端 **`targetSdk=22`（Android 5.1）** 降级规避手法的 SpyMax 样本，劫持合法相册应用包名 `com.flayvr.flayvr`（桌面显示 `Images`），借旧版兼容模式在安装瞬间一次性静默获授 29 项敏感权限，免去所有 Android 6+ 运行时授权弹窗，同时注册无障碍服务。

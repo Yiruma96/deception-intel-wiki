@@ -44,6 +44,11 @@ ThreatFabric 追踪到由 ExobotCompact 演进而来的 ODF 银行木马，曾�
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Hiddad_DrSecurity_92Perms_EnalbeTypo_062ac669|[sample] Android_Hiddad_DrSecurity_92Perms_EnalbeTypo_062ac669（Hiddad假杀毒Dr. Security：92项权限+故意拼错enalbe绕关键词+BatteryOptimizeService自动强停抗卸载）]]（`sha256:062ac6690234` · 本地实样已落盘）
+- [[samples/[sample] Android_Solid_EasyCleaner_91Perms_IgnorePrivacyWarning_1125a27a|[sample] Android_Solid_EasyCleaner_91Perms_IgnorePrivacyWarning_1125a27a（Solid清理木马Easy Cleaner：91项权限+伪Google证书+明文教唆忽略隐私警告+1秒延迟手势遮罩+500ms强轮询）]]（`sha256:1125a27a28b2` · 本地实样已落盘）
+- [[samples/[sample] Android_Solid_94PermSmartSecurityLeakDr_1e371993|[sample] Android_Solid_94PermSmartSecurityLeakDr_1e371993（Solid 94权限伪Google签名清理簇Smart Security：说明文穿帮自称Dr. Security+手指动画遮罩+500ms轮询）]]（`sha256:1e37199321e9` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_Xavier_80PctSocialProofOverlay_245cab2f|[sample] Android_Xavier_80PctSocialProofOverlay_245cab2f（Xavier清理木马Master Cleanner：90%黑底图文遮罩+从众话术80%用户已开启诱导全窗口监控）]]（`sha256:245cab2f38c5` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_Helper_176PermRecordHigh_CNEuphemism_a860621c|[sample] Android_Helper_176PermRecordHigh_CNEuphemism_a860621c（全库最高176权限样本Helper/firewey：中文资源将无障碍漂白为开启辅助权限+CleanMaster探测服务伪装）]]（`sha256:a860621ca11c` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_PowerfulCleaner_NotifA11y_7f55dddc|[sample] Android_PowerfulCleaner_NotifA11y_7f55dddc（Powerful Cleaner Antivirus 32权限双权劫持样本：伪Google Inc.证书+无障碍与通知监听联动）]]（`sha256:7f55dddcfad0` · 本地实样已落盘）
 - [[samples/[sample] Android_Hiddad_GuardianAutoForceStop_d57d8523|[sample] Android_Hiddad_GuardianAutoForceStop_d57d8523（Hiddad 91权限伪安全应用Guardian Antivirus：假50%提速手势遮罩+BatteryOptimizeService自点强行停止防卸载）]]（`sha256:d57d8523bf53` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_Ewind_IgnorePrivacy500ms_5dc15341|[sample] Android_Ewind_IgnorePrivacy500ms_5dc15341（Ewind 89权限清理木马Easy Cleaner：无障碍说明公然教唆忽略隐私警告+手势遮罩+500ms轮询自动回跳）]]（`sha256:5dc1534162d3` · 本地APK与审计目录已落盘）

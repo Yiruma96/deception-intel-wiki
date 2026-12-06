@@ -14,6 +14,8 @@
 | **4. 盗刷/收割** | 解锁 Apple Keychain、窃取浏览器密码/Cookie、Telegram 与 Apple Notes，并克隆替换本机 `/Applications/Ledger Live.app` 持久窃取助记词。 | — |
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_MB_CommandBuild_LinkerSigned55554944_Fat_fdcd5d21|[sample] macOS_MB_CommandBuild_LinkerSigned55554944_Fat_fdcd5d21（本地MB库macOS窃密实样commandbuild：443KB C++双架构Mach-O与commandbuild-55554944链接器临时签名指纹）]]（`sha256:fdcd5d218a0c` · 本地实样已落盘）
+- [[samples/[sample] macOS_AtomicStealer_2026Aug_HelperLinkerSignedFat_c48bd4f6|[sample] macOS_AtomicStealer_2026Aug_HelperLinkerSignedFat_c48bd4f6（2026-08-09 AtomicStealer helper实样：setup-55554944链接器Ad-Hoc签名簇+298KB精简C++双架构窃密器）]]（`sha256:c48bd4f678a4` · 本地实样已落盘）
 
 | 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |

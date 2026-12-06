@@ -39,3 +39,6 @@ tags:
 
 1. [The banker that encrypted files - Kaspersky Securelist](https://securelist.com/the-banker-that-encrypted-files/76913/)
 2. [Booking a Taxi for Faketoken - Kaspersky Securelist](https://securelist.com/booking-a-taxi-for-faketoken/81457/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_BankBot_JewelsStar_GoogleToSPlagiarism_FakeUpdateBar_6e2efaf4|[sample] Android_BankBot_JewelsStar_GoogleToSPlagiarism_FakeUpdateBar_6e2efaf4（BankBot假宝石手游Jewels Star Classic：仅10权限+1分钟延迟OK单按钮弹窗+整段抄袭Google服务条款作无障碍描述+假更新进度条遮罩）]]（`sha256:6e2efaf4f189` · 本地实样已落盘）

@@ -12,6 +12,9 @@ updated: 2026-12-06
 欧洲活跃的 **Riltok**（冒充 Aviasales/Leboncoin 分类广告，后台循环弹出假“Google Play Services 已停止”恐吓弹窗）与 **Copybara**（2025 年高发，冒充 BBVA Codigo、My BNL 等银行令牌，运行期用自身应用名与 Base64 图标动态替换本地 HTML 模板中的 Chrome 占位符）共同构成泛欧网银凭据覆盖层窃密主力集群。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Copybara_2024CertificatoHYPE_8b6d047c|[sample] Android_Copybara_2024CertificatoHYPE_8b6d047c（2024 Copybara意大利数字银行Certificato HYPE：动态换标HTML+3秒Toast循环+inj_dnlader加载器）]]（`sha256:8b6d047c9a19` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_Riltok_AvitoPaySystemSecurity_6e995d68|[sample] Android_Riltok_AvitoPaySystemSecurity_6e995d68（Riltok俄语分类广告支付木马Avito Pay：冷启动秒藏图标+循环俄语系统严重故障弹窗逼开系统安全服务）]]（`sha256:6e995d68c724` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_Copybara_2025ISPTokenBank_f717e944|[sample] Android_Copybara_2025ISPTokenBank_f717e944（2025 Copybara意大利联合圣保罗银行ISP Token：运行期动态换标HTML+3秒Toast循环催促）]]（`sha256:f717e9449835` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_BankBot_WillhabenFakeProcess_98f3a0e8|[sample] Android_BankBot_WillhabenFakeProcess_98f3a0e8（BankBot奥地利分类广告马甲Willhaben：假Google Play停止崩溃框+伪造com.googleplay进程名）]]（`sha256:98f3a0e89f6d` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_Copybara_2025MyPosteRuntimeSwap_61d38064|[sample] Android_Copybara_2025MyPosteRuntimeSwap_61d38064（2025 Copybara意大利邮政银行My Poste：运行期动态replace替换Chrome教程与appiconhere图标）]]（`sha256:61d380641598` · 本地APK与审计目录已落盘）
 - [[[sample] Riltok_AviasalesPlayStopped_0497b600]] — Pool-02 实测 **Riltok** 银行木马（`com.aviasalea`，`Aviasales`），后台定时器反复拉起不可取消的“Google Play 服务已停止，请在菜单中自行启用”假崩溃框，诱开零描述的 `Google Services` 无障碍与 `Play Market` 设备管理器，甚至将弹窗进程名伪造成 `com.googleplay.acti...`。

@@ -41,6 +41,7 @@ tags:
 2. [An anatomy of HEAT attacks used by Qakbot campaigns - Menlo Security](https://www.menlosecurity.com/blog/an-anatomy-of-heat-attacks-used-by-qakbot-campaigns)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] HTA_SystemUtilityActiveXDropper_0daeaf4a|[sample] HTA_SystemUtilityActiveXDropper_0daeaf4a（36.3KB Windows假系统工具HTA System Utility：借ActiveX/WScript执行隐蔽二阶段载荷）]]（`sha256:0daeaf4a0e66` · 本地实样已落盘）
 - [[[sample] HTMLSmuggling_PO10272026_c5f48ff4]] — 2026-10-27 捕获的 1.44 MB 采购单（PO）主题 HTML 走私样本，完全离线无外联请求，借“在线预览不可用”与 7 秒进度延迟伪造 `File scanned and confirmed virus free` 绿标背书，在浏览器内存中将 Base64 拼装为双扩展名可执行脚本 `PO10272026.PDF.cmd` 自动落盘并指导受害者前往下载目录双击。
 - [[[sample] WebSmuggle_SVG_SupabaseJudicial_c89c85ba]] — 780 KB 拉美司法强制出庭传票主题 SVG（`Citacion_de_presentacion_obligatoria_Oficina_De_Notificaciones...svg`），伪造官方生成 UUID 与时间戳，借合法云后端平台 **Supabase Public Storage** 托管恶意电子通知载荷以绕过域名信誉拦截。
 - [[[sample] WebSmuggle_SVG_LegalBlob_3769fcc4]] — 2026-05-13 捕获的 986 KB 刑事措施通知主题 SVG（`SISTEMA LEGALES EN GESTIÓN Y CONTROL DE MEDIDAS PENALES_.svg`），全程零可见文本、零外链 URL，以 `<![CDATA[...]]>` 单次防重入锁与加密字符串数组在浏览器内存 `atob` + `Blob` 拼装释放恶意归档。

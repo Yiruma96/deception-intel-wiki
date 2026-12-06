@@ -47,3 +47,6 @@ Arctic Wolf（2025）与 Unit 42 披露 Patchwork 既伪造军政公文投递 BA
 
 - [Dropping Elephant APT Group Targets Turkish Defense Industry - Arctic Wolf](https://arcticwolf.com/resources/blog/dropping-elephant-apt-group-targets-turkish-defense-industry/)
 - [Patchwork Continues to Deliver BADNEWS to the Indian Subcontinent - Unit 42](https://unit42.paloaltonetworks.com/unit42-patchwork-continues-deliver-badnews-indian-subcontinent/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_Patchwork_2026Nov_DPAPIMigSideloadLNK_67eb386f|[sample] APT_Patchwork_2026Nov_DPAPIMigSideloadLNK_67eb386f（2026-11-14 南亚Patchwork APT PICT.lnk：单引号切分命令+白利用dpapimig.exe侧加载SAMLIB.dll+计划任务）]]（`sha256:67eb386f9931` · 本地实样已落盘）

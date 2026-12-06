@@ -38,3 +38,6 @@ tags:
 ## 5. 一手核验信源
 
 1. [New Android trojan targeting over 60 banks and social apps - ThreatFabric](https://www.threatfabric.com/blogs/new_android_trojan_targeting_over_60_banks_and_social_apps)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Xavier_LollipopLauncher_TransparentOptIn_FPRBoundary_eed48f54|[sample] Android_Xavier_LollipopLauncher_TransparentOptIn_FPRBoundary_eed48f54（Xavier换皮桌面Lollipop Launcher：诚实FPR<1%边界对照实样——无障碍采用用户主动透明开关授权，真正风险源自内嵌广告SDK与动态载荷）]]（`sha256:eed48f54be37` · 本地实样已落盘）

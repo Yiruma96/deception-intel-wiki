@@ -33,3 +33,6 @@ ESET 2025 年最新追踪披露 Gamaredon 广泛利用军政通知主题的鱼�
 
 ## 5. 权威一手信源
 - [ESET Research: Gamaredon in 2025 - New Alliances](https://www.eset.com/blog/en/research/gamaredon-2025-leveraging-tunnels-workers-dead-drops-new-alliances/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_Gamaredon_2025Dec_PterodoChunkedVBS_7e370c8d|[sample] APT_Gamaredon_2025Dec_PterodoChunkedVBS_7e370c8d（2025-12-20 俄FSB Gamaredon APT Pterodo VBS实样：26.7KB碎片化字符串拼接与垃圾代码插花混淆持久化间谍脚本）]]（`sha256:7e370c8d16a9` · 本地实样已落盘）

@@ -21,5 +21,7 @@ GhostClicker 是 2017 年由 Trend Micro 公开披露并在野长期活跃的 An
 - Trend Micro Research (2017): *GhostClicker Adware is a Phantom-Like Android Click Fraud* (`hxxps://www[.]trendmicro[.]com/en_us/research/17/h/ghostclicker-adware-is-a-phantomlike-android-click-fraud[.]html`)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_GhostClicker_AssistiveTouch_ZeroA11y_FakeGMSAdmin_4dd7e249|[sample] Android_GhostClicker_AssistiveTouch_ZeroA11y_FakeGMSAdmin_4dd7e249（GhostClicker免无障碍实样Assistive Touch：冷启动悬浮窗无限逼权循环+双设备管理器寄生伪包com.google.android.gms.logs）]]（`sha256:4dd7e249e520` · 本地实样已落盘）
+- [[samples/[sample] Android_GhostClicker_RamCleaner_AmitCodenameBaitSwitch_814e7b92|[sample] Android_GhostClicker_RamCleaner_AmitCodenameBaitSwitch_814e7b92（GhostClicker实样Ram Cleaner：不可取消弹窗用无关人名代号amit掩护无障碍+按钮暗度陈仓跳用量访问页）]]（`sha256:814e7b92fcd2` · 本地实样已落盘）
 - [GhostClicker (`com.fashlightalerts.vnm` / `b5d008ab`) — 闪光工具按需开关诱开无障碍与伪造GMS组件实测逆向](samples/[sample]%20GhostClicker_com.fashlightalerts.vnm_b5d008ab.md)
 - [GhostClicker (`com.flashalertsoncalltt.vnm` / `cde36fe7`) — 按钮语义反转(Not now去开启)与前置空格伪装实测逆向](samples/[sample]%20GhostClicker_com.flashalertsoncalltt.vnm_cde36fe7.md)

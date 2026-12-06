@@ -40,3 +40,6 @@ tags:
 
 1. [Seqrite: Double Action, Triple Infection, and a New RAT: SideCopy's Persistent Targeting of Indian Defence](https://www.seqrite.com/blog/double-action-triple-infection-and-a-new-rat-sidecopys-persistent-targeting-of-indian-defence/)
 2. [Seqrite Whitepaper: Operation SideCopy](https://www.seqrite.com/documents/en/white-papers/Seqrite-WhitePaper-Operation-SideCopy.pdf)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_SideCopy_2025May_IndiaBlackoutDrillLNK_90118833|[sample] APT_SideCopy_2025May_IndiaBlackoutDrillLNK_90118833（2025-05-07 南亚SideCopy APT蹭印度全国防空停电演习热点LNK Blackout-Rehearsal-Plan.pdf.lnk：Edge PDF图标+脱字符^逐字混淆msiexec远端静默安装）]]（`sha256:9011883354ae` · 本地实样已落盘）

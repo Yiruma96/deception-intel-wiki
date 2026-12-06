@@ -33,3 +33,6 @@ Recorded Future Insikt Group 2026 年 3 月专题报告识别出 5 个独立运�
 
 ## 5. 权威一手信源
 - [Recorded Future Insikt Group: ClickFix Campaigns Targeting Windows and macOS](https://www.recordedfuture.com/research/clickfix-campaigns-targeting-windows-and-macos)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] ClickFix_GoogleDocs_2026Feb_CloudflareWorkersTelemetry_52284460|[sample] ClickFix_GoogleDocs_2026Feb_CloudflareWorkersTelemetry_52284460（2026-02-28 仿Google Docs供应商文档ClickFix实样：Cloudflare Workers托管+字符拼接混淆命令+实时回传/api/stats/copy-event受害者遥测）]]（`sha256:5228446007c9` · 本地实样已落盘）

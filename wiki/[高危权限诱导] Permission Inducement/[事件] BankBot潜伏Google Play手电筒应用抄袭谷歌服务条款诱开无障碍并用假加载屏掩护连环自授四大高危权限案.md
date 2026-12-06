@@ -31,4 +31,7 @@ ESET与Avast联合追踪潜入Google Play（伪装成Tornado FlashLight手电筒
 - [Mobile Banking Trojan BankBot Sneaks into Google Play Flashlight Apps - Avast Blog](https://blog.avast.com/mobile-banking-trojan-sneaks-into-google-play-targeting-wells-fargo-chase-and-citibank-customers)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Hawkshaw_SecurItSystemSettings_3dc2f2a2|[sample] Android_Hawkshaw_SecurItSystemSettings_3dc2f2a2（Hawkshaw隐私外壳SecurIt：服务冒名System Settings+取消无效连环索六权+受限设置引导）]]（`sha256:3dc2f2a20063` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_Hawkshaw_TrojanSignal80PermBuzz_62078c70|[sample] Android_Hawkshaw_TrojanSignal80PermBuzz_62078c70（商业间谍软件Hawkshaw重打包Signal官方包名80权限Buzz：全链取消无效重弹+全系统击键入库）]]（`sha256:62078c7099dd` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_Hawkshaw_CancelStillAdvances_1f5850b3|[sample] Android_Hawkshaw_CancelStillAdvances_1f5850b3（商业间谍软件Hawkshaw伪装System Settings：点击取消按钮仍强行推进下一项高危授权并最终隐藏图标）]]（`sha256:1f5850b3a38d` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_Hawkshaw_AppleProtect7PermChain_4e0bcfc8|[sample] Android_Hawkshaw_AppleProtect7PermChain_4e0bcfc8（商业间谍软件Hawkshaw伪装AppleProtect：onActivityResult死循环逼开无障碍后七连索取全量监控权）]]（`sha256:4e0bcfc83f8a` · 本地APK与审计目录已落盘）

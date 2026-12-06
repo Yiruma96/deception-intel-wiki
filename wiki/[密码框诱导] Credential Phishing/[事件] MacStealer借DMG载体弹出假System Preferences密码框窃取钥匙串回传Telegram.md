@@ -36,6 +36,9 @@ Uptycs 与 Objective-See 披露以 Telegram Bot 为回传通道的 MacStealer �
 - [Objective-See: The Mac Malware of 2023](https://objective-see.org/blog/blog_0x77.html)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_SMSSend_ZipHelp_ArchiveBillingTrojan_0e8269e4|[sample] macOS_SMSSend_ZipHelp_ArchiveBillingTrojan_0e8269e4（OSX.SMSSend假压缩包解压向导实样：13.2MB双架构ObjC伪装加密归档诱骗输入手机号验证码实施高额扣费）]]（`sha256:0e8269e42512` · 本地实样已落盘）
+- [[samples/[sample] macOS_PerfectKeylog_BlazingKeylogger_SysPrefLaunchd_aa890868|[sample] macOS_PerfectKeylog_BlazingKeylogger_SysPrefLaunchd_aa890868（PerfectKeylog/Blazing Keylogger实样：25KB精简ObjC键录器引导System Preferences授权与LaunchAgents驻留）]]（`sha256:aa890868e188` · 本地实样已落盘）
+- [[samples/[sample] macOS_EliteKeylogger_CommercialStalkerware_DMG_a9c860f8|[sample] macOS_EliteKeylogger_CommercialStalkerware_DMG_a9c860f8（Elite Keylogger商业键录监控DMG实样：2.59MB安装镜像诱导管理员授权部署全量击键与剪贴板密码窃听）]]（`sha256:a9c860f8d98c` · 本地实样已落盘）
 - [[samples/[sample] macOS_MacDefender_FakeAVScareware_feb61676|[sample] macOS_MacDefender_FakeAVScareware_feb61676（OSX.MacDefender/MacSecurity经典假杀毒恐吓软体：LSUIElement隐身+弹色情页恐吓套取信用卡）]]（`sha256:feb61676d645` · 本地实样已落盘）
 - [[samples/[sample] macOS_Mughthesec_FakeFlashKeychain_939bba32|[sample] macOS_Mughthesec_FakeFlashKeychain_939bba32（OSX.Mughthesec假FlashPlayerInstaller：钥匙串+osascript+LaunchAgents四维窃密投放）]]（`sha256:939bba329de7` · 本地实样已落盘）
 - [[samples/[sample] macOS_MacSweeper_FakeCleanerPwd_8886e98b|[sample] macOS_MacSweeper_FakeCleanerPwd_8886e98b（MacSweeper流氓清理软件：以清理系统缓存为由诱导输入管理员密码并强推付费）]]（`sha256:8886e98ba9d8` · 本地实样已落盘）

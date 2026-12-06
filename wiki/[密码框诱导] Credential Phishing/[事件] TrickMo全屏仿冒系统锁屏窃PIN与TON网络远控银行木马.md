@@ -19,6 +19,10 @@
 * [Zimperium: Expanding the Investigation — Deep Dive into Latest TrickMo Samples](https://zimperium.com/blog/expanding-the-investigation-deep-dive-into-latest-trickmo-samples)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Unattr2026_ShadowPlanet_SDK36_OEMWebView_BlankA11y_e5fa297d|[sample] Android_Unattr2026_ShadowPlanet_SDK36_OEMWebView_BlankA11y_e5fa297d（2026 Android 16 SDK 36 银行木马uplift.shadow.planet：同CN=editor证书+加密应用名+空白无障碍+伪造isAccessibilityTool+分品牌WebView教学+黑屏录屏窃PIN）]]（`sha256:e5fa297d6ad6` · 本地实样已落盘）
+- [[samples/[sample] Android_TrickMo_2025AVFalsePositiveExcuse_ceea4208|[sample] Android_TrickMo_2025AVFalsePositiveExcuse_ceea4208（2025 TrickMo先发制人抹黑杀软误报+伪造isAccessibilityTool=true+反射替换ContextImpl）]]（`sha256:ceea4208d55b` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_TrickMo_2025_3PermRecordLowOEM_ac21ddc9|[sample] Android_TrickMo_2025_3PermRecordLowOEM_ac21ddc9（2025 TrickMo刷新全库最低3权限记录TikTok18：OEM机型动态模板%IS_XIAOMI%/%IS_SAMSUNG%+DexClassLoader）]]（`sha256:ac21ddc972b5` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_TrickMo_2025FakeA11yTool15Perm_04cb1225|[sample] Android_TrickMo_2025FakeA11yTool15Perm_04cb1225（2025 TrickMo 15权限精简版Google Play Services：伪造isAccessibilityTool=true+温和省电措辞掩盖截屏手势）]]（`sha256:04cb1225b4a5` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_TrickMo_2026FakeA11yTool_6eb52510|[sample] Android_TrickMo_2026FakeA11yTool_6eb52510（2026 TrickMo银行木马Google services：伪造isAccessibilityTool=true抑制高危警告+全空字段证书+JSBridge）]]（`sha256:6eb525100f54` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_DoubleLocker_TripleIdPinRansom_79e602a0|[sample] Android_DoubleLocker_TripleIdPinRansom_79e602a0（DoubleLocker三重伪装无障碍勒索木马：Flash外壳+Google Play services无障碍+默认桌面强改PIN锁机）]]（`sha256:79e602a062d0` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_SpyAgent_FBPROSelfHideJump_59aa5297|[sample] Android_SpyAgent_FBPROSelfHideJump_59aa5297（SpyAgent/FBPRO零话术L0直跳木马：跳无障碍设置前先自毁桌面图标并全量回传应用文本至ddns.net）]]（`sha256:59aa5297b983` · 本地APK与审计目录已落盘）

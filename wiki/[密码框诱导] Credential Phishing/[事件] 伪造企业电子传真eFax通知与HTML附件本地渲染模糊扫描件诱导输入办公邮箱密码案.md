@@ -31,6 +31,9 @@ Proofpoint与Cofense披露高频针对高校与企业财务法务的电子传真
 - [Phishing Attack Targets Microsoft Users Via HTML Attachment - Cofense](https://cofense.com/blog/phishing-attack-targets-microsoft-users-via-html-attachment)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] WebHTM_HTMLSmuggling_2026Jun_ItalianBonificoZip_2dee3209|[sample] WebHTM_HTMLSmuggling_2026Jun_ItalianBonificoZip_2dee3209（2026-06-22 意大利银行转账回单Bonifico_Bancario.htm：308KB HTML走私前端Blob动态拼装并自动触发下载ZIP）]]（`sha256:2dee3209d21d` · 本地实样已落盘）
+- [[samples/[sample] WebPhish_DruckDiscountOrder_143f262b|[sample] WebPhish_DruckDiscountOrder_143f262b（仿德国印刷电商DruckDiscount24订单11086381发票附件HTML钓鱼样本）]]（`sha256:143f262b1a6b` · 本地实样已落盘）
+- [[samples/[sample] WebPhish_CrystalReportRuRedirect_57ada9fe|[sample] WebPhish_CrystalReportRuRedirect_57ada9fe（德语Crystal Report Viewer财务账单钓鱼HTML导向俄域dsprostov.ru追踪链接）]]（`sha256:57ada9fecec0` · 本地实样已落盘）
 - [[samples/[sample] WebPhish_OneMomentStealthLoader_c169def5|[sample] WebPhish_OneMomentStealthLoader_c169def5（11.8KB One moment please隐身反爬虫过渡加载页与XHR动态凭据跳转器）]]（`sha256:c169def52ddb` · 本地实样已落盘）
 - [[samples/[sample] WebPhish_BlobSmuggleTokenGen_15137ac0|[sample] WebPhish_BlobSmuggleTokenGen_15137ac0（5.2KB HTML Blob走私与外联cdn-api-tokengenerator.us.com动态投递钓鱼凭据页）]]（`sha256:15137ac0af55` · 本地实样已落盘）
 - [[samples/[sample] WebPhish_MIMEB64_CrystalReportERP_86d9c83d|[sample] WebPhish_MIMEB64_CrystalReportERP_86d9c83d（2026-07 MIME Base64封装Crystal Report Viewer企业ERP服务账单钓鱼HTML）]]（`sha256:86d9c83dc03e` · 本地实样已落盘）

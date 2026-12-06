@@ -29,3 +29,6 @@ ui_self_check: "用户从Google Play安装上线两年、下载逾三万次的�
 ## 5. 权威一手信源
 - [New Mandrake Android Spyware Version Discovered on Google Play - Kaspersky Securelist](https://securelist.com/mandrake-apps-return-to-google-play/113147/)
 - [New Mandrake Spyware Found in Google Play Store Apps After Two Years](https://thehackernews.com/2024/07/new-mandrake-spyware-found-in-google.html)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_Unattr2026_TikTok18_SDK36_ZeroA11y_50Aliases_a1416a25|[sample] Android_Unattr2026_TikTok18_SDK36_ZeroA11y_50Aliases_a1416a25（2026 Android 16 SDK 36 零无障碍投放器TikTok18+：4类零宽字符+50个良性Activity别名+Session安装+VPN+SVLT加密载荷）]]（`sha256:a1416a250bf7` · 本地实样已落盘）

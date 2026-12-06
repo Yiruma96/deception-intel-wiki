@@ -12,6 +12,8 @@ updated: 2026-12-06
 涵盖多起典型非金融动机 macOS APT 定向间谍样本：APT28 的 `OSX.Komplex` 伪装航天规划 PDF 捆绑启动器部署持久化后门；`CDDS` 集成 `libpcap` 网络抓包与辅助功能/截屏监控；`CallMe` 则针对特定社会活动群体，利用 `AddressBook.framework` 与 `Security.framework` 定向收割联系人网络与凭据。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_DarkCaracal_CrossRAT_JavaImplant_15af5bbf|[sample] APT_DarkCaracal_CrossRAT_JavaImplant_15af5bbf（EFF/Lookout披露Dark Caracal APT跨平台远控CrossRAT hmar6.jar：诱导装JRE实现Windows/macOS/Linux三端监控）]]（`sha256:15af5bbf3c8d` · 本地实样已落盘）
+- [[samples/[sample] APT_Lamadai_SabPub_MSDNForumBackdoor_7331ec8d|[sample] APT_Lamadai_SabPub_MSDNForumBackdoor_7331ec8d（APT定向macOS后门Lamadai/SabPub/Olyx.C：LaunchAgents驻留与MSDN论坛伪装特征）]]（`sha256:7331ec8d56f5` · 本地实样已落盘）
 - [[samples/[sample] APT_Tibet_MacKontrol_Backdoor_d60f61f1|[sample] APT_Tibet_MacKontrol_Backdoor_d60f61f1（Tibet APT定向macOS后门MacKontrol.B：伪装.dmg后缀的Universal Fat可执行体与持久化远控）]]（`sha256:d60f61f1f03a` · 本地实样已落盘）
 - [[samples/[sample] APT_IceFog_PrxlA_MacBackdoor_a771a127|[sample] APT_IceFog_PrxlA_MacBackdoor_a771a127（卡巴斯基披露东亚供应链定向APT IceFog/PrxlA 32KB精简macOS后门：精准快打窃密）]]（`sha256:a771a1271c38` · 本地实样已落盘）
 - [[samples/[sample] APT_WildPressure_GuardPython_1448f34f|[sample] APT_WildPressure_GuardPython_1448f34f（卡巴斯基披露中东工业APT WildPressure跨平台Python植入体Guard.py：61KB源码与LaunchAgents驻留）]]（`sha256:1448f34fcde1` · 本地实样已落盘）

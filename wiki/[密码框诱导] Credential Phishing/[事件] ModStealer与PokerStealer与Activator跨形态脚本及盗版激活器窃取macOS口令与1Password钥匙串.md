@@ -12,6 +12,10 @@ updated: 2026-12-06
 除主流商业 C++/Swift MaaS 窃密器外，macOS 生态长期并存多类脚本与盗版破解载体凭据窃取范式：2025 年曝光的跨平台 Node.js `ModStealer` 扫描全盘 `*password*`/`*secret*`/`*credential*` 配置文件；`PokerStealer` 谎称“偏好设置文件损坏”弹隐藏口令窗并 `sudo` 提权；`Activator` 与 `DevilRobber` 则藏身盗版软件激活向导直取系统钥匙串与 `1Password.agilekeychain`。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_MB_ProseCommentObfuscated_JXADropper_fe77b6b0|[sample] macOS_MB_ProseCommentObfuscated_JXADropper_fe77b6b0（英文散文注释伪装混淆JXA脚本实样：69KB随机十六进制变量+文学句段注释稀释熵值规避静态脚本查杀）]]（`sha256:fe77b6b06013` · 本地实样已落盘）
+- [[samples/[sample] macOS_OSAMiner_InstallLOL_RunOnlyApplet_ec3a3a23|[sample] macOS_OSAMiner_InstallLOL_RunOnlyApplet_ec3a3a23（OSAMiner假英雄联盟安装器Install-LOL.app实样：仅25KB双架构Run-Only编译AppleScript逃逸源码审计）]]（`sha256:ec3a3a23177e` · 本地实样已落盘）
+- [[samples/[sample] macOS_FindZip_PiratedOffice2016Patcher_c74cd121|[sample] macOS_FindZip_PiratedOffice2016Patcher_c74cd121（OSX.FindZip/Patcher 5.3MB盗版Office 2016 Patcher.app：Swift编写+伪造xattr+文件锁勒索）]]（`sha256:c74cd121724b` · 本地实样已落盘）
+- [[samples/[sample] macOS_FileCoder_EarlyRansomKeyPHP_c9c7c7f1|[sample] macOS_FileCoder_EarlyRansomKeyPHP_c9c7c7f1（OSX.FileCoder 363KB早期macOS勒索与凭据目标样本：扫描浏览器/文档并回传key.php）]]（`sha256:c9c7c7f1afa1` · 本地实样已落盘）
 - [[samples/[sample] macOS_Dummy_NodePkgCryptoTrojan_ced05b1f|[sample] macOS_Dummy_NodePkgCryptoTrojan_ced05b1f（OSX.Dummy 35.4MB Node.js/pkg封装加密社区木马：终端诱跑+代理劫持+钱包凭据窃密）]]（`sha256:ced05b1f429a` · 本地实样已落盘）
 - [[samples/[sample] macOS_Flasfa_PythonGetpassPersist_d852ee72|[sample] macOS_Flasfa_PythonGetpassPersist_d852ee72（Flasfa Python macOS窃密后门：内置getpass交互索密与/Users/Shared/update.py持久化）]]（`sha256:d852ee72d275` · 本地实样已落盘）
 - [[samples/[sample] macOS_Renepo_OpenerKeychainCrack_b0ac156a|[sample] macOS_Renepo_OpenerKeychainCrack_b0ac156a（OSX.Renepo/Opener 42KB Bash凭据收割脚本：转储NVRAM与钥匙串并自下载John与dsniff）]]（`sha256:b0ac156a6da6` · 本地实样已落盘）

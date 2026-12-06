@@ -16,3 +16,7 @@
 ### 汇聚信源与样本
 * [FortiGuard Labs: How a Malicious Excel File (CVE-2017-0199) Delivers FormBook (2025)](https://www.fortinet.com/de/blog/threat-research/how-a-malicious-excel-file-cve-2017-0199-delivers-the-formbook-payload)
 * [SentinelOne: XLoader's Latest Trick — New macOS Variant Disguised as Signed OfficeNote App](https://www.sentinelone.com/blog/xloaders-latest-trick-new-macos-variant-disguised-as-signed-officenote-app/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] WinLNK_DarkGate_Hungary_IntegrationPdfSkype_50ab6b83|[sample] WinLNK_DarkGate_Hungary_IntegrationPdfSkype_50ab6b83（DarkGate匈牙利企业定向LNK实样Integration.pdf www.skype.com.lnk：复用PDF Viewer图标与154.216.16.83基础设施部署窃密载荷）]]（`sha256:50ab6b830ae0` · 本地实样已落盘）
+- [[samples/[sample] WinWSF_Formbook_2026Nov_TurkishElevatorTender_LLMStyle_d8911e00|[sample] WinWSF_Formbook_2026Nov_TurkishElevatorTender_LLMStyle_d8911e00（2026-11-26 Formbook外贸招标双扩展名.pdf.wsf：土耳其电梯维保标书诱饵+疑似LLM风格整洁工程注释buildContext拉取55kmk.ps1）]]（`sha256:d8911e00ee87` · 本地实样已落盘）

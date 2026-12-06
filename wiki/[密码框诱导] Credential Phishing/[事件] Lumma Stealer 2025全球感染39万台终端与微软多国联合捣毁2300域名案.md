@@ -44,3 +44,6 @@ tags:
 ## 六、一手权威信源
 
 - [Disrupting Lumma Stealer: Microsoft leads global action against favored cybercrime tool - Microsoft DCU](https://blogs.microsoft.com/on-the-issues/2025/05/21/microsoft-leads-global-action-against-favored-cybercrime-tool/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] WinLNK_LummaStealer_2026DefenseGitHub_6afa4283|[sample] WinLNK_LummaStealer_2026DefenseGitHub_6afa4283（2026-11-27 LummaStealer防务研讨会LNK：伪装PDF图标+滥用GitHub Raw直链拉取VBS窃密载荷）]]（`sha256:6afa4283b216` · 本地实样已落盘）

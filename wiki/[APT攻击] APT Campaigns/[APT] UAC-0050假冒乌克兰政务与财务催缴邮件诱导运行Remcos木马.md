@@ -40,3 +40,6 @@ tags:
 
 1. [CERT-UA: UAC-0050 Triad: Cyberespionage, Financial Crimes, and Information-Psychological Operations](https://cert.gov.ua/article/6281009)
 2. [SOC Prime (citing CERT-UA): UAC-0050 Group Targets Ukrainian Government Entities Using Remcos](https://socprime.com/blog/remcos-malware-detection-uac-0050-group-targets-ukrainian-government-entities-in-phishing-attacks-using-remote-access-software/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_UkraineCHM_2026Oct_LoanContractHelpFile_9a47db5e|[sample] APT_UkraineCHM_2026Oct_LoanContractHelpFile_9a47db5e（2026-10-12 乌克兰定向武器化编译帮助文档Zayava-pro-vyznachennya-obsyagu.chm：442KB ITSF容器伪装借款合同范本诱骗双击）]]（`sha256:9a47db5e7fed` · 本地实样已落盘）

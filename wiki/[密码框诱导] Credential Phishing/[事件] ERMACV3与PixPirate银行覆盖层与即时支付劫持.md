@@ -20,6 +20,7 @@
 
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_TeaBot_VoiceMail_17Perms_KeyguardWebView_b88e7421|[sample] Android_TeaBot_VoiceMail_17Perms_KeyguardWebView_b88e7421（TeaBot/Anatsa银行木马仿VoiceMail：仅17权限+三英文随机词包名angry.grant.doll+泄露AOSP密钥+锁屏与WebView覆盖）]]（`sha256:b88e7421bc61` · 本地实样已落盘）
 
 | 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |

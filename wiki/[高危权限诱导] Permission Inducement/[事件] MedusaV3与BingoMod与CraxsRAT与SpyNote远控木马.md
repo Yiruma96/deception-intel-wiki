@@ -20,6 +20,14 @@
 
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_GoogleInstaller_2026Nov_ZeroA11y_UnsignedCert_e01da32b|[sample] Android_GoogleInstaller_2026Nov_ZeroA11y_UnsignedCert_e01da32b（2026-11-17 仿Google Service免无障碍侧载木马com.google.installer：无V1证书+39项通话录音与装包权限）]]（`sha256:e01da32b9a20` · 本地实样已落盘）
+- [[samples/[sample] Android_SpyNote_BareJumpZeroUI_AndroidLabel_0f0f86e0|[sample] Android_SpyNote_BareJumpZeroUI_AndroidLabel_0f0f86e0（SpyNote零文案裸跳实样Android：冷启动即finish闪退直甩无障碍设置+无标签无描述裸服务伪装系统提示）]]（`sha256:0f0f86e025dd` · 本地实样已落盘）
+- [[samples/[sample] Android_Hawkshaw_SystemSettings_OnActivityResultOEMAutoStart_cb1cbb2c|[sample] Android_Hawkshaw_SystemSettings_OnActivityResultOEMAutoStart_cb1cbb2c（Hawkshaw仿System Settings：onActivityResult五连环回调含厂商自启动页+零描述无障碍键录+获权隐标）]]（`sha256:cb1cbb2cadb2` · 本地实样已落盘）
+- [[samples/[sample] Android_Hawkshaw_IdeaSecurity_NICFSCert_6PermSerialChain_fa7fcbf0|[sample] Android_Hawkshaw_IdeaSecurity_NICFSCert_6PermSerialChain_fa7fcbf0（Hawkshaw远控Idea Security：6大高危权限串行逼权链+不可取消循环弹窗+获权瞬间GLOBAL_ACTION_BACK关设置页）]]（`sha256:fa7fcbf01a25` · 本地实样已落盘）
+- [[samples/[sample] Android_SpyNote_2026Nov_WeChatPkgBlankLabel_800870d6|[sample] Android_SpyNote_2026Nov_WeChatPkgBlankLabel_800870d6（2026-11-19 SpyNote仿冒微信官方包名com.tencent.mm：空白应用名+99项全量高危权限+印度地下证书）]]（`sha256:800870d67632` · 本地实样已落盘）
+- [[samples/[sample] Android_SpyNote_SyriaTelGP11111_4da62e68|[sample] Android_SpyNote_SyriaTelGP11111_4da62e68（SpyNote中东电信马甲com.syria.tel/Android：无证书+gp=11111全开位掩码+零说明死循环直跳无障碍）]]（`sha256:4da62e68027d` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_SpyNote_2026TG88_MIUIScreenshot_34670aa2|[sample] Android_SpyNote_2026TG88_MIUIScreenshot_34670aa2（2026 SpyNote TG88：高仿MIUI全屏截图教学+裸URL充当无障碍描述+单空格隐藏引导Activity）]]（`sha256:34670aa23c3e` · 本地APK与审计目录已落盘）
+- [[samples/[sample] Android_SpyNote_2026ZeroMetaEmbeddedAPK_f3fe3470|[sample] Android_SpyNote_2026ZeroMetaEmbeddedAPK_f3fe3470（2026 SpyNote零元数据无障碍远控：透明入口onResume死循环直跳+获权静默投放内嵌二阶段APK）]]（`sha256:f3fe34702fef` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_SpyNote_2026BlockchainExtraComp_3dc24332|[sample] Android_SpyNote_2026BlockchainExtraComp_3dc24332（2026 SpyNote假Blockchain：反模拟器+EXTRA_COMPONENT_NAME直达开关+透明空格别名+省略号描述）]]（`sha256:3dc24332f897` · 本地APK与审计目录已落盘）
 
 | 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
