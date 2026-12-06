@@ -45,3 +45,6 @@ Unit 42 与 Cyble 披露专注企业邮箱凭据的 DLL 窃密木马 StrelaSteal
 
 - [Large-Scale StrelaStealer Campaign in Early 2024 - Unit 42](https://unit42.paloaltonetworks.com/strelastealer-campaign/)
 - [StrelaStealer Targets Europe Stealthily Via WebDAV - Cyble](https://cyble.com/blog/strela-stealer-targets-europe-stealthily-via-webdav/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Web_SVG_FacturaDeCobro_Nested_SVG_DOM_Swap_202601_60bd033d|Web 2026-01 FACTURA DE COBRO.svg（SVG 嵌套 SVG Base64 动态 DOM 替换 + 实体混淆跳转实样）]]（`60bd033d7e73`，`Web`，永久落盘验证）

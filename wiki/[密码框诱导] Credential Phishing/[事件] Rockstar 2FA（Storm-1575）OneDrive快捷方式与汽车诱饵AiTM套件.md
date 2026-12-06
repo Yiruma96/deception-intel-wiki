@@ -45,3 +45,6 @@ Trustwave SpiderLabs 披露的 Rockstar 2FA（微软追踪为 Storm-1575）系 D
 
 - [Rockstar 2FA: A Driving Force in Phishing-as-a-Service (PaaS) - Trustwave SpiderLabs](https://www.trustwave.com/en-us/resources/blogs/spiderlabs-blog/rockstar-2fa-a-driving-force-in-phishing-as-a-service-paas/)
 - [Rockstar 2FA Noteworthy Email Campaigns - Trustwave SpiderLabs](https://www.trustwave.com/en-us/resources/blogs/spiderlabs-blog/rockstar-2fa-phishing-as-a-service-paas-noteworthy-email-campaigns/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Web_SVG_ACHStub_KratosKit_DoubleClick_OpenRedirect_202508_25657c17|Web 2025-08 ACHStub_XNZSCHPTIF.svg（Kratos 钓鱼套件残码 + Google DoubleClick 广告开放重定向实样）]]（`25657c170ef4`，`Web`，永久落盘验证）

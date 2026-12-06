@@ -32,6 +32,7 @@ Moonlock 与 Darktrace 2025 年披露 Atomic macOS Stealer（AMOS）已从一次
 - [Darktrace: Atomic Stealer Investigation](https://www.darktrace.com/blog/atomic-stealer-darktraces-investigation-of-a-growing-macos-threat)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_AmosStealer_FullStack_Keychain_Sudo_DMG_202503_7b380357|macOS AmosStealer 全栈窃密 DMG（2025-03 解压直证 osascript + xattr + sudo + 钱包窃取）]]（`7b3803579334`，`macOS`，永久落盘验证）
 - [[samples/[sample] macOS_AMOS_2025Mar_InstallerV154_5MBDMG_22dc8953|[sample] macOS_AMOS_2025Mar_InstallerV154_5MBDMG_22dc8953（2025-03-22 AMOS 5.61MB逼真体量镜像Installer_v.1.54.dmg：模拟正规桌面安装包体积诱骗绕过拦截窃密）]]（`sha256:22dc8953d4ce` · 本地实样已落盘）
 - [[samples/[sample] macOS_AMOS_2026Apr_15MB_BloatedHelperFat_5d522023|[sample] macOS_AMOS_2026Apr_15MB_BloatedHelperFat_5d522023（2026-04-07 AMOS 15.55MB超级膨胀双架构实样helper：体量扩增30倍+Ad-Hoc setup签名+全量静态脱敏对抗查杀）]]（`sha256:5d52202388cd` · 本地实样已落盘）
 - [[samples/[sample] macOS_AMOS_2024Dec_KoreanKakaoTalk_141KBDMG_ffe7215f|[sample] macOS_AMOS_2024Dec_KoreanKakaoTalk_141KBDMG_ffe7215f（2024-12-18 AMOS仿韩国国民通讯软件KakaoTalk_v.7.40.dmg：141KB极简无公证DMG定向东亚Mac用户窃密）]]（`sha256:ffe7215f535e` · 本地实样已落盘）

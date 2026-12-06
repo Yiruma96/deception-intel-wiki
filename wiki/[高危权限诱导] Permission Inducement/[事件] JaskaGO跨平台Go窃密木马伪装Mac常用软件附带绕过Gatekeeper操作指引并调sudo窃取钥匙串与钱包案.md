@@ -30,4 +30,6 @@ AT&T Alien Labs与Objective-See披露采用Go语言编写、瞄准macOS与Window
 - [The Mac Malware of 2023: JaskaGO Gatekeeper Bypass Instructions, GetKeychain & RunCommandWithSudo - Objective-See](https://objective-see.org/blog/blog_0x77.html)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_AmosStealer_RVS_v575_Terminal_Bypass_DMG_202412_65cfa8de|macOS AmosStealer RVS_v.5.75.dmg（2024-12 同模板 Terminal.app 拖放 + Base64 窃密镜像实样）]]（`65cfa8debb15`，`macOS`，永久落盘验证）
+- [[samples/[sample] macOS_AmosStealer_PollensSetup_Terminal_Drag_DMG_202501_db59612d|macOS AmosStealer PollensSetup_v.5.41.dmg（2025-01 卷内嵌 Terminal.app 拖放绕过 Gatekeeper 实样）]]（`db59612d5e4f`，`macOS`，永久落盘验证）
 - [[samples/[sample] macOS_JaskaGO_CapCutIntelM1_DMG_7BehavGoSwift_f38a29d9|[sample] macOS_JaskaGO_CapCutIntelM1_DMG_7BehavGoSwift_f38a29d9（JaskaGO假CapCut双架构DMG安装器：Go+Swift混合窃密+全中osascript/Keychain/钱包/Launchd/去隔离/提权7大行为）]]（`sha256:f38a29d96eee` · 本地实样已落盘）

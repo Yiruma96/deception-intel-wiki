@@ -33,3 +33,6 @@ MacPaw Moonlock Lab 披露关联 Crazy Evil 团伙的仿冒 Loom 恶意广告行
 
 ## 5. 权威一手信源
 - [Moonlock Lab: macOS Stealer Posing as Loom via Google Ads](https://moonlock.com/loom-macos-stealer)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_AmosStealer_Installer_Gofile_RemoteBg_DMG_5e434627|macOS AmosStealer installer.dmg（2.66MB 滥用 gofile[.]io 外链加载伪装背景图实样）]]（`5e4346270c59`，`macOS`，永久落盘验证）

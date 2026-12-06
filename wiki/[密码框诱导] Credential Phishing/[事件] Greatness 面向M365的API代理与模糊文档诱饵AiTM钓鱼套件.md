@@ -45,3 +45,6 @@ Cisco Talos 首次披露并在 2026 年仍被 Push Security 观测活跃的 API 
 
 - [New phishing-as-a-service tool “Greatness” already seen in the wild - Cisco Talos](https://blog.talosintelligence.com/new-phishing-as-a-service-tool-greatness-already-seen-in-the-wild/)
 - [FlowerStorm & Active PhaaS Landscape (Greatness tracking) - Push Security](https://pushsecurity.com/threat-intelligence/flowerstorm)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Web_SVG_ClosureForm_FakeMIME_Mobilead_SSO_Redirect_202510_ce52c113|Web 2025-10 closure form.svg（伪造随机 MIME 类型 + 双层 Base64 + 越南 SSO 开放重定向钓鱼实样）]]（`ce52c1135d67`，`Web`，永久落盘验证）

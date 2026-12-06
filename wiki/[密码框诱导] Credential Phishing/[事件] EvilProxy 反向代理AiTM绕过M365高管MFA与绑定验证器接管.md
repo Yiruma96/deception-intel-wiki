@@ -45,3 +45,6 @@ Proofpoint 与 Sekoia 披露，反向代理 AiTM 套件 EvilProxy 至 2025 年�
 
 - [Cloud Account Takeover Campaign Leveraging EvilProxy Targets Top-Level Executives - Proofpoint](https://www.proofpoint.com/us/blog/email-and-cloud-threats/cloud-account-takeover-campaign-leveraging-evilproxy-targets-top-level)
 - [Global analysis of Adversary-in-the-Middle phishing threats - Sekoia](https://www.sekoia.com/blog/global-analysis-of-adversary-in-the-middle-phishing-threats)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Web_SVG_AiTM_FullViewport_Iframe_FakeLCP_Comments_202507_956e28af|Web 2025-07 AiTM 全视口 foreignObject-iframe SVG（伪装 CMS/LCP 注释 + 315ms 延迟定向钓鱼实样）]]（`956e28af0e42`，`Web`，永久落盘验证）

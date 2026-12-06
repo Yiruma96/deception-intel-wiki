@@ -31,6 +31,7 @@ ui_self_check: "受害者在Google搜索广告跳转的虚假macOS效率软件�
 - [Poseidon Stealer Uses Sora AI Lure to Infect macOS | eSentire](https://www.esentire.com/blog/poseidon-stealer-uses-sora-ai-lure-to-infect-macos)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_AmosStealer_AppleApp_APM_dscl_Loop_DMG_62688cb3|macOS AmosStealer AppleApp.dmg（经典 Apple_partition_map + dscl 密码框循环与 C2 91[.]103[.]252[.]213 实样）]]（`62688cb34bc8`，`macOS`，永久落盘验证）
 - [[samples/[sample] macOS_Poseidon_2024Jun_SwissGovAGOVAccess_DMG_474ee78c|[sample] macOS_Poseidon_2024Jun_SwissGovAGOVAccess_DMG_474ee78c（2024-06-28 PoseidonStealer定向瑞士联邦政务认证AGOV-Access.dmg：172KB地理围栏高仿欧洲官方电子身份客户端窃密）]]（`sha256:474ee78c6636` · 本地实样已落盘）
 - [[samples/[sample] macOS_PoseidonStealer_2024Aug_SetupDMG_d1ef64c3|[sample] macOS_PoseidonStealer_2024Aug_SetupDMG_d1ef64c3（2024-08-19 PoseidonStealer Setup.dmg实样：1.13MB磁盘映像借搜索广告诱导右键绕过拦截与密码框窃密）]]（`sha256:d1ef64c3be31` · 本地实样已落盘）
 - [[samples/[sample] macOS_MB_FakeWSJ_WallStreetJournal_DMG_ab631968|[sample] macOS_MB_FakeWSJ_WallStreetJournal_DMG_ab631968（仿华尔街日报WSJ macOS磁盘映像实样：179KB Ad-Hoc签名DMG借财经新闻品牌诱骗金融高管挂载窃密）]]（`sha256:ab6319681e94` · 本地实样已落盘）

@@ -45,3 +45,6 @@ Bitdefender 与 ESET 披露跨社群“免费游戏内测（Playtest）”骗局
 
 - [The Fake Game Playtest Scam Explained - Bitdefender](https://www.bitdefender.com/en-us/blog/hotforsecurity/fake-game-playtest-scam)
 - [The tap-estry of threats targeting Hamster Kombat players - ESET](https://www.eset.com/blog/en/research/tap-estry-threats-targeting-hamster-kombat-players/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_HellRaiser_BrutalGift_REALbasic_GUI_RAT_ed9dbad0|macOS HellRaiser / Brutal Gift 5.0b7（5.77MB REALbasic 多框架远控客户端实样）]]（`ed9dbad0a970`，`macOS`，永久落盘验证）

@@ -28,6 +28,8 @@ Jamf 与 Huntress 持续追踪发现，AMOS 退出后 Odyssey（2026 上半年�
 结合本库 `[[[样本] macOS行为1B-自绘与跨平台框架假密码框UTG空文本对抗（实测样本与比例分析）]]`，对 SwiftUI/自绘假密码框与 ClickFix `curl | sh` 链路同步实施二档视觉与命令拦截。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_UniversalFat_Native_Libcurl_Infostealer_202510_b9ef067f|macOS 2025-10 极简 66KB Universal Fat 原生 libcurl 表单窃密载荷实样（b9ef067f）]]（`b9ef067ffa09`，`macOS`，永久落盘验证）
+- [[samples/[sample] macOS_CloudChat_Go_Trojanized_Telegram_Wallet_Stealer_b3dcc551|macOS CloudChat（Objective-See 5.47MB Go 木马化 Telegram 客户端窃密与剪贴板劫持实样）]]（`b3dcc551d655`，`macOS`，永久落盘验证）
 - [[samples/[sample] macOS_OdysseyStealer_2025Oct_V1LauncherDMG_70dfe7b8|[sample] macOS_OdysseyStealer_2025Oct_V1LauncherDMG_70dfe7b8（2025-10-13 OdysseyStealer v1 Launcher.dmg实样：285KB无公证极简DMG容器配合假验证与密码框窃密）]]（`sha256:70dfe7b8c2b4` · 本地实样已落盘）
 - [[samples/[sample] macOS_MacSync_2026Apr_2MBArchiveStealer_23026395|[sample] macOS_MacSync_2026Apr_2MBArchiveStealer_23026395（2026-04-23 MacSync 2.03MB压缩归档实样：绕开DMG查杀以ZIP容器投递多阶段macOS密码与钱包窃密载荷）]]（`sha256:2302639595cb` · 本地实样已落盘）
 - [[samples/[sample] macOS_MB_ResightMac_UniversalCppStealer_3fa5c736|[sample] macOS_MB_ResightMac_UniversalCppStealer_3fa5c736（本地MB库macOS实样resightmac：811KB C++双架构Ad-Hoc无明文窃密载荷）]]（`sha256:3fa5c736efc5` · 本地实样已落盘）

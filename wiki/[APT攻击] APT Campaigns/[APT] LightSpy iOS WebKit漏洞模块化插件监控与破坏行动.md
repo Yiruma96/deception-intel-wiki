@@ -31,6 +31,8 @@ tags:
 - [Huntress: LightSpy Variant Targeting macOS](https://www.huntress.com/blog/lightspy-malware-variant-targeting-macos)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_LightSpy_BrowserDelete_Framework_AntiForensic_Wiper_1e7a99e0|LightSpy APT BrowserDelete.framework（Safari 历史/书签与通讯录反取证擦除插件实样）]]（`1e7a99e06573`，`iOS/macOS`，永久落盘验证）
+- [[samples/[sample] APT_LightSpy_WifiList_Framework_Leaked_Chinese_ConfuseSh_a933b89e|LightSpy APT WifiList.framework（泄露中文注释混淆脚本 confuse.sh 与 Wi-Fi 钥匙串窃取插件实样）]]（`a933b89ec88f`，`iOS/macOS`，永久落盘验证）
 - [[samples/[sample] APT_LightSpy_2025Feb_PushMessageFramework_a838217a|[sample] APT_LightSpy_2025Feb_PushMessageFramework_a838217a（2025-02-18 LightSpy APT iOS/macOS推送消息窃听模块PushMessage.framework.zip：200KB带完整签名目录实时截取通知与验证码）]]（`sha256:a838217a35a4` · 本地实样已落盘）
 - [[samples/[sample] APT_LightSpy_2024Oct_CoreLightFramework_27d982e7|[sample] APT_LightSpy_2024Oct_CoreLightFramework_27d982e7（2024-10-30 LightSpy APT核心调度框架light.framework.zip：1.71MB跨iOS/macOS间谍插件主控引擎）]]（`sha256:27d982e7d5dd` · 本地实样已落盘）
 - [[samples/[sample] APT_LightSpy_2025Feb_ShellCommandFramework_59d1a108|[sample] APT_LightSpy_2025Feb_ShellCommandFramework_59d1a108（2025-02-18 LightSpy APT iOS/macOS模块化远控插件ShellCommand.framework.zip：1.30MB独立远程命令执行框架）]]（`sha256:59d1a108b96a` · 本地实样已落盘）
