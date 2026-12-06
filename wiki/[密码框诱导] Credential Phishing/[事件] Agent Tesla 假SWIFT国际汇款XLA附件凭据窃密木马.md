@@ -42,6 +42,7 @@ FortiGuard 披露针对西语及外贸企业的 Agent Tesla 钓鱼波次，借�
 - [New Agent Tesla Campaign Targeting Spanish-Speaking People - FortiGuard Labs](https://www.fortinet.com/blog/threat-research/new-agent-tesla-campaign-targeting-spanish-speaking-people)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202612_MassLogger_PDFVBE_ExplicitLLMStateMachineComment_138aecbf|Windows 2026-12 MassLogger 221 KB moo890234.pdf.VBE（显式残留 LLM 架构注释 REGISTRY-DRIVEN STATE MACHINE 铁证）]]（`138aecbfa74a` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202611_MassLogger_PO2062060_DoubleLineBoxPadding_JS_b0a3a6f2|Windows 2026-11 MassLogger（首次入库家族）采购单诱饵 PO-2062060 - HOWYOU.JS（双线框线 Unicode 膨胀注释凭据窃密实样）]]（`b0a3a6f22d09` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202612_AgentTesla_UrgentLPO_ForgedUnity6Header_226KB_JS_c209e8b8|Windows 2026-12 AgentTesla 紧急采购单 DEC URGENT LPO.js（伪造 Unity 6 商业引擎版权头 v6000.0.725 反检测实样）]]（`c209e8b877de` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Web_202405_AgentTesla_HTMLSmuggling_InlinePE_DoubleExt_148bfd4d|Web 2024-05 AgentTesla 内联 Base64 PE 走私 HTML P_O_17777211341..pdf.html（零外联浏览器本地合成 .pdf.exe 实样）]]（`148bfd4d5cf5` · `Web` · 本地实样已落盘）

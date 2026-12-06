@@ -48,6 +48,13 @@ Check Point（2024）与 Unit 42 披露伊朗 MOIS 旗下 MuddyWater 频繁利�
 - [Boggy Serpens Threat Assessment - Unit 42](https://unit42.paloaltonetworks.com/boggy-serpens-threat-assessment/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202603_DanaBot_InteriorDesign_ConhostHeadless_DualIPCurl_LNK_5fcb32e1|Windows 2026-03 DanaBot（首次入库银行/远控 MaaS）室内设计诱饵 Completed Interior Design.pdf.lnk（conhost --headless + 双 IP 拆分载荷实样）]]（`5fcb32e1f7ed` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202501_SmokeLoader_105KB_VBS_To_EmptyVarObf_TempCBat_b7bfd0ec|Windows 2025-01 SmokeLoader（首次入库家族）105 KB 跨引擎 VBS Loader.vbs（动态写出 %jmw% 空变量割裂混淆 %TEMP%\c.bat 实样）]]（`b7bfd0ecc11d` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202601_Matanbuchus_MaaSLoader_OmniPDFFlow_GermanPhone_MSI_478d87b8|Windows 2026-01 Matanbuchus（首次入库高端 MaaS 加载器）仿 PDF 工具安装包 msi.msi（docs.omnipdf-flow.com + 德国区号 +49 实样）]]（`478d87b83f81` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202608_HavocC2_ViewPS1_FilelessVirtualAlloc_XOR8_DocFix_1b151dd1|Windows 2026-08 Havoc C2（首次入库红队框架）无文件内存加载器 view.ps1（8 字节循环 XOR + VirtualAlloc RWX 线程注入实样）]]（`1b151dd1b1ca` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202612_HijackLoader_ScriptPS1_Sleep20_HiddenProcessStartInfo_714dfa73|Windows 2026-12 HijackLoader（首次入库家族）延时沙箱规避脚本 script.ps1（Start-Sleep 20 + ProcessStartInfo 无窗派生实样）]]（`714dfa736549` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202608_ValleyRAT_260MB_IMG_DiskImage_LibCaresDLLSideload_284f42ee|Windows 2026-08 银狐 ValleyRAT 2.60 MB 光盘映像 .img（首次覆盖 .img 载体 + LIBCARES-2.DLL / RESMONITOR.DLL 白加黑侧载实样）]]（`284f42eea6c7` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202612_RemcosRAT_FedExAWB_138MB_MultiscriptVar_FakeX509CRL_CMD_9c358f6e|Windows 2026-12 RemcosRAT 联邦快递运单 1.38 MB .cmd（彝/藏/阿文多语变量混淆 + 尾部伪造 -----END X509 CRL----- 实样）]]（`9c358f6e5a75` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202506_AteraAgent_RMM_BrazilRegionalCourt_TribunalMSI_5b815c2d|Windows 2025-06 AteraAgent 巴西地区法院主题正版商业 RMM MSI Tribunal-Regional---681.msi（PubNub 实时信令实样）]]（`5b815c2db7a4` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202510_Latrodectus_DoubleExtTxtMSI_SSLcomTimestamp_SentinelSpoof_328a8fb3|Windows 2025-10 Latrodectus 双扩展名武器化 MSI 16401_.txt.msi（SSL.com 时间戳签名 + 仿 SentinelAgentWorker 实样）]]（`328a8fb3ff41` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202610_Action1RMM_Stage2_AdobeUpdaters_PackageWizard_HTA_ffd22e0f|Windows 2026-10 Action1RMM 二阶段实样 adobe_updaters.hta（精准衔接第 41 波 Vercel 交易回执 PDF 的 Package Wizard 最小化 HTA）]]（`ffd22e0f9d49` · `Windows` · 本地实样已落盘）

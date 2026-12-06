@@ -35,6 +35,7 @@ SentinelOne 披露朝鲜 APT43（Kimsuky）冒充 Daily NK 首席执行官发送
 - [SentinelOne Labs: Kimsuky Tailored Reconnaissance Toolkit](https://www.sentinelone.com/labs/kimsuky-ongoing-campaign-using-tailored-reconnaissance-toolkit/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_202309_ScarCruft_APT37_DPRK_12KB_StartHtml_CHM_b31b89e6|APT 2023-09 朝鲜 ScarCruft（APT37，首次入库 CHM 载体）12.9 KB 极简编译帮助陷阱 1.chm（内嵌 /Start.html 实样）]]（`b31b89e646de` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] APT_202605_DPRK_Kimsuky_BN_FIU_2026_FinancialIntel_CHM_bc0fe921|APT 2026-05 朝鲜 Kimsuky 冒充金融情报机构诱饵 BN_FIU_2026.chm（15.8 KB 精简 ITSF 帮助文件实样）]]（`bc0fe921f3da` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] APT_202606_DPRK_Kimsuky_ReviewCHM_CompiledHelp_Spearphish_0efbd18c|APT 2026-06 朝鲜 Kimsuky 组织审稿诱饵 Review.chm（15.6 KB 精简 ITSF 帮助文件定向钓鱼实样）]]（`0efbd18c7747` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] APT_Kimsuky_AesJs_CaesarEncoded_Stager_PS1_202606_c7a188ab|朝鲜 Kimsuky APT 2026-06 轻量级过渡加载器（%TEMP%\aes.js 释放 + 凯撒混淆 -EncodedCommand 实样）]]（`c7a188ab2668`，`Windows`，永久落盘验证）

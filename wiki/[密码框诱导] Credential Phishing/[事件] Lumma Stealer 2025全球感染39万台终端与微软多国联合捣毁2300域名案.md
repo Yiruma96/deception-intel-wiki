@@ -46,6 +46,7 @@ tags:
 - [Disrupting Lumma Stealer: Microsoft leads global action against favored cybercrime tool - Microsoft DCU](https://blogs.microsoft.com/on-the-issues/2025/05/21/microsoft-leads-global-action-against-favored-cybercrime-tool/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202611_PureLogsStealer_SWIFT4201_JSE_LinkedToSecuredStubPS1_907116a7|Windows 2026-11 PureLogsStealer SWIFT 汇款单 .jse（直链 173.231.39.107/rune/secured_stub.ps1 精准衔接第 47 波两阶段闭环实样）]]（`907116a7702a` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202408_RedLine_MSI_RawIP_StegoFakeJPG_MadisMeta_db8d4cc2|Windows 2024-08 RedLine 凭据窃密 MSI（裸 IP 拉取伪装 JPG 图片载荷 Madis.jpg / Meta.jpg 实样）]]（`db8d4cc2d61f` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202510_MetaStealer_AnyDeskTyposquat_ManualPdfLNK_7e842508|Windows 2025-10 MetaStealer 仿冒 AnyDesk 拼写劫持 LNK manual.pdf.lnk（anydesck.net + 同源构建机 desktop-gm3ka0f 实样）]]（`7e842508efd5` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202611_PureLogsStealer_379MB_PSSecureLoaderV2_CrossFamily_PS1_5911fd63|Windows 2026-11 PureLogsStealer 3.79 MB secured_stub.ps1（跨家族复用 PS Secure Loader v2 加壳引擎铁证）]]（`5911fd63541c` · `Windows` · 本地实样已落盘）

@@ -30,4 +30,5 @@ DoNot Team（APT-C-35）长期聚焦南亚军政与外交人员，投递伪造�
 - [Cyderes: Tracking DoNot (APT-C-35) Military Intrusion](https://www.cyderes.com/howler-cell/tracking-donot-apt-c-35-bangladesh-military-intrusion)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_202406_DoNot_APTC35_BangladeshAirForce_VSAT_OLE2Macro_DOC_a70af59c|APT 2024-06 南亚 DoNot（APT-C-35，首次入库组织）孟加拉空军卫星通信诱饵 PRE-PCM DMD VSAT 2024-25 OF BAF Sta SNR.doc 实样]]（`a70af59cce28` · `Windows` · 本地实样已落盘）
 - [[[sample] APT_DoNot_AndroidSysOnPauseHide_fde7ca90]] — 南亚 **DoNot Team（APT-C-35）** 安卓实测样本（`com.androidsys.app`，`Android Sys`），将应用名、无障碍标签与说明三者全部硬绑定为 `Android Sys` 冒充系统组件，冷启动单按钮直跳设置页，并在 `onPause`/`onBackPressed` 瞬间禁用桌面启动图标抹去存在痕迹。

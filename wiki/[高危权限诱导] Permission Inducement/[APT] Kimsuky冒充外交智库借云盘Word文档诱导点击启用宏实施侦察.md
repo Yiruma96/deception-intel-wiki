@@ -42,6 +42,8 @@ tags:
 2. [Palo Alto Networks Unit 42: New BabyShark Malware Targets U.S. National Security Think Tanks](https://unit42.paloaltonetworks.com/new-babyshark-malware-targets-u-s-national-security-think-tanks/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202605_TrickBot_SWIFT2024_ZeroVBA_OOXMLRemoteTemplate_DOCX_12898ccc|Windows 2026-05 TrickBot 国际汇款单 SWIFT2024001013.docx（零 VBA 宏 + OOXML 远程模板注入短链实样）]]（`12898ccc6a9c` · `Windows` · 本地实样已落盘）
+- [[samples/[sample] Windows_202611_DarkTortilla_CommercialInvoice_OpenAIChatGPT_C2PA_DOC_77dfa993|Windows 2026-11 DarkTortilla 商业发票 3.52 MB .doc（实测内嵌 OpenAI ChatGPT gpt-image C2PA + IPTC AI 生成溯源证书铁证）]]（`77dfa9938c2a` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202501_ReverseShell_141MB_Docm_StartupDrop_BacktickDnsSystem_221292a9|Windows 2025-01 1.41 MB 反弹 Shell 宏文档（AutoOpen+Document_Open 双触发 + 反引号混淆写入 Startup/DnsSystem.exe 实样）]]（`221292a9f77f` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202506_QuasarRAT_PO061225_Docm_GitHubRawZip_WScript_c2b78e27|Windows 2025-06 QuasarRAT 采购单宏文档 PO061225.docm（VBA 直拉 GitHub Raw microsoft.zip 并调 wscript 实样）]]（`c2b78e277970` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_XWorm_202607_EquipmentAnalysis_DocumentOpen_DOCM_9e1c3817|Windows 2026-07 XWorm 设备分析宏文档 qm_equipment_analysis_v2-0002.docm（1.24MB Document_Open + ADODB 实样）]]（`9e1c3817c2b4`，`Windows`，永久落盘验证）
