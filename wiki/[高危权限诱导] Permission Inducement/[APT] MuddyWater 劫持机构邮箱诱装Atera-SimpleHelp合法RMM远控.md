@@ -48,6 +48,11 @@ Check Point（2024）与 Unit 42 披露伊朗 MOIS 旗下 MuddyWater 频繁利�
 - [Boggy Serpens Threat Assessment - Unit 42](https://unit42.paloaltonetworks.com/boggy-serpens-threat-assessment/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202612_GuLoader_ItalianQ4Budget_DanishDict_WScriptSleep_JS_1d58e0f7|Windows 2026-12 GuLoader 意大利语第四季度预算诱饵 Budgetperlultimotrimestredellanno.js（丹麦语字典变量 + WScript.Sleep 反沙箱 + eval 实样）]]（`2026-12-03` | `Windows` | `1d58e0f729da`）
+- [[samples/[sample] Windows_202202_BazarLoader_md312_CharOffsetCipher_Execute_VBS_aee7bebd|Windows 2022-02 BazarLoader（首次入库勒索前哨家族）减法字符加密加载器 md-312.vbs（4 KB 密钥减法还原 + execute() 无文件落地实样）]]（`2022-02-02` | `Windows` | `aee7bebdcda3`）
+- [[samples/[sample] Windows_202612_ValleyRAT_76895423_ISO_RustTauriWebView2_DisableSmartScreen_e57c82e1|Windows 2026-12 银狐 ValleyRAT 3.25 MB 光盘映像 76895423.iso（自编译未签名 Rust Tauri/WebView2 加载器 + 显式禁用 SmartScreen 标志实样）]]（`2026-12-01` | `Windows` | `e57c82e10365`）
+- [[samples/[sample] Windows_202510_CABINETRAT_MedicalPrescription_ReceptXLL_Lacertilia_19f54a95|Windows 2025-10 CABINETRAT 伪造乌语医疗处方 recept_ruslana_nekitenko.xll（医疗民生鱼叉 + lacertilia 变种标记 + Excel Resiliency 绕过实样）]]（`2025-10-01` | `Windows` | `19f54a957371`）
+- [[samples/[sample] Windows_202510_CABINETRAT_DodatokXLL_ExcelAddIn_ResiliencyBypass_FakeMSPCA2024_d69528e2|Windows 2025-10 CABINETRAT（首次覆盖 .xll Excel 加载项载体）乌克兰语附件 dodatok.xll（反 VirtualBox + 清除 Excel Resiliency 禁用项 + 追加伪微软 2024 签名实样）]]（`2025-10-01` | `Windows` | `d69528e2b068`）
 - [[samples/[sample] Windows_202603_DanaBot_InteriorDesign_ConhostHeadless_DualIPCurl_LNK_5fcb32e1|Windows 2026-03 DanaBot（首次入库银行/远控 MaaS）室内设计诱饵 Completed Interior Design.pdf.lnk（conhost --headless + 双 IP 拆分载荷实样）]]（`5fcb32e1f7ed` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202501_SmokeLoader_105KB_VBS_To_EmptyVarObf_TempCBat_b7bfd0ec|Windows 2025-01 SmokeLoader（首次入库家族）105 KB 跨引擎 VBS Loader.vbs（动态写出 %jmw% 空变量割裂混淆 %TEMP%\c.bat 实样）]]（`b7bfd0ecc11d` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202601_Matanbuchus_MaaSLoader_OmniPDFFlow_GermanPhone_MSI_478d87b8|Windows 2026-01 Matanbuchus（首次入库高端 MaaS 加载器）仿 PDF 工具安装包 msi.msi（docs.omnipdf-flow.com + 德国区号 +49 实样）]]（`478d87b83f81` · `Windows` · 本地实样已落盘）

@@ -18,6 +18,10 @@
 * [SentinelOne: XLoader's Latest Trick — New macOS Variant Disguised as Signed OfficeNote App](https://www.sentinelone.com/blog/xloaders-latest-trick-new-macos-variant-disguised-as-signed-officenote-app/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202611_PureLogsStealer_NovSwift60098_LLMModularContextFactory_JS_3cceaef4|Windows 2026-11 PureLogsStealer 银行电汇单 NovSwift60098.js（第 3 例显式大模型工程化注释 JS：Execution context factory + Step 1–3 拉取 secured_stub.ps1 实样）]]（`2026-11-25` | `Windows` | `3cceaef4d347`）
+- [[samples/[sample] Windows_202602_FormBook_GiantRTF_538MB_SVBHexOOXML_DualObjData_9985f58f|Windows 2026-02 FormBook 膨胀型 5.38 MB 武器化文档 Giant.rtf（{\*\svb} 内嵌原始十六进制 OOXML ZIP + 双 objdata + 模板路径实样）]]（`2026-02-16` | `Windows` | `9985f58f259e`）
+- [[samples/[sample] Windows_202607_FormBook_NewXOrder_MalformedRTHeader_ObjEmb_RTF_6a8578a8|Windows 2026-07 FormBook 外贸订单 NewXOrder#2026-00398_PDF.rtf（畸形 {\rt 头部绕过解析 + 混淆 \objemb\objdata 公式漏洞实样）]]（`2026-07-20` | `Windows` | `6a8578a8755c`）
+- [[samples/[sample] Windows_202610_AgentTesla_CrusherParts_DWG_ISO_DoubleExt_PeridotEXE_bdb4c3dc|Windows 2026-10 AgentTesla 工业图纸诱饵 AC4265_crusher_parts.dwg.iso（AutoCAD .dwg.exe 双扩展名 + 2.25 MB ISO 剥离 MotW 实样）]]（`2026-10-28` | `Windows` | `bdb4c3dc4626`）
 - [[samples/[sample] Windows_202612_FormBook_LLMCleanJSE_StepPersistRunKey_47a0c0a9|Windows 2026-12 FormBook .jse（首次覆盖 .jse 格式 + LLM 风格 stepDownload/stepPersist 写注册表 Run 键实样）]]（`47a0c0a9048e` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_202612_FormBook_DecemberPO_LLMCleanOOP_VBE_3a40f64d|Windows 2026-12 FormBook 采购单 .vbe（首次覆盖 .vbe 格式 + LLM 风格面向对象 New Runner 零混淆拉取实样）]]（`3a40f64dad99` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Web_202402_Pikabot_PictetSwissBank_ZeroJS_MetaRefreshSMB_HTML_f9cb5a9e|Web 2024-02 Pikabot 仿瑞士百达私人银行 pictet.com 零脚本 HTML VOLUPTAS0M.html（纯 meta refresh 跳转裸 IP file:// SMB 实样）]]（`f9cb5a9eedc3` · `Web` · 本地实样已落盘）

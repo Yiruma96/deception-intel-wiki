@@ -39,3 +39,6 @@ tags:
 
 1. [C&Cサーバとして悪用されるブロックチェーン：BSCテストネットに「堂々と」隠しこまれたClearFake攻撃 - Trend Micro](https://www.trendmicro.com/ja_jp/research/26/f/smart-contracts-for-command-and-control.html)
 2. [Fake CAPTCHAs, Real Risk: A ClickFix Campaign Delivering SectopRAT - Vega](https://vega.io/blog/clickfix-sectoprat-campaign)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202609_ClearFake_ZigClipper_136MB_ForgedMSCorp2026_ReflectionEmitPInvoke_PS1_48ff473b|Windows 2026-09 ClearFake 投递 ZigClipper（首次入库剪贴板劫持家族）1.36 MB .ps1（伪造微软 2026 官方帮助文档 + Reflection.Emit 零盘 P/Invoke 实样）]]（`2026-09-23` | `Windows` | `48ff473b3f8e`）

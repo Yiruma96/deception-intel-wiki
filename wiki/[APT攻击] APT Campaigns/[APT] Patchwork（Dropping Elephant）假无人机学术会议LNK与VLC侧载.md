@@ -49,6 +49,7 @@ Arctic Wolf（2025）与 Unit 42 披露 Patchwork 既伪造军政公文投递 BA
 - [Patchwork Continues to Deliver BADNEWS to the Indian Subcontinent - Unit 42](https://unit42.paloaltonetworks.com/unit42-patchwork-continues-deliver-badnews-indian-subcontinent/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202509_Patchwork_FakePakistanNR3C_EmptyQuotePS_VLCSideload_LNK_2f329a11|Windows 2025-09 南亚 Patchwork APT 冒充巴基斯坦国家网警 nr3cgovpk[.]org 恶意 .lnk（空引号切片 + 展示 9_2025.pdf + VLC 侧载 + 分钟级计划任务实样）]]（`2025-09-13` | `Windows` | `2f329a1171d2`）
 - [[samples/[sample] APT_202512_Patchwork_InternalFraud_PakGovSpoof_VLCSideload_LNK_79192cba|APT 2025-12 南亚 Patchwork 内部舞弊恐吓 LNK Suspected_Internal_Fraud.lnk（仿巴基斯坦内阁域名 + 单引号拆词 + VLC DLL 侧载实样）]]（`79192cba1c70` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] APT_Patchwork_202604_PakistanPSCA_Report2026_EdgeIcon_LNK_045d995d|南亚 Patchwork APT 2026-04 仿巴基斯坦平安城市局 Report_2026.lnk（psca-gop-org 政务冒充 + Edge PDF 图标实样）]]（`045d995dee9b`，`Windows`，永久落盘验证）
 - [[samples/[sample] APT_Patchwork_2026Nov_DPAPIMigSideloadLNK_67eb386f|[sample] APT_Patchwork_2026Nov_DPAPIMigSideloadLNK_67eb386f（2026-11-14 南亚Patchwork APT PICT.lnk：单引号切分命令+白利用dpapimig.exe侧加载SAMLIB.dll+计划任务）]]（`sha256:67eb386f9931` · 本地实样已落盘）

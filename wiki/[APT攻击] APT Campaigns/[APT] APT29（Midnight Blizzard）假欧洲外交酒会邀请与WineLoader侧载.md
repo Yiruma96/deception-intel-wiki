@@ -48,5 +48,6 @@ Check Point Research（2025）披露俄 SVR 关联组织 APT29 冒充欧洲主�
 - [Renewed APT29 Phishing Campaign Against European Diplomats - Check Point Research](https://research.checkpoint.com/2025/apt29-phishing-campaign/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Web_202406_APT29_MidnightBlizzard_OnMouseMove_AsteriskXHTML_7zAsRAR_Smuggling_268061a2|Web 2024-06 俄罗斯 SVR APT29（Midnight Blizzard）星号白字 XHTML 走私页（onmousemove 触发 + Win 平台围栏 + 7z 伪装 06.06.2024.rar + 1px 信标回传实样）]]（`2024-06-11` | `Web` | `268061a244d5`）
 - [[samples/[sample] APT29_NOBELIUM_166MB_MotWBypass_Firebase_HTMLSmuggling_dcf48223|俄 SVR APT29 / NOBELIUM 1.66MB MotW 绕过 HTML 走私页（saved from url=localhost + Firebase RTDB + iPhone 分流实样）]]（`dcf48223af8b`，`Web`，永久落盘验证）
 - [[samples/[sample] APT29_MidnightBlizzard_WINELOADER_Stage2_WineEvent_HTA_1c759307|俄 SVR APT29（Midnight Blizzard）外交品酒会 WINELOADER 二阶段 wine.hta（211KB WineEvent 内嵌邀请图实样）]]（`1c7593078f69`，`Windows`，永久落盘验证）

@@ -32,6 +32,8 @@ Moonlock 与 Darktrace 2025 年披露 Atomic macOS Stealer（AMOS）已从一次
 - [Darktrace: Atomic Stealer Investigation](https://www.darktrace.com/blog/atomic-stealer-darktraces-investigation-of-a-growing-macos-threat)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_202610_LummaStealer_FatMachO_811KB_ZeroPlaintextCpp_e58caff4|macOS 2026-10 LummaStealer（首次入库 macOS 跨平台版本）811 KB C++ Fat Mach-O（零明文编译期全加密 + 无 Entitlements 实样）]]（`2026-10-31` | `macOS` | `e58caff40b30`）
+- [[samples/[sample] macOS_202612_AmosStealer_FatMachO_ForgedXcodeTestmanagerdEntitlements_35e6ce79|macOS 2026-12 AMOS Stealer 723 KB 通用 Fat Mach-O（内嵌伪造/挪用 Apple Xcode get-task-allow + testmanagerd 调试权限 Plist 实样）]]（`2026-12-02` | `macOS` | `35e6ce79109d`）
 - [[samples/[sample] macOS_202606_AmosStealer_FanaveBin_750KB_Mid2026_FatMachO_f284297b|macOS 2026-06 AmosStealer 年中迭代体 Fanave.bin（750 KB 全加密 C++ 胖二进制 + 内嵌 Plist 纵向对照实样）]]（`f284297b7bf5` · `macOS` · 本地实样已落盘）
 - [[samples/[sample] macOS_202612_AmosStealer_723KB_CppFatMachO_EmbeddedPlist_eb858336|macOS 2026-12 AmosStealer 723 KB 全加密 C++ 胖二进制（内嵌 Apple PropertyList 声明 + 零明文 C2 实样）]]（`eb858336090d` · `macOS` · 本地实样已落盘）
 - [[samples/[sample] macOS_202612_AMOS_515MB_Base64Padded_DsclTccCurl_MachO_76ead2b7|macOS 2026-12 AMOS 5.15 MB Base64 膨胀窃密 Mach-O（dscl 密码验真 + TCC/curl/zsh 全套原语实样）]]（`76ead2b7aeae` · `macOS` · 本地实样已落盘）
