@@ -14,9 +14,14 @@ coercion_mechanisms: [cold_start_error_gate, polling_lockout_loop, no_skip_degra
 evasion_techniques: [unsigned_native_macho_pkg, tcc_dual_service_polling, launchdaemons_persistence]
 solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
 tags: [sample-analysis, PasivRobber, macOS, 高危权限诱导, 冷启动假报错门控, 全盘访问FDA, 屏幕录制TCC, LaunchDaemons持久化]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\PasivRobber.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：PasivRobber（`wsus` + `zmn2.0.6839.pkg` / `M3-01`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[PasivRobber.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/mac/malware/objective_see/PasivRobber.zip) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\PasivRobber.zip`)
 
 > **核心归档结论**：本样本（Objective-See 收录，总包 80.8 MB，内含 8.1 MB 未签名 Mach-O `wsus` 与 78.4 MB 安装包 `zmn2.0.6839.pkg`）是桌面端 **「行为 3 · 冷启动零业务假报错门控 + 双 TCC 权限轮询锁死」** 的标杆实测样本。应用启动后不展示任何正常功能界面，直接持续探测 **`kTCCServiceSystemPolicyAllFiles`（完全磁盘访问）** 与 **`kTCCServiceScreenCapture`（屏幕录制）** 两项最高危隐私开关状态；只要用户未授予，主窗即循环报错阻断：**`"Fail, Add full Disk access fail, please checking..."`**，彻底封堵跳过或降级使用路径，直至检测到权限生效才切换为 **`"Success, Add full disk access success !"`**，随即调用 `CGDisplayCreateImage` 持续截屏、窃取 `/Desktop/` 与 `/Documents/` 目录敏感文件并写入 `LaunchDaemons/com.myam.plist` 持久化驻留。
 

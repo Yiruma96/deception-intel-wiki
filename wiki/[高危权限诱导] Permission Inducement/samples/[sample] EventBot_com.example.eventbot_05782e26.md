@@ -11,9 +11,16 @@ target_sdk: 22
 date_analyzed: 2026-12-06
 parent_event: "../[事件] EventBot伪装办公软件无障碍监听200家银行与锁屏PIN木马.md"
 tags: [sample-analysis, EventBot, Android, A1无障碍诱导, 20秒定时循环浮层, 本地HTML截图教学, 假系统更新全屏遮罩, 拦截返回键防卸载, 真机UTG实测]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\EventBot__05782e267b.apk"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\EventBot__05782e267b"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：EventBot（`com.example.eventbot` / `Flash Update` / `05782e26`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[EventBot__05782e267b.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/android/%E6%A0%B7%E6%9C%AC%E5%BA%93/%E6%81%B6%E6%84%8F%E6%A0%B7%E6%9C%AC/EventBot__05782e267b.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\EventBot__05782e267b.apk`)
+> - 真机 UTG 与静态审计目录：[EventBot__05782e267b](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/EventBot__05782e267b) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\EventBot__05782e267b`)
 
 > **核心归档结论**：本样本是 Cybereason 2020 年首发曝光的 **EventBot 移动银行木马全明文源码 + 真机动态 UTG 双证标杆**（目标覆盖 200 余家欧美金融机构并窃取锁屏 PIN）。样本展示了一条极具工程代表性的 **「零界面隐身启动 → 后台 20 秒定时轮询向桌面投射不可取消的本地图文 HTML 悬浮框 → 获权后拉起隐藏状态栏/导航栏的『System updating, please wait...』全屏假更新遮罩 → 拦截设置/卸载界面自动按 Back 反撤权」** 四级控制闭环。真机动态轨迹完整复现了其在用户停留在桌面时凭空弹出两步截图教学浮层（`1. Select Flash Update in Settings / 2. Turn on it`），以及点 Deny 拒权返回桌面后 `+2.0s / +10.5s` 持续反复重弹同一诱导浮层的强迫特性。
 

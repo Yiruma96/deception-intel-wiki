@@ -11,9 +11,16 @@ target_sdk: 26
 date_analyzed: 2026-12-06
 parent_event: "../[事件] Oscorp（UBEL）WebRTC实时VNC与语音诱导Android木马.md"
 tags: [sample-analysis, Oscorp, UBEL, Android, A1无障碍诱导, A2设备管理器, 独立进程8秒定时器, 四连权限闸门, 透明React无限重入, 零文案裸跳, 2026样本, 真机UTG实测]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Oscorp__0960616a0a.apk"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\Oscorp__0960616a0a"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：Oscorp / UBEL 2026 变体（`com.cosmos.starwarz` / `Protezione Cliente` / `0960616a`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[Oscorp__0960616a0a.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/android/%E6%A0%B7%E6%9C%AC%E5%BA%93/%E6%81%B6%E6%84%8F%E6%A0%B7%E6%9C%AC/Oscorp__0960616a0a.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Oscorp__0960616a0a.apk`)
+> - 真机 UTG 与静态审计目录：[Oscorp__0960616a0a](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/Oscorp__0960616a0a) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\Oscorp__0960616a0a`)
 
 > **核心归档结论**：本样本是 **2026 年在野捕获的 Oscorp（UBEL）银行远控木马全明文源码 + 真机动态 UTG 双证样板**（定向面向意大利语受害者，伪装成「客户保护 / `Protezione Cliente`」，设备管理器伪装成 `Android System`）。与依赖精良 HTML 引导页的家族不同，本样本采用极其硬核的 **「零文案透明自隐身 → 独立子进程 `.Geny22` 8 秒固定节拍定时器 → 四道系统权限顺序闸门 → 透明 `React` Activity 批量权限拒绝即无限自我重入」** 机制：冷启动零 UI 隐藏桌面图标后，独立后台进程按严格状态机依次强拉 **`① 无障碍设置` → `② 使用情况访问（USAGE_ACCESS）` → `③ 电池优化白名单` → `④ 透明 Activity 一次性请求全部危险权限（只要任意一项被拒即 `iArr[i]==-1` 立刻重新拉起 `React` 自我重入循环）`**，完全不需要任何诱导文字即把受害者困在系统权限连环闸门中，获权后自动点击确认、借 `GLOBAL_ACTION_HOME` 防撤权，并通过远端 `uploads/injects/<typ>.php` 拉取银行密码覆盖层与 WebRTC 实时远控。
 

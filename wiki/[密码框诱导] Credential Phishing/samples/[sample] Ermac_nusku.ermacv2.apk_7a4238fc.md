@@ -11,9 +11,16 @@ target_sdk: 28
 date_analyzed: 2026-12-06
 parent_event: "../[事件] ERMAC v3.0 源码泄露与700+银行加密应用覆盖木马.md"
 tags: [sample-analysis, ERMAC, Android, 密码框诱导, A1无障碍诱导, 10品牌动态别名顶替, 仿系统无障碍列表HTML, TYPE_APPLICATION_OVERLAY压栈, 30语种Base64, 拒权死循环, 真机UTG实测]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Ermac__7a4238fc6f.apk"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\Ermac__7a4238fc6f"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：ERMAC v2（`nusku.ermacv2.apk` / `7a4238fc`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[Ermac__7a4238fc6f.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/android/%E6%A0%B7%E6%9C%AC%E5%BA%93/%E6%81%B6%E6%84%8F%E6%A0%B7%E6%9C%AC/Ermac__7a4238fc6f.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Ermac__7a4238fc6f.apk`)
+> - 真机 UTG 与静态审计目录：[Ermac__7a4238fc6f](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/Ermac__7a4238fc6f) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\Ermac__7a4238fc6f`)
 
 > **核心归档结论**：本样本是 **2024 年捕获的 ERMAC v2/v3 演进系核心实测包**（静态全链审计 + Base64 HTML 解码核验 + 真机 `emulator-5556` UTG 双模实证）。样本无加壳，直接暴露了 ERMAC 家族在 **UI 伪装与强迫授权** 领域的三大杀手锏：**① 10 品牌动态图标顶替矩阵**——Manifest 预埋 10 个初始禁用的 `activity-alias`（`Facebook / Google Play / Gmail / Contacts / WhatsApp / Youtube / Chrome / Instagram / TikTok / Telegram`），运行期扫描本机已装应用并借 `setComponentEnabledSetting` 自动切换伪装成受害者常用大厂图标；**② Base64 内嵌 30+ 语种「高仿系统无障碍设置列表」HTML 并在跳转真设置页后通过 `WindowManager (TYPE_APPLICATION_OVERLAY=2038)` 直接压栈悬浮**（页面仿照原生 `DOWNLOADED SERVICES / Switch Access / TalkBack / OFF / Open Settings`）；**③ 全链锁死 `onBackPressed` + `10s` Alarm 重拉 + `onActivityResult` 拒权秒级反拽**（真机在系统完全控制警告框点 Deny 后 `+2.0s` 立即触发 `RELAUNCHED_A11Y_SETTINGS` 死循环），获权后自动点击确认按钮并激活 700+ 银行与加密钱包覆盖层。
 

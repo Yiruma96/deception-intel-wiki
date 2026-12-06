@@ -15,9 +15,16 @@ coercion_mechanisms: [community_voting_social_lure, default_sms_hijack, notifica
 evasion_techniques: [zero_accessibility_service, android16_target_sdk36, np_manager_nanjing_cert, nfc_uwb_permission_noise]
 solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
 tags: [sample-analysis, Mamont, Android16, targetSdk36, 密码框诱导, 零无障碍权限, A4通知使用权, 默认短信劫持, 俄罗斯五大银行, 投票钓鱼, NP_Manager签名, 2025样本]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\a693dc74b646da11\\a693dc74b646da11d2124f196c8e7da3758a6b5e932fa7e8fb7a42c1bc3d81a1.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\a693dc74b646da11d2124f196c8e7da3758a6b5e932fa7e8fb7a42c1bc3d81a1.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：Mamont 2025-11 Android 16 变体（`chimera.steal.thorfinn` / `Голосование` / `a693dc74`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[a693dc74b646da11d2124f196c8e7da3758a6b5e932fa7e8fb7a42c1bc3d81a1.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/a693dc74b646da11/a693dc74b646da11d2124f196c8e7da3758a6b5e932fa7e8fb7a42c1bc3d81a1.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\a693dc74b646da11\a693dc74b646da11d2124f196c8e7da3758a6b5e932fa7e8fb7a42c1bc3d81a1.apk`)
+> - 加密归档包：[a693dc74b646da11d2124f196c8e7da3758a6b5e932fa7e8fb7a42c1bc3d81a1.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/a693dc74b646da11d2124f196c8e7da3758a6b5e932fa7e8fb7a42c1bc3d81a1.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\a693dc74b646da11d2124f196c8e7da3758a6b5e932fa7e8fb7a42c1bc3d81a1.zip`，密码 `infected`)
 
 > **核心归档结论**：本样本是 **2025 年 11 月 13 日捕获、直接适配 Android 16（`targetSdk=36`）的俄罗斯 Mamont 金融短信/OTP 劫持最新变体**（投递文件名 `Голосование.apk`，意为「投票」——利用亲友拉票/少儿才艺比赛投票社工链大规模扩散）。本样本对端侧防御体系极具战略警示意义：**全包零 `AccessibilityService`、零 `DeviceAdmin`、零悬浮窗覆盖权限**，完全绕过所有以「无障碍权限」为唯一入口的传统移动端反欺诈方案；转而精准组合 **A4 `NotificationListenerService`（`notif_listener_jump`）+ `default_sms_change`（诱导接管系统默认短信应用）**，并用南京 NP Manager 默认证书签名，在代码层明确硬编码锁定 **Tinkoff、Yandex Bank、Alfa-Bank、MTS Bank、VTB 五大俄罗斯主流银行**，通过截获推送通知与短信一次性验证码实现无接触余额盗转。
 

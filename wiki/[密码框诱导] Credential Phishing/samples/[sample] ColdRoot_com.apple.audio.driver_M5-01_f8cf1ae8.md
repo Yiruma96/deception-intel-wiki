@@ -14,9 +14,14 @@ coercion_mechanisms: [system_masquerade, dockless_lsuielement, delayed_surprise_
 evasion_techniques: [apple_bundle_id_spoofing, unsigned_macho_stealth, tcc_db_manipulation]
 solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
 tags: [sample-analysis, ColdRoot, macOS, 密码框诱导, 高危权限诱导, 冒充Apple系统包名, LSUIElement隐身, 键盘记录, 辅助功能TCC篡改]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\ColdRoot.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：OSX.ColdRoot（`com.apple.audio.driver2.app` / `f8cf1ae8`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[ColdRoot.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/mac/malware/objective_see/ColdRoot.zip) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\ColdRoot.zip`)
 
 > **核心归档结论**：本样本是 Objective-See（Patrick Wardle）经典曝光的 **OSX.ColdRoot 跨平台 RAT macOS 实测真身**（`ColdRoot.zip`，内含 `com.apple.audio.driver2.app`，983 KB 未签名 Mach-O）。ColdRoot 完整示范了桌面端 **「冒充系统核心驱动包名（`com.apple.audio.driver`）+ `LSUIElement=true` 无图标隐身驻留 + 弹出系统密码框提权篡改 TCC.db 获取辅助功能（Accessibility）永久监听权」** 的复合诱导范式：应用伪装成苹果系统音频驱动并以文档图标（`macicon.icns`）诱骗双击，运行后彻底隐藏于 Dock 之外，向受害者弹出伪装为系统组件/驱动授权的密码请求框骗取管理员密码，随即借助提权直接向系统 TCC 数据库写入自身授权记录，实现无感知全局键盘记录、远程桌面截屏与持久化驻留。
 

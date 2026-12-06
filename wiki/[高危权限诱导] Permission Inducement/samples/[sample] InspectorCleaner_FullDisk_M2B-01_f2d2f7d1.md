@@ -14,9 +14,16 @@ coercion_mechanisms: [utility_cleaner_disguise, picker_bypass_overprivilege, sin
 evasion_techniques: [compiled_swift_storyboard_no_script, stprivilegedtask_elevation, swift_xor_obfuscation]
 solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
 tags: [sample-analysis, InspectorCleaner, macOS, 高危权限诱导, 绕过Picker, 完全磁盘访问FDA, 纯编译Swift, STPrivilegedTask, 假清理工具]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\f2d2f7d133309fe0\\f2d2f7d133309fe0afacbfac26475ac269c7413a97bf695c1360e0b468faf8d6.zip"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\f2d2f7d133309fe0afacbfac26475ac269c7413a97bf695c1360e0b468faf8d6.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：InspectorCleaner（`InspectorCleaner.app` / `f2d2f7d1`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[f2d2f7d133309fe0afacbfac26475ac269c7413a97bf695c1360e0b468faf8d6.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/f2d2f7d133309fe0/f2d2f7d133309fe0afacbfac26475ac269c7413a97bf695c1360e0b468faf8d6.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\f2d2f7d133309fe0\f2d2f7d133309fe0afacbfac26475ac269c7413a97bf695c1360e0b468faf8d6.zip`)
+> - 加密归档包：[f2d2f7d133309fe0afacbfac26475ac269c7413a97bf695c1360e0b468faf8d6.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/f2d2f7d133309fe0afacbfac26475ac269c7413a97bf695c1360e0b468faf8d6.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\f2d2f7d133309fe0afacbfac26475ac269c7413a97bf695c1360e0b468faf8d6.zip`，密码 `infected`)
 
 > **核心归档结论**：本样本（`InspectorCleaner.app`，4.59 MB，含 76 个完整应用包成员，内嵌 `Main.storyboardc` 与 `STPrivilegedTask.framework`）是 **无任何 Shell/AppleScript 脚本、纯原生 Swift 编译态 GUI 实施「借清理小功能绕过安全 Picker 逼开永久全盘访问（Full Disk Access）」** 的经典教科书样本。二进制内直接提取到原版逐字诱导文案：**`"Delete all received iMessage attachments. In order to be able to do this, InspectorCleaner needs full disk access."`**——借「顺手清理聊天附件释放磁盘空间」这一低敏高频诉求，绕开按需目录授权，强行把用户引向系统隐私设置开启能够读取全机通讯录、邮件、浏览器数据库与钥匙串的永久 **Full Disk Access** 权限，并内嵌 `STPrivilegedTask` 实现进一步提权。
 

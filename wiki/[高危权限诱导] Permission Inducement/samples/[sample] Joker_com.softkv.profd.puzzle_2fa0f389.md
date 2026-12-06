@@ -11,9 +11,16 @@ target_sdk: 36
 date_analyzed: 2026-12-06
 parent_event: "../[事件] Joker计费木马伪装壁纸与扫描应用首屏诱导开启通知使用权静默窃取订阅验证码案.md"
 tags: [sample-analysis, Joker, Android16, targetSdk36, A4通知使用权, 伪装UnitySDK命名空间, Cocos2d游戏外壳, 内存DEX加载, 零短信权限OTP窃取, 2026样本]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\2fa0f3893ca8fff0\\2fa0f3893ca8fff0ba2c2e30d0ba35712ec5dffa27ebe1b87b4a26cb4f7d0aa4.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\2fa0f3893ca8fff0ba2c2e30d0ba35712ec5dffa27ebe1b87b4a26cb4f7d0aa4.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：Joker 2026-10 Android 16 变体（`com.softkv.profd.puzzle` / `Screw Pin Puzzle` / `2fa0f389`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[2fa0f3893ca8fff0ba2c2e30d0ba35712ec5dffa27ebe1b87b4a26cb4f7d0aa4.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/2fa0f3893ca8fff0/2fa0f3893ca8fff0ba2c2e30d0ba35712ec5dffa27ebe1b87b4a26cb4f7d0aa4.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\2fa0f3893ca8fff0\2fa0f3893ca8fff0ba2c2e30d0ba35712ec5dffa27ebe1b87b4a26cb4f7d0aa4.apk`)
+> - 加密归档包：[2fa0f3893ca8fff0ba2c2e30d0ba35712ec5dffa27ebe1b87b4a26cb4f7d0aa4.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/2fa0f3893ca8fff0ba2c2e30d0ba35712ec5dffa27ebe1b87b4a26cb4f7d0aa4.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\2fa0f3893ca8fff0ba2c2e30d0ba35712ec5dffa27ebe1b87b4a26cb4f7d0aa4.zip`，密码 `infected`)
 
 > **核心归档结论**：本样本是 **2026 年 10 月最新捕获、直接适配 Android 16（`targetSdk=36`）的 Joker（Bread）系通知使用权劫持样本**。样本伪装成一款完整的 Cocos2d 益智小游戏 `Screw Pin Puzzle`（内含 2,344 个游戏 HTML/JS/图片资源，且完全不申请 `READ_SMS` / `RECEIVE_SMS` 或 `AccessibilityService`），却在 Manifest 中将高危 **A4 `NotificationListenerService`** 巧妙伪装成知名游戏广告 SDK 的命名空间 **`com.unity3d.services.notification.GamingNotifyService`**，同时叠加伪造 `Google Inc.` 签名证书、预埋禁用别名 `cocos.puzzle.game`、内存脱壳（`InMemoryDexClassLoader`）以及零亮度黑屏与 `WebView` JS 桥接能力（10 项高危 DEX API 命中），实现对 Android 16 新机短信验证码/运营商订阅 OTP 的无短信权限隐蔽窃取。
 

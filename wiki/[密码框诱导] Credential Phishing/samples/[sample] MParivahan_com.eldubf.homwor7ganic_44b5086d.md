@@ -11,9 +11,16 @@ target_sdk: 28
 date_analyzed: 2026-12-06
 parent_event: "../[事件] 印度假RTO_eChallan与mParivahan交通违章罚款APK借NP混淆与VPN会话劫持窃取网银凭据与OTP.md"
 tags: [sample-analysis, mParivahan, BankBot, Android, 密码框诱导, A3未知来源安装, 原生壳libsubungual, 投递文件名与桌面名割裂, 2026样本]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\44b5086d35b879af\\44b5086d35b879afb9278392c230cdd0d16ac9b830cd44e75ece6ccf0fd4952c.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\44b5086d35b879afb9278392c230cdd0d16ac9b830cd44e75ece6ccf0fd4952c.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：mParivahan 2026-06 变体（`com.eldubf.homwor7ganic` / `MParivan.apk` / `44b5086d`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[44b5086d35b879afb9278392c230cdd0d16ac9b830cd44e75ece6ccf0fd4952c.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/44b5086d35b879af/44b5086d35b879afb9278392c230cdd0d16ac9b830cd44e75ece6ccf0fd4952c.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\44b5086d35b879af\44b5086d35b879afb9278392c230cdd0d16ac9b830cd44e75ece6ccf0fd4952c.apk`)
+> - 加密归档包：[44b5086d35b879afb9278392c230cdd0d16ac9b830cd44e75ece6ccf0fd4952c.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/44b5086d35b879afb9278392c230cdd0d16ac9b830cd44e75ece6ccf0fd4952c.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\44b5086d35b879afb9278392c230cdd0d16ac9b830cd44e75ece6ccf0fd4952c.zip`，密码 `infected`)
 
 > **核心归档结论**：本样本是 **2026 年 6 月 17 日在野捕获的印度假 mParivahan（印度交通部官方 App）侧载投递器**（投递文件名拼作形近词 `MParivan.apk`，MalwareBazaar 归入 BankBot/印度交通钓鱼投递家族）。与同赛道 2026-01 的 `RTO eChallan`（NP 控制流混淆）形成鲜明技术互补，本 12.4 MB 样本采取了 **「投递文件名与安装后桌面名彻底割裂（`MParivan.apk` → 安装后改称无意义英文词 `Completedness`）+ 唯一自定义原生库 `libsubungual.so` 全量遮蔽 DEX（明文 DEX 行为钩子、XML、HTML 全部归零）+ 仅声明 10 项保活与安装权限（`REQUEST_INSTALL_PACKAGES` + `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` + `QUERY_ALL_PACKAGES`）」** 的高对抗日抛壳架构，是 2026 年夏季面向银行凭据窃取的一阶段强加壳 Dropper 代表性实测样本。
 

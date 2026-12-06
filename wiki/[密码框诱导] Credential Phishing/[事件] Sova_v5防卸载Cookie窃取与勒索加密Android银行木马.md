@@ -22,3 +22,5 @@
 ### 实测在野样本逆向剖析（直接挂载）
 
 - [`[sample] Sova_com.help.marine_724a5617.md`](./samples/%5Bsample%5D%20Sova_com.help.marine_724a5617.md) — 罕见脱壳全明文 `dump.apk`（15 项 DEX 行为 API 全命中 + 双离线 HTML 教学 `assets/chrome.html` & 含 `AC_NAME_HERE` 模板 `assets/unique.html` + 4 语种数据保护话术 + Trust Wallet 助记词爬取 + `assets/npci/npci_otp_rules.json` OTP 正则库）
+- [Sova (`com.civil.concert` / `15eae913`) — 假Chrome更新三步图文教学+12张截图与APK Sig Block 42载荷隐藏实测逆向](samples/[sample]%20Sova_com.civil.concert_15eae913.md)
+- [Sova (`com.card.gift` / `f3fc80a8`) — 仿PancakeSwap去中心化钱包+动画鼠标高仿系统设置HTML与死链Reject按钮实测逆向](samples/[sample]%20Sova_com.card.gift_f3fc80a8.md)

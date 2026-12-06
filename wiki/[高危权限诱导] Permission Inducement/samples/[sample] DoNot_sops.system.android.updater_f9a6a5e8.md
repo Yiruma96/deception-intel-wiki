@@ -11,9 +11,16 @@ target_sdk: 22
 date_analyzed: 2026-12-06
 parent_event: "../[APT] DoNot Team伪装南亚安全聊天应用弹窗诱导开启安卓无障碍权限窃密.md"
 tags: [sample-analysis, APT, DoNotTeam, APT-C-35, SpyAgent, Android, A1无障碍诱导, 假卸载不兼容障眼法, 不可取消弹窗, 自隐藏桌面图标, 键盘记录, 真机UTG实测]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\SpyAgent__f9a6a5e807.apk"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\SpyAgent__f9a6a5e807"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：DoNot Team / APT-C-35 主动弹窗分支（`sops.system.android.updater` / `Google Play Service` / `f9a6a5e8`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[SpyAgent__f9a6a5e807.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/android/%E6%A0%B7%E6%9C%AC%E5%BA%93/%E6%81%B6%E6%84%8F%E6%A0%B7%E6%9C%AC/SpyAgent__f9a6a5e807.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\SpyAgent__f9a6a5e807.apk`)
+> - 真机 UTG 与静态审计目录：[SpyAgent__f9a6a5e807](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/SpyAgent__f9a6a5e807) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\SpyAgent__f9a6a5e807`)
 
 > **核心归档结论**：本样本在早期公开样本池中常被泛标为 `SpyAgent`，但经逐类静态比对（核心无障碍类 `sops.system.android.updater.nine.ninere`、日志标志 `ten.fg.klog.wm`、快捷方式卸载名 `"ServiceUpdate"` 及 360 威胁情报溯源），实为 **南亚国家级 APT 组织 DoNot Team（APT-C-35）与此前归档样本 `cf590127` 同源演进的「主动强诱导 + 假卸载障眼法」分支**！与 `cf590127` 完全不弹窗不同，本样本在冷启动时一方面弹出 `setCancelable(false)` 单按钮弹窗（`"Please enable 'Accessibility' for 'Google Play Service' to get this working. Tap on 'Ok' to go to Accessibility Settings."`）强推直跳系统无障碍，另一方面巧妙地在弹窗背后的 `MainActivity` 布局中硬编码伪造了一层 **「假系统不兼容与自动卸载障眼法」（`"Your Device is not Supported as of now. / Application is now Uninstalling. / OK"`）**——一旦受害者拒绝无障碍返回（真机实测 `+2.0s / +10.5s` 均落入该伪装恐吓界面）或点击底部 `OK`，应用立刻执行 `setComponentEnabledSetting(DISABLED)` + `UNINSTALL_SHORTCUT("ServiceUpdate")` 抹去桌面图标，令受害者深信「不兼容的软件已经自行卸载干净」，实则间谍后台服务与全局无障碍键盘记录已悄然潜伏在设备中。
 

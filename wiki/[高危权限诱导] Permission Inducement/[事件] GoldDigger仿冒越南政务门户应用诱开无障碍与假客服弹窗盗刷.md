@@ -41,3 +41,4 @@ page-tagger 识别侧载政务类应用索取无障碍权限及“账户异常�
 - [Group-IB: Dissecting Android Trojan GoldDigger](https://www.group-ib.com/blog/golddigger-fraud-matrix/)
 - [Group-IB: GoldFactory & GoldDiggerPlus Analysis](https://www.group-ib.com/blog/goldfactory-ios-trojan/)
 - [`[sample] GoldDigger_IKD_com.zam.tquroa_c3d528b3.md`](./samples/%5Bsample%5D%20GoldDigger_IKD_com.zam.tquroa_c3d528b3.md) — 2025-04 印尼官方数字身份证 IKD 实测（3D 人脸活体视频骗录 `detect_face_*` + `close_baac_pin_catch_window` + 明文中文校验串泄露 + `U+2064` 不可见别名 + `[.yk3]` 密文）
+- [GoldDigger (`com.plofy.aow` / `c036132c`) — 2025-03 冒充菲律宾国家政务eGOVph+[.yvb]加密串与简体中文校验串泄露实测逆向](samples/[sample]%20GoldDigger_eGOVph_com.plofy.aow_c036132c.md)

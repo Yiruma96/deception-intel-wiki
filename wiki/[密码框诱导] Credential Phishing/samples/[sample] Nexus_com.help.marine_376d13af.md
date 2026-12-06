@@ -11,9 +11,18 @@ target_sdk: 32
 date_analyzed: 2026-12-06
 parent_event: "../[事件] Nexus_MaaS仿冒YouTube_Vanced与450家金融覆盖层及助记词木马.md"
 tags: [sample-analysis, Nexus, SOVA同源演进, Android, 密码框诱导, AndroidDebug签名, 动态DEX加壳, GBWhatsApp投递, 四语种HTML教学]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\376d13affcbfc5d5\\376d13affcbfc5d5358d39aba16b814f711f2e81632059a4bce5af060e038ea4.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\376d13affcbfc5d5358d39aba16b814f711f2e81632059a4bce5af060e038ea4.zip"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\Sova__376d13affc"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：Nexus MaaS（`com.help.marine` / `Chrome` / `376d13af`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[376d13affcbfc5d5358d39aba16b814f711f2e81632059a4bce5af060e038ea4.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/376d13affcbfc5d5/376d13affcbfc5d5358d39aba16b814f711f2e81632059a4bce5af060e038ea4.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\376d13affcbfc5d5\376d13affcbfc5d5358d39aba16b814f711f2e81632059a4bce5af060e038ea4.apk`)
+> - 加密归档包：[376d13affcbfc5d5358d39aba16b814f711f2e81632059a4bce5af060e038ea4.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/376d13affcbfc5d5358d39aba16b814f711f2e81632059a4bce5af060e038ea4.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\376d13affcbfc5d5358d39aba16b814f711f2e81632059a4bce5af060e038ea4.zip`，密码 `infected`)
+> - 真机 UTG 与静态审计目录：[Sova__376d13affc](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/Sova__376d13affc) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\Sova__376d13affc`)
 
 > **核心归档结论**：本样本（`2023-03-21` 在野捕获）与前述脱壳样本 SOVA `724a5617` 构成罕见的 **「同源加壳态 vs 脱壳态」二进制谱系实证**：两者共享完全一致的包名（`com.help.marine`）、仿冒汉堡王组件骨架（`com.tapston.burgerking.service.AppAccessibilityService` / `MyAdminReceiver` / `NotificationService`）、双离线 HTML 诱骗页（`assets/chrome.html` + 含 `AC_NAME_HERE` 的 `assets/unique.html`）、`assets/npci/npci_otp_rules.json` 规则及 4 语种（英/波/法/土）ARSC 字符串表，**直接从实测二进制层面印证了安全业界关于 Nexus MaaS 源自 SOVA 源码分支的归因结论**。与脱壳态不同，本在野投递态用 **`Android Debug` 公开调试证书** 签名并包裹了 `dynamic_dex_loader` 加壳层，把原本 15 项高危 DEX 行为 API 静态压降至仅剩 `2` 项（`dynamic_dex_loader`、`keyguard_pin_check`），并嵌入 `GBWhatsApp` 下载诱饵链接，精准暴露出「**纯 DEX API 规则被加壳致盲，但 UI 资源层（HTML + ARSC + XML）完全暴露**」的检测关键洞察。
 

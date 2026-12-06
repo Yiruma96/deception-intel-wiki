@@ -42,3 +42,7 @@
 ### 汇聚信源与样本
 - [`[sample] Mamont_Android16_Voting_a693dc74.md`](./samples/%5Bsample%5D%20Mamont_Android16_Voting_a693dc74.md) — 2025-11 Android 16（`targetSdk=36`）零无障碍实测（俄罗斯「投票」钓鱼 APK，纯靠 A4 通知监听 + 默认短信劫持 Tinkoff/Yandex/Alfa/MTS/VTB 五大银行 + NP Manager 南京证书）
 - [`[sample] Coper_com.lessfire68_73aef1d8.md`](./samples/%5Bsample%5D%20Coper_com.lessfire68_73aef1d8.md) — 2026-02 实测样本（`Android Debug` + 南京 NP Manager 双重签名 + Android 14 `FOREGROUND_SERVICE_MEDIA_PROJECTION` 录屏 + 三权全开 + `libgMepE.so` 零静态 DEX 壳）
+- [Coper (`com.ublocked47tallcloud` / `16219c34`) — 2025 Binance币安ARC4双阶段原生加壳+先电池白名单后无障碍重拉弹窗实测逆向](samples/[sample]%20Coper_com.ublocked47tallcloud_16219c34.md)
+- [BTMob (`com.rise.automatic.autoclicker.clicker` / `c8fa7301`) — 2026-12 Android 15科普特-西里尔同形字`сіⲛе тѵ`内存DEX投放器实测逆向](samples/[sample]%20BTMob_com.rise.automatic.autoclicker_c8fa7301.md)
+- [BTMobRat (`01dfc974`) — 2026-12 畸形Manifest对抗+零亮度息屏控屏与3份加密HTML诱导页实测逆向](samples/[sample]%20BTMobRat_malformed-manifest_01dfc974.md)
+- [Mamont (`droid.core.tools979` / `e679380c`) — 2025-09 Android 15 `Photo(11)` 零无障碍纯A4通知监听+俄语OEM手动授权模板实测逆向](samples/[sample]%20Mamont_droid.core.tools979_e679380c.md)

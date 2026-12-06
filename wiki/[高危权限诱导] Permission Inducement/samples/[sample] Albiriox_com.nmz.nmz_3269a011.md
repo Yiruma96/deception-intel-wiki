@@ -9,9 +9,16 @@ first_seen: "2025-12-10 12:55:51"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者安装伪装为 TikTok 18+ 的 Albiriox APK 后，在无障碍设置页被「An inspection is in progress, please do not turn off.」伪安全巡检话术误导开启并保持无障碍权限，随后遭遇德/英双语「Enter password for %1$s」假密码弹窗窃密。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\3269a0116ce0915a\\3269a0116ce0915afdd32e8d87b05ae9f5c00fcf0a6729add39a6a87aaf30089.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\3269a0116ce0915afdd32e8d87b05ae9f5c00fcf0a6729add39a6a87aaf30089.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] Albiriox / `com.nmz.nmz`（`3269a0116ce0` · 2025-12 实测）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[3269a0116ce0915afdd32e8d87b05ae9f5c00fcf0a6729add39a6a87aaf30089.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/3269a0116ce0915a/3269a0116ce0915afdd32e8d87b05ae9f5c00fcf0a6729add39a6a87aaf30089.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\3269a0116ce0915a\3269a0116ce0915afdd32e8d87b05ae9f5c00fcf0a6729add39a6a87aaf30089.apk`)
+> - 加密归档包：[3269a0116ce0915afdd32e8d87b05ae9f5c00fcf0a6729add39a6a87aaf30089.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/3269a0116ce0915afdd32e8d87b05ae9f5c00fcf0a6729add39a6a87aaf30089.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\3269a0116ce0915afdd32e8d87b05ae9f5c00fcf0a6729add39a6a87aaf30089.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：受害者侧载伪装成 `TikTok 18+` 的 `Albiriox` 样本（`com.nmz.nmz`）后，在系统无障碍详情页看到伪装系统安全检测的描述原话 `"An inspection is in progress, please do not turn off."` 而误开并放弃关闭无障碍权限，随后在目标应用前被弹出 `"Enter password for %1$s"` 假密码输入框窃取凭据。
 

@@ -9,9 +9,16 @@ first_seen: "2025"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者安装应用名逐字符插入零宽空格（U+200B）高仿俄罗斯「Халва-Совкомбанк」银行的 Mamont APK 后，被诱导开启具备截屏与手势能力的无障碍服务及通知使用权，进而遭遇银行登录密码框覆盖与短信/通知验证码截获盗刷。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\169756ed63e87525\\169756ed63e87525d19a5ee4821198af82b2dd6721494091b4f1fcbea0e5f68f.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\169756ed63e87525d19a5ee4821198af82b2dd6721494091b4f1fcbea0e5f68f.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] Mamont / `com.ambervault.krymora5839`（`169756ed63e8` · 零宽字符逐字插空品牌混淆 × 截屏手势无障碍与通知双监听实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[169756ed63e87525d19a5ee4821198af82b2dd6721494091b4f1fcbea0e5f68f.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/169756ed63e87525/169756ed63e87525d19a5ee4821198af82b2dd6721494091b4f1fcbea0e5f68f.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\169756ed63e87525\169756ed63e87525d19a5ee4821198af82b2dd6721494091b4f1fcbea0e5f68f.apk`)
+> - 加密归档包：[169756ed63e87525d19a5ee4821198af82b2dd6721494091b4f1fcbea0e5f68f.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/169756ed63e87525d19a5ee4821198af82b2dd6721494091b4f1fcbea0e5f68f.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\169756ed63e87525d19a5ee4821198af82b2dd6721494091b4f1fcbea0e5f68f.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：受害者从 Telegram 或钓鱼短信侧载安装了在俄罗斯知名银行名 **`Халва-Совкомбанк`** 的每个字母间都插入不可见零宽空格（`U+200B`）的 `Mamont` 银行木马（`com.ambervault.krymora5839`，`targetSdk=34`），在假银行安全校验流程中交出无障碍服务（含 `canTakeScreenshot="true"` 与 `canPerformGestures="true"`）及通知监听权，随后被窃取网银账密与短信 OTP。
 

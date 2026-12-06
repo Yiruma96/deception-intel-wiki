@@ -9,9 +9,16 @@ first_seen: "2026-06"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者在假银行客服语音或钓鱼短信引导下安装零无障碍权限的 NGate/GhostNFC 读卡端 APK，按界面指引输入银行卡 PIN 并把实体银行卡贴靠手机背面 NFC 感应区，导致 EMV 芯片 APDU 报文被实时中继至远端 ATM/POS 完成盗刷。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\b17d030bee752859\\b17d030bee752859158181d586644569e40dfe13b0fd470f124829b5fbeddc26.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\b17d030bee752859158181d586644569e40dfe13b0fd470f124829b5fbeddc26.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] NGate / GhostNFC Cliente（`com.ghostnfc.client.opop59405446` · `b17d030bee75` · 零无障碍极简 NFC 贴卡中继与 PIN 窃取实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[b17d030bee752859158181d586644569e40dfe13b0fd470f124829b5fbeddc26.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/b17d030bee752859/b17d030bee752859158181d586644569e40dfe13b0fd470f124829b5fbeddc26.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\b17d030bee752859\b17d030bee752859158181d586644569e40dfe13b0fd470f124829b5fbeddc26.apk`)
+> - 加密归档包：[b17d030bee752859158181d586644569e40dfe13b0fd470f124829b5fbeddc26.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/b17d030bee752859158181d586644569e40dfe13b0fd470f124829b5fbeddc26.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\b17d030bee752859158181d586644569e40dfe13b0fd470f124829b5fbeddc26.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：受害者被钓鱼短信或伪造银行风控客服诱导侧载名为 `GhostNFC Cliente` 的 `NGate` 家族新变种（`targetSdk=34`，仅申请 3 项低噪权限且**无无障碍服务声明**），在伪造“银行卡安全激活/核验”界面中被要求输入 4 位银行卡 PIN 并将实体芯片卡贴近手机背部 NFC 区域，卡片实时响应报文经 `IsoDep` 通道中继至远端设备完成异地取现与消费。
 

@@ -9,9 +9,16 @@ first_seen: "2024"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者被高仿哥伦比亚 Avianca 航空应用诱导侧载安装后，在无障碍设置页被极简伪装标签「Avianca」与伪声明辅助工具（isAccessibilityTool=true）误导授权，随后遭全屏窗口读取、增强网页无障碍劫持与远程自动点击盗刷。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\2de18464e34be525\\2de18464e34be5254a6f298e7968d9a867854321750d5e8ab2543865c2082406.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\2de18464e34be5254a6f298e7968d9a867854321750d5e8ab2543865c2082406.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] GoldDigger / Avianca（`org.swmuv.cfikb` · `2de18464e34b` · 路径穿越 XML 混淆与跨区华语黑产痕迹实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[2de18464e34be5254a6f298e7968d9a867854321750d5e8ab2543865c2082406.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/2de18464e34be525/2de18464e34be5254a6f298e7968d9a867854321750d5e8ab2543865c2082406.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\2de18464e34be525\2de18464e34be5254a6f298e7968d9a867854321750d5e8ab2543865c2082406.apk`)
+> - 加密归档包：[2de18464e34be5254a6f298e7968d9a867854321750d5e8ab2543865c2082406.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/2de18464e34be5254a6f298e7968d9a867854321750d5e8ab2543865c2082406.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\2de18464e34be5254a6f298e7968d9a867854321750d5e8ab2543865c2082406.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：受害者侧载伪装为拉美知名航司 `Avianca` 的 `GoldDigger` APK（`org.swmuv.cfikb`）后，应用借极简无障碍标签 `"Avianca"` 配合伪声明 `isAccessibilityTool="true"` 诱导开启无障碍权限，进而在受害者登录网银与支付应用时通过 `canRetrieveWindowContent` 与 `canRequestEnhancedWebAccessibility` 窃取凭据并自动操作。
 

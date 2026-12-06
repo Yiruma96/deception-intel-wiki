@@ -9,9 +9,16 @@ first_seen: "2025-01 / 2026-07"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "求职开发者在朝鲜 Contagious Interview 虚假视频面试网页遭遇「摄像头/会议组件故障」报错提示，被诱导下载运行伪装补丁（macOS MediaPatcher.app / versus.pkg 或 Windows windows.body），其中 macOS 端直接弹出原生 Swift 假系统密码框循环窃取开机口令并弹假 Gatekeeper 损坏弹窗掩护后台后门持久化。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\f101fda6093f1275\\f101fda6093f12758efae630bc265d6bad71479249685b7503c05e707424a276.js"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\f101fda6093f12758efae630bc265d6bad71479249685b7503c05e707424a276.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] FlexibleFerret & BeaverTail（朝鲜 Contagious Interview · `MediaPatcher.app` 原生 Swift 假密码框 × `versus.pkg` 假损坏弹窗 × `windows.body` 双端实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[f101fda6093f12758efae630bc265d6bad71479249685b7503c05e707424a276.js](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/f101fda6093f1275/f101fda6093f12758efae630bc265d6bad71479249685b7503c05e707424a276.js) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\f101fda6093f1275\f101fda6093f12758efae630bc265d6bad71479249685b7503c05e707424a276.js`)
+> - 加密归档包：[f101fda6093f12758efae630bc265d6bad71479249685b7503c05e707424a276.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/f101fda6093f12758efae630bc265d6bad71479249685b7503c05e707424a276.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\f101fda6093f12758efae630bc265d6bad71479249685b7503c05e707424a276.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：朝鲜国家级团伙 Lazarus / Famous Chollima 在 `Contagious Interview` 行动中，通过假视频面试网页刻意制造“摄像头或会议插件故障”报错，诱导目标开发者下载运行 `MediaPatcher.app`（`bundle_id: Chrome.MediaPatcher`）或 `versus.pkg`；程序跳过 `osascript`，直接用原生 Swift `NSAlert + NSSecureTextField` 弹出循环校验假系统密码框（逐字原话 `"Enter your password to allow this."` / `"Incorrect password. Please re-enter your password."`），并辅以伪造 Gatekeeper 提示 `"This file is damaged and cannot be opened"` 掩护后台植入持久化后门与窃取钱包助记词。
 

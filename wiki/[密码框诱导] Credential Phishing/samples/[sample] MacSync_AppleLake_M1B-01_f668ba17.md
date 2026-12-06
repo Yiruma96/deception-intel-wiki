@@ -14,9 +14,16 @@ coercion_mechanisms: [single_button_no_cancel, refusal_loop, system_icon_spoof, 
 evasion_techniques: [multilayer_base64_gzip_eval, dscl_authonly_oracle, multi_artifact_dropper]
 solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
 tags: [sample-analysis, MacSync, macOS, 密码框诱导, 假密码框, 单按钮Continue, LockedIcon图标冒用, dscl校验, Chrome钥匙串, 2026样本]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\f668ba1794464bcd\\f668ba1794464bcdb5a2428dfcc7230a3aaee208e917ef4b7d2a34e0d3ec3c22.zip"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\f668ba1794464bcdb5a2428dfcc7230a3aaee208e917ef4b7d2a34e0d3ec3c22.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：MacSync 2026 变体（`SPAM.zip` / `AppleLake` / `f668ba17`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[f668ba1794464bcdb5a2428dfcc7230a3aaee208e917ef4b7d2a34e0d3ec3c22.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/f668ba1794464bcd/f668ba1794464bcdb5a2428dfcc7230a3aaee208e917ef4b7d2a34e0d3ec3c22.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\f668ba1794464bcd\f668ba1794464bcdb5a2428dfcc7230a3aaee208e917ef4b7d2a34e0d3ec3c22.zip`)
+> - 加密归档包：[f668ba1794464bcdb5a2428dfcc7230a3aaee208e917ef4b7d2a34e0d3ec3c22.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/f668ba1794464bcdb5a2428dfcc7230a3aaee208e917ef4b7d2a34e0d3ec3c22.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\f668ba1794464bcdb5a2428dfcc7230a3aaee208e917ef4b7d2a34e0d3ec3c22.zip`，密码 `infected`)
 
 > **核心归档结论**：本样本是 **2026 年在野捕获的 MacSync 多载体组合窃密包**（`SPAM.zip`，内含 15 个成员：8 个多层 `base64 -D | gunzip | eval` 混淆 Shell 脚本、`.vba` 跨平台宏、`.osacript` 及内嵌 `com.utils.AppleLake` 应用束的 UDIF DMG 映像）。与常规带「取消」按钮的密码框相比，其 `.osacript` 载荷在 UI 胁迫上展现出三处鲜明演化：**① 彻底移除取消按钮**——显式声明 `buttons {"Continue"} default button "Continue"` 仅留单一正向出口；**② 将弹窗超时拉长至 150 秒（`giving up after 150`）并嵌套在 `repeat` 无限死循环中**，输入错误或超时即刻重弹；**③ 借系统内置锁头图标 `LockedIcon.icns` + 标题 `"System Preferences"` 伪造「需更新设置才能启动应用」话术**，同步预检测空密码（`checkvalid(username, "")`）并在校验通过后立即执行 `security find-generic-password -ga "Chrome"` 收割浏览器凭据加密主密钥。
 

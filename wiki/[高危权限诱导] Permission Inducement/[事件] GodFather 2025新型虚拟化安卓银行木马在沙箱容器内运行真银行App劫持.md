@@ -30,3 +30,6 @@ Zimperium 2025 年 6 月披露 GodFather 银行木马颠覆性升级：不再依
 
 ## 5. 权威一手信源
 - [Zimperium: GodFather 2025 Virtualization-Based Android Banking Trojan](https://zimperium.com/blog/your-mobile-app-their-playground-the-dark-side-of-the-virtualization)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [GodFather (`com.infosoft.docutain` / `9dfb5b4a`) — 像素级复刻Google Play Protect扫描页与三星深链定位无障碍实测逆向](samples/[sample]%20GodFather_com.infosoft.docutain_9dfb5b4a.md)

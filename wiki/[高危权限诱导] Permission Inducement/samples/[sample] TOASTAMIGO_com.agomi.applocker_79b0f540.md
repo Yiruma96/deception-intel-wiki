@@ -11,9 +11,16 @@ target_sdk: 22
 date_analyzed: 2026-12-06
 parent_event: "../[事件] TOASTAMIGO伪装应用锁借全屏半透明遮罩与GIF动图覆盖设置页诱导无障碍劫持国产启动器.md"
 tags: [sample-analysis, TOASTAMIGO, Android, A1无障碍诱导, 全屏半透明遮罩压栈, GIF动图教程, 国产OEM启动器监听, 按键过滤劫持, 拒权死循环, 真机UTG实测]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\TOASTAMIGO__79b0f540de.apk"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\TOASTAMIGO__79b0f540de"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：TOASTAMIGO（`com.agomi.applocker` / `Smart AppLocker` / `79b0f540`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[TOASTAMIGO__79b0f540de.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/android/%E6%A0%B7%E6%9C%AC%E5%BA%93/%E6%81%B6%E6%84%8F%E6%A0%B7%E6%9C%AC/TOASTAMIGO__79b0f540de.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\TOASTAMIGO__79b0f540de.apk`)
+> - 真机 UTG 与静态审计目录：[TOASTAMIGO__79b0f540de](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/TOASTAMIGO__79b0f540de) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\TOASTAMIGO__79b0f540de`)
 
 > **核心归档结论**：本样本是趋势科技（Trend Micro）披露的 **TOASTAMIGO 无障碍单链武器化家族全明文源码 + 真机动态 UTG 双模实测样本**。它完整展示了「合法实用工具外衣 + 延迟触发 + 跳后压栈全屏 GIF 遮罩 + 精准收敛监听国产 OEM 启动器与系统安装器」的工程化诱导设计：冷启动进入应用列表 `800ms` 后弹出针对 Android 5.0+ 强行不可取消的 `Attention` 弹窗；点击 `Confirm` 跳转系统无障碍设置的同时，立刻在设置页上方压栈一层 `#aa000000` 全屏半透明 `TYPE_SYSTEM_ALERT` 遮罩并播放循环 GIF 动图教学（`pic_accessibility_guide`，纯图像规避文本审计）；服务名 `MyAccessibilityServiceTmp` 刻意用 `Tmp` 后缀伪装临时类，实则继承混淆省电模块基类并同时开启全窗口读取、按键过滤（`canRequestFilterKeyEvents`）且精准锁定 **小米、vivo、OPPO、三星桌面及系统安装器/应用商店**；真机拒权探针实证按 Deny 返回后 `+2.0s / +5.5s / +10.5s` 持续重弹诱导框并常驻 `AppLocker / 服务运行中` 通知施压。
 

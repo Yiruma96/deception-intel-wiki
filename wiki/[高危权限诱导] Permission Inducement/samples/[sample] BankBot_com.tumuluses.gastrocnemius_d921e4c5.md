@@ -11,9 +11,16 @@ target_sdk: 28
 date_analyzed: 2026-12-06
 parent_event: "../[事件] BankBot-YNRK仿冒数字身份核验覆盖层诱开无障碍并输入银行凭据.md"
 tags: [sample-analysis, BankBot, Android, A1无障碍诱导, 9.6MB_XOR加密载荷, 阿拉伯同形方法混淆, NPStringFog, 双图标别名, 伪PlayStore空通知, 拒权死循环, 2026样本, 真机UTG实测]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\BankBot__d921e4c59b.apk"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\BankBot__d921e4c59b"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：BankBot 2026 变体（`com.tumuluses.gastrocnemius` / `Music Downloader` / `d921e4c5`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[BankBot__d921e4c59b.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/android/%E6%A0%B7%E6%9C%AC%E5%BA%93/%E6%81%B6%E6%84%8F%E6%A0%B7%E6%9C%AC/BankBot__d921e4c59b.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\BankBot__d921e4c59b.apk`)
+> - 真机 UTG 与静态审计目录：[BankBot__d921e4c59b](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/BankBot__d921e4c59b) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\BankBot__d921e4c59b`)
 
 > **核心归档结论**：本样本是 **2026 年在野捕获的强对抗加壳 BankBot 银行木马实测样板**（静态深度拆壳分析 + 真机 `emulator-5558` 动态 UTG 破壳实证）。静态层面该样本几乎把 Android 静态反分析手段武装到牙齿：**81 KB 壳层 `classes.dex` 使用 700+ 个阿拉伯变音符同形单字符方法名（`n.ۥ / ۥ۟`）+ `NPStringFog` 字符串加密 + 9.62 MB 根目录 XOR `0x4F` 加密且故意损坏 DEX 头字段的载荷 `od3KUaQxbf` + 101 个随机长名加密 `assets/` + 仅声明 2 项极简权限（`QUERY_ALL_PACKAGES`、`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`）+ 休眠换壳别名 `consolute`**，令常规反编译与静态分析几乎完全归零；而真机动态运行则瞬间撕开其伪装——解密后的 `precordial` 界面直接以单按钮 **`ALLOW`** 配合 `"Please grant the permission shown above for the application to run."` 诱跳无障碍列表，同时在通知栏投射 **`Music Downloader` 催权横幅 + 一条空白正文的伪 `Play Store` 通知** 借官方商店图标背书，并在拒权返回后 `+2.0s / +5.5s / +10.5s` 反复重弹（`RELAUNCHED_LURE_DIALOG`）。
 

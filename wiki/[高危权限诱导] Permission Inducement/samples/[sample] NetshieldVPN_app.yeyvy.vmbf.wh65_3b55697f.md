@@ -9,9 +9,16 @@ first_seen: "2026-03"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者在 WhatsApp 收到并安装伪装为印度婚礼请柬（Wedding Invitation）的 APK 后，先被印地语/英语宗教祝福页（Shubh Aarambh）诱导将其设为系统默认桌面 Launcher，再被伪造 Google Play 更新页诱导点击升级并启用 Netshield VPN 本地 VpnService 隧道。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\3b55697f406cca0e\\3b55697f406cca0e05da75b78f54246728d128aae028101cc97cbb8244ff4adb.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\3b55697f406cca0e05da75b78f54246728d128aae028101cc97cbb8244ff4adb.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] Wedding Invitation / Netshield VPN（`app.yeyvy.vmbf.wh65` · `3b55697f406c` · A8 本地 VPN 黑洞 + 默认桌面劫持）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[3b55697f406cca0e05da75b78f54246728d128aae028101cc97cbb8244ff4adb.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/3b55697f406cca0e/3b55697f406cca0e05da75b78f54246728d128aae028101cc97cbb8244ff4adb.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\3b55697f406cca0e\3b55697f406cca0e05da75b78f54246728d128aae028101cc97cbb8244ff4adb.apk`)
+> - 加密归档包：[3b55697f406cca0e05da75b78f54246728d128aae028101cc97cbb8244ff4adb.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/3b55697f406cca0e05da75b78f54246728d128aae028101cc97cbb8244ff4adb.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\3b55697f406cca0e05da75b78f54246728d128aae028101cc97cbb8244ff4adb.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：受害者安装伪装为 `Wedding Invitation` 的侧载 APK 后，在内置印地语祝福引导页（`assets/launcher.html`）被要求“为设备祈福、请将本应用设为默认桌面（Default Launcher）”，随后又在伪造的 `Google Play` 更新界面（`assets/play_install.html`）被诱导开启 `Netshield VPN` 本地 `VpnService` 隧道并动态加载内存 DEX 载荷。
 

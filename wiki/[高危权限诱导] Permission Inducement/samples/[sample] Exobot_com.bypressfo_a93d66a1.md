@@ -11,9 +11,16 @@ target_sdk: 28
 date_analyzed: 2026-12-06
 parent_event: "../[事件] ExobotCompact（Fast Cleaner 2021）清垃圾伪装Android银行木马.md"
 tags: [sample-analysis, Exobot, ExobotCompact, Android, A1无障碍诱导, 原生壳解密, 仿冒BAWAG银行安全组件, 电池优化前置, 拒权死循环, 真机UTG实测]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Exobot__a93d66a127.apk"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\Exobot__a93d66a127"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：Exobot（`com.bypressfo` / `BAWAG PSK Security` / `a93d66a1`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[Exobot__a93d66a127.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/android/%E6%A0%B7%E6%9C%AC%E5%BA%93/%E6%81%B6%E6%84%8F%E6%A0%B7%E6%9C%AC/Exobot__a93d66a127.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Exobot__a93d66a127.apk`)
+> - 真机 UTG 与静态审计目录：[Exobot__a93d66a127](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/Exobot__a93d66a127) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\Exobot__a93d66a127`)
 
 > **核心归档结论**：本样本是面向奥地利大型零售银行 **BAWAG P.S.K.** 用户的 **Exobot（ExobotCompact）原生加壳木马静态 + 真机 UTG 双模实测样板**。静态层 `classes.dex` 仅存 33 个空壳类，Manifest 声明的无障碍服务（`p050a`）、启动页（`p076r`）、通知监听（`p057a`）、设备管理器（`p058z`）与透明覆盖页（`p017y / p078u / p010t`）全部被原生库 `libURisRK.so`（JNI `oCetXE`）封装于熵值 `7.9989` 的 163 KB 密文 `res/raw/wqhehnzhagnblw` 中，静态文本仅露出一句极简强制描述 `"Service must be enabled."`；经真机（`emulator-5556`）脱壳运行完整还原了其 **3 步精准权限推进链**：先用仿冒银行安全组件名义诱导开启电池优化白名单，再拉起应用内单按钮弹窗 `Permission required / Enable permission for BAWAG PSK Security to continue / Continue` 并挂起 `Enable service` 通知横幅直跳系统无障碍设置，拒权返回后 `+2.0s / +5.5s / +10.5s` 持续死循环重弹同一弹窗（`RELAUNCHED_LURE_DIALOG`）。
 

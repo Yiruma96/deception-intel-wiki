@@ -11,9 +11,16 @@ target_sdk: 28
 date_analyzed: 2026-12-06
 parent_event: "../[事件] BRATA银行木马假安全警报诱开无障碍盗刷后强制出厂重置.md"
 tags: [sample-analysis, BRATA, Android, A1无障碍诱导, 密码框诱导, 仿系统PIN密码页, Beingyi加固, B4A未加密布局, 意西双语通知, 真机UTG实测]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\BRATA__27e0ec79db.apk"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\BRATA__27e0ec79db"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：BRATA（`com.xd.craft.school` / `1. Módulo de Seguridad Bancaria` / `27e0ec79`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[BRATA__27e0ec79db.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/android/%E6%A0%B7%E6%9C%AC%E5%BA%93/%E6%81%B6%E6%84%8F%E6%A0%B7%E6%9C%AC/BRATA__27e0ec79db.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\BRATA__27e0ec79db.apk`)
+> - 真机 UTG 与静态审计目录：[BRATA__27e0ec79db](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/BRATA__27e0ec79db) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\BRATA__27e0ec79db`)
 
 > **核心归档结论**：本样本是横扫拉美与欧洲的 **BRATA（Brazilian Remote Access Tool Android）银行木马实测经典变体**（静态 B4A 布局拆包 + 真机 `emulator-5556` 动态 UTG 双证）。尽管攻击者用 **Beingyi 加固**（`com.beingyi.encrypt.StringPool`、`PmsHookApplication`、`np.manager.signature` 与 3.9 MB 密文）把业务 DEX 彻底加密，但其采用 B4A（Basic4Android）开发的明文布局文件（`assets/*.bal`）完全未加密，直接暴露出整套 **「A1 无障碍诱导 → A5 悬浮窗索权 → 仿 Android 系统 PIN 码窃取页面（`assets/pin_geeet.bal` / `.fakepin_activity`）」** 三联攻击资产！真机实测更完整捕捉到其西语单按钮引导页（`Proceder`）、意大利语/西语混血通知横幅（`Attenzione / Tu dispositivo está seguro`）以及拒权返回后新增西语催权通知（`Para continuar, habilite la opción de accesibilidad.`）并死锁停留在无取消出口的引导页。
 

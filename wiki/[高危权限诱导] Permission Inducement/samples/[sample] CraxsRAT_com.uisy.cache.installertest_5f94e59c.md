@@ -7,9 +7,16 @@ track: 高危权限诱导
 source: MalwareBazaar
 first_seen: "2026-07-03 17:35:06"
 analyzed_at: 2026-12-03
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\5f94e59c132a7ed0\\5f94e59c132a7ed0e35b60146d973a728ab9f390c8291f9547cee26c56427738.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\5f94e59c132a7ed0e35b60146d973a728ab9f390c8291f9547cee26c56427738.zip"
+sample_on_disk: true
 ---
 
 # [样本剖析] CraxsRAT / com.uisy.cache.installertest（`5f94e59c132a`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[5f94e59c132a7ed0e35b60146d973a728ab9f390c8291f9547cee26c56427738.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/5f94e59c132a7ed0/5f94e59c132a7ed0e35b60146d973a728ab9f390c8291f9547cee26c56427738.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\5f94e59c132a7ed0\5f94e59c132a7ed0e35b60146d973a728ab9f390c8291f9547cee26c56427738.apk`)
+> - 加密归档包：[5f94e59c132a7ed0e35b60146d973a728ab9f390c8291f9547cee26c56427738.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/5f94e59c132a7ed0e35b60146d973a728ab9f390c8291f9547cee26c56427738.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\5f94e59c132a7ed0e35b60146d973a728ab9f390c8291f9547cee26c56427738.zip`，密码 `infected`)
 
 - **主归属赛道**：高危权限诱导
 - **MalwareBazaar 档案**：[https://bazaar.abuse.ch/sample/5f94e59c132a7ed0e35b60146d973a728ab9f390c8291f9547cee26c56427738/](https://bazaar.abuse.ch/sample/5f94e59c132a7ed0e35b60146d973a728ab9f390c8291f9547cee26c56427738/)

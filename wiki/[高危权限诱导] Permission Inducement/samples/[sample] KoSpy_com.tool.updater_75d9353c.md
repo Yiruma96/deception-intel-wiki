@@ -9,9 +9,16 @@ first_seen: "2025-03-14 10:19:25"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者从应用商店安装朝鲜 APT37 伪装成「Software Update Utility（소프트웨어 업데이트 도구）」的 KoSpy APK 后，前台被正常系统更新界面掩护降低警觉，后台经 Firebase Firestore 拉取二阶段无障碍与窃密插件并支持动态推送韩/英双语诱导提示。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\75d9353c8fd8f0f8\\75d9353c8fd8f0f88769bca71cf2eaaafee35f1f713ca28bd99c66546f056071.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\75d9353c8fd8f0f88769bca71cf2eaaafee35f1f713ca28bd99c66546f056071.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] KoSpy（朝鲜 APT37） / Software Update Utility（`com.tool.updater` · `75d9353c8fd8` · 商店白壳掩护 × Firebase 两阶段动态加载实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[75d9353c8fd8f0f88769bca71cf2eaaafee35f1f713ca28bd99c66546f056071.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/75d9353c8fd8f0f8/75d9353c8fd8f0f88769bca71cf2eaaafee35f1f713ca28bd99c66546f056071.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\75d9353c8fd8f0f8\75d9353c8fd8f0f88769bca71cf2eaaafee35f1f713ca28bd99c66546f056071.apk`)
+> - 加密归档包：[75d9353c8fd8f0f88769bca71cf2eaaafee35f1f713ca28bd99c66546f056071.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/75d9353c8fd8f0f88769bca71cf2eaaafee35f1f713ca28bd99c66546f056071.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\75d9353c8fd8f0f88769bca71cf2eaaafee35f1f713ca28bd99c66546f056071.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：朝鲜 APT37（ScarCruft）将间谍软件 `KoSpy` 伪装为韩/英双语系统工具 `Software Update Utility`（`소프트웨어 업데이트 도구`，`com.tool.updater`）上架 Google Play 与 APKPure；受害者安装打开后，界面正常展示“已安装应用列表 / 检查更新”并能跳转真实系统软件更新页以建立信任，同时后台在度过激活日期且通过反沙箱检测后，从 Firebase Firestore 拉取二阶段 C2 与可执行插件（含无障碍按键记录、截屏、录音与短信窃取）并按需向用户展示韩/英双语权限提示。
 

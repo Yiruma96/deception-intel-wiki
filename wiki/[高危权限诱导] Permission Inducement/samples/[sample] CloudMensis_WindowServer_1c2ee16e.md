@@ -9,9 +9,14 @@ first_seen: "2022-07"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者在 macOS 端遭定向投递伪装成系统组件的 CloudMensis 后，被诱导或借助引导弹窗开启 Screen Recording（屏幕录制）、全盘/文档目录访问及输入监控等 TCC 高危隐私权限，随后遭 CGDisplayCreateImage 持续截屏与 CGEventTapCreate 键盘记录。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\CloudMensis.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] CloudMensis / WindowServer（`1c2ee16e7871` · macOS TCC 15 项隐私权限探测与过权录屏/键盘监听实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[CloudMensis.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/mac/malware/objective_see/CloudMensis.zip) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\CloudMensis.zip`)
 
 > **§4.4 界面诱骗一句话自检**：受害者在 macOS 上运行被伪装成系统进程（`WindowServer` / `mdworker3`）的定向间谍木马 `CloudMensis` 后，木马检测 15 项 `com.apple.TCC` 权限状态并通过提示引导/权限链路获取永久屏幕录制、全局输入监控及用户桌面/文档/下载目录访问权限，随后借 `CGDisplayCreateImage` 与 `CGEventTapCreate` 静默窃屏并经云盘（pCloud / Yandex / Dropbox）回传。
 

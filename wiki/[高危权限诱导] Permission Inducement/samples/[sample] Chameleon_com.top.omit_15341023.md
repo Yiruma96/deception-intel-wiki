@@ -9,9 +9,16 @@ first_seen: "2023-04-13 13:03:54"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者安装伪装为澳洲加密货币交易所 CoinSpot 的 Chameleon APK 后，在冷启动界面被内置 15 语种 Base64 隐藏的高仿 Android 无障碍设置 HTML 页面与动态指向手指 SVG 教程诱导开启无障碍权限，进而遭阻断生物识别降级窃取锁屏 PIN。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\153410238d01773e\\153410238d01773e5c705c6d18955793bd61cb2e82c5c7656e74563bb43b3ffa.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\153410238d01773e5c705c6d18955793bd61cb2e82c5c7656e74563bb43b3ffa.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] Chameleon / CoinSpot（`com.top.omit` · `153410238d01` · Base64 隐藏 15 语种高仿无障碍设置页与手指动画实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[153410238d01773e5c705c6d18955793bd61cb2e82c5c7656e74563bb43b3ffa.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/153410238d01773e/153410238d01773e5c705c6d18955793bd61cb2e82c5c7656e74563bb43b3ffa.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\153410238d01773e\153410238d01773e5c705c6d18955793bd61cb2e82c5c7656e74563bb43b3ffa.apk`)
+> - 加密归档包：[153410238d01773e5c705c6d18955793bd61cb2e82c5c7656e74563bb43b3ffa.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/153410238d01773e5c705c6d18955793bd61cb2e82c5c7656e74563bb43b3ffa.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\153410238d01773e5c705c6d18955793bd61cb2e82c5c7656e74563bb43b3ffa.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：受害者安装伪装成 `CoinSpot` 加密交易客户端的 `Chameleon` 木马（`com.top.omit`）后，应用在 WebView 内解码加载藏匿于 `strings.xml` 的 17.9 KB Base64 网页，渲染出像素级仿冒 Android「无障碍 → 已下载服务」的系统设置页面并叠加动态指向手指 SVG，诱导受害者按图点击 `Open Settings` 授权无障碍服务，随后阻断指纹/面容解锁迫使输入明文锁屏 PIN。
 

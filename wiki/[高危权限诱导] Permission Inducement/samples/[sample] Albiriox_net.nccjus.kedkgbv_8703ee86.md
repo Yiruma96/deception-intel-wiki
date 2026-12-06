@@ -9,9 +9,16 @@ first_seen: "2026-07-22 11:26:17"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者在 Albiriox 伪装成 System Service 的应用内，被内置多语种仿真教程页（assets/index.html）及针对华为/荣耀「受保护应用」与小米电池优化的专项引导话术，诱导进入系统无障碍设置并开启完整控屏与录屏权限。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\8703ee8685a47d40\\8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] Albiriox / `net.nccjus.kedkgbv`（`8703ee8685a4` · 2026-07 在野实测）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/8703ee8685a47d40/8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\8703ee8685a47d40\8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e.apk`)
+> - 加密归档包：[8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：受害者在 `Albiriox` 伪装为 `System Service`（安装包 `0d.apk`）的界面中，被内置多语种高仿无障碍设置分步图文页（`assets/index.html`）以及专门针对华为/荣耀与小米系统的电池白名单提示话术，诱导手动开启无障碍服务并进一步劫持锁屏与录屏控屏。
 

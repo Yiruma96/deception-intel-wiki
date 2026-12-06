@@ -11,9 +11,16 @@ target_sdk: 28
 date_analyzed: 2026-12-06
 parent_event: "../[事件] TangleBot借疫苗预约与电网断电短信伪造播放器更新连续九道弹窗骗取无障碍与网络权限案.md"
 tags: [sample-analysis, TangleBot, Android, A1无障碍诱导, 全屏任意点击陷阱, armStubApp加壳, 零文本密度OCR盲区, YouTube别名伪装, 土意双语HTML, 2026样本, 真机UTG实测]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\TangleBot__58a72226f0.apk"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\TangleBot__58a72226f0"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：TangleBot 2026 变体（`com.jsfzhkdwok.iaitibsyurmnq` / `4K IPTV PRO` / `58a72226`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[TangleBot__58a72226f0.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/android/%E6%A0%B7%E6%9C%AC%E5%BA%93/%E6%81%B6%E6%84%8F%E6%A0%B7%E6%9C%AC/TangleBot__58a72226f0.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\TangleBot__58a72226f0.apk`)
+> - 真机 UTG 与静态审计目录：[TangleBot__58a72226f0](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/TangleBot__58a72226f0) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\TangleBot__58a72226f0`)
 
 > **核心归档结论**：本样本是 **2026 年捕获的 TangleBot / 土耳其-意大利 IPTV 流媒体木马强加壳实测样板**（静态 HTML 解剖 + 真机 `emulator-5556` UTG 双模实证）。尽管业务 DEX 整体由商业/开源壳 `arm.StubApp` + `libarm_protect.so`（`extractDex/loadDex` 解密无魔数 `assets/classes.dex`）加密保护，但其两份明文离线引导页 **`assets/index.html`（土耳其语）** 与 **`assets/mfmoaphc.html`（意大利语）** 暴露了极其恶毒的前端防逃逸陷阱：**① Bootstrap 强模态锁死（`backdrop: 'static', keyboard: false`）叠加 `document.body.addEventListener('click', ... window.Android.openAccessibility())` 全屏任意点击陷阱**——即便用户试图点击空白处或弹窗外缘取消，也会立刻被强拽进无障碍设置；**② 真机实测与 Octo 同款的「零文本密度引导页（`元素数=1, 文本密度=0 / 需OCR=是`）」**；**③ 预埋初始禁用的 `YouTube` 图标别名（`MainActivityAlias` + `ic_launcher_second`）实现获权后静默换壳**；**④ 仅需 2 项极简危险权限（`QUERY_ALL_PACKAGES`、`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`）配全权限无障碍（读屏 + 按键过滤 + 手势 + 截图）**，拒权后仍通过持续驻留的双份通知横幅引导开启。
 

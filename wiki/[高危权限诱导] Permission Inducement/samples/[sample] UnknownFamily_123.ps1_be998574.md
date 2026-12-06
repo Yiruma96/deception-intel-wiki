@@ -7,9 +7,16 @@ track: 高危权限诱导
 source: MalwareBazaar
 first_seen: "2026-08-01 05:56:27"
 analyzed_at: 2026-12-03
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\be99857449d2856d\\be99857449d2856dd5a84e21c8a3d5e0e01456adb44062ddec5a6b4970d8d42c.ps1"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\be99857449d2856dd5a84e21c8a3d5e0e01456adb44062ddec5a6b4970d8d42c.zip"
+sample_on_disk: true
 ---
 
 # [样本剖析] UnknownFamily / 123.ps1（`be99857449d2`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[be99857449d2856dd5a84e21c8a3d5e0e01456adb44062ddec5a6b4970d8d42c.ps1](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/be99857449d2856d/be99857449d2856dd5a84e21c8a3d5e0e01456adb44062ddec5a6b4970d8d42c.ps1) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\be99857449d2856d\be99857449d2856dd5a84e21c8a3d5e0e01456adb44062ddec5a6b4970d8d42c.ps1`)
+> - 加密归档包：[be99857449d2856dd5a84e21c8a3d5e0e01456adb44062ddec5a6b4970d8d42c.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/be99857449d2856dd5a84e21c8a3d5e0e01456adb44062ddec5a6b4970d8d42c.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\be99857449d2856dd5a84e21c8a3d5e0e01456adb44062ddec5a6b4970d8d42c.zip`，密码 `infected`)
 
 - **主归属赛道**：高危权限诱导
 - **MalwareBazaar 档案**：[https://bazaar.abuse.ch/sample/be99857449d2856dd5a84e21c8a3d5e0e01456adb44062ddec5a6b4970d8d42c/](https://bazaar.abuse.ch/sample/be99857449d2856dd5a84e21c8a3d5e0e01456adb44062ddec5a6b4970d8d42c/)

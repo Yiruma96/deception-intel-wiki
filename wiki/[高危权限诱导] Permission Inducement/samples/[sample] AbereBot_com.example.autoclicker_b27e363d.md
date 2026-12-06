@@ -11,9 +11,16 @@ target_sdk: 28
 date_analyzed: 2026-12-06
 parent_event: "../[事件] AbereBot演进变种Escobar伪装知名防毒软件诱导开启无障碍与设备管理器窃取双因素验证码.md"
 tags: [sample-analysis, AbereBot, Escobar, Android, A1无障碍诱导, L0冷启动裸跳, 双Toast催权, 反代理检测, 自动点击ALLOW, 真机UTG实测]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\AbereBot__b27e363d23.apk"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\AbereBot__b27e363d23"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：AbereBot（`com.example.autoclicker` / `Flash Player` / `b27e363d`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[AbereBot__b27e363d23.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/android/%E6%A0%B7%E6%9C%AC%E5%BA%93/%E6%81%B6%E6%84%8F%E6%A0%B7%E6%9C%AC/AbereBot__b27e363d23.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\AbereBot__b27e363d23.apk`)
+> - 真机 UTG 与静态审计目录：[AbereBot__b27e363d23](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/AbereBot__b27e363d23) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\AbereBot__b27e363d23`)
 
 > **核心归档结论**：本样本是 AbereBot（Escobar 前身）家族全明文可逆向（`clear`）的 **L0 零铺垫冷启动裸跳** 经典教科书样本（静态源码全审计 + 真机 `emulator-5556` UTG 双核验）。应用借无关占位包名 `com.example.autoclicker` 伪装成 `Flash Player`，冷启动 `MainActivity#onCreate` 首先检测 `http.proxyHost / http.proxyPort` 执行反分析自杀（命中代理立即 `finishAndRemoveTask()`），随即**跳过一切应用内说明页与弹窗**，在检测到无障碍未开启的瞬间直接 `startActivity(ACTION_ACCESSIBILITY_SETTINGS)` 将受害者裸甩至系统无障碍总列表，并连续弹出两条系统级 Toast（`"Please enable Flash Player!"`）覆盖催权；获权后立即自动点击系统权限框的 `ALLOW` 按钮，从远端下载地区化银行 HTML 注入包（`.injections/`）实施登录凭据覆盖层盗窃，并借无障碍拦截卸载界面。
 

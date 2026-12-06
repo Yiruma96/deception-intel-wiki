@@ -14,9 +14,16 @@ coercion_mechanisms: [system_icon_spoof, refusal_loop, invalid_password_reprompt
 evasion_techniques: [dscl_authonly_oracle, dmg_background_guide, native_cpp_osascript_wrapper]
 solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
 tags: [sample-analysis, macOS, 密码框诱导, 假密码框, SafariUpdate, ToolbarAdvanced图标, 加密钱包窃取, 假崩溃善后, dscl校验]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\4cb531bd83a1ebf4\\4cb531bd83a1ebf4061c98f799cdc2922059aff1a49939d427054a556e89f464.dmg"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\4cb531bd83a1ebf4061c98f799cdc2922059aff1a49939d427054a556e89f464.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：SafariUpdate 假浏览器更新窃密器（`SafariUpdate.dmg` / `4cb531bd`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[4cb531bd83a1ebf4061c98f799cdc2922059aff1a49939d427054a556e89f464.dmg](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/4cb531bd83a1ebf4/4cb531bd83a1ebf4061c98f799cdc2922059aff1a49939d427054a556e89f464.dmg) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\4cb531bd83a1ebf4\4cb531bd83a1ebf4061c98f799cdc2922059aff1a49939d427054a556e89f464.dmg`)
+> - 加密归档包：[4cb531bd83a1ebf4061c98f799cdc2922059aff1a49939d427054a556e89f464.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/4cb531bd83a1ebf4061c98f799cdc2922059aff1a49939d427054a556e89f464.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\4cb531bd83a1ebf4061c98f799cdc2922059aff1a49939d427054a556e89f464.zip`，密码 `infected`)
 
 > **核心归档结论**：本样本（`SafariUpdate.dmg`，解压 2.95 MB，内嵌 3 张 DMG 引导背景图与 C++ 原生可执行体）是 macOS **「假浏览器更新 → 系统设置齿轮图标假密码框 → 报错重输死循环 → 六大钱包与钥匙串收割 → 假崩溃弹窗善后」** 完整工业化流水线的实测样板。样本在提示语末尾刻意拼接 13 个空白字符与格式化串（`"macOS needs to access System settings             %s\nPlease enter your password."`）配合系统原版高级设置图标 `ToolbarAdvanced.icns`；每当受害者输错密码，立即反馈 `"You entered invalid password."` 迫使重填，直至 `dscl /Local/Default -authonly` 验证通过；随后精准打包 `/Library/Keychains/login.keychain-db`、Chrome 主密钥及 **Electrum、MetaMask、Binance Chain Wallet、Phantom、Trezor Password Manager、Exodus Web3** 六大加密钱包，并在结束时弹出 `AlertStopIcon.icns` 假崩溃提示 `"Some error ocured while running the application."` 麻痹受害者。
 

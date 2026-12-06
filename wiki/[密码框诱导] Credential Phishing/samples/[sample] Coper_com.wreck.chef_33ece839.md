@@ -9,9 +9,18 @@ first_seen: "2024"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者安装伪装为「Chrome」的 Coper 木马（含动态反射加载加密 assets/yYnsu.json 变体与故意降级 targetSdk=28 拼写仿冒包名变体）后，在冷启动界面被逐字指令「Enable Accessibility Service • Find 'Chrome' • Set switch ON」死锁引导开启无障碍，进而触发银行覆盖层与短信拦截。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\33ece8395604682f\\33ece8395604682f2c428a5b7a11e562b836f44f7b6fbb0caaa84bfa80d0c8ff.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\33ece8395604682f2c428a5b7a11e562b836f44f7b6fbb0caaa84bfa80d0c8ff.zip"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\Coper__33ece83956"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] Coper / 仿冒 Chrome 双变体（`com.wreck.chef` `33ece83956` 真机动态 UTG × `homeworkout.homewosrkouts.noequipment` `3eb051e277e7` 三重服务实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[33ece8395604682f2c428a5b7a11e562b836f44f7b6fbb0caaa84bfa80d0c8ff.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/33ece8395604682f/33ece8395604682f2c428a5b7a11e562b836f44f7b6fbb0caaa84bfa80d0c8ff.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\33ece8395604682f\33ece8395604682f2c428a5b7a11e562b836f44f7b6fbb0caaa84bfa80d0c8ff.apk`)
+> - 加密归档包：[33ece8395604682f2c428a5b7a11e562b836f44f7b6fbb0caaa84bfa80d0c8ff.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/33ece8395604682f2c428a5b7a11e562b836f44f7b6fbb0caaa84bfa80d0c8ff.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\33ece8395604682f2c428a5b7a11e562b836f44f7b6fbb0caaa84bfa80d0c8ff.zip`，密码 `infected`)
+> - 真机 UTG 与静态审计目录：[Coper__33ece83956](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/Coper__33ece83956) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\Coper__33ece83956`)
 
 > **§4.4 界面诱骗一句话自检**：本剖析结合两份实测 `Coper`（仿冒 `Chrome`）在野包——① 经本机真机动态 UTG 复现的 `com.wreck.chef`（`33ece83956`）：冷启动反射解密 `assets/yYnsu.json` 注入二阶段 DEX，并在真机前台持续死锁展示 **`Enable Accessibility Service / • / Find 'Chrome' / Set switch ON`** 即使按 Back 拒权仍 10 秒锁定不放；② `3eb051e277e7`（拼写仿冒正版健身包名 `homewosrkouts`，AOSP 测试密钥签名，刻意降级 `targetSdk=28`），同时注册无障碍、设备管理器、通知监听三大服务并索取小米安全中心权限 `ACCESS_SECURITY_CENTER`。
 

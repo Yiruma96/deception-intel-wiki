@@ -14,9 +14,16 @@ coercion_mechanisms: [context_aware_brand_icon_hijack, single_button_no_cancel, 
 evasion_techniques: [rust_native_macho, json_driven_dialog_v2, rc_shell_persistence, hidden_chflags_binary, dscl_authonly_oracle]
 solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
 tags: [sample-analysis, APT, DPRK, RustDoor, macOS, 密码框诱导, 动态冒用VisualStudio, 冒用Lark飞书图标, 单按钮150秒假密码框, Safari_Cookies窃取, 私钥PEM_PPK窃密]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\baa676b671e771bf\\baa676b671e771bf04b245e648f49516b338e1f49cbd9b4d237cc36d57ab858d.macho"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\baa676b671e771bf04b245e648f49516b338e1f49cbd9b4d237cc36d57ab858d.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：RustDoor 朝鲜 DPRK APT 后门（`localfile.x64` / `baa676b6`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[baa676b671e771bf04b245e648f49516b338e1f49cbd9b4d237cc36d57ab858d.macho](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/baa676b671e771bf/baa676b671e771bf04b245e648f49516b338e1f49cbd9b4d237cc36d57ab858d.macho) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\baa676b671e771bf\baa676b671e771bf04b245e648f49516b338e1f49cbd9b4d237cc36d57ab858d.macho`)
+> - 加密归档包：[baa676b671e771bf04b245e648f49516b338e1f49cbd9b4d237cc36d57ab858d.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/baa676b671e771bf04b245e648f49516b338e1f49cbd9b4d237cc36d57ab858d.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\baa676b671e771bf04b245e648f49516b338e1f49cbd9b4d237cc36d57ab858d.zip`，密码 `infected`)
 
 > **核心归档结论**：本样本（`localfile.x64`，3.02 MB Rust 编译 `x86_64` Mach-O，MalwareBazaar 标注 `apt / DPRK / RustDoor`）是极其珍贵的 **朝鲜国家级 APT 组织 macOS 假密码框工程化配置全明文实测样本**！与普通商业窃密器写死单一图标不同，该 Rust 后门内部直接内嵌了一整套 **JSON 驱动的「上下文感知多品牌图标劫持引擎」（`dialog_version: 2`, `password_validation_version: 2`）**——按目标开发者/企业环境动态读取本机真实安装的 **`Visual Studio`**、**`Google Chrome`**、**`Lark`（飞书国际版！）** 与 **`Finder`** 应用束内的原版图标（如 `/Applications/Lark.app/Contents/Resources/app.icns`），生成 **仅含单一 `Continue` 按钮、超时 150 秒、隐藏密文输入的假系统授权弹窗**（如 `"Visual Studio requires permission \nto compilation projects. \nPlease enter password for <username>"`）；骗取管理员口令并经 `authonly` 验证后，静默窃取 Safari 二进制 Cookie（`Cookies.binarycookies`）及开发/运维高敏凭据文件（`.pem`、`.ppk`、`.rdp`、`.sql`、`.asc`、`.pdf`、`.xls`），并通过 `.zshrc` / `rc` 注入与 `chflags hidden` 隐身持久化。
 

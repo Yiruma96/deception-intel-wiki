@@ -11,9 +11,18 @@ target_sdk: 32
 date_analyzed: 2026-12-06
 parent_event: "../[事件] Sova_v5防卸载Cookie窃取与勒索加密Android银行木马.md"
 tags: [sample-analysis, SOVA, Android, 密码框诱导, 覆盖层钓鱼, 本地HTML交互教学, AC_NAME_HERE模板, 四语种话术, TrustWallet助记词, NPCI_OTP规则, MIUI适配]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\724a56172f40177d\\724a56172f40177da76242ee169ac336b63d5df85889368d1531f593b658606b.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\724a56172f40177da76242ee169ac336b63d5df85889368d1531f593b658606b.zip"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\03_未跑通_仅静态审计\\Sova__724a56172f"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：SOVA（`com.help.marine` / `Chrome` / `724a5617`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[724a56172f40177da76242ee169ac336b63d5df85889368d1531f593b658606b.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/724a56172f40177d/724a56172f40177da76242ee169ac336b63d5df85889368d1531f593b658606b.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\724a56172f40177d\724a56172f40177da76242ee169ac336b63d5df85889368d1531f593b658606b.apk`)
+> - 加密归档包：[724a56172f40177da76242ee169ac336b63d5df85889368d1531f593b658606b.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/724a56172f40177da76242ee169ac336b63d5df85889368d1531f593b658606b.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\724a56172f40177da76242ee169ac336b63d5df85889368d1531f593b658606b.zip`，密码 `infected`)
+> - 真机 UTG 与静态审计目录：[Sova__724a56172f](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/03_%E6%9C%AA%E8%B7%91%E9%80%9A_%E4%BB%85%E9%9D%99%E6%80%81%E5%AE%A1%E8%AE%A1/Sova__724a56172f) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\03_未跑通_仅静态审计\Sova__724a56172f`)
 
 > **核心归档结论**：本样本是极罕见的 **SOVA 家族内存脱壳全明文实测包（`dump.apk`，一次性检出 15 项核心 DEX 恶意行为 API）**。样本复用仿冒汉堡王应用骨架（`com.tapston.burgerking.*`）却对受害者伪装成 `Chrome`（且含尾随空格 `"Chrome "`），不仅在 `res/values` 内置英/波/法/土四语种强硬催权文案（含小米 `miuipopup = "Allow pop-ups"`），更在 `assets/` 中同时打包了两套高精离线 HTML 诱导页——**① 452 KB 假浏览器升级页 `assets/chrome.html`**，以及 **② 21 KB 交互式系统设置教学克隆页 `assets/unique.html`（含运行期动态占位符 `AC_NAME_HERE`）**；获权后通过 `TYPE_ACCESSIBILITY_OVERLAY`、Tinkoff 银行（`com.idamob.tinkoff.android`）及 **Trust Wallet（`com.wallet.crypto.trustapp.ui.wallets`）** 节点爬取实施凭证与助记词收割，并附带 **`assets/npci/npci_otp_rules.json`** 正则库精准抽取 6–8 位交易密码与银行 OTP。
 

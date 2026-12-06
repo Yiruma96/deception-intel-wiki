@@ -9,9 +9,14 @@ first_seen: "2024-11 / 2026-12"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者在 macOS 上运行伪装为软件安装包的 Banshee Stealer 后，木马静默关闭系统提示音并每 30 秒循环弹出标题冒充 System Preferences 的假密码框，经本机目录认证验真后窃取钥匙串、浏览器 Cookie 与 8 类加密钱包。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\Banshee.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] Banshee Stealer / `install_setup_v1.2.0.dmg`（`5aac4d558554` · 30 秒高频死循环假系统密码框 × 静音掩护与 TCC 重置实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[Banshee.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/mac/malware/objective_see/Banshee.zip) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\Banshee.zip`)
 
 > **§4.4 界面诱骗一句话自检**：`Banshee` macOS 窃密器（含本机标杆源码+二进制归档 `5aac4d558554` 及 2026-12-03 在野新变体 `Chrome_6.53` `f3309b78a408`）在通过仿冒安装映像绕过 Gatekeeper 后，主动通过系统脚本将主机音量静音，并以 30 秒超短超时循环弹出标题冒充 `"System Preferences"` 的假系统更新密码框（逐字原话 `"To launch the application, you need to update the system settings. Please enter your password."`），配合本机口令验真与 `tccutil reset` 窃取钥匙串、Safari 二进制 Cookie 与主流加密钱包。
 

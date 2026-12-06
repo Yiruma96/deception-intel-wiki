@@ -9,9 +9,16 @@ first_seen: "2025-10"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者安装伪装为 Preemix Box 且签名冒充 Google Chrome 的 Sturnus 木马后，先被假应用更新页（overlay.html）诱导开启无障碍/设备管理器/通知监听，随后在打开银行 App 时遭 HTML 登录覆盖层窃密，后台转账时被全屏假「Android System Update」黑屏页（black.html）遮挡视线。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\0cf970d2ee94c444\\0cf970d2ee94c44408ab6cbcaabfee468ac202346b9980f240c2feb9f6eb246d.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\0cf970d2ee94c44408ab6cbcaabfee468ac202346b9980f240c2feb9f6eb246d.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] Sturnus / Preemix Box（`com.uvxuthoq.noscjahae` · `0cf970d2ee94` · 假系统更新黑屏页 × 三重特权服务 × HTML 覆盖层实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[0cf970d2ee94c44408ab6cbcaabfee468ac202346b9980f240c2feb9f6eb246d.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/0cf970d2ee94c444/0cf970d2ee94c44408ab6cbcaabfee468ac202346b9980f240c2feb9f6eb246d.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\0cf970d2ee94c444\0cf970d2ee94c44408ab6cbcaabfee468ac202346b9980f240c2feb9f6eb246d.apk`)
+> - 加密归档包：[0cf970d2ee94c44408ab6cbcaabfee468ac202346b9980f240c2feb9f6eb246d.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/0cf970d2ee94c44408ab6cbcaabfee468ac202346b9980f240c2feb9f6eb246d.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\0cf970d2ee94c44408ab6cbcaabfee468ac202346b9980f240c2feb9f6eb246d.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：受害者安装伪装为 `Preemix Box`、证书主题公然冒充 `Google Chrome / Google Inc.` 的 `Sturnus` APK（`targetSdk=35`）后，应用先借内置 `assets/overlay.html`（`"PreemixBox is updating"`）掩护权限接管，继而在目标银行前台弹出 HTML 伪造密码框并经无障碍直读 WhatsApp/Telegram/Signal 明文，最后在后台盗刷时覆盖 `assets/black.html` 假安卓系统更新黑屏页防止用户关闭手机。
 

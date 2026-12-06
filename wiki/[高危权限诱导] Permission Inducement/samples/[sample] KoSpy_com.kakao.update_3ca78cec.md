@@ -9,9 +9,16 @@ first_seen: "2025-03-14 10:19:19"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者安装朝鲜 APT37 伪装为韩国国民聊天软件安全组件「카카오 보안（Kakao Security）」的 KoSpy APK 后，冷启动直接被假系统安全权限窗阻塞，被迫连续授予所有文件管理、短信收发及屏幕录制等高危权限。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\3ca78cecb854ac65\\3ca78cecb854ac65760f875c726a062c3dbfd9570adbaed473125c5c61c2ab21.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\3ca78cecb854ac65760f875c726a062c3dbfd9570adbaed473125c5c61c2ab21.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] KoSpy（朝鲜 APT37） / 카카오 보안（`com.kakao.update` · `3ca78cecb854` · 仿 Kakao 安全组件假权限阻塞窗 × 录屏与短信全量收割实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[3ca78cecb854ac65760f875c726a062c3dbfd9570adbaed473125c5c61c2ab21.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/3ca78cecb854ac65/3ca78cecb854ac65760f875c726a062c3dbfd9570adbaed473125c5c61c2ab21.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\3ca78cecb854ac65\3ca78cecb854ac65760f875c726a062c3dbfd9570adbaed473125c5c61c2ab21.apk`)
+> - 加密归档包：[3ca78cecb854ac65760f875c726a062c3dbfd9570adbaed473125c5c61c2ab21.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/3ca78cecb854ac65760f875c726a062c3dbfd9570adbaed473125c5c61c2ab21.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\3ca78cecb854ac65760f875c726a062c3dbfd9570adbaed473125c5c61c2ab21.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：与商店白壳版 `Software Update Utility` 不同，本实测 APT37 `KoSpy` 样本公然仿冒韩国国民社交应用 KakaoTalk 的官方安全组件（包名 `com.kakao.update`，显示名 **`카카오 보안`** / Kakao Security），没有任何真实业务功能，冷启动即停留在伪造系统安全检查窗口，强迫受害者连续批准 `MANAGE_EXTERNAL_STORAGE`、全量短信读写发送以及 `MediaProjection` 录屏权限。
 

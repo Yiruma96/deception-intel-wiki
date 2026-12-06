@@ -9,9 +9,16 @@ first_seen: "2025-03-24"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者接到假冒银行反诈客服电话并侧载意大利语伪装应用「Verifica Carta（银行卡核验）」后，被应用界面与电话话术诱导取消免密限额、将实体芯片银行卡贴靠手机背面 NFC 感应区并输入 PIN 码，实则经 HostApduService 实时中继至远端盗刷 POS 机完成非接支付。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\2c6b914f9e274821\\2c6b914f9e27482152f704d3baea6c8030da859c9f5807be4e615680f93563a0.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\2c6b914f9e27482152f704d3baea6c8030da859c9f5807be4e615680f93563a0.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] SuperCard X / Verifica Carta（`io.dxpay.remotenfc.supercard11` · `2c6b914f9e27` & 2025-08 加固变体 `9b4d0782f275`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[2c6b914f9e27482152f704d3baea6c8030da859c9f5807be4e615680f93563a0.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/2c6b914f9e274821/2c6b914f9e27482152f704d3baea6c8030da859c9f5807be4e615680f93563a0.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\2c6b914f9e274821\2c6b914f9e27482152f704d3baea6c8030da859c9f5807be4e615680f93563a0.apk`)
+> - 加密归档包：[2c6b914f9e27482152f704d3baea6c8030da859c9f5807be4e615680f93563a0.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/2c6b914f9e27482152f704d3baea6c8030da859c9f5807be4e615680f93563a0.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\2c6b914f9e27482152f704d3baea6c8030da859c9f5807be4e615680f93563a0.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：受害者被假银行风控客服以“核验卡片安全”为由诱导侧载名为 `Verifica Carta`（意语“验证银行卡”）的 `SuperCard X` 读卡端 APK，按界面指引将实体 EMV 银行卡贴在手机背面 NFC 区域并输入银行卡 PIN 码，卡片 APDU 响应被实时中继至攻击者控制的 POS 刷卡端手机完成异地闪付或 ATM 盗刷。
 

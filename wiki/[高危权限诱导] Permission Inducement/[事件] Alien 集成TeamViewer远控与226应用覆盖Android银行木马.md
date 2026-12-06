@@ -40,3 +40,6 @@ ThreatFabric 披露接棒 Cerberus 的 MaaS 银行木马 Alien，覆盖清单扩
 ## 五、一手权威信源
 
 - [Alien: The Story of Cerberus' Demise - ThreatFabric](https://www.threatfabric.com/blogs/alien_the_story_of_cerberus_demise)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [Alien (`com.escape.glad` / `39ccc5d7`) — 中性名video伪装+assets/Rk.json加密载荷与印度NPCI交易密码规则实测逆向](samples/[sample]%20Alien_com.escape.glad_39ccc5d7.md)

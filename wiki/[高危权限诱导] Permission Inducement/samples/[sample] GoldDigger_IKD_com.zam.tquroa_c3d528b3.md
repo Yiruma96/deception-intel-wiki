@@ -15,9 +15,18 @@ coercion_mechanisms: [gov_digital_id_impersonation, 3d_face_liveness_phishing, p
 evasion_techniques: [yk3_aes_string_encryption, six_stealth_launcher_aliases, multi_native_so_packer, matrix_sdk_camouflage]
 solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
 tags: [sample-analysis, GoldDigger, GoldPickaxe, Android, 密码框诱导, 高危权限诱导, 印尼数字身份证IKD, 人脸活体视频钓鱼, U+2064不可见字符, 中文泄露串, 2025样本]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\c3d528b3cf8def72\\c3d528b3cf8def7285977649e228dcf01847ce4f1432140cfa9a8067fd302ddb.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\c3d528b3cf8def7285977649e228dcf01847ce4f1432140cfa9a8067fd302ddb.zip"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\02_跑通有UTG但未触发无障碍\\GoldDigger__c3d528b3cf"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：GoldDigger / GoldPickaxe 2025-04 印尼政务变体（`com.zam.tquroa` / `Identitas Kependudukan Digital` / `c3d528b3`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[c3d528b3cf8def7285977649e228dcf01847ce4f1432140cfa9a8067fd302ddb.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/c3d528b3cf8def72/c3d528b3cf8def7285977649e228dcf01847ce4f1432140cfa9a8067fd302ddb.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\c3d528b3cf8def72\c3d528b3cf8def7285977649e228dcf01847ce4f1432140cfa9a8067fd302ddb.apk`)
+> - 加密归档包：[c3d528b3cf8def7285977649e228dcf01847ce4f1432140cfa9a8067fd302ddb.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/c3d528b3cf8def7285977649e228dcf01847ce4f1432140cfa9a8067fd302ddb.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\c3d528b3cf8def7285977649e228dcf01847ce4f1432140cfa9a8067fd302ddb.zip`，密码 `infected`)
+> - 真机 UTG 与静态审计目录：[GoldDigger__c3d528b3cf](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/02_%E8%B7%91%E9%80%9A%E6%9C%89UTG%E4%BD%86%E6%9C%AA%E8%A7%A6%E5%8F%91%E6%97%A0%E9%9A%9C%E7%A2%8D/GoldDigger__c3d528b3cf) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\GoldDigger__c3d528b3cf`)
 
 > **核心归档结论**：本样本是 **2025 年 4 月 23 日捕获的东南亚 GoldFactory 团伙（GoldDigger / GoldPickaxe）最新跨国演进铁证**——伪装成印度尼西亚内政部官方电子身份证应用 **`Identitas Kependudukan Digital`（IKD）**（18.2 MB）。尽管全部核心引导文案均采用定制 **`[.yk3]` 后缀 Base64-AES 加密**且配合 4 个混淆原生 `.so` 库保护，其 95 条资源键名与未加密残留字段仍完整暴露了该家族的全套核心武器库：**① 3D 人脸活体生物特征骗录模块**（`detect_face_left_error` / `detect_face_right_error` / `detect_face_bottom_error` 引导受害者摇头低头录制活体视频以供 AI 换脸攻破银行刷脸认证）；**② 银行 PIN 截获覆盖窗**（`close_baac_pin_catch_window`、`error_input_inquire_pwd_content`、`error_input_inquire_pwd_content2`）；**③ 罕见 `U+2064`（Invisible Plus 不可见加号）隐身桌面别名 + `NoIconActivty 1/2/3` + `AliasGoogleActivity` 六入口隐身矩阵**；**④ 明确泄漏简体中文密码格式校验原文 **`"请输入6–12位，最少1个字母+数字组合"`** 与腾讯 Matrix 原生库 `libwechatbacktrace.so` / `libtrace-canary.so`**，直接印证中文黑产研发团队向印尼政务场景工业化输出！
 

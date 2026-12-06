@@ -9,9 +9,16 @@ first_seen: "2025"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者安装以西里尔与科普特异形字混排伪装为「Cine TV」的极简一阶段 BTMobRat 安装器后，在更新引导下批准安装未知应用并释放二阶段载荷 app.logic.system，随即被诱导开启全事件无障碍与悬浮窗权限并遭银行覆盖层窃密。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\93bef013bd47f5c7\\93bef013bd47f5c73e8d0a8a0dda731b88c1210c9d95802ac22ca88bb464730e.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\93bef013bd47f5c73e8d0a8a0dda731b88c1210c9d95802ac22ca88bb464730e.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] BTMobRat 双阶段载荷（`com.browserstack.uiautomation` `93bef013` × `app.logic.system` `87bb19f1` · 异形字品牌混淆与极简权限分阶段拆解）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[93bef013bd47f5c73e8d0a8a0dda731b88c1210c9d95802ac22ca88bb464730e.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/93bef013bd47f5c7/93bef013bd47f5c73e8d0a8a0dda731b88c1210c9d95802ac22ca88bb464730e.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\93bef013bd47f5c7\93bef013bd47f5c73e8d0a8a0dda731b88c1210c9d95802ac22ca88bb464730e.apk`)
+> - 加密归档包：[93bef013bd47f5c73e8d0a8a0dda731b88c1210c9d95802ac22ca88bb464730e.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/93bef013bd47f5c73e8d0a8a0dda731b88c1210c9d95802ac22ca88bb464730e.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\93bef013bd47f5c73e8d0a8a0dda731b88c1210c9d95802ac22ca88bb464730e.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：`BTMobRat` 将攻击链拆分为一阶段极简 Dropper（`com.browserstack.uiautomation`，`targetSdk=35`，用西里尔与科普特字母将 `Cine TV` 混淆为 `'сіⲛе тѵ'` 且仅申请 `REQUEST_INSTALL_PACKAGES`）与二阶段主控载荷（`app.logic.system`，显示名 `Cine TV`，挂载全事件无障碍、悬浮窗与设备管理器），先借假视频应用更新诱导放行二阶段安装以规避 Android 13–15 受限设置，再接管无障碍并叠加银行/钱包覆盖层。
 

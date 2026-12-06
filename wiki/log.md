@@ -150,3 +150,7 @@
 
 - **双端前沿绕过与拆盾机制全量入库**：围绕 `ArcticRAT`/`RatHat` 无线调试（Wireless ADB）配对码诱导、`NotificationListenerService` `PendingIntent` 来源混淆一键劫持、`RoleManager` `ROLE_SMS`/`ROLE_CALL_SCREENING` 覆盖层协同同意劫持、鸿蒙纯净模式增强防护四步拆盾、Android 13/14 受限设置右上角三点菜单引导、`MilkyDoor` 企业内网 SOCKS 跳板，以及 `macOS Sequoia` 系统设置 `Open Anyway` 图文向导、`CVE-2021-30657` 纯脚本包公证与 Gatekeeper 双绕过、`Achilles` ACL 隔离绕过、`Adware Doctor` `NSOpenPanel` 主目录沙箱逃逸、`HM Surf`/`powerdir` TCC 数据库绕过与 `OSX.Proton` 假安全检测工具，一次性零重复落盘 **`+48` 篇**正式档案（新增 **`+47` 条**一手权威深链，全库达 **2,460** 条信源 / **735** 个独立域名，`Missing files: 0`）。
 - **双端 13 子类最新水位**：Android 端 `A8 本地VPN与代理黑洞` `23` 篇、`A7 默认拨号/短信与呼叫转移` `22` 篇、`A4 通知监听` `22` 篇、`A3 设备管理器` `52` 篇、`A2 受限设置/ECM/纯净模式绕过` `45` 篇、`A6 录屏控屏与无线ADB` `120` 篇、`A5 悬浮窗覆盖` `113` 篇、`A1 无障碍 L0–L4` `180` 篇；macOS 端 `M5 配置描述文件与 MDM` `25` 篇、`M3 Gatekeeper 与公证绕过` `43` 篇、`M1 TCC 授权与继承` `52` 篇、`M4 假系统密码框` `64` 篇、`M2 磁盘映像与假安装向导` `79` 篇。
+
+## 2026-12-06 — Hop 91A–91B（Android 与 macOS【高危权限诱导】第六轮敏捷批次，+26 篇 100% §0 专案，高危权限目录达 666 篇，全库达 1,643 篇）
+
+- **双端高危短板持续强补**：围绕 `FakeCalls` 默认拨号器劫持银行核实电话、`PROXYLIB`/`Oko VPN` 28 款应用暗建商业住宅代理、三星 `Auto Blocker` 自动拦截器拆盾路径、`SecuriDropper`/`Mandrake AirFS` 会话式安装绕过 Android 13 受限设置、`GoldPickaxe` 假政务应用与 MDM 诱导录制活体视频合成深伪人脸、`SMSFactory`/`UltimaSMS` 隐标与高额订阅欺诈，以及 `OSX/Dok` 全屏假更新框注入受信任根证书与全局代理、`OSX/MaMi` 根证书与 DNS 双劫持、`OSX/ColdRoot` 伪文档图标改写 `TCC.db`、`OSX/Keydnap` 扩展名尾随空格欺骗访达、`MetaStealer`/`GMERA`/`MiroTalk.dmg`/`ElectroRAT`/`CoinTicker`/`OSX.Dummy`，零重复落盘 **`+26` 篇**正式档案（新增 **`+28` 条**一手权威深链，全库达 **2,488** 条信源 / **741** 个独立域名，`Missing files: 0`）。

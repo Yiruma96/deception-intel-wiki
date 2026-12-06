@@ -38,3 +38,6 @@ tags:
 ## 5. 一手核验信源
 
 1. [ThreatFabric: Android Banking Trojan Chameleon can now bypass any Biometric Authentication](https://www.threatfabric.com/blogs/android-banking-trojan-chameleon-is-back-in-action)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [Chameleon (`com.because.toe` / `15569757`) — DirtyMeets交友+高等数学计算器外壳与21个大厂Launcher入口伪装实测逆向](samples/[sample]%20Chameleon_com.because.toe_15569757.md)

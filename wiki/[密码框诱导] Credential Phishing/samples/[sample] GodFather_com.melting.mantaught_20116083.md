@@ -15,9 +15,18 @@ coercion_mechanisms: [blank_app_name_stealth, four_lang_auto_click_allow, dual_l
 evasion_techniques: [aosp_testkey_signing, minimal_seven_permissions, enhanced_web_accessibility, nine_destructive_device_admin_policies]
 solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
 tags: [sample-analysis, GodFather, Android, 密码框诱导, A1无障碍诱导, A2设备管理器, 空白应用名, 极简7权限, 9项设备管理全策略, 四语种自动点Allow, AOSP测试密钥, 2024样本]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\20116083565a50f6\\20116083565a50f6b2db59011e9994e9a9f5db5994703d53233b8b202a5ad2f3.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\20116083565a50f6b2db59011e9994e9a9f5db5994703d53233b8b202a5ad2f3.zip"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\GodFather__2011608356"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：GodFather 2024-01 极简权限变体（`com.melting.mantaught` / 空白应用名 / `20116083`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[20116083565a50f6b2db59011e9994e9a9f5db5994703d53233b8b202a5ad2f3.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/20116083565a50f6/20116083565a50f6b2db59011e9994e9a9f5db5994703d53233b8b202a5ad2f3.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\20116083565a50f6\20116083565a50f6b2db59011e9994e9a9f5db5994703d53233b8b202a5ad2f3.apk`)
+> - 加密归档包：[20116083565a50f6b2db59011e9994e9a9f5db5994703d53233b8b202a5ad2f3.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/20116083565a50f6b2db59011e9994e9a9f5db5994703d53233b8b202a5ad2f3.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\20116083565a50f6b2db59011e9994e9a9f5db5994703d53233b8b202a5ad2f3.zip`，密码 `infected`)
+> - 真机 UTG 与静态审计目录：[GodFather__2011608356](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/GodFather__2011608356) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\GodFather__2011608356`)
 
 > **核心归档结论**：本样本（`Chrome.apk`，2024-01-22 捕获，`targetSdk=33`，PrivateloaderAPK 渠道投递）是 **GodFather 银行覆盖层木马适配 Android 13 的极简权限对抗样本**：Manifest 全包仅声明 **7 项常规低危权限**（零短信、零存储、零悬浮窗权限声明），却在后台藏匿了三大杀手锏——**① 空字符串桌面伪装（`app_name=""`，`strings.xml` 中 `app_name="Chrome"`）+ 休眠换壳别名 `unfountained`**；**② `res/xml/preferences.xml` 同时开启 `canRetrieveWindowContent="true"`、`canPerformGestures="true"` 与罕见的 `canRequestEnhancedWebAccessibility="true"`（直接透视 WebView 银行网页内部 DOM 密码框！）**；**③ `res/xml/device_admin_sample.xml` 一次性拉满 Android 设备管理器全部 9 项毁灭性策略（含 `reset-password`、`wipe-data`、`watch-login`、`force-lock`、`disable-camera`）**，并内置英/日/波/阿四语种 `"Allow"`（`Allow / 許可 / Zezwolić / السماح`）精准自动点击锚点与 `TYPE_ACCESSIBILITY_OVERLAY` 无悬浮窗权限直接覆盖银行密码框！
 

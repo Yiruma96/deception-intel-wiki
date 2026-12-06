@@ -11,9 +11,16 @@ target_sdk: 26
 date_analyzed: 2026-12-06
 parent_event: "../[事件] Lucy移动端DaaS勒索投递器借35重换行挤出警告与伪视频优化诱导无障碍自授权.md"
 tags: [sample-analysis, Lucy, Android, A1无障碍诱导, 35重换行挤出警告, 良性长文稀释描述, JobScheduler延迟拉起, 拒权死循环, 真机UTG实测]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Lucy__05bbe4182b.apk"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\Lucy__05bbe4182b"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：Lucy（`gcoojdprtw.tsqrstjtdi.crwrnqoqur` / `Video Player` / `05bbe418`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[Lucy__05bbe4182b.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/android/%E6%A0%B7%E6%9C%AC%E5%BA%93/%E6%81%B6%E6%84%8F%E6%A0%B7%E6%9C%AC/Lucy__05bbe4182b.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Lucy__05bbe4182b.apk`)
+> - 真机 UTG 与静态审计目录：[Lucy__05bbe4182b](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/Lucy__05bbe4182b) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\Lucy__05bbe4182b`)
 
 > **核心归档结论**：本样本是 Check Point 曝光的 **Lucy 移动端 DaaS 投递/勒索木马全明文源码 + 真机动态 UTG 双模实测标杆**。样本冷启动即自禁用桌面图标并通过 `JobScheduler` 延迟 5 秒拉起不可取消的俄语 `AlertDialog`（`Внимание` / 谎称必须启用 `Android Video Optimization` 视频流优化才能继续看视频），仅留单一 `OK` 按钮直跳系统无障碍设置页，且在真机拒权探针中实证 `+2.0s / +5.5s / +10.5s` 持续死循环重弹（`RELAUNCHED_LURE_DIALOG`）。其最具研究价值的界面对抗技巧在于 **「35+ 连续换行符服务名挤出警告 + 500 字符开源播放器科普长文稀释描述」**：将系统无障碍服务名设为 `"Android Video Optimization \n\n\n...(35重换行)..."`，在物理渲染层直接将 Android 原生高危控制风险提示挤出弹窗可视区，获权后自动调用 `performAction` / `dispatchGesture` 点击放行悬浮窗及后续权限。
 

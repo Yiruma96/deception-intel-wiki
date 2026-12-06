@@ -7,9 +7,18 @@ track: 高危权限诱导
 source: MalwareBazaar
 first_seen: "2024-07-19 11:52:15"
 analyzed_at: 2026-12-03
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\003d2fd8ef8fc9d4\\003d2fd8ef8fc9d4765e4bbc650ecd20ef339be94606486629c003f683cb5982.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\003d2fd8ef8fc9d4765e4bbc650ecd20ef339be94606486629c003f683cb5982.zip"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\Hydra__003d2fd8ef"
+sample_on_disk: true
 ---
 
 # [样本剖析] Hydra / kind.collect.action（`003d2fd8ef8f`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[003d2fd8ef8fc9d4765e4bbc650ecd20ef339be94606486629c003f683cb5982.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/003d2fd8ef8fc9d4/003d2fd8ef8fc9d4765e4bbc650ecd20ef339be94606486629c003f683cb5982.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\003d2fd8ef8fc9d4\003d2fd8ef8fc9d4765e4bbc650ecd20ef339be94606486629c003f683cb5982.apk`)
+> - 加密归档包：[003d2fd8ef8fc9d4765e4bbc650ecd20ef339be94606486629c003f683cb5982.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/003d2fd8ef8fc9d4765e4bbc650ecd20ef339be94606486629c003f683cb5982.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\003d2fd8ef8fc9d4765e4bbc650ecd20ef339be94606486629c003f683cb5982.zip`，密码 `infected`)
+> - 真机 UTG 与静态审计目录：[Hydra__003d2fd8ef](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/Hydra__003d2fd8ef) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\Hydra__003d2fd8ef`)
 
 - **主归属赛道**：高危权限诱导
 - **MalwareBazaar 档案**：[https://bazaar.abuse.ch/sample/003d2fd8ef8fc9d4765e4bbc650ecd20ef339be94606486629c003f683cb5982/](https://bazaar.abuse.ch/sample/003d2fd8ef8fc9d4765e4bbc650ecd20ef339be94606486629c003f683cb5982/)

@@ -15,9 +15,16 @@ coercion_mechanisms: [system_os_name_spoof, blank_desc_accessibility, password_c
 evasion_techniques: [dual_cert_aosp_plus_np_nanjing, chinese_superapp_31_decoy_assets, dynamic_dex_loader]
 solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
 tags: [sample-analysis, Anatsa, TeaBot, Android, A1无障碍诱导, 密码框诱导, 双重黑产签名, 淘宝支付宝资产噪声, asclllservizio, 2024样本]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\e6e4ae665101ec3c\\e6e4ae665101ec3cd8db93016b79494df4080966974ee074490d1dd8839f451f.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\e6e4ae665101ec3cd8db93016b79494df4080966974ee074490d1dd8839f451f.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：Anatsa / TeaBot 2024-01 变体（`com.wetlkemty.bjauxqirv` / `Android Core OS` / `e6e4ae66`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[e6e4ae665101ec3cd8db93016b79494df4080966974ee074490d1dd8839f451f.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/e6e4ae665101ec3c/e6e4ae665101ec3cd8db93016b79494df4080966974ee074490d1dd8839f451f.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\e6e4ae665101ec3c\e6e4ae665101ec3cd8db93016b79494df4080966974ee074490d1dd8839f451f.apk`)
+> - 加密归档包：[e6e4ae665101ec3cd8db93016b79494df4080966974ee074490d1dd8839f451f.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/e6e4ae665101ec3cd8db93016b79494df4080966974ee074490d1dd8839f451f.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\e6e4ae665101ec3cd8db93016b79494df4080966974ee074490d1dd8839f451f.zip`，密码 `infected`)
 
 > **核心归档结论**：本样本（`anatsa.apk`，2024-01-16 捕获）再次实证了 Anatsa/TeaBot 家族的工业化加壳投毒流水线：**① 同时携带 AOSP 公开测试密钥与南京 NP Manager 千年默认证书双重黑产签名**；**② 冒充底层系统名 `Android Core OS`**，沿用家族硬指纹 `KAopneaoniAoiasM` 启动类与零描述全权 `res/xml/asclllservizio.xml`（`canRetrieveWindowContent=true`、`canPerformGestures=true`），并声明 `REQUEST_PASSWORD_COMPLEXITY`、`USE_BIOMETRIC`、`USE_FULL_SCREEN_INTENT`、`SYSTEM_ALERT_WINDOW` 与全套 SMS 权限；**③ 与此前塞入 QQ 邮箱资源的 `554e71b4` 一脉相承，本样本在 `assets/` 与 DEX 中批量塞入了 31 份来自淘宝逛逛/支付宝（`com.alipay.android.app` / `hk.alipay.wallet` / `dinamicx`）与芒果 TV（`mgtv.com`）的中文噪声配置文件**，用以稀释欧美银行木马特征并迷惑基于资源/URL 白名单的静态扫描引擎。
 

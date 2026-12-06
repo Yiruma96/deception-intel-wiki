@@ -11,9 +11,16 @@ target_sdk: 22
 date_analyzed: 2026-12-06
 parent_event: "../[APT] DoNot Team伪装南亚安全聊天应用弹窗诱导开启安卓无障碍权限窃密.md"
 tags: [sample-analysis, APT, DoNotTeam, APT-C-35, Android, A1无障碍诱导, 零应用内引导, 自隐藏桌面图标, 仿冒GooglePlayService, 真机UTG实测, 键盘记录]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\donot__cf59012780.apk"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\donot__cf59012780"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：DoNot Team / APT-C-35（`com.system.android.updater` / `Google Play Service` / `cf590127`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[donot__cf59012780.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/android/%E6%A0%B7%E6%9C%AC%E5%BA%93/%E6%81%B6%E6%84%8F%E6%A0%B7%E6%9C%AC/donot__cf59012780.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\donot__cf59012780.apk`)
+> - 真机 UTG 与静态审计目录：[donot__cf59012780](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/donot__cf59012780) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\donot__cf59012780`)
 
 > **核心归档结论**：本样本是南亚国家级 APT 组织 **DoNot Team（APT-C-35）** 真实在野 Android 窃密木马（静态源码全明文 + 断网真机 `emulator-5556` UTG 双模实测）。与金融木马高频弹窗、暴力循环强跳系统设置截然不同，该 APT 样本展示了一种极度反常规的 **「零应用内 UI 诱导 + 启动即自毁图标隐身 + 守株待兔式系统条目仿冒」** 战术：冷启动 `MainActivity` 不渲染任何界面，先借旧版 Android 权限审查页一次性打包收割短信/通讯录/通话记录/录音/定位权限，随即调用 `setComponentEnabledSetting(..., COMPONENT_DISABLED)` 并广播 `UNINSTALL_SHORTCUT`（`"ServiceUpdate"`）令自身从桌面彻底消失；**代码从不主动调用 `ACTION_ACCESSIBILITY_SETTINGS`**（从而完全绕过所有监控该 Intent 的动态钩子），而是把全局通配无障碍服务直接命名为 `"Google Play Service"`（描述同为 `"Google Play Service"`），诱使目标受害者在日常排查系统无障碍列表或受外围社工语音/文字指引时误认为官方 Google 核心组件而手动开启，获权后通过 `TYPE_VIEW_TEXT_CHANGED` 静默全量键盘记录并持续外发。
 

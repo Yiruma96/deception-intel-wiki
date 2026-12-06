@@ -15,9 +15,16 @@ coercion_mechanisms: [adult_live_bait, ten_brand_active_aliases, single_space_de
 evasion_techniques: [wechat_package_hijack, sixteen_dex_api_full_stack, av_killer_targeting, self_signed_beijing_cert]
 solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
 tags: [sample-analysis, ERMAC, Hook, Android, 密码框诱导, 盗用微信包名, 10品牌同时启用, 16项全栈窃密API, 加密钱包窃取, 呼叫转移USSD, 2024样本]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\14b005352c07490b\\14b005352c07490b3689ac4eb187eb68d2b50cd135e57e1bca2f3469b10e2dd5.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\14b005352c07490b3689ac4eb187eb68d2b50cd135e57e1bca2f3469b10e2dd5.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：ERMAC / Hook 2024-11 变体（`com.tencent.mm` / `Canlı Show İfşa` / `14b00535`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[14b005352c07490b3689ac4eb187eb68d2b50cd135e57e1bca2f3469b10e2dd5.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/14b005352c07490b/14b005352c07490b3689ac4eb187eb68d2b50cd135e57e1bca2f3469b10e2dd5.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\14b005352c07490b\14b005352c07490b3689ac4eb187eb68d2b50cd135e57e1bca2f3469b10e2dd5.apk`)
+> - 加密归档包：[14b005352c07490b3689ac4eb187eb68d2b50cd135e57e1bca2f3469b10e2dd5.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/14b005352c07490b3689ac4eb187eb68d2b50cd135e57e1bca2f3469b10e2dd5.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\14b005352c07490b3689ac4eb187eb68d2b50cd135e57e1bca2f3469b10e2dd5.zip`，密码 `infected`)
 
 > **核心归档结论**：本样本是 **2024 年 11 月捕获的 ERMAC/Hook 融合全栈高危明文变体（单包检出高达 16 项 DEX 高危行为 API，创当前在野 APK 能力密度新高！）**。样本呈现出极端的「跨地域黑产组装特征」：包名盗用国民级应用微信 **`com.tencent.mm`**，证书签发自虚构北京主体（`CN=Hao Wang, O=Rhythm, L=beijing, C=china`），外壳却面向土耳其色情诱饵 **`Canlı Show İfşa`**（直播隐私泄露视频）；更反常的是，与此前 `7a4238fc` 把 10 个大厂图标设为休眠不同，本样本在 Manifest 中把 **`Facebook`、`Google Play`、`Gmail`、`Contacts`、`WhatsApp`、`Youtube`、`Chrome`、`Instagram`、`TikTok`、`Telegram` 全部 10 个巨头 `launcher_activity` 同时设为 `enabled="true"`**，且将设备管理器 `label` 设为单空格 `' '` 隐身；功能层集齐 **手势注入、无障碍覆盖层、`MediaProjection` 录屏、`VirtualDisplay`、`VpnService`、USSD 呼叫转移、默认短信劫持、锁屏 PIN 探测、剪贴板读写（`READ_CLIPS`/`WRITE_CLIPS`）**，目标直指 **Google 账号密码库（`passwords.google.com` / `accounts.google.com/_/signin/challenge`）、Trust Wallet、Bitcoin/Mycelium/Samourai 加密钱包、Telegram**，甚至包含对抗杀毒软件 `com.k7computing.android.security` 的模块。
 

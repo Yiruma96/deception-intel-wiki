@@ -15,9 +15,16 @@ coercion_mechanisms: [open_source_trojanized_utility, saf_storage_lure, fake_plu
 evasion_techniques: [zero_accessibility_manifest, dead_drop_webnotes_c2, fake_google_inc_cert, dynamic_dex_loader]
 solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
 tags: [sample-analysis, Vultur, Android, A3未知来源安装, 一阶段Dropper, 篡改开源Amaze, 死信箱C2, 零无障碍清单, 伪造Google证书, GooglePlay过审]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\bca6f9f22b2045e8\\bca6f9f22b2045e8218f07dd76ce2759fa21e542c2e76e3733fed99153207d39.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\bca6f9f22b2045e8218f07dd76ce2759fa21e542c2e76e3733fed99153207d39.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：Vultur 一阶段商店投递器（`com.piccolo.filemanager` / `Piccolo Filemanager` / `bca6f9f2`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[bca6f9f22b2045e8218f07dd76ce2759fa21e542c2e76e3733fed99153207d39.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/bca6f9f22b2045e8/bca6f9f22b2045e8218f07dd76ce2759fa21e542c2e76e3733fed99153207d39.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\bca6f9f22b2045e8\bca6f9f22b2045e8218f07dd76ce2759fa21e542c2e76e3733fed99153207d39.apk`)
+> - 加密归档包：[bca6f9f22b2045e8218f07dd76ce2759fa21e542c2e76e3733fed99153207d39.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/bca6f9f22b2045e8218f07dd76ce2759fa21e542c2e76e3733fed99153207d39.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\bca6f9f22b2045e8218f07dd76ce2759fa21e542c2e76e3733fed99153207d39.zip`，密码 `infected`)
 
 > **核心归档结论**：本样本（`com.piccolo.filemanager`，6.13 MB，`targetSdk=31`）是 ThreatFabric 曝光的 **Vultur 银行远控木马经典官方商店一阶段 Dropper 真身**。它完美演示了为何大量高危银行木马能够成功上架 Google Play 并在 Android 13+ 上绕过「受限设置」：**① 直接拿知名 GPL 开源项目 `Amaze File Manager` 编译换皮成 `Piccolo Filemanager`**（保留 913 条完整合法文件管理资源与开源版权声明以骗过商店审核）；**② Manifest 刻意零 `AccessibilityService`、零 `DeviceAdmin`、零短信权限**，仅声明文件管理器看似合理的 `MANAGE_EXTERNAL_STORAGE` + `REQUEST_INSTALL_PACKAGES` + `QUERY_ALL_PACKAGES`；**③ 在 `urls` 中埋入极隐蔽的死信箱（Dead-Drop Resolver）配置端点 `hxxps://webnotes[.]pro/piccolomanager/raw`**，待装机潜伏并确认目标后，经 `dynamic_dex_loader` 与 `REQUEST_INSTALL_PACKAGES` 诱导用户以「安装必需扩展/更新组件」为由放行二阶段 Vultur 全权无障碍录屏木马！
 

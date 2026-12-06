@@ -14,9 +14,14 @@ coercion_mechanisms: [trojanized_wallet_update, overprivileged_input_monitoring,
 evasion_techniques: [developer_id_signed_dmg, py2app_bundled_macho, iohidmanager_global_keylog]
 solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
 tags: [sample-analysis, ElectrumStealer, macOS, 密码框诱导, 高危权限诱导, Developer_ID签名, IOHIDManagerCreate全局键盘监听, 假加密钱包, 助记词窃取]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\ElectrumStealer.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：ElectrumStealer（`electrum-4.0.9.dmg` / `1c2aa370`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[ElectrumStealer.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/mac/malware/objective_see/ElectrumStealer.zip) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\ElectrumStealer.zip`)
 
 > **核心归档结论**：本样本（`electrum-4.0.9.dmg`，43.1 MB，py2app 封装）是极具警示意义的 **「携带真实 Apple `Developer ID` 签名 + 高仿知名比特币轻钱包 + 申请 `IOHIDManagerCreate` 全局键盘监听权限」** 复合密码框与权限越权样本。与多数未签名窃密木马不同，攻击者盗用或申请了有效的 **`Developer ID` 开发者签名** 以绕过 macOS Gatekeeper 的「未知开发者」拦截，并在真实钱包 UI 内直接诱导用户输入钱包密码与 12/24 词助记词（`mnemonic`），同时在后台调用底层 IOKit 接口 **`IOHIDManagerCreate`** 企图跨应用监听全局键盘输入（对应 macOS `Input Monitoring` / 鸿蒙 PC 无安全 Picker 的 `ohos.permission.HOOK_KEY_EVENT` 永久手动开关），属于典型的「签名白洗 + 钱包真假难辨 + 过权键盘监听」高隐蔽威胁。
 

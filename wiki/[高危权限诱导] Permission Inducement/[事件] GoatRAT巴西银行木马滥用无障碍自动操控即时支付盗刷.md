@@ -28,3 +28,6 @@ Cyble 披露定向针对巴西多家主流数字银行（Nubank、Inter、PagBan
 
 ## 5. 权威一手信源
 - [Cyble: GoatRAT Android Banking Trojan Targeting Brazilian Banks](https://cyble.com/blog/goatrat-android-banking-trojan-variant-targeting-brazilian-banks/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [GoatRAT (`com.tgt.mmt` / `1b38f612`) — 28.8MB重型Android 13极简7权限巴西PIX自动化转账木马实测逆向](samples/[sample]%20GoatRAT_com.tgt.mmt_1b38f612.md)

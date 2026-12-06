@@ -15,9 +15,16 @@ coercion_mechanisms: [fake_google_chrome_update, triple_privilege_lock, full_scr
 evasion_techniques: [dual_cert_debug_plus_np_nanjing, native_packer_libgMepE, zero_static_dex_hits, missing_launcher_activity]
 solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
 tags: [sample-analysis, Coper, Octo, Android, 密码框诱导, A1无障碍诱导, A2设备管理器, A4通知监听, 录屏前台服务MediaProjection, 双重伪造签名, NP_Manager, 2026样本]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\73aef1d852c9c400\\73aef1d852c9c4001b1a7db673e03417d30f489e56db5813a8757866c2641028.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\73aef1d852c9c4001b1a7db673e03417d30f489e56db5813a8757866c2641028.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：Coper 2026-02 变体（`com.lessfire68` / `Google Chrome` / `73aef1d8`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[73aef1d852c9c4001b1a7db673e03417d30f489e56db5813a8757866c2641028.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/73aef1d852c9c400/73aef1d852c9c4001b1a7db673e03417d30f489e56db5813a8757866c2641028.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\73aef1d852c9c400\73aef1d852c9c4001b1a7db673e03417d30f489e56db5813a8757866c2641028.apk`)
+> - 加密归档包：[73aef1d852c9c4001b1a7db673e03417d30f489e56db5813a8757866c2641028.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/73aef1d852c9c4001b1a7db673e03417d30f489e56db5813a8757866c2641028.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\73aef1d852c9c4001b1a7db673e03417d30f489e56db5813a8757866c2641028.zip`，密码 `infected`)
 
 > **核心归档结论**：本样本是 **2026 年 2 月 3 日在野捕获的 Coper（Octo 谱系）银行木马最新强对抗变体**（投递文件名 `fbcb539_foto_9W`，社交诱饵伪装「照片」侧载，安装后冒充 `Google Chrome`）。样本集中体现了 **2026 年最新一轮移动银行木马的三大工程演化**：**① 罕见双证书签名（同时携带 `Android Debug` 公开调试证书 + 南京 `NP Manager` 千年默认证书）**；**② 清单适配 Android 14+ 实时录屏前台服务权限 **`FOREGROUND_SERVICE_MEDIA_PROJECTION`** 与 `USE_FULL_SCREEN_INTENT` + `SCHEDULE_EXACT_ALARM` + `ACCESS_NOTIFICATION_POLICY`（静音勿扰）**，并一口气挂齐 `AccessibilityService`（`p013v`）+ `DeviceAdminReceiver`（`p095a`）+ `NotificationListenerService`（`p023y`）三大特权；**③ 原生壳 `libgMepE.so` 将全部明文 DEX 行为签名、XML 配置与 URL 压缩归零（`behav=[]`, `xmls=[]`, `launcher_activities=[]`）**，全靠静态清单+双证书特征与运行期 UTG/HSDR 兜底拦截。
 

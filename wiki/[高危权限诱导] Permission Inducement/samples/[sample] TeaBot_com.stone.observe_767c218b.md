@@ -11,9 +11,16 @@ target_sdk: 28
 date_analyzed: 2026-12-06
 parent_event: "../[事件] TeaBot与Anatsa官方商店多阶段Dropper绕过受限设置木马.md"
 tags: [sample-analysis, TeaBot, Anatsa, Android, A1无障碍诱导, 仿系统无障碍菜单克隆, BaseDexClassLoader反射注入, NP_Manager签名, 真机UTG实测]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\TeaBot__767c218be4.apk"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\TeaBot__767c218be4"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：TeaBot（`com.stone.observe` / `QR-Code Scanner: Add-On` / `767c218b`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[TeaBot__767c218be4.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/android/%E6%A0%B7%E6%9C%AC%E5%BA%93/%E6%81%B6%E6%84%8F%E6%A0%B7%E6%9C%AC/TeaBot__767c218be4.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\TeaBot__767c218be4.apk`)
+> - 真机 UTG 与静态审计目录：[TeaBot__767c218be4](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/TeaBot__767c218be4) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\TeaBot__767c218be4`)
 
 > **核心归档结论**：本剖析融合两枚实测在野 TeaBot（Anatsa）Add-On 变体——核心真机动态复现样本 **`767c218b`**（`com.stone.observe` / `QR-Code Scanner: Add-On`）及其 2023-06 同源姐妹样本 **`554e71b4`**（`com.lbugkgtau.iuzdlpqzr` / `Document AI Text Recognizer: Add-On`，南京 NP Manager 默认证书签名并混入 QQ 邮箱/华为 HMS 诱饵资源）。静态分析显示两者均以 `res/xml/asclllservizio.xml`（标志性意大利语 `servizio` 残留）声明无描述、全权无障碍服务，并将全部 `in.makaek.*` 业务类藏于反射加载的二阶段 DEX 中；而在真机（`emulator-5556`）运行期，样本 `767c218b` 在自有 Activity `InioawndOIADNwaiond` 内渲染出一个**像素级克隆三星 One UI 系统「无障碍」设置页面的假菜单**（内置 `Screen reader`、`Visibility enhancements`、`Installed services — 5 services` 等逼真条目），诱使受害者点击假菜单中的「已安装服务」条目从而无缝跳转真实系统无障碍列表，构成极具迷惑性的 **「高仿系统设置漏斗」诱导范式**。
 

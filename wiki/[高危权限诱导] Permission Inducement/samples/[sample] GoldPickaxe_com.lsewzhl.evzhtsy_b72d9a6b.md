@@ -9,9 +9,16 @@ first_seen: "2024"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者被假冒泰国财政部会计总署工作人员诱导侧载伪装成官方「Digital Pension」养老金应用的 GoldPickaxe APK，在无障碍设置页看到官方政务职能简介误以为是正版而开启无障碍服务，随后被应用内假活体核验引导录制人脸视频与身份证件用于 AI 换脸盗刷银行。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\b72d9a6bd2c350f4\\b72d9a6bd2c350f47c06dfa443ff7baa59eed090ead34bd553c0298ad6631875.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\b72d9a6bd2c350f47c06dfa443ff7baa59eed090ead34bd553c0298ad6631875.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] GoldPickaxe / Digital Pension（`com.lsewzhl.evzhtsy` · `b72d9a6bd2c3` · 仿泰国政务无障碍与生物特征收割）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[b72d9a6bd2c350f47c06dfa443ff7baa59eed090ead34bd553c0298ad6631875.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/b72d9a6bd2c350f4/b72d9a6bd2c350f47c06dfa443ff7baa59eed090ead34bd553c0298ad6631875.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\b72d9a6bd2c350f4\b72d9a6bd2c350f47c06dfa443ff7baa59eed090ead34bd553c0298ad6631875.apk`)
+> - 加密归档包：[b72d9a6bd2c350f47c06dfa443ff7baa59eed090ead34bd553c0298ad6631875.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/b72d9a6bd2c350f47c06dfa443ff7baa59eed090ead34bd553c0298ad6631875.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\b72d9a6bd2c350f47c06dfa443ff7baa59eed090ead34bd553c0298ad6631875.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：受害者安装高仿泰国财政部会计总署官方应用的 `Digital Pension`（`com.lsewzhl.evzhtsy`）后，在系统无障碍详情页看到逐字抄袭政府官网的泰语政务介绍而放松警惕开启无障碍权限，随后被应用内“退休金身份核验”界面诱导完成眨眼/转头刷脸录像并提交身份证，供团伙合成深伪视频绕过银行刷脸转账。
 

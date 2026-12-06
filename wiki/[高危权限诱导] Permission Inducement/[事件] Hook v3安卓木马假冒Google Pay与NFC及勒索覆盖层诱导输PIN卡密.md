@@ -33,3 +33,7 @@ Zimperium 2025 年 8 月披露 Hook v3 集成 107 条远控指令、覆盖 385 �
 
 ## 5. 权威一手信源
 - [Zimperium: Hook Version 3 Banking Trojan Analysis](https://zimperium.com/blog/hook-version-3-the-banking-trojan-with-the-most-advanced-capabilities)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [Hook (`com.weruzepufalo.mavimibe` / `341c5b8d`) — BBVA银行伪装+10品牌别名矩阵与type=2006悬浮WebView拒权死循环实测逆向](samples/[sample]%20Hook_com.weruzepufalo.mavimibe_341c5b8d.md)
+- [Hook (`com.xcytrjoux.cqhfynogu` / `9ba6ece1`) — 2025-01 Chrome Update三联特权服务+单空格DeviceAdmin与全密文加壳实测逆向](samples/[sample]%20Hook_com.xcytrjoux.cqhfynogu_9ba6ece1.md)

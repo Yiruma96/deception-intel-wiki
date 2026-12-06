@@ -9,9 +9,16 @@ first_seen: "2026-12-03 20:37:54"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者安装伪装为「Chrome」或波兰银行「IKO」的 Crocodilus 二阶段载荷后，被诱导开启全事件无障碍服务与设备管理器强制锁屏权，随后遭遇「12 小时内未备份助记词将失去钱包访问权」的倒计时恐吓弹窗并被无障碍直接窃取 12/24 位助记词。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\c59222cc8ef4a068\\c59222cc8ef4a068e2a97c97227e43105863a4b2c507d24c88625f853cf74711.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\c59222cc8ef4a068e2a97c97227e43105863a4b2c507d24c88625f853cf74711.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] Crocodilus / Chrome（`sizing.catsup.thriving` · `c59222cc8ef4` · 2026-12 最新二阶段包 × 双权配置与助记词收割机制）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[c59222cc8ef4a068e2a97c97227e43105863a4b2c507d24c88625f853cf74711.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/c59222cc8ef4a068/c59222cc8ef4a068e2a97c97227e43105863a4b2c507d24c88625f853cf74711.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\c59222cc8ef4a068\c59222cc8ef4a068e2a97c97227e43105863a4b2c507d24c88625f853cf74711.apk`)
+> - 加密归档包：[c59222cc8ef4a068e2a97c97227e43105863a4b2c507d24c88625f853cf74711.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/c59222cc8ef4a068e2a97c97227e43105863a4b2c507d24c88625f853cf74711.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\c59222cc8ef4a068e2a97c97227e43105863a4b2c507d24c88625f853cf74711.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：受害者通过假更新落地页安装伪装为 `Chrome`（2026-12 最新实测包 `sizing.catsup.thriving`；同家族实测包 `6d55d90d` 仿冒波兰 PKO 银行 `IKO`、`b9ddc7c5` 仿冒 `Magicstyle`）的 `Crocodilus` APK 后，在冷启动引导下授权 `AccessibilityService` 与 `DeviceAdminReceiver (<force-lock/>)`，随后在打开加密钱包时被恐吓“12 小时内必须完成助记词备份否则丧失访问权”，在用户点开真实钱包助记词页瞬间被无障碍解析器全文窃取。
 

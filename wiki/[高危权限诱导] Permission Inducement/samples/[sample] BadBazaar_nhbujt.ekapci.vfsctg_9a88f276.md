@@ -9,9 +9,16 @@ first_seen: "2024-02-26"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者从钓鱼链接或第三方渠道下载安装了伪造自签名、但图标与界面像素级冒充官方 Telegram 的 APT15 BadBazaar 木马包后，在正常聊天注册体验掩护下被诱导授予后台定位、通话记录、通讯录、录音与摄像头及安装包权限，并遭隐蔽窃密监控。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\9a88f276ccd1d7e7\\9a88f276ccd1d7e77da826cbcebfca128b96d01009795e4cffd7219e8f206e9d.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\9a88f276ccd1d7e77da826cbcebfca128b96d01009795e4cffd7219e8f206e9d.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] BadBazaar（APT15） / 木马化 Telegram（`nhbujt.ekapci.vfsctg` · `9a88f276ccd1` · 伪造自签名六图标全仿客户端权限收割实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[9a88f276ccd1d7e77da826cbcebfca128b96d01009795e4cffd7219e8f206e9d.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/9a88f276ccd1d7e7/9a88f276ccd1d7e77da826cbcebfca128b96d01009795e4cffd7219e8f206e9d.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\9a88f276ccd1d7e7\9a88f276ccd1d7e77da826cbcebfca128b96d01009795e4cffd7219e8f206e9d.apk`)
+> - 加密归档包：[9a88f276ccd1d7e77da826cbcebfca128b96d01009795e4cffd7219e8f206e9d.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/9a88f276ccd1d7e77da826cbcebfca128b96d01009795e4cffd7219e8f206e9d.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\9a88f276ccd1d7e77da826cbcebfca128b96d01009795e4cffd7219e8f206e9d.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：受害者安装看似与官方完全一致、实则使用随机包名（`nhbujt.ekapci.vfsctg`）与伪造自签证书（`CN=zhzc`）重打包的 APT15 `BadBazaar` 木马化 `Telegram` 客户端后，在毫无破绽的聊天登录与使用引导中被诱导一次性授予后台持续定位、通话记录、通讯录读写、录音、相机及安装未知应用权限，同时后台植入隐蔽监听与动态加载能力。
 

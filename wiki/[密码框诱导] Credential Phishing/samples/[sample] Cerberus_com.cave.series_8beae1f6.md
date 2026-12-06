@@ -9,9 +9,18 @@ first_seen: "2023"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者侧载安装了桌面名为 27 个纯空格隐身、而无障碍与设备管理器标签伪装为土耳其语「ANDROID GUNCELLEME（安卓更新）」的 Cerberus 木马后，被诱导开启无障碍服务并激活支持强制锁屏与擦除数据的设备管理器，随后遭遇银行密码覆盖层与短信/2FA 劫持。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\8beae1f6b21cec17\\8beae1f6b21cec17eed82fb7af25e1782d5b7bf10fd22369603313f1b1a5e5e4.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\8beae1f6b21cec17eed82fb7af25e1782d5b7bf10fd22369603313f1b1a5e5e4.zip"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\Cerberus__8beae1f6b2"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] Cerberus / `com.cave.series`（`8beae1f6b21c` · 27 空格隐身桌面名 × 土耳其语假“安卓更新”无障碍与擦机权限实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[8beae1f6b21cec17eed82fb7af25e1782d5b7bf10fd22369603313f1b1a5e5e4.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/8beae1f6b21cec17/8beae1f6b21cec17eed82fb7af25e1782d5b7bf10fd22369603313f1b1a5e5e4.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\8beae1f6b21cec17\8beae1f6b21cec17eed82fb7af25e1782d5b7bf10fd22369603313f1b1a5e5e4.apk`)
+> - 加密归档包：[8beae1f6b21cec17eed82fb7af25e1782d5b7bf10fd22369603313f1b1a5e5e4.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/8beae1f6b21cec17eed82fb7af25e1782d5b7bf10fd22369603313f1b1a5e5e4.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\8beae1f6b21cec17eed82fb7af25e1782d5b7bf10fd22369603313f1b1a5e5e4.zip`，密码 `infected`)
+> - 真机 UTG 与静态审计目录：[Cerberus__8beae1f6b2](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/Cerberus__8beae1f6b2) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\Cerberus__8beae1f6b2`)
 
 > **§4.4 界面诱骗一句话自检**：`Cerberus` 银行木马（`com.cave.series`）采用“桌面隐身 + 设置伪装”双面命名策略——桌面 `app_name` 硬编码为 **27 个纯空白空格**使图标在手机桌面几乎隐形，而在系统无障碍与设备管理器列表中将服务标签伪装为土耳其语 **`ANDROID GUNCELLEME`（“安卓系统更新”）**，诱导受害者在假更新引导下授予全屏窗口读取权限与 `<force-lock/> + <wipe-data/>` 设备管理权，进而实施银行密码框覆盖与动态 OTP 窃取。
 

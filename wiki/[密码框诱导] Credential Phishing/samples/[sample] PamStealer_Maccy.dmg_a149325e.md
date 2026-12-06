@@ -9,9 +9,14 @@ first_seen: "2026-07"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者从高仿网站下载伪装为知名 macOS 剪贴板工具 Maccy 的恶意 DMG 并按引导放行后，进程内直接用原生 NSAlert 渲染假系统认证密码框，并调用 libpam（pam_authenticate）在进程内校验开机密码真伪，彻底绕过 osascript 与 dscl 子进程监控。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\PamStealer.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] PamStealer / `Maccy.dmg`（`a149325ec777` · 原生 `NSAlert` × `libpam` 无子进程口令校验实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[PamStealer.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/mac/malware/objective_see/PamStealer.zip) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\PamStealer.zip`)
 
 > **§4.4 界面诱骗一句话自检**：受害者误入仿冒开源剪贴板工具 `Maccy` 的钓鱼下载站并安装恶意磁盘映像 `Maccy.dmg` 后，木马主程序绕过 `osascript`，在自身进程内直接调用原生 AppKit `NSAlert` 渲染高仿系统密码弹窗，并通过动态链接 `libpam`（`pam_authenticate`）完成零子进程（无 `dscl` / `sudo` 派生）的本机口令真伪校验，校验通过后静默提取钥匙串与加密资产。
 

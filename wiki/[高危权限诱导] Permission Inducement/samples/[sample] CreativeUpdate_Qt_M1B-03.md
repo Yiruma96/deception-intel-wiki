@@ -14,9 +14,14 @@ coercion_mechanisms: [trojanized_browser_update, system_process_masquerade, dock
 evasion_techniques: [qt5_self_drawn_client, spotlight_mdworker_spoofing, firefox_bundle_id_hijack]
 solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
 tags: [sample-analysis, CreativeUpdate, macOS, 高危权限诱导, Qt5自绘框架, 冒充mdworker, 盗用Firefox包名, LSUIElement隐身, 原生控件树盲区]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\CreativeUpdate.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：OSX.CreativeUpdate（`Firefox 58.0.2.dmg` / `mdworker` / `M1B-03`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[CreativeUpdate.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/mac/malware/objective_see/CreativeUpdate.zip) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\CreativeUpdate.zip`)
 
 > **核心归档结论**：本样本（Objective-See 实测档案 `M1B-03`，总包 67.1 MB，68 个成员）是 Patrick Wardle 曝光的 **OSX.CreativeUpdate 供应链/下载站劫持实测真身**。与 Flutter 跨平台自绘样本 `FlutterShell` 互为印证，本样本一方面在 `Firefox 58.0.2.dmg` 中直接盗用官方 `CFBundleIdentifier="org.mozilla.firefox"` 并开启 **`LSUIElement=true`** 隐身驻留；另一方面将核心后门/挖矿客户端封装在名为 **`mdworker`**（冒充 macOS 系统 Spotlight 索引守护进程）的 64 MB **Qt5 跨平台自绘应用**（捆绑无签名 `QtCore.framework` 6.25 MB、`QtNetwork.framework` 1.52 MB、`QtSql.framework`、`QtWebSockets.framework`）内，同时展示了桌面端「系统进程名冒充 + 大体积 Qt 自绘容器造成原生控件树文本盲区」双重对抗手法。
 

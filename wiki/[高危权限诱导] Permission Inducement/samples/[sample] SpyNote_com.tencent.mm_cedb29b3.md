@@ -11,9 +11,16 @@ target_sdk: 28
 date_analyzed: 2026-12-06
 parent_event: "../[事件] MedusaV3与BingoMod与CraxsRAT与SpyNote远控木马.md"
 tags: [sample-analysis, SpyNote, CraxsRAT, Android, A1无障碍诱导, 盗用微信包名, 空白应用名隐身, 99项全量权限, 剪贴板后台读取, 2026样本]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\cedb29b3dff81aa6\\cedb29b3dff81aa6652eebd774a501452b16547b627939405f5fb74da849bd09.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\cedb29b3dff81aa6652eebd774a501452b16547b627939405f5fb74da849bd09.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：SpyNote 2026-11 变体（`com.tencent.mm` / 空白应用名 / `cedb29b3`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[cedb29b3dff81aa6652eebd774a501452b16547b627939405f5fb74da849bd09.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/cedb29b3dff81aa6/cedb29b3dff81aa6652eebd774a501452b16547b627939405f5fb74da849bd09.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\cedb29b3dff81aa6\cedb29b3dff81aa6652eebd774a501452b16547b627939405f5fb74da849bd09.apk`)
+> - 加密归档包：[cedb29b3dff81aa6652eebd774a501452b16547b627939405f5fb74da849bd09.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/cedb29b3dff81aa6652eebd774a501452b16547b627939405f5fb74da849bd09.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\cedb29b3dff81aa6652eebd774a501452b16547b627939405f5fb74da849bd09.zip`，密码 `infected`)
 
 > **核心归档结论**：本样本是 **2026 年 11 月在野捕获的 SpyNote / CraxsRAT 系远控木马极高危伪装样本**。攻击者在打包阶段一次性叠加了三大极端规避与接管手段：**① 直接盗用微信官方包名 `com.tencent.mm`**（借国民级 IM 包名欺骗粗放型白名单或误导受害者）；**② 将桌面与系统列表显示名 `app_name` 置为完全空白字符串 `""`**（利用无标题条目在桌面与应用列表实现「视觉隐身」）；**③ 一次性在 Manifest 中暴力声明高达 99 项全量系统/特权/危险权限**（涵盖 `BIND_ACCESSIBILITY_SERVICE`、`SYSTEM_ALERT_WINDOW`、`REQUEST_INSTALL_PACKAGES`、`READ_CLIPBOARD_IN_BACKGROUND`、`WRITE_SECURE_SETTINGS`、`CAPTURE_AUDIO_OUTPUT`、`ACCESS_SUPERUSER` 与 `SET_VOLUME_KEY_LONG_PRESS_LISTENER`），并通过外层加密保护令明文 DEX 行为签名与资源字符串全部隐藏，代表典型的「无名隐身 + 全权限接管」移动 RAT 形态。
 

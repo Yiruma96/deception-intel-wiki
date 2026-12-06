@@ -9,9 +9,14 @@ first_seen: "2026"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者在 macOS 端经 ClickFix 假 GitHub 下载页粘贴命令执行 AmnesiaStealer 后，Rust 原生 Mach-O 跳过 osascript 直接渲染加载官方 SystemSettings.icns 的原生 NSAlert 假密码框并经 dscl 校验口令，随后利用 sudo 与 APFS 快照（/tmp/.snap_tcc）绕过 TCC 窃取 Safari Cookie 与钥匙串。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\AmnesiaStealer.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] AmnesiaStealer / `macos-hybrid-stealer`（`5cabc30fd1bd` · Rust 原生 `NSAlert.rs` 假系统设置密码框 × APFS 快照绕过 TCC 实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[AmnesiaStealer.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/mac/malware/objective_see/AmnesiaStealer.zip) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\AmnesiaStealer.zip`)
 
 > **§4.4 界面诱骗一句话自检**：受害者在伪造 GitHub 的 macOS ClickFix 落地页粘贴命令运行 `AmnesiaStealer` 后，样本内嵌的 Rust 原生模块（`NSAlert.rs`）绕过传统的 `osascript` 命令行监控，直接读取苹果官方 `SystemSettings.icns` 渲染高仿系统密码弹窗并通过 `dscl /Local/Default -authonly` 验证口令真伪，得手后以 `sudo -S` 配合 APFS 快照绕过 TCC 全盘限制窃取 Safari 与钥匙串凭据。
 

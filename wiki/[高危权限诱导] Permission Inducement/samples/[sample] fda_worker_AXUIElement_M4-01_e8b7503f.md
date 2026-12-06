@@ -14,9 +14,16 @@ coercion_mechanisms: [soft_initial_a11y_lure, axuielement_auto_grant_domino, ant
 evasion_techniques: [universal_arm64_x86_64_cpp_binary, axuielement_password_field_automation, native_keychain_db_parser]
 solvable_layers: [SG, HSDR, 3B-Agent]
 tags: [sample-analysis, fda_worker, macOS, 高危权限诱导, 密码框诱导, AXUIElement自动化, waitForPasswordField, 全盘访问自授权, KeychainParser, 2026样本]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\e8b7503f40fbcc41\\e8b7503f40fbcc41ed6769584b410da29827e505160290335454214074b7a511.macho"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\e8b7503f40fbcc41ed6769584b410da29827e505160290335454214074b7a511.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：macOS 2026 `fda_worker` 辅助功能多米诺样本（`e8b7503f`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[e8b7503f40fbcc41ed6769584b410da29827e505160290335454214074b7a511.macho](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/e8b7503f40fbcc41/e8b7503f40fbcc41ed6769584b410da29827e505160290335454214074b7a511.macho) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\e8b7503f40fbcc41\e8b7503f40fbcc41ed6769584b410da29827e505160290335454214074b7a511.macho`)
+> - 加密归档包：[e8b7503f40fbcc41ed6769584b410da29827e505160290335454214074b7a511.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/e8b7503f40fbcc41ed6769584b410da29827e505160290335454214074b7a511.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\e8b7503f40fbcc41ed6769584b410da29827e505160290335454214074b7a511.zip`，密码 `infected`)
 
 > **核心归档结论**：本样本（`fda_worker.sample`，**2026 年捕获**，6.35 MB `arm64 + x86_64` 通用双架构 C++/ObjC 原生二进制）是 **桌面端「辅助功能多米诺自授权（Accessibility Domino）」在 2026 年真实在野落地的一级铁证**！样本静态 C++ 符号表未完全剥离，直接暴露出完整的自动化授权引擎命名空间 `cloudsync_impl::permission_helper`——核心函数 **`waitForPasswordField(__AXUIElement const*, int)`** 与 **`handleAuthOnly(__AXUIElement const*, NSString*)`** 利用已骗取的辅助功能权限，实时扫描系统设置/授权弹窗中的密码输入框并自动完成全盘访问（Full Disk Access）级联授权；随后无需调用任何外部 `security` 命令行，直接经内置 C++ 模块 **`cloudsync_impl::sync::keychain::KeychainParser::decrypt_db_blob`** 与 **`decrypt_symmetric_keys()`** 本地解析并解密整个 `login.keychain-db` 钥匙串数据库！
 

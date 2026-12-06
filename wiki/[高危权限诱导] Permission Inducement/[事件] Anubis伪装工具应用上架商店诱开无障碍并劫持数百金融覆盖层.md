@@ -45,3 +45,4 @@ tags:
 ### 实测在野样本逆向剖析（直接挂载）
 
 - [`[sample] Anubis_ivo.baxkjggmgror.itiukv_2d8c7e26.md`](./samples/%5Bsample%5D%20Anubis_ivo.baxkjggmgror.itiukv_2d8c7e26.md) — 全明文源码 + 真机 UTG 实测（桌面 `MX Player` vs 无障碍 `Google Play Protect` 双轨分裂 + `setCancelable(false)` 假故障索要使用情况统计 + 700ms 定时强跳 + 真机拒权后 `+2.0s` 级联补刀电池优化白名单 + `System Error 495` 防卸载）
+- [AnubisDropper (`apps.mustak.sason` / `9046270d`) — 冷启动自隐图标+500ms后台轮询居中Toast与西里尔ОК假错防撤权实测逆向](samples/[sample]%20AnubisDropper_apps.mustak.sason_9046270d.md)

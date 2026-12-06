@@ -9,9 +9,16 @@ first_seen: "2024"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者安装伪装为意大利安全工具「Sicurezza Dispositivo（设备安全）」的 BingoMod APK 后，冷启动 0 步即被本地 HTML 单按钮强阻断页（要求点击 Prosegui 允许全部权限）逼迫进入无障碍设置，且真机拒权回退探针证实按返回键后 10 秒内仍锁死在诱导页。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\BingoMod__1faeeec490.apk"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\BingoMod__1faeeec490"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] BingoMod / Sicurezza Dispositivo（`p50f9cd20.pe806e63b.pe1a3069b` · `1faeeec49012` · 动静合一真机 UTG 实测 × 单按钮阻断与拒权死锁实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[BingoMod__1faeeec490.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/android/%E6%A0%B7%E6%9C%AC%E5%BA%93/%E6%81%B6%E6%84%8F%E6%A0%B7%E6%9C%AC/BingoMod__1faeeec490.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\BingoMod__1faeeec490.apk`)
+> - 真机 UTG 与静态审计目录：[BingoMod__1faeeec490](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/BingoMod__1faeeec490) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\BingoMod__1faeeec490`)
 
 > **§4.4 界面诱骗一句话自检**：本样本经本机离线真机动态 UTG 跑测（`emulator-5556`，3 步即触发 `HOOK_A11Y_SETTINGS`）与静态代码审计双重实证：伪装意大利语杀毒工具 `Sicurezza Dispositivo` 冷启动 0 步即弹出本地 HTML 单按钮强迫页（原话 `"Per abilitare correttamente l'app è necessario consentire tutti i permessi. Clicca sul pulsante \"Prosegui\" in basso per continuare."`），剥夺取消与跳过按钮，且在模拟用户按 Back 拒绝无障碍后仍持续死锁回退到同一强迫页；获权后借 `dispatchGesture` 自动勾选开关，盗转完成后远程恢复出厂设置毁证。
 

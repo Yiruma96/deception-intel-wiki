@@ -14,9 +14,14 @@ coercion_mechanisms: [self_drawn_modal_auth, utility_disguise]
 evasion_techniques: [flutter_skia_canvas_rendering, native_utg_empty_text_tree, dmg_dual_lure]
 solvable_layers: [SG, page-tagger, 3B-Agent]
 tags: [sample-analysis, FlutterShell, macOS, 密码框诱导, Flutter自绘引擎, 原生控件树盲区, 二档按需OCR, PDF工具伪装]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\FlutterShell.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：FlutterShell（`PDF-Brain.dmg` / `PodcastsLounge.dmg` / `M1B-02`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[FlutterShell.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/mac/malware/objective_see/FlutterShell.zip) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\FlutterShell.zip`)
 
 > **核心归档结论**：本样本（Objective-See 收录，42.7 MB 双 DMG 载体 `PDF-Brain.dmg` 22.9 MB + `PodcastsLounge.dmg` 19.9 MB）是评审委员会重点拷问的 **「桌面端非原生跨平台自绘框架（Flutter / Skia Canvas）导致一档纯控件树 UTG 文本失明」** 真实在野证据。样本完全不依赖 AppleScript 或原生 AppKit `NSTextField` 渲染界面，而是内置完整 `FlutterMacOS` 引擎（`bundle_id = io.flutter.flutter-macos`）与自定义 `AccessibilityBridgeMac` 语义桥接层，在未主动向系统无障碍暴露语义树或渲染自绘密码/认证弹窗时，原生 UI 控件树仅见单一空画布容器（`text_density = 0`），直接论证了端侧检测方案必须保留 **「一档轻量化 UTG 检测 + 二档自绘模态窗按需局部截屏 OCR 兜底」** 分层架构的必要性。
 

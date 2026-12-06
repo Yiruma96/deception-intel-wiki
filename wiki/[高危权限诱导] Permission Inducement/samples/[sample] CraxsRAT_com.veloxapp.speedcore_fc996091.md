@@ -9,9 +9,16 @@ first_seen: "2026"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者安装伪装为「Safe Russia」安全应用的 CraxsRAT 二阶段载荷后，在引导流程中被同时诱骗开启无障碍服务、通知使用权（Notification Reader）及屏幕共享，且样本内置无线调试 ADB 6 位配对码提取逻辑与零亮度黑屏控机模块。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\fc99609172910a8f\\fc99609172910a8fad9522b374f8bae21e5805abdf052a49029edb53620a8e8c.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\fc99609172910a8fad9522b374f8bae21e5805abdf052a49029edb53620a8e8c.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] CraxsRAT / Safe Russia（`com.veloxapp.speedcore` · `fc9960917291` · 无障碍 × 通知监听 × 无线 ADB 配对复合样本）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[fc99609172910a8fad9522b374f8bae21e5805abdf052a49029edb53620a8e8c.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/fc99609172910a8f/fc99609172910a8fad9522b374f8bae21e5805abdf052a49029edb53620a8e8c.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\fc99609172910a8f\fc99609172910a8fad9522b374f8bae21e5805abdf052a49029edb53620a8e8c.apk`)
+> - 加密归档包：[fc99609172910a8fad9522b374f8bae21e5805abdf052a49029edb53620a8e8c.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/fc99609172910a8fad9522b374f8bae21e5805abdf052a49029edb53620a8e8c.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\fc99609172910a8fad9522b374f8bae21e5805abdf052a49029edb53620a8e8c.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：受害者被诱导安装伪装成“安全防护工具” `Safe Russia` 的二阶段 `CraxsRAT` APK（`targetSdk=35`），在授权向导中交出无障碍权限、通知监听权（`Notification Reader`）与 `MediaProjection` 录屏权限，同时恶意代码监测并引导无线调试（Wireless ADB）6 位配对码建立更高权限的本机 ADB 通道，并支持将屏幕亮度置零实施黑屏窃密。
 

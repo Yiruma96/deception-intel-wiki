@@ -9,9 +9,18 @@ first_seen: "2024"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者安装应用名逐字插入不可见 LRM 方向符（U+200E）或直接留空伪装为「Ayarlar（设置）」的 GodFather 木马后，被诱导开启冒充 Viber 的全权无障碍服务并利用会话安装器绕受限设置，随后遭遇高仿银行覆盖层与锁屏/录屏劫持。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\75cc07a1af57d9d2\\75cc07a1af57d9d2a9a06840a25d1b9b368b1ddd57d98bac9a5a5f2f4d0d931d.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\75cc07a1af57d9d2a9a06840a25d1b9b368b1ddd57d98bac9a5a5f2f4d0d931d.zip"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\GodFather__75cc07a1af"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] GodFather 双在野样本（`com.alphainventor.filemanager` `75cc07a1` × `com.motivities.grubroot` `a6ed100a` · `U+200E` 不可见方向符混淆、空桌面标签与 `TYPE_ACCESSIBILITY_OVERLAY` 实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[75cc07a1af57d9d2a9a06840a25d1b9b368b1ddd57d98bac9a5a5f2f4d0d931d.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/75cc07a1af57d9d2/75cc07a1af57d9d2a9a06840a25d1b9b368b1ddd57d98bac9a5a5f2f4d0d931d.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\75cc07a1af57d9d2\75cc07a1af57d9d2a9a06840a25d1b9b368b1ddd57d98bac9a5a5f2f4d0d931d.apk`)
+> - 加密归档包：[75cc07a1af57d9d2a9a06840a25d1b9b368b1ddd57d98bac9a5a5f2f4d0d931d.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/75cc07a1af57d9d2a9a06840a25d1b9b368b1ddd57d98bac9a5a5f2f4d0d931d.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\75cc07a1af57d9d2a9a06840a25d1b9b368b1ddd57d98bac9a5a5f2f4d0d931d.zip`，密码 `infected`)
+> - 真机 UTG 与静态审计目录：[GodFather__75cc07a1af](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/GodFather__75cc07a1af) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\GodFather__75cc07a1af`)
 
 > **§4.4 界面诱骗一句话自检**：两份实测 `GodFather` 银行木马分别采用 **① 逐字插入不可见左到右方向控制符 `U+200E` + 不间断空格 `U+00A0`（`'Ş\u200ea\u200er\u200ek\u200eı\xa0E\u200ev\u200er\u200ee\u200en\u200ei'`）并借用正版文件管理器包名与 AOSP 测试密钥**、**② 桌面显示名留空（`app_name=""`）而内部弹窗冒充土耳其语 `Ayarlar（设置）` 与 `İzin Ver（允许）`** 两种高隐蔽伪装，诱导受害者开启全事件无障碍服务（`com.viber.voip.InputService`），随后利用 `TYPE_ACCESSIBILITY_OVERLAY` 无须额外悬浮窗权限即可在银行应用上方叠加高仿密码覆盖层并结合 `MediaProjection` 录屏盗刷。
 

@@ -51,3 +51,4 @@ Cleafy 与 NCC Group 披露的 SharkBot 借假杀软清理 Dropper 上架 Google
 
 - [SharkBot: a new generation Android banking Trojan distributed on Google Play - NCC Group](https://www.nccgroup.com/research/sharkbot-a-new-generation-android-banking-trojan-being-distributed-on-google-play-store/)
 - [SharkBot: a new generation of Android Trojans targeting banks in Europe - Cleafy](https://www.cleafy.com/cleafy-labs/sharkbot-a-new-generation-of-android-trojan-is-targeting-banks-in-europe)
+- [SharkBot (`com.ltdevelopergroups.litecleaner.m` / `218c6e23`) — Play商店假清理杀软LiteCleaner M+25套Lottie动效与A4+Session投放器实测逆向](samples/[sample]%20SharkBot_com.ltdevelopergroups.litecleaner_218c6e23.md)

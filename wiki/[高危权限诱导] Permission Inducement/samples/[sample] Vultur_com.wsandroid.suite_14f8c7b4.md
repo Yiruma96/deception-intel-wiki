@@ -9,9 +9,16 @@ first_seen: "2024"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者接到短信/回拨电话恐吓银行账户异常后，被诱导从钓鱼页下载经 AOSP 测试私钥重签名的木马化「McAfee Security」，在全套正版安全扫描与数据泄露预警动效掩护下开启无障碍、悬浮窗与本地 VPN 权限，进而遭远程 VNC 控屏盗刷。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\14f8c7b4b5cca8e0\\14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] Vultur / 重签名 McAfee Security（`com.wsandroid.suite` · `14f8c7b4b5cc` · 正版杀软全套 UI 重打包 × AOSP 测试密钥与 11 项高危 API 实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/14f8c7b4b5cca8e0/14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\14f8c7b4b5cca8e0\14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505.apk`)
+> - 加密归档包：[14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：受害者被“银行账户疑似未授权交易”短信诱使回拨假反诈热线，在客服指导下安装了一款包名、图标、动效与正版完全一致（`com.wsandroid.suite` / `McAfee Security`）、实则由公开 **AOSP 测试密钥（`android@android.com`）重签名**的 `Vultur` 木马，在正版恐吓式隐私预警页面掩护下交出安装未知应用、悬浮窗、无障碍与 VPN 权限，随后被远程 AlphaVNC 控机清空账户。
 

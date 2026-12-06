@@ -15,9 +15,16 @@ coercion_mechanisms: [fake_chrome_update, triple_privilege_lock, silent_dnd_hija
 evasion_techniques: [aosp_testkey_signing, fake_json_encrypted_payload, xiaomi_security_center_perms, ad_sdk_decoy_stuffing]
 solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
 tags: [sample-analysis, Octo, Coper, Android, A1无障碍诱导, A2设备管理器, A4通知监听, 小米安全中心权限, 伪JSON加密载荷, AOSP测试密钥, 2025样本]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\6316ca685bcf327e\\6316ca685bcf327e12bd0494395315c2a30d12c3031ba0cabe6f75bdb1a4ac0b.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\6316ca685bcf327e12bd0494395315c2a30d12c3031ba0cabe6f75bdb1a4ac0b.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：Octo / Coper 2025-02 工厂同源变体（`com.sense.cruel` / `Chrome` / `6316ca68`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[6316ca685bcf327e12bd0494395315c2a30d12c3031ba0cabe6f75bdb1a4ac0b.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/6316ca685bcf327e/6316ca685bcf327e12bd0494395315c2a30d12c3031ba0cabe6f75bdb1a4ac0b.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\6316ca685bcf327e\6316ca685bcf327e12bd0494395315c2a30d12c3031ba0cabe6f75bdb1a4ac0b.apk`)
+> - 加密归档包：[6316ca685bcf327e12bd0494395315c2a30d12c3031ba0cabe6f75bdb1a4ac0b.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/6316ca685bcf327e12bd0494395315c2a30d12c3031ba0cabe6f75bdb1a4ac0b.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\6316ca685bcf327e12bd0494395315c2a30d12c3031ba0cabe6f75bdb1a4ac0b.zip`，密码 `infected`)
 
 > **核心归档结论**：本样本（`2025-02-08` 捕获，2.28 MB）与 Wave 3 实测的 `Octo 2025-02-26`（`com.palm.grab` / `09dcc7dc`）相隔仅 18 天，两者从二进制层面提供了 **Octo 地下自动构建工厂（Builder Factory）规模化量产的铁证**：完全相同的 `ver=9.1(9)`、完全相同的三权组件编号规律（`com.taxi.p024l` / `p078p` / `p092o` / `p045l` 对比 `com.mimic.p024l` / `p078p` / `p092o` / `p045l`）、完全相同的原生解密库 **`libvixt.so`**、完全相同的 **3 项小米安全中心专属权限**（`ACCESS_SECURITY_CENTER`、`ACCESS_SECURE_ELEMENT`、`AUTH_SERVICE`），以及**完全相同体积（156,934 字节 vs 156,961 字节）的随机 3 字母伪 JSON 高熵加密载荷 `assets/JRY.json`**（对比 `assets/xBI.json`），仅更换了签名密钥（改为 AOSP 测试密钥 `android@android.com`）与良性噪声资产（换为 Juspay `Hyper OS`、`AppNexus`、`GTM` 配置文件）以实现批量换壳免杀。
 

@@ -11,9 +11,16 @@ target_sdk: 26
 date_analyzed: 2026-12-06
 parent_event: "../[事件] BasBanke借社交媒体推广假优化工具上架商店窃取巴西网银凭据.md"
 tags: [sample-analysis, BasBanke, Android, A1无障碍诱导, 密码框诱导, 零读屏权限覆盖层, TTS语音诱导, 冒充GoogleInforma, 假省电32%遮罩, 1秒定时器重跳, 真机UTG实测]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\basbanke__0821c5c27d.apk"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\basbanke__0821c5c27d"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：BasBanke（`igr.manobom.inla` / `Quem te visitou` / `0821c5c2`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[basbanke__0821c5c27d.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/android/%E6%A0%B7%E6%9C%AC%E5%BA%93/%E6%81%B6%E6%84%8F%E6%A0%B7%E6%9C%AC/basbanke__0821c5c27d.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\basbanke__0821c5c27d.apk`)
+> - 真机 UTG 与静态审计目录：[basbanke__0821c5c27d](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/basbanke__0821c5c27d) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\basbanke__0821c5c27d`)
 
 > **核心归档结论**：本样本是拉美/巴西极具代表性的 **BasBanke 银行木马全明文 B4A 源码 + 真机动态 UTG 双证样板**，其最大研究价值在于击碎了一个常见静态检测误区——**「无障碍 XML 未声明 `canRetrieveWindowContent=True` 且未声明 `canPerformGestures=True` 就不算高危银行木马」**！实测发现该样本刻意把 `canRetrieveWindowContent` 与 `canPerformGestures` 全部置为 **`False`** 以大幅降低静态敏感能力评分，实际却只需监听全局窗口切换事件即可精准识别巴西各大网银 App 切至前台，随即通过 `SYSTEM_ALERT_WINDOW` 覆盖层窃取网银凭据；在诱导开启无障碍阶段，更祭出了罕见的 **「单按钮社交窥私诱饵（`Quem te visitou` 谁看过你主页）+ 绿字富文本路径弹窗 + 伪装 `Google Informa:` Toast + TTS 语音口头引导 + 1 秒 Timer 死循环重跳 + 获权后假系统『省电 32%』遮罩掩护与 `HOME/BACK` 反撤权」** 组合拳！
 

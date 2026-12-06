@@ -6,12 +6,12 @@ updated: "2026-12-06"
 
 # [总览] 端侧诱骗APT行动总索引（MOC）
 
-> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **224** 篇，最后更新：`2026-12-06`，覆盖至 `Hop-90B`）。
+> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **226** 篇，最后更新：`2026-12-06`，覆盖至 `Hop-91B`）。
 
 ## [金融欺诈] Financial Fraud（0 篇）
 
 
-## [高危权限诱导] Permission Inducement（82 篇）
+## [高危权限诱导] Permission Inducement（83 篇）
 
 - [[[APT] APT-C-23（Arid Viper）伪装加密聊天与邀请码商店SpyC23间谍软件]]
 - [[[APT] APT28组织OSX.Komplex将木马封装为航天规划PDF图标应用包诱导双击展示真文档掩护驻留案]]
@@ -90,6 +90,7 @@ updated: "2026-12-06"
 - [[[APT] WyrmSpy与DragonEgg APT41仿冒系统通知与聊天应用安卓监控]]
 - [[[APT] 伊朗关联组织AppMilad伪装免费虚拟专网与接码应用投放RatMilad诱导高危权限窃密案]]
 - [[[APT] 假冒加密风投机构与行业记者通过克隆Calendly预约页诱导授权及植入木马盗币案]]
+- [[[APT] 朝鲜Contagious Interview假招聘官诱导开发者挂载MiroTalk与FreeConference视频会议DMG窃取钥匙串案]]
 - [[[APT] 朝鲜关联团伙假冒Web3风投邀约Zoom会议投递伪造音频补丁盗币]]
 - [[[APT] 朝鲜关联组织伪造MiroTalk与FreeConference视频会议页诱装远控木马]]
 - [[[APT] 朝鲜关联组织借区块链合作诱饵投递伪装评估应用包部署SpectralBlur后门案]]
@@ -132,7 +133,7 @@ updated: "2026-12-06"
 - [[[APT] 朝鲜APT虚假面试与仿冒会议软件命令执行诱骗]]
 - [[[APT] 朝鲜BlueNoroff假冒Zoom深度伪造音频故障与ClickFix入侵Web3案]]
 
-## [APT攻击] APT Campaigns（112 篇）
+## [APT攻击] APT Campaigns（113 篇）
 
 - [[[APT] Andariel（Onyx Sleet）劫持企业内部更新与医疗勒索筹资间谍链]]
 - [[[APT] APT10向日企发送伪装政务通知加密压缩包与双扩展名可执行文件诱骗点击]]
@@ -219,6 +220,7 @@ updated: "2026-12-06"
 - [[[APT] SideWinder APT海事与核能主题文档远程模板注入投放StealerBot框架]]
 - [[[APT] SideWinder 南亚海事国防与核能DOCX远程模板注入RTF漏洞链]]
 - [[[APT] Silence金融黑客集团利用同行失陷邮箱投递伪装开户与银行结算请求的帮助文档入侵银行内网案]]
+- [[[APT] StealJob（DoNot APT-C-35）仿冒Google Update Service拼写混淆包名借单按钮弹窗诱开无障碍窃密案]]
 - [[[APT] Stealth Falcon假冒记者私信投递短链与伪造安全网关加密提示文档诱导启用宏监控案]]
 - [[[APT] TA2541投递云盘托管的航空零部件询价与包机行程双扩展名脚本植入AsyncRAT案]]
 - [[[APT] TA453冒充智库播客邀约先发良性带密链接脱敏再诱点加密ZIP内伪装LNK]]

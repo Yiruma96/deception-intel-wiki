@@ -14,9 +14,14 @@ coercion_mechanisms: [system_masquerade, dockless_lsuielement, delayed_surprise_
 evasion_techniques: [csidentity_native_password_oracle, zero_dscl_zero_osascript, bundle_id_mismatch]
 solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
 tags: [sample-analysis, macOS, 密码框诱导, 假密码框, CSIdentityAuthenticateUsingPassword, 零dscl校验, LSUIElement隐身, Chrome假更新, 2024样本]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\malwarebazaar\\1f2fbb8b654cc6b2cc635a00b01f32385d134b371674f800f0a420b590d55362.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：Chrome-App 2024 变体（`Chrome-App (4).dmg` / `app.app` / `1f2fbb8b`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[1f2fbb8b654cc6b2cc635a00b01f32385d134b371674f800f0a420b590d55362.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/mac/malware/malwarebazaar/1f2fbb8b654cc6b2cc635a00b01f32385d134b371674f800f0a420b590d55362.zip) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\malwarebazaar\1f2fbb8b654cc6b2cc635a00b01f32385d134b371674f800f0a420b590d55362.zip`)
 
 > **核心归档结论**：本样本（`Chrome-App (4).dmg`，2024 捕获，UDIF 解压 3.02 MB）揭示了 macOS 假密码框木马对抗 EDR 监控的一条关键底层演进路线：**彻底放弃易被命令行监控捕获的 `dscl . authonly` 与 `libpam`，转而直接调用苹果 CoreServices 底层 C API `@_CSIdentityAuthenticateUsingPassword`** 在进程内存内部完成本地账户口令真伪验证！同时在身份层采取极端错位与隐身设计——外部投递文件名冒充 Google Chrome（`Chrome-App (4).dmg`），内部 `Info.plist` 真实标识却是毫无关联的简写 `bundle_name="upd"`、`bundle_id="app.app"`，并开启 **`LSUIElement=true`** 隐藏程序坞（Dock）与菜单栏图标，为「后台无图标潜伏 → 延迟突袭假系统密码框」提供完美掩护。
 

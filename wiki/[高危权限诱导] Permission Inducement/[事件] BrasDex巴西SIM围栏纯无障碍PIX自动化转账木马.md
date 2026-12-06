@@ -16,3 +16,6 @@
 ### 汇聚信源与样本
 * [ThreatFabric: BrasDex — A New Brazilian ATS Android Banker with Ties to Desktop Malware](https://www.threatfabric.com/blogs/double-trouble-in-latam)
 * [Zimperium: 2023 Mobile Banking Heists Report (PDF)](https://lp.zimperium.com/hubfs/MAPS_MTD/WP/FIN/2023_Mobile_Banking_Heists_Report.pdf)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [BrasDex (`com.ourselves.resort` / `3b668051`) — Auto.js引擎冷启动全屏TYPE_ACCESSIBILITY_OVERLAY与waitForEnabled(-1)死循环实测逆向](samples/[sample]%20BrasDex_com.ourselves.resort_3b668051.md)

@@ -15,9 +15,16 @@ coercion_mechanisms: [dual_identity_split, sim_binding_lure, single_space_hidden
 evasion_techniques: [android_debug_cert, huawei_oppo_oplus_oem_perms, gresstr_word_salad_ml_poisoning, vpn_firewall_av_block]
 solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
 tags: [sample-analysis, SpyMax, SpyNote, Android, A1无障碍诱导, A2设备管理器, A8_VpnService防火墙, 华为OEM权限, OPPO权限, canTakeScreenshot, 巴西Caixa银行, 词表投毒, 2025样本]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\ec856bb2a5c3359e\\ec856bb2a5c3359e06e672ca9effc7a22553b6ecc31936f378857c3390dd6b3d.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\ec856bb2a5c3359e06e672ca9effc7a22553b6ecc31936f378857c3390dd6b3d.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：SpyMax 2025-03 变体（`build.ledear.ryeuy` / `Credito` → `System Keyboard` / `ec856bb2`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[ec856bb2a5c3359e06e672ca9effc7a22553b6ecc31936f378857c3390dd6b3d.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/ec856bb2a5c3359e/ec856bb2a5c3359e06e672ca9effc7a22553b6ecc31936f378857c3390dd6b3d.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\ec856bb2a5c3359e\ec856bb2a5c3359e06e672ca9effc7a22553b6ecc31936f378857c3390dd6b3d.apk`)
+> - 加密归档包：[ec856bb2a5c3359e06e672ca9effc7a22553b6ecc31936f378857c3390dd6b3d.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/ec856bb2a5c3359e06e672ca9effc7a22553b6ecc31936f378857c3390dd6b3d.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\ec856bb2a5c3359e06e672ca9effc7a22553b6ecc31936f378857c3390dd6b3d.zip`，密码 `infected`)
 
 > **核心归档结论**：本样本是 **2025 年 3 月 31 日捕获的 SpyMax / SpyNote 高配全明文实测样板（15 项核心 DEX 恶意行为 API 全命中 + 162 条资源字符串）**，在「国产 OEM 定向绕过」与「三权全开」维度极具代表性：**① 单包同时声明华为（`com.huawei.permission.external_app_settings.USE_COMPONENT`）与 OPPO/OPLUS（`oplus.permission.OPLUS_COMPONENT_SAFE`、`oppo.permission.OPPO_COMPONENT_SAFE`）三项国产厂商专属组件权限**；**② 罕见集齐 `AccessibilityService`（含 `canTakeScreenshot="true"` 实时截屏能力、描述 `"Allow to continue 2025"`）+ `DeviceAdminReceiver`（`force-lock` + `wipe-data`）+ `VpnService`（`FirewallServices` 本地防火墙阻断安全软件通信）三大特权**；**③ 桌面伪装信贷应用 `Credito`，内部 `app_name` 却自称 `System Keyboard` 并预埋单空格隐藏别名 `FirstLauncherAlias (label=' ')`**；**④ 针对巴西 Caixa 银行（`hxxp://170.238.45.42/CAIXA/`）、Binance、Trust Wallet 与微信实施监控，并塞入上千词随机词典乱码 `GRESSTR` 投毒端侧文本分类模型**。
 

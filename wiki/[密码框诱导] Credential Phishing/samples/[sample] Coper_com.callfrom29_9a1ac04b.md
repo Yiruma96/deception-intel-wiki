@@ -7,9 +7,16 @@ track: 密码框诱导
 source: MalwareBazaar
 first_seen: "2026-02-03 06:56:36"
 analyzed_at: 2026-12-03
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\9a1ac04b85cc6f35\\9a1ac04b85cc6f35cd83382f258254556a37f1fc314020dbecbde033caa00a8d.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\9a1ac04b85cc6f35cd83382f258254556a37f1fc314020dbecbde033caa00a8d.zip"
+sample_on_disk: true
 ---
 
 # [样本剖析] Coper / com.callfrom29（`9a1ac04b85cc`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[9a1ac04b85cc6f35cd83382f258254556a37f1fc314020dbecbde033caa00a8d.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/9a1ac04b85cc6f35/9a1ac04b85cc6f35cd83382f258254556a37f1fc314020dbecbde033caa00a8d.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\9a1ac04b85cc6f35\9a1ac04b85cc6f35cd83382f258254556a37f1fc314020dbecbde033caa00a8d.apk`)
+> - 加密归档包：[9a1ac04b85cc6f35cd83382f258254556a37f1fc314020dbecbde033caa00a8d.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/9a1ac04b85cc6f35cd83382f258254556a37f1fc314020dbecbde033caa00a8d.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\9a1ac04b85cc6f35cd83382f258254556a37f1fc314020dbecbde033caa00a8d.zip`，密码 `infected`)
 
 - **主归属赛道**：密码框诱导
 - **MalwareBazaar 档案**：[https://bazaar.abuse.ch/sample/9a1ac04b85cc6f35cd83382f258254556a37f1fc314020dbecbde033caa00a8d/](https://bazaar.abuse.ch/sample/9a1ac04b85cc6f35cd83382f258254556a37f1fc314020dbecbde033caa00a8d/)

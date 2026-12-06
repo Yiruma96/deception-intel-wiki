@@ -11,9 +11,18 @@ target_sdk: 28
 date_analyzed: 2026-12-06
 parent_event: "../[事件] FluBot 全球假快递与语音信箱短信蠕虫木马及11国联合捣毁案.md"
 tags: [sample-analysis, FluBot, Android, A1无障碍诱导, A4通知监听, 包名冒用, AOSP测试密钥, 二阶段加密载荷, 真机UTG实测, 拒权死循环]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\a778818cc08d213d\\a778818cc08d213d1f66db5fa8b34aabc862569ecb99fd1aea37ff6ccab48400.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\a778818cc08d213d1f66db5fa8b34aabc862569ecb99fd1aea37ff6ccab48400.zip"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\FluBot__a778818cc0"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：FluBot（`com.sina.weibo` / `Voicemail` / `a778818c`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[a778818cc08d213d1f66db5fa8b34aabc862569ecb99fd1aea37ff6ccab48400.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/a778818cc08d213d/a778818cc08d213d1f66db5fa8b34aabc862569ecb99fd1aea37ff6ccab48400.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\a778818cc08d213d\a778818cc08d213d1f66db5fa8b34aabc862569ecb99fd1aea37ff6ccab48400.apk`)
+> - 加密归档包：[a778818cc08d213d1f66db5fa8b34aabc862569ecb99fd1aea37ff6ccab48400.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/a778818cc08d213d1f66db5fa8b34aabc862569ecb99fd1aea37ff6ccab48400.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\a778818cc08d213d1f66db5fa8b34aabc862569ecb99fd1aea37ff6ccab48400.zip`，密码 `infected`)
+> - 真机 UTG 与静态审计目录：[FluBot__a778818cc0](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/FluBot__a778818cc0) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\FluBot__a778818cc0`)
 
 > **核心归档结论**：本样本是 **静态深度拆包 + 真机动态 UTG 遥测双模核验** 的典型 FluBot 语音信箱伪装变体。静态侧盗用新浪微博官方包名 `com.sina.weibo`、塞入 34 个微博/淘宝 Weex 诱饵资源并以 **AOSP 公开测试密钥**（`android@android.com`）签名，同时将全部无障碍诱导与窃密代码藏匿于伪装成 PPT 的 878 KB 加密载荷 `assets/Monoco/Zw6IGlco.ppt`（经 `InMemoryDexClassLoader` 内存解密），令纯静态文本扫描完全失明；而在断网真机（`emulator-5556`）实测中，壳层在运行期释放出完整的英文单按钮强制弹窗（`Action Required / To install you must turn on the accessibility service for "Voicemail"`），并在模拟按 Back 拒权后 `+2.0s / +5.5s / +10.5s` 持续重弹同一弹窗并伴随 `Action Required` 通知横幅，确认为高危 **L2 拒权循环胁迫样本**。
 

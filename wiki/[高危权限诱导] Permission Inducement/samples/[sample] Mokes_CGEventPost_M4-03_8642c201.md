@@ -14,9 +14,14 @@ coercion_mechanisms: [system_masquerade, dockless_lsuielement, multi_tcc_domino]
 evasion_techniques: [cgeventpost_synthetic_input, cgdisplaycreateimage_spy, qt_crossplatform_backdoor, launchagents_persistence]
 solvable_layers: [SG, HSDR, 3B-Agent]
 tags: [sample-analysis, Mokes, macOS, 高危权限诱导, 密码框诱导, CGEventPost模拟输入, CGDisplayCreateImage截屏, LSUIElement隐身, 助记词窃取]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\Mokes.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：OSX.Mokes（`8642c201`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[Mokes.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/mac/malware/objective_see/Mokes.zip) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\Mokes.zip`)
 
 > **核心归档结论**：本样本（`Mokes.zip`，卡巴斯基 Securelist 深度曝光的高级跨平台 C++/Qt 后门 macOS 双变体 `Mokes/A/Mokes` 14.37 MB 与 `Mokes/B/mac` 13.78 MB，均完全未签名）是 **「辅助控制 `CGEventPost` 输入模拟 + 持续桌面截屏 `CGDisplayCreateImage` + AppleScript `OSAScriptError` 交互 + `LSUIElement` 后台隐身 + `Mnemonic` 加密助记词定向窃取 + `LaunchAgents` 持久化」** 的全栈桌面端权限滥用样板，一次性覆盖 macOS 5 大高危行为模式（`M1/M4/M5/M7/M8`）。
 

@@ -38,3 +38,6 @@ tags:
 ## 5. 一手核验信源
 
 1. [New Android SpyAgent Campaign Steals Crypto Credentials via Image Recognition - McAfee Labs](https://www.mcafee.com/blogs/other-blogs/mcafee-labs/new-android-spyagent-campaign-steals-crypto-credentials-via-image-recognition/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [SpyAgent (`yps.eton.application` / `0277b538`) — 阿拉伯语来电识别零文案串联设备管理员与无障碍全量键盘记录实测逆向](samples/[sample]%20SpyAgent_yps.eton.application_0277b538.md)

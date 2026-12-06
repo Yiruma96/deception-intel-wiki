@@ -11,9 +11,16 @@ target_sdk: 26
 date_analyzed: 2026-12-06
 parent_event: "../[事件] Anubis伪装工具应用上架商店诱开无障碍并劫持数百金融覆盖层.md"
 tags: [sample-analysis, Anubis, Android, A1无障碍诱导, 使用情况统计权限, 700ms定时强跳, 身份双轨分裂, 拒权级联电池优化, SystemError495防卸载, 真机UTG实测]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Anubis__2d8c7e26be.apk"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\Anubis__2d8c7e26be"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：Anubis（`ivo.baxkjggmgror.itiukv` / `MX Player` → `Google Play Protect` / `2d8c7e26`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[Anubis__2d8c7e26be.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/android/%E6%A0%B7%E6%9C%AC%E5%BA%93/%E6%81%B6%E6%84%8F%E6%A0%B7%E6%9C%AC/Anubis__2d8c7e26be.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Anubis__2d8c7e26be.apk`)
+> - 真机 UTG 与静态审计目录：[Anubis__2d8c7e26be](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/Anubis__2d8c7e26be) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\Anubis__2d8c7e26be`)
 
 > **核心归档结论**：本样本是 Zimperium 曾深度披露的经典 **Anubis 全明文银行窃密木马**（源码 100% 未加壳 + 真机 `emulator-5556` UTG 双核验）。样本最突出的攻击巧思在于 **「三层身份分裂 + 权限梯次围猎」**：桌面伪装成知名播放器 **`MX Player`**，进入系统无障碍列表却摇身一变冒充官方安全引擎 **`Google Play Protect`**；引导阶段先用不可取消弹窗（`setCancelable(false)`）以「系统无法正常工作」为由逼迫授予 `USAGE_ACCESS_SETTINGS`（使用情况统计权限，用于监控金融 App 前台切换），随即由后台服务以 **700ms 超高频周期** 反复拉起无界面的透明跳转 Activity 强甩至无障碍设置并叠加居中 Toast 催权；真机实测更捕捉到其 **「拒权级联补刀」** 行为——当模拟按 Back 拒绝无障碍授权后仅 `+2.0s`，样本立即无缝切入系统 **`RequestIgnoreBatteryOptimizations`** 弹窗继续索要后台常驻保活权限；一旦无障碍获权，即开启全局键盘记录并用 `HOME` 键 + 假系统故障框（`Sorry! / System Error 495`）彻底锁死卸载入口。
 

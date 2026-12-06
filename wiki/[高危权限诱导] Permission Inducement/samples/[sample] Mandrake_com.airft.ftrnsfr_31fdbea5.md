@@ -11,9 +11,16 @@ target_sdk: 33
 date_analyzed: 2026-12-06
 parent_event: "../[事件] Mandrake隐藏木马重返应用商店三万余次安装绕过检测.md"
 tags: [sample-analysis, Mandrake, Android, GooglePlay过审, Flutter外壳, libopencv_dnn伪装, 双图标别名切换, PackageInstaller会话, 虚拟屏幕, 零无障碍清单]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\31fdbea5531b06d4\\31fdbea5531b06d44932bebf215a0282969c0c367827cd19f58df12dbacd8a16.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\31fdbea5531b06d44932bebf215a0282969c0c367827cd19f58df12dbacd8a16.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：Mandrake（`com.airft.ftrnsfr` / `AirFS` / `31fdbea5`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[31fdbea5531b06d44932bebf215a0282969c0c367827cd19f58df12dbacd8a16.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/31fdbea5531b06d4/31fdbea5531b06d44932bebf215a0282969c0c367827cd19f58df12dbacd8a16.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\31fdbea5531b06d4\31fdbea5531b06d44932bebf215a0282969c0c367827cd19f58df12dbacd8a16.apk`)
+> - 加密归档包：[31fdbea5531b06d44932bebf215a0282969c0c367827cd19f58df12dbacd8a16.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/31fdbea5531b06d44932bebf215a0282969c0c367827cd19f58df12dbacd8a16.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\31fdbea5531b06d44932bebf215a0282969c0c367827cd19f58df12dbacd8a16.zip`，密码 `infected`)
 
 > **核心归档结论**：本样本是 2024 年 7 月卡巴斯基（Kaspersky）曝光的 **Mandrake 高隐蔽间谍木马重返 Google Play 真实过审载体 `AirFS - File sharing via Wi-Fi`**（累计在官方商店存活近两年、安装量超 32,000 次）。实测拆包揭示了其能够长期绕过官方商店与常规静态检测的五大工程对抗设计：**① 零 `AccessibilityService` / `DeviceAdmin` 清单声明**（彻底剥离传统高危组件静态特征）；**② 30.6 MB 完整 Flutter 商业级局域网传文件外壳**（`libflutter.so` + `libapp.so` + 多国国旗 SVG 与开源字体）；**③ 将真实 C/C++ 一阶段恶意解密与反沙箱载荷伪装成计算机视觉库 `libopencv_dnn.so`**；**④ 预埋启用/禁用双桌面启动别名（`default_launcher` / `reserve_launcher`）实现动态换壳隐身**；**⑤ DEX 层暗藏 `PackageInstaller.Session`、`SYSTEM_ALERT_WINDOW`、`USE_FULL_SCREEN_INTENT`、`VirtualDisplay` 与 `keyguard_pin_check` 能力**，在云端筛选高价值受害者后分阶段下发二阶段恶意 APK 并在受控会话中实施锁屏凭据与覆盖层钓鱼。
 

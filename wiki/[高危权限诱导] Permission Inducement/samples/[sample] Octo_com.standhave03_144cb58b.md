@@ -11,9 +11,16 @@ target_sdk: 28
 date_analyzed: 2026-12-06
 parent_event: "../[事件] Octo2与Chameleon与Zombinder受限设置绕过及降级锁屏.md"
 tags: [sample-analysis, Octo, Android, A1无障碍诱导, 原生壳解密, 零文本密度OCR盲区, 拒权死循环, 电池优化前置逼宫, 真机UTG实测]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Octo__144cb58bad.apk"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\Octo__144cb58bad"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：Octo（`com.standhave03` / `Google Play` / `144cb58b`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[Octo__144cb58bad.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/android/%E6%A0%B7%E6%9C%AC%E5%BA%93/%E6%81%B6%E6%84%8F%E6%A0%B7%E6%9C%AC/Octo__144cb58bad.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Octo__144cb58bad.apk`)
+> - 真机 UTG 与静态审计目录：[Octo__144cb58bad](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/Octo__144cb58bad) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\Octo__144cb58bad`)
 
 > **核心归档结论**：本样本是 **Octo（Coper/ExobotCompact 演进系）银行远控木马在「纯静态失明 + 真机动态破壳」对照中的核心标杆**。静态层 `classes.dex` 仅为 7,392 字节极简加载桩，真实业务代码全数封装于熵值 8.0 的 459 KB 密文 `res/raw/pdledcnq`，由原生库 `libdkbfWjqXt.so` 在 `attachBaseContext` 内存解密加载，令静态 DEX 对 `accessibility`、`startActivity`、`com.android.settings` 关键字**零命中**；而在真机（`emulator-5556`）实测中不仅成功复现了全链路，更揭露了两项对端侧检测极具杀伤力的对抗手段：**① 电池优化双连逼宫**（Step 1 点击 `Deny` 拒绝忽略电池优化后，Step 2 立刻重弹同一系统弹窗直至放行）；**② 零文本密度视觉引导页（`元素数=1, 文本密度=0 / 需OCR=是`）叠加拒权死循环（`RELAUNCHED_LURE_DIALOG`）**——恶意引导页 `p069f` 首帧以纯图像/非标准节点渲染避开传统 Android View XML 文本提取，按 Back 拒权返回后 `+2.0s / +5.5s / +10.5s` 又死死锁住 `Enable Accessibility Service / Find 'Google Play' / Set switch ON` 强制诱导页，并辅以顶部伪装通知横幅持续施压。
 

@@ -30,3 +30,4 @@
 ### 汇聚信源与样本
 * [Hunt.io: ERMAC V3.0 Banking Trojan Source Code Leak Analysis (2025)](https://hunt.io/blog/ermac-v3-banking-trojan-source-code-leak)
 * [Zimperium: Mobile Fraud in 2026 — Malware Actively Targeting Mobile Banking Apps in LATAM (PixPirate) (2026)](https://zimperium.com/blog/mobile-fraud-in-2026-malware-is-actively-targeting-mobile-banking-apps-in-latam)
+- [PixPirate (`com.dam.ninth` / `911fa473`) — 基于国产Auto.js Rhino引擎的巴西即时支付木马与TYPE_ACCESSIBILITY_OVERLAY遮蔽实测逆向](samples/[sample]%20PixPirate_com.dam.ninth_911fa473.md)

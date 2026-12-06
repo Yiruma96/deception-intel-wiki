@@ -11,9 +11,16 @@ target_sdk: 22
 date_analyzed: 2026-12-06
 parent_event: "../[事件] Svpeng劫持移动金融与Google界面窃卡并弹出假执法勒索锁屏.md"
 tags: [sample-analysis, Svpeng, Android, 密码框诱导, A1无障碍诱导, 盗用Google服务条款全文, 超长标签挤出警告, 200ms定时器死循环, 真机UTG实测]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Svpeng__74cd572620.apk"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\Svpeng__74cd572620"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：Svpeng（`Adobe Flash Player` / `74cd5726`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[Svpeng__74cd572620.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/android/%E6%A0%B7%E6%9C%AC%E5%BA%93/%E6%81%B6%E6%84%8F%E6%A0%B7%E6%9C%AC/Svpeng__74cd572620.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Svpeng__74cd572620.apk`)
+> - 真机 UTG 与静态审计目录：[Svpeng__74cd572620](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/Svpeng__74cd572620) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\Svpeng__74cd572620`)
 
 > **核心归档结论**：本样本是卡巴斯基（Securelist）报告「移动银行木马新时代」中首创滥用无障碍自动点击窃取 Google/网银卡片凭据的 **Svpeng 全明文源码 + 真机动态 UTG 双模实测样板**。与常规木马绞尽脑汁撰写诱骗弹窗不同，本样本**全程零自建引导文案**，而是采用了极其狡猾的 **「整篇 Google 服务条款全文劫持服务标签（Label Flooding）+ 200ms 超高频定时器暴力重跳」** 策略：将长达 2,200 余字符的 Google 官方法律条款（`"The Services are provided by Google Inc. (“Google”), located at 1600 Amphitheatre Parkway..."`）同时塞进无障碍服务的 `android:label` 与 `android:description`，在系统「已下载的服务」列表与确认弹窗中直接把真实风险提示与控件边界彻底淹没在看似官方的 Google 法律文本海洋中；配合冷启动自禁用桌面图标、冒充 `android.app.ServiceProvider / DialogWindow` 活动名、`sharedUserId="android.uid.guest"` 以及 **200ms 定时器无休止反拽（真机拒权 `+2.0s` 实证 `RELAUNCHED_A11Y_SETTINGS`）**，获权后自动点击授予全量权限并拉起银行/Google Play 窃卡覆盖层。
 

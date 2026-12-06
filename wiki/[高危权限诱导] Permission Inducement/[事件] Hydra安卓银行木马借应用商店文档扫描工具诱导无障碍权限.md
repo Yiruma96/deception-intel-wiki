@@ -34,3 +34,5 @@ tags:
 
 ## 5. 权威一手信源
 - [Cyble: Hydra Android Malware Distributed via Play Store](https://cyble.com/blog/hydra-android-malware-distributed-via-play-store/)
+- [Hydra (`com.grand.snail` / `c0e391e2`) — Commerzbank银行全屏四步禁返回教学+关Play Protect与小米三星专页弹窗实测逆向](samples/[sample]%20Hydra_com.grand.snail_c0e391e2.md)
+- [Hydra (`com.grand.thinpad` / `c565f4b9`) — 2024-03 Chrome DexProtector加密壳+北京开发者证书与禁用Play Protect四步教学实测逆向](samples/[sample]%20Hydra_com.grand.thinpad_c565f4b9.md)

@@ -29,3 +29,6 @@ tags:
 ## 5. 权威一手信源
 - [Kaspersky: Malicious Code in Fake GitHub Repositories (GitVenom)](https://www.kaspersky.com/blog/malicious-code-in-github/53085/)
 - [Kaspersky: Triada Trojan Pre-installed on Android Smartphones](https://www.kaspersky.com/blog/trojan-in-fake-smartphones/53331/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [Triada (`io.publishertxo.eap` / `e3dedeed`) — 2026-02 仿GBWhatsApp修改版客户端+VPN流量劫持与Chrome 143 UA伪装实测逆向](samples/[sample]%20Triada_GBWhatsApp_io.publishertxo.eap_e3dedeed.md)

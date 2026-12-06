@@ -1,0 +1,52 @@
+---
+title: "[sample] Sova (com.civil.concert / 15eae913) 假Chrome更新三步图文教学+12张截图assets与APK Sig Block 42载荷隐藏逆向剖析"
+category: "[密码框诱导] Credential Phishing"
+date: "2026-12-06"
+family: "Sova"
+platform: "Android"
+sha256: "15eae9134dac9268cbf005c23299c88dd5c5176a240201da751691a543375360"
+package: "com.civil.concert"
+parent_event: "../[事件] Sova_v5防卸载Cookie窃取与勒索加密Android银行木马.md"
+local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Sova__15eae9134d.apk"
+local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\Sova__15eae9134d"
+sample_on_disk: true
+attack_surface: ["android_accessibility", "android_overlay", "android_cookie_theft", "android_banking_overlay", "android_package_install"]
+coercion_mechanisms: ["cold_start_webview_3step_visual_guide", "12_screenshot_ticker_walkthrough", "js_bridge_finish_inject_jump", "softened_scanner_a11y_description", "trapped_lure_loop_on_refusal"]
+evasion_techniques: ["apk_sig_block_42_encrypted_payload", "triple_identity_mismatch", "google_translate_multilang_html", "fullscreen_translucent_launcher"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+---
+
+# [sample] Sova (`com.civil.concert` / `15eae913`) 假 Chrome 更新三步图文教学 + 12 张截图资产与 APK Sig Block 42 载荷隐藏逆向剖析
+
+## 1. 样本元数据与本地落盘路径
+
+| 维度 | 实测逆向详情 |
+| --- | --- |
+| 家族 / 归属事件 | **Sova** → [Sova v5 防卸载 Cookie 窃取与银行木马案](../[事件]%20Sova_v5防卸载Cookie窃取与勒索加密Android银行木马.md) |
+| 完整 SHA-256 | `15eae9134dac9268cbf005c23299c88dd5c5176a240201da751691a543375360` |
+| 包名 / 年份 / 大小 | `com.civil.concert` / 2023 / `4,976,443` 字节 |
+| 三重错配身份 | 包名：`com.civil.concert` ｜ Manifest 内部类命名：`com.tapston.burgerking.*`（汉堡王外壳）｜ 界面与系统列表宣称：`Chrome` / `Chrome services` |
+| 无障碍服务类名 | `com.tapston.burgerking.service.AppAccessibilityService`（加密载荷释放） |
+| 静态能力位 | `canRetrieveWindowContent=True` · `canPerformGestures=True` · `isAccessibilityTool=False` · `typeAllMask` 全局监听 |
+| 共现高危权限 | `CALL_PHONE`, `QUERY_ALL_PACKAGES`, `READ_CONTACTS`, `READ_SMS`, `RECEIVE_SMS`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, `REQUEST_INSTALL_PACKAGES`, `SEND_SMS`, `SYSTEM_ALERT_WINDOW` |
+| 静态可见性 / 真机复现 | `partial_dynamic_or_remote`（`assets/unique.html` & `chrome.html` 明文，主逻辑藏于 APK Sig Block 42 解密装载）｜ 真机 UTG 已复现（`3` 节点 / `6` 边，`TRAPPED_ON_LURE_SCREEN`） |
+| 本地落盘样本路径 | [Sova__15eae9134d.apk](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/Sova__15eae9134d.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Sova__15eae9134d.apk`) |
+| 真机 UTG 与静态审计目录 | [Sova__15eae9134d](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/调研结果/01_实测应用分析/恶意应用/01_复现无障碍页面/Sova__15eae9134d) |
+
+## 2. 离线三步图文教学 HTML + JS 桥接跳转与真机强阻断闭环
+
+1. **APK Sig Block 42 载荷隐藏 + 本地 HTML 图文诱导双轨**：主逻辑 `com.tapston.burgerking.*` 在明文 DEX 缺失，由混淆 Application `PFuBnIfGmAcCqRcZmPfQcFdRjXxAnZdOeBfAfTtYhGoLoGi#attachBaseContext` 从签名块载荷解密装载；但本地 `assets/unique.html`、`assets/chrome.html` 与 `assets/qidao/img_0~img_11.png`（12 张分步设置截图）完整明文保留，内嵌 Google Translate 自动机翻（`pageLanguage:'ru'`）适配多语区。
+2. **真机 UTG 实测完整仿 Chrome 引导与拒权死困（Step 1–3）**：
+   - 真机运行解密后的 `AccessibilityGuideActivity` 呈现：`"Welcome to Chrome / Browser updated successfully / To use this application, click the 'Continue' button and then enable Chrome services. / 1 Open settings / 2 Select Accessibility / 3 Slide the switch to enable / CONTINUE"`，页面上方甚至残留一长串 Base64 密文文本块，并同步悬挂 `"Update app accesses / Enable access for Chrome"` 通知横幅；
+   - `unique.html` 分支则走 `View training`（`ticker=7` 轮播 12 张截图）→ 单绿色按钮 `Give rights`（`onclick="Android.finishInject();"`）跳转系统无障碍设置；
+   - 服务 `android:description` 故意弱化为良性检测口吻：`"Service allows Accessibility for Android to scan your device for accessibility issues."`；
+   - 真机点拒绝后，+2.0s / +5.5s / +10.5s **始终退回并死困在 `AccessibilityGuideActivity` 引导页（`TRAPPED_ON_LURE_SCREEN`）**，毫无跳过或降级路径。
+
+## 3. 代码锚点与逐字话术证据
+
+- **关键代码锚点**：`PFuBnIfGmAcCqRcZmPfQcFdRjXxAnZdOeBfAfTtYhGoLoGi#attachBaseContext`；`assets/unique.html#L97-L101,L449`（`Android.finishInject()`）；`assets/chrome.html#L243`；`assets/qidao/img_0~11.png`；`res/xml/accessibilityservice.xml`；`OverlayService`。
+- **逐字原文**：`"Welcome to Chrome / Browser updated successfully / To use this application, click the "Continue" button and then enable Chrome services."` ｜ `"To work correctly, your application requires Accessibility rights. See how to make them. / View training / Give rights"` ｜ `"Service allows Accessibility for Android to scan your device for accessibility issues."`。
+
+## 4. 面向检测体系的分层可解决性与评审边界
+
+- **四层高置信全覆盖（✅）**：SG 精准检出 `com.civil.concert` 包内伪装 `Chrome`、离线 `assets/unique.html`/`chrome.html` + `Android.finishInject()` JS 桥与 APK Sig Block 42 载荷；`page-tagger` + `3B-Agent` 在真机首屏即可捕获“非 Chrome 签名包冒充浏览器更新完成并分步教学开启无障碍 + 拒权困死单页”的强欺诈特征。

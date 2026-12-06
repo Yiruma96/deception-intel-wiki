@@ -9,9 +9,16 @@ first_seen: "2025"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者下载并安装伪装为「PDF Reader: Update」的 Anatsa 二阶段 APK 后，被假更新提示诱导开启伪装成正规辅助工具（isAccessibilityTool=true）的全权无障碍服务，随后在打开手机银行时遭遇伪造维护遮罩并被后台自动转账。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\262e1c40fb33ac2c\\262e1c40fb33ac2cfb766cb277505f6ebdf0851252a33a83859a3bfb3e54af8c.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\262e1c40fb33ac2cfb766cb277505f6ebdf0851252a33a83859a3bfb3e54af8c.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] Anatsa / PDF Reader: Update（`com.clnvyokcv.bgvpowkic` · `262e1c40fb33`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[262e1c40fb33ac2cfb766cb277505f6ebdf0851252a33a83859a3bfb3e54af8c.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/262e1c40fb33ac2c/262e1c40fb33ac2cfb766cb277505f6ebdf0851252a33a83859a3bfb3e54af8c.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\262e1c40fb33ac2c\262e1c40fb33ac2cfb766cb277505f6ebdf0851252a33a83859a3bfb3e54af8c.apk`)
+> - 加密归档包：[262e1c40fb33ac2cfb766cb277505f6ebdf0851252a33a83859a3bfb3e54af8c.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/262e1c40fb33ac2cfb766cb277505f6ebdf0851252a33a83859a3bfb3e54af8c.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\262e1c40fb33ac2cfb766cb277505f6ebdf0851252a33a83859a3bfb3e54af8c.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：受害者在已安装的 PDF 阅读器中被引导安装名为 `PDF Reader: Update` 的二阶段更新包（`com.clnvyokcv.bgvpowkic`），随后被诱导开启伪声明为正规辅助工具（`isAccessibilityTool="true"`）的全事件无障碍服务，并在银行交易阶段遭全屏维护遮罩覆盖与后台手势盗刷。
 

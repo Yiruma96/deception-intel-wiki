@@ -35,3 +35,5 @@
 * [Group-IB: WindRelay NFC + SpyNote RAT Combo (2026-08-12)](https://www.group-ib.com/blog/windrelay-nfc-spynote-rat-combo-fraud/)
 * [ThreatFabric: The Rise of RatOn (2025-09-09)](https://www.threatfabric.com/blogs/the-rise-of-raton-from-nfc-heists-to-remote-control-and-ats)
 * [威胁猎人：2025上半年互联网黑灰产趋势 (2025-07-22)](https://www.threathunter.cn/research/2025-h1-black-grey-industry)
+- [NGate (`com.ghostnfc.client.opop35272586` / `af56cbeb`) — 2026-10 冒充STJ司法机构Android 14纯NFC IsoDep中继实测逆向](samples/[sample]%20NGate_com.ghostnfc.client.opop35272586_af56cbeb.md)
+- [SuperCard X+ (`com.rheyhrbhxjjdjeubdec.udbxhcard` / `9b4d0782`) — 2025-08 基于开源NFCGate改造的HCE双向卡模拟中继木马实测逆向](samples/[sample]%20SuperCardX_io.dxpay.remotenfc_9b4d0782.md)

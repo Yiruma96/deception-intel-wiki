@@ -9,9 +9,16 @@ first_seen: "2024"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者侧载伪装为意大利银行安全应用「Sicurezza APP」的 Hook 木马后，被诱导开启无障碍权限，随后该样本同时激活 15 类端侧劫持接口——涵盖银行 HTML 密码框覆盖层、*21* 呼叫转移致盲回访、本地 VPN 流量拦截、设备管理器锁屏、默认短信劫持与实时录屏控机。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\4f181b3a42657a4c\\4f181b3a42657a4c18a898d84108f7500baf243a2ac710adec1c5938cf0adb57.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\4f181b3a42657a4c18a898d84108f7500baf243a2ac710adec1c5938cf0adb57.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] Hook / Sicurezza APP（`com.gayiwefahilumo.zufi` · `4f181b3a054e` · 15 项全能端侧劫持 API 与 `*21*` 呼叫转移致盲实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[4f181b3a42657a4c18a898d84108f7500baf243a2ac710adec1c5938cf0adb57.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/4f181b3a42657a4c/4f181b3a42657a4c18a898d84108f7500baf243a2ac710adec1c5938cf0adb57.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\4f181b3a42657a4c\4f181b3a42657a4c18a898d84108f7500baf243a2ac710adec1c5938cf0adb57.apk`)
+> - 加密归档包：[4f181b3a42657a4c18a898d84108f7500baf243a2ac710adec1c5938cf0adb57.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/4f181b3a42657a4c18a898d84108f7500baf243a2ac710adec1c5938cf0adb57.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\4f181b3a42657a4c18a898d84108f7500baf243a2ac710adec1c5938cf0adb57.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：受害者安装伪装为意大利银行官方安全验证组件 `Sicurezza APP`（意语“安全应用”）的 `Hook` 木马（`com.gayiwefahilumo.zufi`）后，在假安全认证引导下交出无障碍权限，样本随即联动 15 项底层劫持 API 实施覆盖层密码窃取、`*21*` 呼叫转移屏蔽银行反诈核实电话、本地 `VpnService` 与 `MediaProjection` 远程控屏盗刷。
 

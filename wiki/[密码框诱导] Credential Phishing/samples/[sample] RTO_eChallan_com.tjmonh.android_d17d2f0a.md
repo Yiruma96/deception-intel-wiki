@@ -11,9 +11,16 @@ target_sdk: 35
 date_analyzed: 2026-12-06
 parent_event: "../[事件] 印度假RTO_eChallan与mParivahan交通违章罚款APK借NP混淆与VPN会话劫持窃取网银凭据与OTP.md"
 tags: [sample-analysis, RTO_eChallan, Android15, targetSdk35, 密码框诱导, A8_VpnService, A3未知来源安装, NP控制流混淆8.0, 伪造Google证书, 2026样本]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\d17d2f0ab340d52c\\d17d2f0ab340d52c83e59d3d7d6636d92e15f23a9a70b4f402c5af54cfc291af.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\d17d2f0ab340d52c83e59d3d7d6636d92e15f23a9a70b4f402c5af54cfc291af.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：RTO eChallan 2026-01 变体（`com.tjmonh.android` / `RTO eChallan` / `d17d2f0a`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[d17d2f0ab340d52c83e59d3d7d6636d92e15f23a9a70b4f402c5af54cfc291af.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/d17d2f0ab340d52c/d17d2f0ab340d52c83e59d3d7d6636d92e15f23a9a70b4f402c5af54cfc291af.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\d17d2f0ab340d52c\d17d2f0ab340d52c83e59d3d7d6636d92e15f23a9a70b4f402c5af54cfc291af.apk`)
+> - 加密归档包：[d17d2f0ab340d52c83e59d3d7d6636d92e15f23a9a70b4f402c5af54cfc291af.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/d17d2f0ab340d52c83e59d3d7d6636d92e15f23a9a70b4f402c5af54cfc291af.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\d17d2f0ab340d52c83e59d3d7d6636d92e15f23a9a70b4f402c5af54cfc291af.zip`，密码 `infected`)
 
 > **核心归档结论**：本样本是 **2026 年 1 月 4 日捕获、适配 Android 15（`targetSdk=35`）的印度假交通违章罚单（RTO eChallan）极简权限双轨 Dropper/凭据钓鱼样本**（MalwareBazaar 标注 `fack rto apk file`，部分规则归入 Anubis 谱系）。样本极具 2026 年新一代侧载木马的典型对抗特征：**Manifest 全包仅声明 4 项权限**（无 `READ_SMS`、无 `AccessibilityService`、无 `DeviceAdmin`），却精巧组合了 **`VpnService`（A8 流量劫持）+ `REQUEST_INSTALL_PACKAGES` / `PackageInstaller.Session`（A3 二阶段投递）+ `a11y_find_by_text` 节点搜索 API**；同时使用发布仅 11 天的伪造 `Google / Mountain View` 自签证书，并留下确凿的 **NP Manager 8.0 控制流混淆**加固水印（`ProtectTime: 2025-12-24 15:36:07`），成功令静态字符串提取（`lure_strings = []`）归零，专门击穿传统「重权限清单 + 明文关键词」静态查杀防线。
 

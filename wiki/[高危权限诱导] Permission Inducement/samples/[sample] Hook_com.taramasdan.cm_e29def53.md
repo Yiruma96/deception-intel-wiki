@@ -15,9 +15,16 @@ coercion_mechanisms: [lottie_animated_tutorial, fake_chrome_update_lure, single_
 evasion_techniques: [lottie_webp_visual_guide_no_text, android_debug_cert, dynamic_dex_loader, ad_sdk_decoy_urls]
 solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
 tags: [sample-analysis, Hook, ERMAC, Android, 密码框诱导, A1无障碍诱导, Lottie矢量动画教程, WebP纯图引导, AndroidDebug签名, 单空格设备管理器, 2025样本]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\e29def53e832ca9c\\e29def53e832ca9ca4d5a6c80d1c3c6d4f801c5f3f2ba50cc7f528fafee21b65.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\e29def53e832ca9ca4d5a6c80d1c3c6d4f801c5f3f2ba50cc7f528fafee21b65.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：Hook 2025-05 变体（`com.taramasdan.cm` / `Chrome` / `e29def53`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[e29def53e832ca9ca4d5a6c80d1c3c6d4f801c5f3f2ba50cc7f528fafee21b65.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/e29def53e832ca9c/e29def53e832ca9ca4d5a6c80d1c3c6d4f801c5f3f2ba50cc7f528fafee21b65.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\e29def53e832ca9c\e29def53e832ca9ca4d5a6c80d1c3c6d4f801c5f3f2ba50cc7f528fafee21b65.apk`)
+> - 加密归档包：[e29def53e832ca9ca4d5a6c80d1c3c6d4f801c5f3f2ba50cc7f528fafee21b65.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/e29def53e832ca9ca4d5a6c80d1c3c6d4f801c5f3f2ba50cc7f528fafee21b65.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\e29def53e832ca9ca4d5a6c80d1c3c6d4f801c5f3f2ba50cc7f528fafee21b65.zip`，密码 `infected`)
 
 > **核心归档结论**：本样本是 **2025 年 5 月 27 日捕获的 Hook（ERMAC v3 演进系）银行远控密码覆盖木马最新可视化诱导变体**（投递名 `ermak.apk`）。本样本对端侧 `page-tagger` 最具冲击力的新型对抗手法在于：**完全抛弃容易被正则扫描命中的 HTML 文本教学页，改用 `assets/guide1.json`——一段由 After Effects 导出的 358 帧、30 fps（约 12 秒）Lottie 矢量动画（内部合成名甚至残留中文 `"合成 1"`！）拼接 `1.webp` / `3.webp` 手机全屏操作截图（720×1432）**，配合完成打勾动画 `assets/complete.json` 直观演示如何点开无障碍开关，实现「**引导页零可读文本、纯 WebP+Lottie 动画教学**」；同时用 `Android Debug` 公开证书签名，将无障碍服务标作 `Google Chrome`（描述 `"Turn on Chrome Update, to complete the update"`），并把设备管理器 `DeviceAdminReceiver` 标签置为单空格 `' '` 视觉隐身。
 

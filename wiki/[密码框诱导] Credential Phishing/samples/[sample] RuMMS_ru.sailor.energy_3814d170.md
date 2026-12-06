@@ -11,9 +11,16 @@ target_sdk: 26
 date_analyzed: 2026-12-06
 parent_event: "../[事件] RuMMS银行短信木马借拉丁西里尔同形字混排与9.8秒周期透明跳板死循环逼开无障碍.md"
 tags: [sample-analysis, RuMMS, Android, 密码框诱导, A1无障碍诱导, 拉丁西里尔同形字混排, 透明跳板Activity, 9.8秒重跳死循环, 真机UTG实测]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\RuMMS__3814d1709a.apk"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\RuMMS__3814d1709a"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：RuMMS（`ru.sailor.energy` / `Oсновной процесc` / `3814d170`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[RuMMS__3814d1709a.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/android/%E6%A0%B7%E6%9C%AC%E5%BA%93/%E6%81%B6%E6%84%8F%E6%A0%B7%E6%9C%AC/RuMMS__3814d1709a.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\RuMMS__3814d1709a.apk`)
+> - 真机 UTG 与静态审计目录：[RuMMS__3814d1709a](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/RuMMS__3814d1709a) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\RuMMS__3814d1709a`)
 
 > **核心归档结论**：本样本是 Zscaler 长期追踪的 **RuMMS 俄语区移动银行/短信窃密木马全明文源码 + 真机动态 UTG 双模实测样板**。其攻击手法在「文本对抗」与「时序施压」两个维度极具教科书价值：**① 全文级拉丁-西里尔同形字混排**——从桌面名 `MМS - Послaние`、系统无障碍服务名 `Oсновной процесc`（「主进程」），到常驻前台通知与 Toast 故障话术 `Сиcтема не кoррeктнo рaбoтает, вaм неoбходимo включить дoступ к cтaтиcтикe для 'Oсновной процесc'`，均逐词穿插视觉一致的拉丁字符 `O/c/o/e/a` 以瘫痪俄语文本关键词过滤器；**② 零界面透明跳板 + 9.8 秒周期死循环重拉**——自定义 Application `Fix` 启动名为 `"Preach"` 的 `HandlerThread` 每 `973ms` 轮询一次无障碍状态，每隔 `9,761ms` 自动拉起无布局透明 Activity `IdeologySword` 弹长 Toast 并硬拽进系统无障碍列表，真机拒权探针实证点 Deny 退回桌面后仅 `+5.5s` 即被强行拉回系统无障碍设置页（`RELAUNCHED_A11Y_SETTINGS`）。
 

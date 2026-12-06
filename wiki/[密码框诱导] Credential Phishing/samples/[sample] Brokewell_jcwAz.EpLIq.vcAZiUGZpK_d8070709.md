@@ -9,9 +9,16 @@ first_seen: "2024-04"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者在被黑网站弹出的虚假 Google Chrome 更新提示页侧载混入希腊字母异形字的假应用「GοοgΙe Chrοme」后，被诱导开启无障碍权限，随后在银行/政务登录时遭覆盖层、WebView 会话 Cookie 转储与假锁屏 PIN 框窃密。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\d807070973bde0d8\\d807070973bde0d85f260950dc764e46a0ba486f62da3e62f3b229ca3ea322f1.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\d807070973bde0d85f260950dc764e46a0ba486f62da3e62f3b229ca3ea322f1.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] Brokewell / `GοοgΙe Chrοme`（`jcwAz.EpLIq.vcAZiUGZpK` · `d807070973bd` · 希腊字母异形字品牌混淆与 WebView Cookie 劫持实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[d807070973bde0d85f260950dc764e46a0ba486f62da3e62f3b229ca3ea322f1.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/d807070973bde0d8/d807070973bde0d85f260950dc764e46a0ba486f62da3e62f3b229ca3ea322f1.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\d807070973bde0d8\d807070973bde0d85f260950dc764e46a0ba486f62da3e62f3b229ca3ea322f1.apk`)
+> - 加密归档包：[d807070973bde0d85f260950dc764e46a0ba486f62da3e62f3b229ca3ea322f1.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/d807070973bde0d85f260950dc764e46a0ba486f62da3e62f3b229ca3ea322f1.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\d807070973bde0d85f260950dc764e46a0ba486f62da3e62f3b229ca3ea322f1.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：受害者在仿冒浏览器更新页侧载安装了用希腊字母 `ο`/`Ι` 伪装成 **`GοοgΙe Chrοme`** 的 `Brokewell` 木马（`jcwAz.EpLIq.vcAZiUGZpK`），在“完成 Chrome 更新”引导下开启 `AccSrvc` 无障碍服务，随后遭遇伪造登录覆盖层、WebView `onPageFinished` 会话 Cookie 窃取及假锁屏 PIN 采集。
 

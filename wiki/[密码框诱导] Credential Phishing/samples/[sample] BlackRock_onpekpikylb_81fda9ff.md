@@ -11,9 +11,16 @@ target_sdk: 28
 date_analyzed: 2026-12-06
 parent_event: "../[事件] BlackRock 覆盖337款社交约会与金融应用Android木马.md"
 tags: [sample-analysis, BlackRock, Android, 密码框诱导, VerifiedByVisa3DS钓鱼, 银行卡CVC覆盖层, 空白描述无障碍, excludeFromRecents, 自研DEX加密壳, 真机UTG实测]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\BlackRock__81fda9ff99.apk"
+local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\BlackRock__81fda9ff99"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：BlackRock（`onpekpikylb...` / `Google Update` / `81fda9ff`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[BlackRock__81fda9ff99.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/datasets/android/%E6%A0%B7%E6%9C%AC%E5%BA%93/%E6%81%B6%E6%84%8F%E6%A0%B7%E6%9C%AC/BlackRock__81fda9ff99.apk) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\BlackRock__81fda9ff99.apk`)
+> - 真机 UTG 与静态审计目录：[BlackRock__81fda9ff99](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%E6%94%BB%E5%87%BB/%E8%B0%83%E7%A0%94%E7%BB%93%E6%9E%9C/01_%E5%AE%9E%E6%B5%8B%E5%BA%94%E7%94%A8%E5%88%86%E6%9E%90/%E6%81%B6%E6%84%8F%E5%BA%94%E7%94%A8/01_%E5%A4%8D%E7%8E%B0%E6%97%A0%E9%9A%9C%E7%A2%8D%E9%A1%B5%E9%9D%A2/BlackRock__81fda9ff99) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\BlackRock__81fda9ff99`)
 
 > **核心归档结论**：本样本是 ThreatFabric 首次命名曝光的 **BlackRock 银行与社交大范围覆盖层木马实测真身**（静态深度拆包 + 真机 `emulator-5556` 动态 UTG 核验）。样本一方面采用高强度自研壳（`Jwillhole#attachBaseContext → cageclump → Ydespaironline#educaterug` 反射释放加密二阶段 DEX），将全部 20+ 个真实组件（`AccesService`、`Inject`、`InjectCC`、`Admin`、`Permission`、`Systems`）从明文 DEX 中完全隐藏，并把 `Google Update` 无障碍服务的 `android:description` 彻底留空以规避能力披露；另一方面在 `assets/android/index.html`、`settings.xml` 与 `js/cards.i18n.js` 中**明文内嵌了覆盖多语种的银行卡信息 + `Verified by Visa` 3DS 验证密码框覆盖页**，配合清单中 `excludeFromRecents=true` + `launchMode=singleTask` + 空标签 `label=""` 的 `Inject` / `InjectCC` 专属覆盖 Activity，不仅攻击传统网银，更把密码框与信用卡覆盖层延伸至社交、约会与购物类应用（家族累计覆盖 337 款 App）。
 

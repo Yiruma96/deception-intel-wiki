@@ -9,9 +9,16 @@ first_seen: "2022-09"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者安装伪装为清理工具 LiteCleaner M 的 SharkBot 样本后，先被「一键清理垃圾通知」话术诱导开启通知使用权（NotificationListener），再在无障碍页被含拼写错误的假深度清理说明及「必须接受安卓系统警告」话术诱导开启无障碍服务。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\72512e7de8099e66\\72512e7de8099e66beb9b4395b8c4a5c1dfd413c85977a31480ff8bd68b2ca6e.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\72512e7de8099e66beb9b4395b8c4a5c1dfd413c85977a31480ff8bd68b2ca6e.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] SharkBot / LiteCleaner M（`com.ltdevelopergroups.litecleaner.m` · `72512e7de809` · A4 通知监听 × A1 无障碍双诱导深度升级版）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[72512e7de8099e66beb9b4395b8c4a5c1dfd413c85977a31480ff8bd68b2ca6e.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/72512e7de8099e66/72512e7de8099e66beb9b4395b8c4a5c1dfd413c85977a31480ff8bd68b2ca6e.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\72512e7de8099e66\72512e7de8099e66beb9b4395b8c4a5c1dfd413c85977a31480ff8bd68b2ca6e.apk`)
+> - 加密归档包：[72512e7de8099e66beb9b4395b8c4a5c1dfd413c85977a31480ff8bd68b2ca6e.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/72512e7de8099e66beb9b4395b8c4a5c1dfd413c85977a31480ff8bd68b2ca6e.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\72512e7de8099e66beb9b4395b8c4a5c1dfd413c85977a31480ff8bd68b2ca6e.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：受害者从应用商店安装伪装成系统清理工具的 `LiteCleaner M`（`SharkBot` Dropper）后，先被应用内卡片 `"Sort out spam notifications and clear them in one tap"` 诱导开启通知使用权（A4），随后又被 `accessibility_service_config.xml` 中的“深度清理隐藏垃圾、休眠耗电应用，开启时须接受安卓系统警告”话术诱导开启无障碍权限（A1），进而静默下载执行二阶段银行 ATS 自动转账木马。
 

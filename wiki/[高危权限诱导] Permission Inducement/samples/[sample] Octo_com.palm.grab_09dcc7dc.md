@@ -11,9 +11,16 @@ target_sdk: 28
 date_analyzed: 2026-12-06
 parent_event: "../[事件] Octo2借仿冒Chrome与NordVPN叠加Zombinder诱装plugin插件黑屏远控.md"
 tags: [sample-analysis, Octo, Android, A1无障碍诱导, A2设备管理器, A4通知监听, 小米安全中心权限, AndroidDebug签名, 伪JSON加密载荷, 2025样本]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\09dcc7dcdb4827bc\\09dcc7dcdb4827bcb6e8750016a8faabdc956902d55451e208d777064f634490.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\09dcc7dcdb4827bcb6e8750016a8faabdc956902d55451e208d777064f634490.zip"
+sample_on_disk: true
 ---
 
 # 实测样本逆向剖析：Octo 2025-02 变体（`com.palm.grab` / `Chrome` / `09dcc7dc`）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[09dcc7dcdb4827bcb6e8750016a8faabdc956902d55451e208d777064f634490.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/09dcc7dcdb4827bc/09dcc7dcdb4827bcb6e8750016a8faabdc956902d55451e208d777064f634490.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\09dcc7dcdb4827bc\09dcc7dcdb4827bcb6e8750016a8faabdc956902d55451e208d777064f634490.apk`)
+> - 加密归档包：[09dcc7dcdb4827bcb6e8750016a8faabdc956902d55451e208d777064f634490.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/09dcc7dcdb4827bcb6e8750016a8faabdc956902d55451e208d777064f634490.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\09dcc7dcdb4827bcb6e8750016a8faabdc956902d55451e208d777064f634490.zip`，密码 `infected`)
 
 > **核心归档结论**：本样本是 **2025 年 2 月在野捕获的 Octo 家族 Chrome 伪装变体**，与早期 `com.standhave03`（`144cb58b`）相比展现出清晰的 OEM 定向适配与反静态演进轨迹：**① 签名直接使用 `Android Debug` 公开调试证书**，却在 Manifest 中一口气挂齐 `AccessibilityService`（`com.mimic.p024l`）+ `DeviceAdminReceiver`（`com.mimic.p078p`）+ `NotificationListenerService`（`com.mimic.p092o`）三大高危特权组件；**② 显式声明三项小米 MIUI/HyperOS 厂商专属权限**（`com.xiaomi.permission.ACCESS_SECURITY_CENTER`、`ACCESS_SECURE_ELEMENT`、`AUTH_SERVICE`），用于配合无障碍自动放行国产 OEM 的自启动/后台弹出/安全中心限制；**③ 将 157 KB 高熵二进制载荷伪装成 `assets/xBI.json`** 交由原生库 `libvixt.so` 解密，并刻意混入 MathJax 开源 JS 文件（`MathMenu.js`、`HelpDialog.js`）及 20 余条亚马逊购物 URL（`com.amazon.mobile.shopping.web`）干扰静态模型分类。
 

@@ -9,9 +9,16 @@ first_seen: "2023-05-14"
 analyzed_at: 2026-12-06
 analysis_depth: deep_manual
 ui_self_check: "受害者点击邮件/钓鱼页下载安装基于 Flutter 自绘引擎构建的 FluHorse 克隆应用（如台湾 ETC 缴费或「夜の恋」约会端），在极简三屏仿冒登录与绑卡界面输入账密/信用卡号后，被「系统繁忙请等待 10 分钟」提示拖延，同时内置短信插件静默窃取 2FA 验证码。"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\0a577ee60ca676e4\\0a577ee60ca676e49add6f266a1ee8ba5434290fa8954cc35f87546046008388.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\0a577ee60ca676e49add6f266a1ee8ba5434290fa8954cc35f87546046008388.zip"
+sample_on_disk: true
 ---
 
 # [深度样本剖析] FluHorse / 夜の恋（`com.dsfdgfd.sdfsdf` · `0a577ee60ca6` · Flutter AOT 自绘 UI 绕过 XML 树与极简权限密码框钓鱼实证）
+
+> **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
+> - 样本文件：[0a577ee60ca676e49add6f266a1ee8ba5434290fa8954cc35f87546046008388.apk](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/unpacked/0a577ee60ca676e4/0a577ee60ca676e49add6f266a1ee8ba5434290fa8954cc35f87546046008388.apk) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\0a577ee60ca676e4\0a577ee60ca676e49add6f266a1ee8ba5434290fa8954cc35f87546046008388.apk`)
+> - 加密归档包：[0a577ee60ca676e49add6f266a1ee8ba5434290fa8954cc35f87546046008388.zip](file:///C:/my_huawei/%E7%AB%AF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93/%E8%AF%B1%E9%AA%97%E7%B1%BB%E8%B0%83%E7%A0%94wiki/corpus/samples/raw/0a577ee60ca676e49add6f266a1ee8ba5434290fa8954cc35f87546046008388.zip) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\0a577ee60ca676e49add6f266a1ee8ba5434290fa8954cc35f87546046008388.zip`，密码 `infected`)
 
 > **§4.4 界面诱骗一句话自检**：受害者安装采用 **Flutter AOT (`libapp.so`)** 开发的 `FluHorse` 克隆钓鱼 APK（本实测样本为东亚约会诱饵 `夜の恋` `com.dsfdgfd.sdfsdf`，同源系列高仿台湾远通 `ETC` 与银行客户端）后，在无任何无障碍或悬浮窗权限告警的假象下，于应用内自绘登录/银行卡表单提交敏感凭据，并在“系统处理中/繁忙请稍候 10 分钟”的拖延界面期间被 `IncomingSmsReceiver` 静默转发 2FA 短信验证码。
 
