@@ -47,3 +47,4 @@ tags:
 ### 实测在野样本逆向剖析（直接挂载）
 
 - [`[sample] DoNot_com.system.android.updater_cf590127.md`](./samples/%5Bsample%5D%20DoNot_com.system.android.updater_cf590127.md) — APT-C-35 实测样本（源码全明文 + 真机 UTG：零应用内诱导、不调用 `ACTION_ACCESSIBILITY_SETTINGS`、冷启动即自禁组件并广播卸载 `"ServiceUpdate"` 图标隐身、仅凭仿冒 `Google Play Service` 系统条目实现静默 `TYPE_VIEW_TEXT_CHANGED` 键盘记录）
+- [`[sample] DoNot_sops.system.android.updater_f9a6a5e8.md`](./samples/%5Bsample%5D%20DoNot_sops.system.android.updater_f9a6a5e8.md) — APT-C-35 主动弹窗分支实测（源码全明文 + 真机 UTG：与 `cf590127` 同源 `.nine.ninere` 键盘记录，新增 `setCancelable(false)` 催权弹窗 + 底层「`Your Device is not Supported / Application is now Uninstalling`」假卸载自隐身障眼法）

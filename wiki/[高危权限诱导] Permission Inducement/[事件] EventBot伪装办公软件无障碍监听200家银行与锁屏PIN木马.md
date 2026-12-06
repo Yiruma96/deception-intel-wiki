@@ -16,3 +16,9 @@
 ### 汇聚信源与样本
 * [Cybereason Nocturnus: EventBot Mobile Banking Trojan Analysis](https://www.cybereason.co.jp/blog/security_information_explanation/cyberattack/4652/)
 * [CERT-In / Cyber Swachhta Kendra: Android EventBot Banking Trojan Alert](https://www.csk.gov.in/alerts/EventBot.html)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] EventBot_com.example.eventbot_05782e26.md`](./samples/%5Bsample%5D%20EventBot_com.example.eventbot_05782e26.md) — 全明文源码 + 真机 UTG 双证（20s 周期后台向桌面突弹本地 `1.jpg/2.jpg` 截图 WebView 不可取消浮层 + 全屏隐藏状态栏/导航栏 `System updating, please wait...` 遮罩 + 拦截卸载页自动按 Back）

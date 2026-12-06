@@ -33,3 +33,9 @@ Cyfirma 2025 年 10 月披露 BankBot-YNRK 仿冒印尼数字身份政务应用�
 
 ## 5. 权威一手信源
 - [Cyfirma: Investigation Report on Android/BankBot-YNRK](https://www.cyfirma.com/research/investigation-report-android-bankbot-ynrk-mobile-banking-trojan/)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] BankBot_com.tumuluses.gastrocnemius_d921e4c5.md`](./samples/%5Bsample%5D%20BankBot_com.tumuluses.gastrocnemius_d921e4c5.md) — 2026 强加壳 + 真机破壳 UTG 双证（9.6 MB XOR `0x4F` 损坏头 DEX + 700+ 阿拉伯变音符同形方法 + 仅 2 项权限 + 真机捕获单按钮 `ALLOW`、伪 `Play Store` 空通知背书与 `RELAUNCHED_LURE_DIALOG`）

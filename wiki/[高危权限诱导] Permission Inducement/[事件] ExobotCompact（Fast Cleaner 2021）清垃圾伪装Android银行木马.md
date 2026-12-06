@@ -40,3 +40,9 @@ ThreatFabric 追踪到由 ExobotCompact 演进而来的 ODF 银行木马，曾�
 ## 五、一手权威信源
 
 - [Octo: New ODF Banking Trojan (ExobotCompact lineage) - ThreatFabric](https://www.threatfabric.com/blogs/octo-new-odf-banking-trojan)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] Exobot_com.bypressfo_a93d66a1.md`](./samples/%5Bsample%5D%20Exobot_com.bypressfo_a93d66a1.md) — 原生壳 `libURisRK.so` + 真机破壳 UTG 双证（163 KB 熵 7.9989 密文 + 仿冒奥地利 BAWAG 银行安全盾 + 电池优化前置 + `Enable service` 横幅 + `RELAUNCHED_LURE_DIALOG` 死循环）

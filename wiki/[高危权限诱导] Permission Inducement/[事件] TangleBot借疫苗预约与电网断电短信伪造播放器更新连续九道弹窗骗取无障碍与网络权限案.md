@@ -29,3 +29,9 @@ ui_self_check: "受害者在点击疫苗加强针或停电通知短信进入的�
 ## 5. 权威一手信源
 - [Mobile Malware: TangleBot Untangled - Proofpoint](https://www.proofpoint.com/us/blog/threat-insight/mobile-malware-tanglebot-untangled)
 - [TangleBot: New Advanced SMS Malware Targets Mobile Users Across U.S. and Canada - Cloudmark](https://www.cloudmark.com/en/blog/malware/tanglebot-new-advanced-sms-malware-targets-mobile-users-across-us-and-canada-covid-19)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] TangleBot_com.jsfzhkdwok_58a72226.md`](./samples/%5Bsample%5D%20TangleBot_com.jsfzhkdwok_58a72226.md) — 2026 `arm.StubApp` 强加壳 + 真机 UTG 双证（Bootstrap `backdrop:static` + `document.body` 全屏任意点击陷阱 + 土/意双语离线 HTML + 休眠 `YouTube` 图标别名 + 真机首屏零文本密度 OCR 盲区 + 双重通知催权）

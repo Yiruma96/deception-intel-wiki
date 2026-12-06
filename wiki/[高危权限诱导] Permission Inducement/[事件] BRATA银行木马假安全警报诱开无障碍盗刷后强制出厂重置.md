@@ -33,3 +33,9 @@ Zimperium 综述披露 BRATA 经假银行安全警报短信引导侧载仿冒 Ap
 
 ## 5. 权威一手信源
 - [Zimperium: Emerging Mobile Threats (BRATA)](https://zimperium.com/blog/half-year-review-emerging-mobile-threats-and-key-trends-in-2022)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] BRATA_com.xd.craft.school_27e0ec79.md`](./samples/%5Bsample%5D%20BRATA_com.xd.craft.school_27e0ec79.md) — Beingyi 加固 + B4A 未加密布局 + 真机 UTG 双证（西语单按钮 `Proceder` + 意西双语通知 + 悬浮窗引导 `manuale_over.bal` + 仿 Android 系统 PIN 密码页 `assets/pin_geeet.bal`）

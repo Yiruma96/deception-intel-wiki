@@ -40,3 +40,9 @@ Cleafy 披露银行木马 Oscorp（演进版称 UBEL）将电话语音社工（V
 ## 五、一手权威信源
 
 - [UBEL / Oscorp Evolution Analysis - Cleafy](https://www.cleafy.com/cleafy-labs/ubel-oscorp-evolution)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] Oscorp_com.cosmos.starwarz_0960616a.md`](./samples/%5Bsample%5D%20Oscorp_com.cosmos.starwarz_0960616a.md) — 2026 全明文源码 + 真机 UTG 双证（独立进程 `.Geny22` 8 秒定时器顺序强拉无障碍/使用情况/电池优化/透明 `React` 批量权限任意拒绝无限自我重入四连闸门 + 伪 `Android System` 设备管理器）

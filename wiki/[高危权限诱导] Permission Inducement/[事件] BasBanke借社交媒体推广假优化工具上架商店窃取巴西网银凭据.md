@@ -38,3 +38,9 @@ tags:
 ## 5. 一手核验信源
 
 1. [BasBanke: Trend-setting Brazilian banking Trojan - Kaspersky Securelist](https://securelist.com/basbanke-trend-setting-brazilian-banking-trojan/90365/)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] BasBanke_igr.manobom.inla_0821c5c2.md`](./samples/%5Bsample%5D%20BasBanke_igr.manobom.inla_0821c5c2.md) — 全明文 B4A 源码 + 真机 UTG 双证（`canRetrieveWindowContent=False` 仍借窗口监听+悬浮窗窃巴西网银 + TTS 语音播报 + 伪 `Google Informa:` Toast + 1 秒重跳 + 假「省电 32%」遮罩）

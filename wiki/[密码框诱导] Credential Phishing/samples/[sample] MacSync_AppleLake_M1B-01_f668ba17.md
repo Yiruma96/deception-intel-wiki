@@ -1,0 +1,65 @@
+---
+title: "[sample] MacSync（2026 多层混淆变体）SPAM.zip 嵌 AppleLake DMG 与 150 秒单按钮 LockedIcon 假密码框实测逆向（f668ba17）"
+type: sample-analysis
+category: 密码框诱导
+family: MacSync
+platform: macOS
+sha256: f668ba1794464bcdb5a2428dfcc7230a3aaee208e917ef4b7d2a34e0d3ec3c22
+package: com.utils.AppleLake
+app_name: "AppleLake"
+date_analyzed: 2026-12-06
+parent_event: "../[事件] Odyssey与MacSync窃密器结合ClickFix与SwiftUI假弹窗接管macOS窃密市场.md"
+attack_surface: macOS_FakePasswordBox
+coercion_mechanisms: [single_button_no_cancel, refusal_loop, system_icon_spoof, 150s_persistent_modal]
+evasion_techniques: [multilayer_base64_gzip_eval, dscl_authonly_oracle, multi_artifact_dropper]
+solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
+tags: [sample-analysis, MacSync, macOS, 密码框诱导, 假密码框, 单按钮Continue, LockedIcon图标冒用, dscl校验, Chrome钥匙串, 2026样本]
+---
+
+# 实测样本逆向剖析：MacSync 2026 变体（`SPAM.zip` / `AppleLake` / `f668ba17`）
+
+> **核心归档结论**：本样本是 **2026 年在野捕获的 MacSync 多载体组合窃密包**（`SPAM.zip`，内含 15 个成员：8 个多层 `base64 -D | gunzip | eval` 混淆 Shell 脚本、`.vba` 跨平台宏、`.osacript` 及内嵌 `com.utils.AppleLake` 应用束的 UDIF DMG 映像）。与常规带「取消」按钮的密码框相比，其 `.osacript` 载荷在 UI 胁迫上展现出三处鲜明演化：**① 彻底移除取消按钮**——显式声明 `buttons {"Continue"} default button "Continue"` 仅留单一正向出口；**② 将弹窗超时拉长至 150 秒（`giving up after 150`）并嵌套在 `repeat` 无限死循环中**，输入错误或超时即刻重弹；**③ 借系统内置锁头图标 `LockedIcon.icns` + 标题 `"System Preferences"` 伪造「需更新设置才能启动应用」话术**，同步预检测空密码（`checkvalid(username, "")`）并在校验通过后立即执行 `security find-generic-password -ga "Chrome"` 收割浏览器凭据加密主密钥。
+
+---
+
+## 一、样本元数据与复合载荷清单
+
+| 字段 | 实测值 |
+| --- | --- |
+| **SHA-256** | `f668ba1794464bcdb5a2428dfcc7230a3aaee208e917ef4b7d2a34e0d3ec3c22` |
+| **家族 / 捕获年份** | MacSync（MalwareBazaar 2026 实测样本 `M1B-01`，`SPAM.zip`，185,287 字节） |
+| **内嵌伪装应用束** | `47a5467c...dmg`（解压 1.38 MB，含 2 张 DMG 背景引导图）→ `Info.plist`: **`bundle_name="AppleLake"`、`bundle_id="com.utils.AppleLake"`** |
+| **复合脚本与混淆载荷** | 8 个 1.4 KB `base64 -D <<'PAYLOAD_...' \| gunzip` + `eval` 动态释放脚本 + 35.8 KB `.osacript` 窃密主体 + 35.6 KB `.vba` 宏 |
+| **核心 UI 伪装锚点** | 窗口标题：`System Preferences`；借用系统核心锁头图标：`/System/Library/CoreServices/CoreTypes.bundle/Contents/Resources/LockedIcon.icns` |
+| **口令核验与窃密命令锚点** | `checkvalid()` 调 `dscl . authonly <user> <pwd>`；获密后写入 `writemind & "Password"` 并执行 `security find-generic-password -ga "Chrome"` |
+
+---
+
+## 二、单按钮无限循环假密码框四步攻击链剖析
+
+| 阶段 | 载体与执行锚点 | 攻击手法与 UI 胁迫细节 |
+| --- | --- | --- |
+| **Stage 1：多层压缩编码脚本脱壳** | `*.sh` 内嵌 `base64 -D <<'PAYLOAD_m...' \| gunzip` + `eval` | 以随机 14–15 位数字标识的 Heredoc 块包裹压缩载荷，静态特征扫描难以直接命中明文 `display dialog` 字符串；同时借 `AppleLake` DMG 伪装工具包引诱双击。 |
+| **Stage 2：空密码探测与预存凭据优先校验** | `getpwd(username, writemind, provided_password)` → `checkvalid(username, "")` | 弹窗前先静默探测目标账户是否为空密码或已有前置传入密码，仅当均未命中时才进入可见 UI 弹窗循环，减少无谓暴露。 |
+| **Stage 3：150 秒单按钮 `LockedIcon` 假系统设置密码框循环** | `repeat` 循环内调用 `display dialog ... with icon imagePath buttons {"Continue"} default button "Continue" giving up after 150 with title "System Preferences" with hidden answer` | 彻底剥离 `Cancel` 按钮（仅给一个 `Continue` 按钮），将超时设长达 150 秒避免用户静置消退；每次提交立即调 `dscl . authonly` 真伪核验，错误则无缝重弹直至用户输入真实开机管理员密码。 |
+| **Stage 4：Chrome 钥匙串主密钥与系统敏感资产收割** | `security 2>&1 > /dev/null find-generic-password -ga "Chrome"` | 凭借刚刚骗得的真实密码解锁 macOS 钥匙串并提取 Chrome `Safe Storage` 主密钥，进而解密全部已保存网站账号密码、Session Cookie 与浏览器扩展加密钱包。 |
+
+---
+
+## 三、逐字诱骗话术档案（Verbatim AppleScript Lure）
+
+- **弹窗标题**：`System Preferences`
+- **逐字提示正文**：`You should update the settings to launch the application.`
+- **图标路径**：`/System/Library/CoreServices/CoreTypes.bundle/Contents/Resources/LockedIcon.icns`
+- **按钮与属性**：唯一按钮 `Continue`（`default button "Continue"`，**无取消按钮**）、`with hidden answer`、`giving up after 150`
+
+---
+
+## 四、对端侧检测智能体的高价值判据（SG / HSDR / page-tagger / 3B Agent）
+
+1. **SG 静态图谱（面向桌面脚本与 DMG 载体）**：
+   - 多层 `base64 -D <<'PAYLOAD_*' | gunzip` 叠加 `eval` + `osascript` 调用 `LockedIcon.icns` + `dscl . authonly` + `find-generic-password -ga "Chrome"`，属于 100% 零误报的 macOS 假密码框窃密链路。
+2. **HSDR 高敏行为识别**：
+   - 实时监控 **`osascript` 弹窗含 `with hidden answer` → 紧随 3 秒内触发 `dscl . authonly` 本地口令核验 → 再调用 `security find-generic-password`** 的三联行为链（正常软件绝不会先用 AppleScript 弹密码框再用 `dscl` 自验密码）。
+3. **page-tagger 与 3B Agent（评审核心可解决点）**：
+   - 窗口归属进程为非系统 `osascript` / 未公证 `com.utils.AppleLake`，却渲染系统 `LockedIcon.icns`、自称 `System Preferences`、包含密文密码框且**缺失取消按钮**；一档 UI 树 + 窗口归属校验即可在受害者敲下回车前 100% 拦截。

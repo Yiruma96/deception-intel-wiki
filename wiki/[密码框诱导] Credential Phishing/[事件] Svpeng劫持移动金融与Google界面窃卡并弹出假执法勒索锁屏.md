@@ -39,3 +39,9 @@ tags:
 
 1. [A new era in mobile banking Trojans - Kaspersky Securelist](https://securelist.com/a-new-era-in-mobile-banking-trojans/79198/)
 2. [Svpeng.q Trojan infects Android devices from Google AdSense - Kaspersky](https://www.kaspersky.com/blog/advertising-svpeng/13423/)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] Svpeng_yzl.nctvmz_74cd5726.md`](./samples/%5Bsample%5D%20Svpeng_yzl.nctvmz_74cd5726.md) — 全明文源码 + 真机 UTG 双证（盗用 2,200+ 字 Google 服务条款全文充当无障碍标签与描述物理挤出警告 + 200ms 定时器暴力重跳 + 真机实证 `RELAUNCHED_A11Y_SETTINGS`）
