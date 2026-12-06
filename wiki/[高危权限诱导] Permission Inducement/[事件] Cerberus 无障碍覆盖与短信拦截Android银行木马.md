@@ -40,3 +40,9 @@ ThreatFabric 披露的经典 MaaS Android 银行木马 Cerberus（典型包名 `
 ## 五、一手权威信源
 
 - [Cerberus: A New Banking Trojan From the Underworld - ThreatFabric](https://www.threatfabric.com/blogs/cerberus-a-new-banking-trojan-from-the-underworld)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] Cerberus_com.cable.liar_047e3ecd.md`](./samples/%5Bsample%5D%20Cerberus_com.cable.liar_047e3ecd.md) — 2025-01 土耳其更新变体实测（AOSP 测试密钥 + 收敛无障碍事件掩码 `0x820` + 65 份 PicsArt 大厂良性动画噪声灌水 + `wipe-data` 设备管理）

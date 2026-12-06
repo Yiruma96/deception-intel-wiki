@@ -39,3 +39,4 @@ ThreatFabric 2024 年 9 月披露 Octo2（ExobotCompact 演进版）借 Zombinde
 ### 实测在野样本逆向剖析（直接挂载）
 
 - [`[sample] Octo_com.palm.grab_09dcc7dc.md`](./samples/%5Bsample%5D%20Octo_com.palm.grab_09dcc7dc.md) — 2025-02 实测样本（`Android Debug` 证书冒充 `Chrome` + 三大特权齐挂 + **3 项小米安全中心专属权限** + `libvixt.so` 与 157 KB 伪装密文 `assets/xBI.json` + 勿扰静音黑屏接管）
+- [`[sample] Octo_com.sense.cruel_6316ca68.md`](./samples/%5Bsample%5D%20Octo_com.sense.cruel_6316ca68.md) — 2025-02 构建工厂同源实测（AOSP 测试密钥 + 3 项小米安全中心权限 + `libvixt.so` + 157 KB 伪 JSON 密文 `assets/JRY.json`，与 18 天后变体 `09dcc7dc` 实证工业化模板）

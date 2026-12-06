@@ -6,12 +6,12 @@ updated: "2026-12-06"
 
 # [总览] 端侧诱骗APT行动总索引（MOC）
 
-> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **219** 篇，最后更新：`2026-12-06`，覆盖至 `Hop-88B`）。
+> 本索引自动汇总全库 5 大规范目录下所有 `[APT]` 前缀的端侧界面诱骗行动档案（当前共 **224** 篇，最后更新：`2026-12-06`，覆盖至 `Hop-90B`）。
 
 ## [金融欺诈] Financial Fraud（0 篇）
 
 
-## [高危权限诱导] Permission Inducement（77 篇）
+## [高危权限诱导] Permission Inducement（82 篇）
 
 - [[[APT] APT-C-23（Arid Viper）伪装加密聊天与邀请码商店SpyC23间谍软件]]
 - [[[APT] APT28组织OSX.Komplex将木马封装为航天规划PDF图标应用包诱导双击展示真文档掩护驻留案]]
@@ -19,6 +19,7 @@ updated: "2026-12-06"
 - [[[APT] APT32组织OSX.OceanLotus与KerrDown伪装Word公文图标与Flash安装器诱导双击展示掩护文档案]]
 - [[[APT] APT33冒充波音等航空防务名企发送高薪招聘邮件诱导点击运行职位描述HTA加载后门案]]
 - [[[APT] APT43仿冒半岛政策文稿诱开恶意文档静默加载浏览器扩展SHARPEXT窃读邮件]]
+- [[[APT] Arid Viper旗下GnatSpy与SpyC23伪装系统升级与交友应用针对华为小米OPPO定制保活索权窃密案]]
 - [[[APT] BadBazaar与Moonshine 仿冒社区宗教应用跨平台定向监控]]
 - [[[APT] BadBazaar木马化Signal与FlyGram上架商店诱开云同步与关联设备]]
 - [[[APT] Bahamut组织WhatsApp投递伪装SafeChat聊天应用诱开无障碍窃密]]
@@ -27,6 +28,7 @@ updated: "2026-12-06"
 - [[[APT] BlueNoroff借加密投资PDF与假内部阅读器诱导放行RustBucket]]
 - [[[APT] BlueNoroff组织利用投资招聘话术诱导加密企业工程师运行ObjCShellz远程终端载荷案]]
 - [[[APT] Careto仿冒国际主流大报新闻子域名引导外交政企目标进入伪造插件升级页点击安装间谍木马案]]
+- [[[APT] Chrysaor国家级安卓监控木马借定向社工诱导侧载伪装应用实施实时界面截屏按键记录与拾音案]]
 - [[[APT] CloudMensis伪装macOS系统WindowServer探测十五项TCC隐私权限并持续截屏键盘监听]]
 - [[[APT] Confucius组织投放Hornbill与SunBird伪装宗教及防务聊天应用诱导无障碍权限窃取WhatsApp语音案]]
 - [[[APT] Contagious Interview行动假冒猎头诱导求职者挂载伪装视频会议磁盘映像窃取钥匙串与钱包案]]
@@ -50,10 +52,12 @@ updated: "2026-12-06"
 - [[[APT] Lazarus借伪造加密交易官网与桌面安装包诱骗加密从业者窃密]]
 - [[[APT] Lazarus组织AppleJeus行动搭建高仿量化交易官网提供签名安装向导诱输密码植入Fallchill后门案]]
 - [[[APT] Lazarus组织NukeSped后门借职场猎头假Offer与木马化加密应用诱导手动绕过Gatekeeper提权驻留案]]
+- [[[APT] Lazarus组织OSX.WatchCat与OSX.Yort伪装加密货币看盘与交易应用诱导安装植入WebShell远控案]]
 - [[[APT] Lazarus组织UnionCryptoTrader伪装跨平台加密套利磁盘映像诱导运行无文件加载驻留更新器案]]
 - [[[APT] Lazarus组织伪装两步验证工具TinkaOTP磁盘映像重打包开源认证器植入Dacls跨平台后门案]]
 - [[[APT] LianSpy 伪装支付宝与系统服务滥用Yandex Disk截屏窃密Android间谍软件]]
 - [[[APT] LianSpy伪装系统与金融工具诱授悬浮窗及录屏权限长期监视目标设备]]
+- [[[APT] Lipizzan商业间谍软件伪装Google Play备份与清理工具两阶段诱导安装窃取通讯录音与截屏案]]
 - [[[APT] Monokle重打包流行应用诱导无障碍权限窃取聊天与锁屏密码行动]]
 - [[[APT] MoustachedBouncer劫持驻白俄罗斯使馆网络弹出伪造系统更新门户诱导安装Disco木马案]]
 - [[[APT] MuddyWater 劫持机构邮箱诱装Atera-SimpleHelp合法RMM远控]]
@@ -62,6 +66,7 @@ updated: "2026-12-06"
 - [[[APT] Nomadic Octopus伪造俄文版即时通讯替代客户端与会议应用诱导安装植入木马案]]
 - [[[APT] OSX DazzleSpy与MacMa水坑投递伪装插件安装器诱导授予录音录屏权限案]]
 - [[[APT] OSX WindTail伪装政府会议公文图标诱导点击打开确认框持久化窃密案]]
+- [[[APT] OSX.Crisis商业监控木马伪装AdobeFlashPlayer跨平台Java小程序弹出安装授权框植入隐藏Rootkit案]]
 - [[[APT] OSX.Janicab利用Unicode右至左反转符将应用包伪装成文档后缀诱导双击放行并录屏录音案]]
 - [[[APT] Sandworm APT44 投毒KMS激活工具与假Windows更新定向投放]]
 - [[[APT] Scattered Spider (Octo Tempest UNC3944) IT服务台语音重置MFA与RMM勒索]]

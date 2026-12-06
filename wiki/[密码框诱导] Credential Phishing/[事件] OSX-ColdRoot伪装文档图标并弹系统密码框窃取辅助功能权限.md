@@ -39,3 +39,11 @@ tags:
 
 1. [Tearing Apart the Undetected (OSX)Coldroot RAT - Objective-See](https://objective-see.org/blog/blog_0x2A.html)
 2. [OSX/Coldroot and the RAT invasion - Intego](https://www.intego.com/mac-security-blog/osxcoldroot-and-the-rat-invasion/)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] ColdRoot_com.apple.audio.driver_M5-01_f8cf1ae8.md`](./samples/%5Bsample%5D%20ColdRoot_com.apple.audio.driver_M5-01_f8cf1ae8.md) — 实测未签名 Mach-O（盗用 `com.apple.audio.driver` 系统包名 + `LSUIElement=true` 空名无图标隐身 + 弹密码框提权篡改 `TCC.db`）
+- [`[sample] ElectrumStealer_IOHID_M2C-01_1c2aa370.md`](./samples/%5Bsample%5D%20ElectrumStealer_IOHID_M2C-01_1c2aa370.md) — 携带真实 Apple `Developer ID` 签名实测样本（假 Electrum 钱包窃助记词 + 调用 `IOHIDManagerCreate` 过权全局键盘监听）
+- [`[sample] macOS_CGEventTap_Keylogger_M2C-02_1420302b.md`](./samples/%5Bsample%5D%20macOS_CGEventTap_Keylogger_M2C-02_1420302b.md) — 8.4 MB Objective-C Mach-O 实测样本（直接导入 `@_CGEventTapCreate` 全局击键钩子 + `system.privilege.admin` 管理员提权探测 + `LaunchAgents` 持久化）

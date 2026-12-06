@@ -51,3 +51,4 @@ ThreatFabric 与 NCC Group（2024-04）披露的 Android 银行木马 Vultur 演
 
 - [NCC Group Fox-IT Releases New Tech Blog Analyzing Vultur Android Malware](https://www.nccgroup.com/newsroom/ncc-groups-fox-it-releases-new-tech-blog-analyzing-the-vultur-android-malware/)
 - [Vultur, with a V for VNC - ThreatFabric](https://www.threatfabric.com/blogs/vultur-v-for-vnc)
+- [`[sample] Vultur_PiccoloFilemanager_bca6f9f2.md`](./samples/%5Bsample%5D%20Vultur_PiccoloFilemanager_bca6f9f2.md) — 官方商店一阶段 Dropper 真身（篡改开源 Amaze File Manager + 零无障碍清单 + 伪造 Google Inc. 证书 + 死信箱 C2 `webnotes[.]pro` + `REQUEST_INSTALL_PACKAGES`）

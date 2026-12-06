@@ -35,3 +35,4 @@ date_updated: 2026-12-06
 
 - [`[sample] SafariUpdate_M3-03_4cb531bd.md`](./samples/%5Bsample%5D%20SafariUpdate_M3-03_4cb531bd.md) — **2023 实测样本**（`SafariUpdate.dmg`，`ToolbarAdvanced.icns` + `dscl -authonly` + `"You entered invalid password."` + Chrome 钥匙串 + 6 大加密钱包 + `AlertStopIcon.icns` 假崩溃善后）
 - [`[sample] ChromeApp_CSIdentity_M5-02_1f2fbb8b.md`](./samples/%5Bsample%5D%20ChromeApp_CSIdentity_M5-02_1f2fbb8b.md) — **2024 实测样本**（`Chrome-App (4).dmg`，表面冒充 Chrome、内嵌 `bundle_id=app.app` + `LSUIElement=true` 隐身 + 零 `dscl` 调用 **`CSIdentityAuthenticateUsingPassword`** 原生口令验证 API）
+- [`[sample] FlutterShell_FlutterMacOS_M1B-02.md`](./samples/%5Bsample%5D%20FlutterShell_FlutterMacOS_M1B-02.md) — 42.7 MB Flutter 自绘桌面恶意客户端（双 DMG 诱饵 + 默认 `io.flutter.flutter-macos` 包名，实证桌面自绘框架造成原生 UTG 空文本盲区）

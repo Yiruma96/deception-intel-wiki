@@ -38,3 +38,4 @@
 * [ESET: PromptSpy Android Threat Using GenAI (2026-02-19)](https://www.welivesecurity.com/en/eset-research/promptspy-ushers-in-era-of-android-threats-using-genai/)
 * [ThreatFabric: Bazuka Fraud Framework (2026-11-18)](https://www.threatfabric.com/blogs/bazuka-the-fraud-framework-that-can-do-it-all)
 * [Cleafy: Klopatra Banking Trojan (2025-09-30)](https://www.cleafy.com/cleafy-labs/klopatra-exposing-a-new-android-banking-trojan-operation-with-roots-in-turkey)
+- [`[sample] GodFather_com.melting.mantaught_20116083.md`](./samples/%5Bsample%5D%20GodFather_com.melting.mantaught_20116083.md) — 2024-01 极简 7 权限实测（空白应用名 `""` + AOSP 测试密钥 + `canRequestEnhancedWebAccessibility` + 9 项全量破坏性设备管理策略 + 四语种自动点 Allow + `TYPE_ACCESSIBILITY_OVERLAY`）

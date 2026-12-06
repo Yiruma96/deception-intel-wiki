@@ -31,3 +31,9 @@ ThreatFabric 与 Zscaler 2024–2025 年持续追踪 Anatsa（TeaBot）多波次
 ## 5. 权威一手信源
 - [ThreatFabric: Anatsa Targets North America via Play Droppers](https://www.threatfabric.com/blogs/anatsa-targets-north-america-uses-proven-mobile-campaign-process)
 - [Zscaler: Tracking Latest Updates of Anatsa](https://www.zscaler.com/jp/blogs/security-research/android-document-readers-and-deception-tracking-latest-updates-anatsa)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] Anatsa_AndroidCoreOS_e6e4ae66.md`](./samples/%5Bsample%5D%20Anatsa_AndroidCoreOS_e6e4ae66.md) — 2024-01 实测样本（AOSP + NP Manager 南京双签名 + `res/xml/asclllservizio.xml` 空白描述 + 31 份淘宝/支付宝/芒果 TV 中文噪声配置文件）

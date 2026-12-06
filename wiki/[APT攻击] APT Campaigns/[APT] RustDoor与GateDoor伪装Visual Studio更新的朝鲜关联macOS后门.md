@@ -30,3 +30,9 @@ IDE 更新须通过官方内置渠道获取，外部面试代码须在隔离虚�
 ## 5. 权威一手信源
 - [Bitdefender Labs: New macOS Backdoor Written in Rust (RustDoor)](https://www.bitdefender.com/en-au/blog/labs/new-macos-backdoor-written-in-rust-shows-possible-link-with-windows-ransomware-group)
 - [Jamf Threat Labs: Targeted macOS Attacks Amid FBI Warnings](https://www.jamf.com/blog/jamf-threat-labs-observes-targeted-attacks-amid-fbi-warnings/)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] RustDoor_DPRK_localfile_baa676b6.md`](./samples/%5Bsample%5D%20RustDoor_DPRK_localfile_baa676b6.md) — DPRK 朝鲜 APT Rust Mach-O 实测（内嵌 JSON 动态劫持 Visual Studio / Chrome / **Lark 飞书** / Finder 应用图标 + 150 秒单按钮 `Continue` 假密码框 + Safari Cookies + `.pem/.ppk/.rdp` 私钥窃密）

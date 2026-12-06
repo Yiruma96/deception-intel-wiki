@@ -40,3 +40,5 @@
 
 | `Mamont` / `com.ambervault.krymora5839` | `169756ed63e87525...` | 12 个 `U+200B` 零宽空格逐字插空伪装 `Халва-Совкомбанк` + `canTakeScreenshot=true` 无障碍 + 通知监听 + 9 项高危 DEX API | [查看完整逆向](./samples/%5Bsample%5D%20Mamont_com.ambervault.krymora5839_169756ed.md) |
 ### 汇聚信源与样本
+- [`[sample] Mamont_Android16_Voting_a693dc74.md`](./samples/%5Bsample%5D%20Mamont_Android16_Voting_a693dc74.md) — 2025-11 Android 16（`targetSdk=36`）零无障碍实测（俄罗斯「投票」钓鱼 APK，纯靠 A4 通知监听 + 默认短信劫持 Tinkoff/Yandex/Alfa/MTS/VTB 五大银行 + NP Manager 南京证书）
+- [`[sample] Coper_com.lessfire68_73aef1d8.md`](./samples/%5Bsample%5D%20Coper_com.lessfire68_73aef1d8.md) — 2026-02 实测样本（`Android Debug` + 南京 NP Manager 双重签名 + Android 14 `FOREGROUND_SERVICE_MEDIA_PROJECTION` 录屏 + 三权全开 + `libgMepE.so` 零静态 DEX 壳）

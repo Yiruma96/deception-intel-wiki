@@ -28,3 +28,9 @@ ui_self_check: "受害者在老牌软件门户MacUpdate点击下载Firefox或Ony
 
 ## 5. 权威一手信源
 - [New Mac cryptominer OSX.CreativeUpdate distributed via a MacUpdate hack](https://www.malwarebytes.com/blog/news/2018/02/new-mac-cryptominer-distributed-via-a-macupdate-hack)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] CreativeUpdate_Qt_M1B-03.md`](./samples/%5Bsample%5D%20CreativeUpdate_Qt_M1B-03.md) — 67 MB Qt5 自绘框架实测样本（盗用 `org.mozilla.firefox` 开启 `LSUIElement=true` + 嵌套冒充系统 Spotlight `mdworker` 无签名 Qt5 后门）

@@ -28,3 +28,9 @@ ui_self_check: "受害者受诱骗运行初始程序后无可见窗口弹出，�
 
 ## 5. 权威一手信源
 - [The Missing Piece – Sophisticated OS X Backdoor Discovered](https://securelist.com/the-missing-piece-sophisticated-os-x-backdoor-discovered/75990/)
+
+---
+
+### 实测在野样本逆向剖析（直接挂载）
+
+- [`[sample] Mokes_CGEventPost_M4-03_8642c201.md`](./samples/%5Bsample%5D%20Mokes_CGEventPost_M4-03_8642c201.md) — 未签名 C++/Qt 跨平台后门双变体（`CGEventPost` 输入合成 + `CGDisplayCreateImage` 30 秒截屏 + `LSUIElement` + `Mnemonic` 助记词靶点）
