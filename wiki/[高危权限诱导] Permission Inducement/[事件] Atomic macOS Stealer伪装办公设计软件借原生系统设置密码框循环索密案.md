@@ -29,3 +29,7 @@ Atomic窃密木马伪装热门办公与设计软件磁盘映像，启动后调�
 ## 5. 权威一手信源
 - [Atomic Stealer | Threat Actor Spawns Second Variant of macOS Malware Sold on Telegram - SentinelOne](https://www.sentinelone.com/blog/atomic-stealer-threat-actor-spawns-second-variant-of-macos-malware-sold-on-telegram/)
 - [From Amos to Poseidon | A SOC Team's Guide to Detecting macOS Atomic Stealers 2024 - SentinelOne](https://www.sentinelone.com/blog/from-amos-to-poseidon-a-soc-teams-guide-to-detecting-macos-atomic-stealers-2024/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_AMOS_ClearFake_CompromisedSiteUpdateDMG_a40d6530|[sample] macOS_AMOS_ClearFake_CompromisedSiteUpdateDMG_a40d6530（ClearFake水坑跨平台分流AMOS实样Update.dmg：1.91MB假浏览器更新磁盘映像诱导Mac访客挂载窃密）]]（`sha256:a40d65307e67` · 本地实样已落盘）
+- [[samples/[sample] macOS_AMOS_2025May_FakeGoogleChrome7262_DMG_0fd29654|[sample] macOS_AMOS_2025May_FakeGoogleChrome7262_DMG_0fd29654（2025-05-20 AMOS仿Chrome浏览器Google_Chrome_7.26.2.dmg：虚构版本号+1.23MB无公证DMG诱骗更新窃密）]]（`sha256:0fd29654721c` · 本地实样已落盘）

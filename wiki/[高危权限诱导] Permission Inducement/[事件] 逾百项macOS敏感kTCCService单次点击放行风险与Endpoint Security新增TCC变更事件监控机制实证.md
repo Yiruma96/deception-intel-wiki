@@ -28,3 +28,6 @@ Objective-See创始人Patrick Wardle结合Huntress研究员Stuart Ashenbrenner�
 
 ## 5. 权威一手信源
 - [TCCing is Believing: Over 100 kTCCService Entitlements, User-Acquiesced Bypass & Endpoint Security TCC Events - Objective-See](https://objective-see.org/blog/blog_0x7F.html)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_Meterpreter_ScreenCapture_ObjC_x86_64_a6fd2f09|[sample] macOS_Meterpreter_ScreenCapture_ObjC_x86_64_a6fd2f09（macOS Meterpreter截屏与远控后门实样：811KB无签名x86_64 ObjC Mach-O内置screen_capture与HTTP会话模块）]]（`sha256:a6fd2f09eb81` · 本地实样已落盘）

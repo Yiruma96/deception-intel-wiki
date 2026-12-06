@@ -14,6 +14,8 @@
 | **4. 盗刷/收割** | 解锁 Apple Keychain、窃取浏览器密码/Cookie、Telegram 与 Apple Notes，并克隆替换本机 `/Applications/Ledger Live.app` 持久窃取助记词。 | — |
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_AMOS_PasswordInFilename_AppPassword123Zip_126bb2ee|[sample] macOS_AMOS_PasswordInFilename_AppPassword123Zip_126bb2ee（AMOS文件名明示解压密码实样App_Password_123.zip：506KB加密归档借口令123绕过邮件与云端静态扫描）]]（`sha256:126bb2ee2004` · 本地实样已落盘）
+- [[samples/[sample] macOS_AMOS_2024Dec_YouTubeCreatorCanonLibrary_DMG_6e75ee9d|[sample] macOS_AMOS_2024Dec_YouTubeCreatorCanonLibrary_DMG_6e75ee9d（2024-12-13 AMOS定向YouTube创作者鱼叉CanonPrivateLibraryForYouTubePartners2024.dmg：假品牌商单工具窃取频道Cookie与钥匙串）]]（`sha256:6e75ee9dae01` · 本地实样已落盘）
 - [[samples/[sample] macOS_MB_CommandBuild_LinkerSigned55554944_Fat_fdcd5d21|[sample] macOS_MB_CommandBuild_LinkerSigned55554944_Fat_fdcd5d21（本地MB库macOS窃密实样commandbuild：443KB C++双架构Mach-O与commandbuild-55554944链接器临时签名指纹）]]（`sha256:fdcd5d218a0c` · 本地实样已落盘）
 - [[samples/[sample] macOS_AtomicStealer_2026Aug_HelperLinkerSignedFat_c48bd4f6|[sample] macOS_AtomicStealer_2026Aug_HelperLinkerSignedFat_c48bd4f6（2026-08-09 AtomicStealer helper实样：setup-55554944链接器Ad-Hoc签名簇+298KB精简C++双架构窃密器）]]（`sha256:c48bd4f678a4` · 本地实样已落盘）
 

@@ -28,6 +28,8 @@ Jamf 与 Huntress 持续追踪发现，AMOS 退出后 Odyssey（2026 上半年�
 结合本库 `[[[样本] macOS行为1B-自绘与跨平台框架假密码框UTG空文本对抗（实测样本与比例分析）]]`，对 SwiftUI/自绘假密码框与 ClickFix `curl | sh` 链路同步实施二档视觉与命令拦截。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_OdysseyStealer_2025Oct_V1LauncherDMG_70dfe7b8|[sample] macOS_OdysseyStealer_2025Oct_V1LauncherDMG_70dfe7b8（2025-10-13 OdysseyStealer v1 Launcher.dmg实样：285KB无公证极简DMG容器配合假验证与密码框窃密）]]（`sha256:70dfe7b8c2b4` · 本地实样已落盘）
+- [[samples/[sample] macOS_MacSync_2026Apr_2MBArchiveStealer_23026395|[sample] macOS_MacSync_2026Apr_2MBArchiveStealer_23026395（2026-04-23 MacSync 2.03MB压缩归档实样：绕开DMG查杀以ZIP容器投递多阶段macOS密码与钱包窃密载荷）]]（`sha256:2302639595cb` · 本地实样已落盘）
 - [[samples/[sample] macOS_MB_ResightMac_UniversalCppStealer_3fa5c736|[sample] macOS_MB_ResightMac_UniversalCppStealer_3fa5c736（本地MB库macOS实样resightmac：811KB C++双架构Ad-Hoc无明文窃密载荷）]]（`sha256:3fa5c736efc5` · 本地实样已落盘）
 - [[samples/[sample] macOS_RustyPages_SolanaDDR_ARM64_5cee6368|[sample] macOS_RustyPages_SolanaDDR_ARM64_5cee6368（ARM64 Rust窃密加载器RustyPages：xattr清隔离+Solana区块链主网RPC死信箱寻址C2）]]（`sha256:5cee6368c6a9` · 本地实样已落盘）
 - [[samples/[sample] macOS_ShadeStager_2026ARM64_7e8003be|[sample] macOS_ShadeStager_2026ARM64_7e8003be（2026-04 Mosyle披露原生ARM64新兴macOS加载器ShadeStager：osascript+LaunchAgents+钱包凭据窃密）]]（`sha256:7e8003bee928` · 本地实样已落盘）

@@ -32,6 +32,10 @@ Moonlock 与 Darktrace 2025 年披露 Atomic macOS Stealer（AMOS）已从一次
 - [Darktrace: Atomic Stealer Investigation](https://www.darktrace.com/blog/atomic-stealer-darktraces-investigation-of-a-growing-macos-threat)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_AMOS_2025Sep_BigDeals_3MBUniversalFat_e52dd701|[sample] macOS_AMOS_2025Sep_BigDeals_3MBUniversalFat_e52dd701（2025-09-05 AMOS 3.28MB膨胀双架构实样update：Ad-Hoc伪装电商促销名bigdeals+全量隐藏明文C++窃密）]]（`sha256:e52dd70113d1` · 本地实样已落盘）
+- [[samples/[sample] macOS_AMOS_2025Oct_NerwicaUpdate_UniversalFat_d266c16e|[sample] macOS_AMOS_2025Oct_NerwicaUpdate_UniversalFat_d266c16e（2025-10-09 AMOS被黑站点nerwica[.]org投递update双架构实样：479KB C++ Universal Fat+Ad-Hoc setup签名）]]（`sha256:d266c16e4cb4` · 本地实样已落盘）
+- [[samples/[sample] macOS_AMOS_2025Feb_FakeSaaSTaskTrackr_DMG_b0ce991e|[sample] macOS_AMOS_2025Feb_FakeSaaSTaskTrackr_DMG_b0ce991e（2025-02-26 AMOS虚构办公协作软件TaskTrackr.dmg：636KB无公证DMG借求职面试/项目协作诱骗Mac员工运行窃密）]]（`sha256:b0ce991e5088` · 本地实样已落盘）
+- [[samples/[sample] macOS_AMOS_2025Jul_TradingViewHomoglyph_Tradlngvlew_8bfdd239|[sample] macOS_AMOS_2025Jul_TradingViewHomoglyph_Tradlngvlew_8bfdd239（2025-07-07 AMOS双字母同形域名tradlngvlew[.]com投毒T_View-desktop.dmg：瞄准金融加密交易员窃取钥匙串与钱包）]]（`sha256:8bfdd239da69` · 本地实样已落盘）
 - [[samples/[sample] macOS_AMOS_2026Dec_KextToolNimUniversalFat_48ef6835|[sample] macOS_AMOS_2026Dec_KextToolNimUniversalFat_48ef6835（2026-12-06 最新AMOS Universal Fat窃密木马：伪装kext-tool-2.0.177内核扩展工具+Nim/Clang编译+Ad-Hoc临时签名）]]（`sha256:48ef6835a267` · 本地实样已落盘）
 - [[samples/[sample] macOS_FullHouse_AdhocMacImplant_081804b4|[sample] macOS_FullHouse_AdhocMacImplant_081804b4（OSX.FullHouse 2.84MB临时签名macOS跨平台窃密与远控植入体）]]（`sha256:081804b491c7` · 本地实样已落盘）
 - [[samples/[sample] macOS_MB_AdhocGetKeyStealer_d998de6e|[sample] macOS_MB_AdhocGetKeyStealer_d998de6e（36KB极简临时签名macOS凭据提取工具getkey：ad-hoc签名轻量化密钥窃取模块）]]（`sha256:d998de6e4063` · 本地实样已落盘）

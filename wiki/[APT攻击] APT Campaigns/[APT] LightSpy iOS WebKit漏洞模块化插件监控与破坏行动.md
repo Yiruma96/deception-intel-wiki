@@ -31,4 +31,6 @@ tags:
 - [Huntress: LightSpy Variant Targeting macOS](https://www.huntress.com/blog/lightspy-malware-variant-targeting-macos)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_LightSpy_2024Oct_CoreLightFramework_27d982e7|[sample] APT_LightSpy_2024Oct_CoreLightFramework_27d982e7（2024-10-30 LightSpy APT核心调度框架light.framework.zip：1.71MB跨iOS/macOS间谍插件主控引擎）]]（`sha256:27d982e7d5dd` · 本地实样已落盘）
+- [[samples/[sample] APT_LightSpy_2025Feb_ShellCommandFramework_59d1a108|[sample] APT_LightSpy_2025Feb_ShellCommandFramework_59d1a108（2025-02-18 LightSpy APT iOS/macOS模块化远控插件ShellCommand.framework.zip：1.30MB独立远程命令执行框架）]]（`sha256:59d1a108b96a` · 本地实样已落盘）
 - [[[sample] APT_LightSpy_macOS_KeyChains_0f66a4da]] — 真实 Objective-See `LightSpy.zip` 实测 macOS 完整插件化监控包（`0f66a4daba64`，15 项插件组件），含独立编译的钥匙串窃取动态库 `KeyChains.dylib`（`KeychainQuery:`），模块化覆盖钥匙串、音视频窃听、浏览器凭据与通讯应用数据。

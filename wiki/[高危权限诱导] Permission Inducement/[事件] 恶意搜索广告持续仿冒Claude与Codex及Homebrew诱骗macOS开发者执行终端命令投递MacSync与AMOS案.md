@@ -29,3 +29,7 @@ Moonlock于2026年11月底结合Trend Micro对106个轮换恶意主机名的追�
 ## 5. 权威一手信源
 - [Malicious Ads for Claude, Homebrew, and Codex Spreading MacSync & AMOS across Hundreds of Sites - Moonlock](https://moonlock.com/malicious-ads-claude-codex-homebrew)
 - [Threat Actors Abuse Google Ads & claude.ai Shared Chat for AI Developer Tool Malvertising - Trend Micro](https://www.trendmicro.com/en_us/research/26/f/claudeai-shared-chat-abused-in-malvertising.html)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_FakeWormGPT_2025Dec_DarkAI_DMG_d5ab0d26|[sample] macOS_FakeWormGPT_2025Dec_DarkAI_DMG_d5ab0d26（2025-12-20 仿冒暗网AI工具WormGPT.dmg实样：2.57MB无公证磁盘映像瞄准尝鲜与灰产人群反噬窃密）]]（`sha256:d5ab0d265bbe` · 本地实样已落盘）
+- [[samples/[sample] macOS_AMOS_2026Jan_FakeChatGPTAtlas_DMG_13894d94|[sample] macOS_AMOS_2026Jan_FakeChatGPTAtlas_DMG_13894d94（2026-01-19 AMOS蹭OpenAI智能体浏览器热度仿冒ChatGPT_Atlas.dmg：266KB无公证DMG诱骗右键绕过Gatekeeper并弹密码框窃密）]]（`sha256:13894d9441c7` · 本地实样已落盘）

@@ -28,6 +28,7 @@ tags:
 任何在线面试网页要求下载安装外部“摄像头修复/视频插件”均属极高危诱骗；3B Agent 识别“面试报错 + 引导安装外部 DMG/插件”高危交互链并强拦截。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] APT_Lazarus_BeaverTail_ICO_MaliciousCRXExtension_1c905fa3|[sample] APT_Lazarus_BeaverTail_ICO_MaliciousCRXExtension_1c905fa3（朝鲜Lazarus BeaverTail实样Shared with you ICO.zip.crx：479KB伪装ICO共享包的恶意Chrome扩展定向窃取Web3钱包与凭据）]]（`sha256:1c905fa3a108` · 本地实样已落盘）
 - [[samples/[sample] APT_DPRK_InvisibleFerret_Python_10f86be3|[sample] APT_DPRK_InvisibleFerret_Python_10f86be3（朝鲜Contagious Interview核心Python窃密件InvisibleFerret.py：定向收割Electrum/MetaMask与密码文档）]]（`sha256:10f86be3e564` · 本地实样已落盘）
 
 | 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
