@@ -54,8 +54,8 @@
 - **四大安全顶会 + 人机交互顶会**：USENIX Security / IEEE S&P / ACM CCS / NDSS / CHI（如 `DARKFLEECE`、`UIGuard`、`AidUI`、`AppRay`、`LoanWatch`），同时与 `C:\my_research\llm_wiki` 学术主库形成互补。
 
 <!-- AUTO_STATS_START -->
-## 七、全网信源实测命中统计（自动更新于 2026-12-07 03:50）
-- 当前全库一手资料总计：**2748** 篇 | 在野样本独立剖析报告：**928** 份 | 已覆盖独立信源域名：**809** 个
+## 七、全网信源实测命中统计（自动更新于 2026-12-07 04:02）
+- 当前全库一手资料总计：**2768** 篇 | 在野样本独立剖析报告：**928** 份 | 已覆盖独立信源域名：**815** 个
 
 | 信源域名 / 来源 | 已落盘篇数 | 覆盖赛道 / 批次 |
 | :--- | :---: | :--- |
@@ -64,14 +64,14 @@
 | `www.trendmicro.com` | 62 | APT攻击、ClickFix命令诱导、Hop 23B、Hop 24A、Hop 24B 等(23项) |
 | `www.threatfabric.com` | 56 | Hop 22A、Hop 23A、Hop 28A、Hop-32A、Hop-37A 等(9项) |
 | `www.microsoft.com` | 53 | APT攻击、ClickFix命令诱导、Hop 22A、Hop 23B、Hop 24B 等(22项) |
-| `unit42.paloaltonetworks.com` | 48 | APT攻击、ClickFix命令诱导、Hop 23B、Hop 27A、Hop 27B 等(19项) |
+| `unit42.paloaltonetworks.com` | 51 | APT攻击、ClickFix命令诱导、Hop 23B、Hop 27A、Hop 27B 等(19项) |
 | `www.proofpoint.com` | 47 | APT攻击、ClickFix命令诱导、Hop 23B、Hop 24B、Hop 28B 等(23项) |
-| `www.sentinelone.com` | 46 | ClickFix命令诱导、Hop 24A、Hop 27B、Hop 31B、Hop-35B 等(14项) |
+| `www.sentinelone.com` | 47 | ClickFix命令诱导、Hop 24A、Hop 27B、Hop 31B、Hop-35B 等(14项) |
 | `news.cctv.com` | 44 | Hop 25B、Hop 29A、Hop 29B、Hop-34B、Hop-39B 等(12项) |
 | `www.eset.com` | 44 | APT攻击、Hop 23B、Hop 27A、Hop 27B、Hop 30B 等(17项) |
 | `www.group-ib.com` | 40 | APT攻击、Hop 22A、Hop 23A、Hop 24B、Hop 28A 等(13项) |
+| `zimperium.com` | 39 | Hop 22A、Hop 26B、Hop-47A、Hop-58B、Hop-63A 等(8项) |
 | `www.welivesecurity.com` | 39 | APT攻击、ClickFix命令诱导、Hop 22A、Hop 27A、Hop 27B 等(12项) |
-| `zimperium.com` | 38 | Hop 22A、Hop 26B、Hop-47A、Hop-58B、Hop-63A 等(8项) |
 | `www.kaspersky.com` | 36 | Hop 23A、Hop 27A、Hop-35B、Hop-46B、Hop-47A 等(14项) |
 | `research.checkpoint.com` | 35 | APT攻击、ClickFix命令诱导、Hop 23A、Hop 26B、Hop 27A 等(12项) |
 | `www.bitdefender.com` | 35 | APT攻击、ClickFix命令诱导、Hop 30B、Hop-37B、Hop-41B 等(14项) |
@@ -85,11 +85,11 @@
 | `www.cisa.gov` | 23 | Hop 22A、Hop 27A、Hop 27B、Hop 31A、Hop-32B 等(14项) |
 | `www.lookout.com` | 21 | Hop 24B、Hop-32A、Hop-58A、Hop-58B、密码框诱导、高危权限诱导 |
 | `local_seed` | 20 | 密码框诱导、金融欺诈、高危权限诱导 |
+| `blog.talosintelligence.com` | 20 | APT攻击、ClickFix命令诱导、Hop 24B、Hop 27B、Hop-67B 等(7项) |
 | `www.ic3.gov` | 19 | Hop 23B、Hop 26A、Hop 30A、Hop-32A、Hop-35B 等(12项) |
 | `www.intego.com` | 19 | Hop-59B、高危权限诱导 |
 | `www.news.cn` | 18 | Hop 29A、Hop 29B、Hop-34A、Hop-34B、Hop-39B 等(8项) |
 | `www.mcafee.com` | 18 | Hop-58A、密码框诱导、金融欺诈、高危权限诱导 |
-| `blog.talosintelligence.com` | 18 | APT攻击、ClickFix命令诱导、Hop 24B、Hop 27B、Hop-67B 等(7项) |
 | `cloud.google.com` | 18 | APT攻击、ClickFix命令诱导、Hop-32A、Hop-40B、Hop-46A 等(10项) |
 | `gat.fujian.gov.cn` | 17 | Hop 25B、Hop 29A、Hop 29B、Hop-39A、Hop-49B 等(9项) |
 | `www.chinanews.com.cn` | 17 | Hop 25A、Hop 29A、Hop 29B、Hop-34B、Hop-44A 等(11项) |
