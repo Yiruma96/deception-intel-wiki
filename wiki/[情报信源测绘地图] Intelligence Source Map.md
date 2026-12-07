@@ -54,8 +54,8 @@
 - **四大安全顶会 + 人机交互顶会**：USENIX Security / IEEE S&P / ACM CCS / NDSS / CHI（如 `DARKFLEECE`、`UIGuard`、`AidUI`、`AppRay`、`LoanWatch`），同时与 `C:\my_research\llm_wiki` 学术主库形成互补。
 
 <!-- AUTO_STATS_START -->
-## 七、全网信源实测命中统计（自动更新于 2026-12-07 10:17）
-- 当前全库一手资料总计：**2974** 篇 | 在野样本独立剖析报告：**1350** 份 | 已覆盖独立信源域名：**846** 个
+## 七、全网信源实测命中统计（自动更新于 2026-12-07 10:27）
+- 当前全库一手资料总计：**2985** 篇 | 在野样本独立剖析报告：**1350** 份 | 已覆盖独立信源域名：**847** 个
 
 | 信源域名 / 来源 | 已落盘篇数 | 覆盖赛道 / 批次 |
 | :--- | :---: | :--- |
@@ -64,7 +64,7 @@
 | `www.trendmicro.com` | 70 | APT攻击、ClickFix命令诱导、Hop 23B、Hop 24A、Hop 24B 等(23项) |
 | `www.threatfabric.com` | 57 | Hop 22A、Hop 23A、Hop 28A、Hop-32A、Hop-37A 等(9项) |
 | `www.microsoft.com` | 56 | APT攻击、ClickFix命令诱导、Hop 22A、Hop 23B、Hop 24B 等(22项) |
-| `unit42.paloaltonetworks.com` | 53 | APT攻击、ClickFix命令诱导、Hop 23B、Hop 27A、Hop 27B 等(19项) |
+| `unit42.paloaltonetworks.com` | 54 | APT攻击、ClickFix命令诱导、Hop 23B、Hop 27A、Hop 27B 等(19项) |
 | `www.sentinelone.com` | 50 | ClickFix命令诱导、Hop 24A、Hop 27B、Hop 31B、Hop-35B 等(14项) |
 | `www.proofpoint.com` | 48 | APT攻击、ClickFix命令诱导、Hop 23B、Hop 24B、Hop 28B 等(23项) |
 | `www.eset.com` | 46 | APT攻击、Hop 23B、Hop 27A、Hop 27B、Hop 30B 等(17项) |

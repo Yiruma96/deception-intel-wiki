@@ -572,3 +572,7 @@
 ## 2026-12-07 — Hop 125A–125B（Black Hat USA 2025 XUnprotect、OBTS v6/v7/v9 BTM/PackageKit/DADBOD 与 USENIX/NDSS 权限钓鱼与 RIL 专题，+7 篇 100% 净新增，高危权限目录突破 1,080 篇达 1081 篇，全库达 2,089 篇）
 
 - **顶会与黑帽前沿齐补**：覆盖 Black Hat USA 2025 `XUnprotect`（逆向 `XProtect Remediator` 20+ 扫描器与 Provenance Sandbox）、OBTS v6/v7/v9（BTM 持久化与 MDM 规则、`PackageKit` `system_installd` 绕过 SIP/TCC、`DADBOD`/`EvidenceForge` 全量 ESF 关联），以及 USENIX SOUPS 2026 权限认知盲区在野实证（`N=77`）、USENIX Security `See No Evil` 虚假透明权限钓鱼与 NDSS `RILDEFENDER` 无线接口层短信内联拦截，零重复落盘 **`+7` 篇**正式档案与 **`+7` 条**一手信源（全库 **2,974** 条信源 / **846** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 126A–126B（IEEE S&P Cloak & Dagger、NDSS PHYjacking/CONQUER、Black Hat Europe Silence On macOS/Knockout TCC 与 OBTS 钥匙串专题，+11 篇正式档案，全库正式突破 2,100 页达 2,100 篇，高危权限目录突破 1,090 篇达 1092 篇）
+
+- **全库正式迈过 2,100 页里程碑**：系统补齐 Android 经典与前沿顶会基石（`Cloak and Dagger`、Unit 42 零权限 `TYPE_TOAST`、RAID 2019 `Kindness is a Risky Business`、USENIX Security '21 无障碍最小权限隔离、NDSS `PHYjacking` 指纹/人脸劫持、NDSS 2023 `CONQUER` 无障碍主动查询窃密、Black Hat 小程序悬浮窗劫持与预装权限代理），以及 macOS `Silence On macOS`（46,540 样本 93% 未签名与 Santa CEL 阻断假密码框）、`Knockout Win Against TCC`（20+ 绕过与非 SIP DAL 插件）与 OBTS v5 钥匙串 ACL 窃密，零重复落盘 **`+11` 篇**正式档案与 **`+11` 条**一手信源（全库 **2,985** 条信源 / **847** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
