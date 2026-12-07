@@ -940,3 +940,7 @@
 ## [2026-12-08] Hop 212A–212B（v8.3.0｜连续第 62 轮 100% 净新增零重复，突破 4,050+ 全局一手源）
 - **新增条目**：`+10` 篇正式 `[事件]` 页面（Android `+7`：CERT-In SecuriDropper 会话式安装绕过受限设置、`CVE-2026-58874` `SmsController`、`CVE-2026-28611` `NfcService` 静默支付劫持、`CVE-2026-45521` `AppFuseBridge`、`CVE-2026-0194`、`CVE-2026-56888`、`CVE-2026-28623`；macOS `+3`：Resecurity `CVE-2026-65400` 屏幕共享 Root 免密窃密实战、HackTricks 辅助功能 `PostEvent` 自授全量 TCC 链、`CVE-2026-112473` 屏幕共享旧版 VNC 密码越权写文件）。
 - **新增一手源**：`+10` 条（全部通过 `corpus/manifest.json` 零重复校验）。
+
+## [2026-12-08] Hop 213A–213B（v8.3.5｜连续第 63 轮 100% 净新增零重复，达 3,095 正式档案与 2,087 高危权限诱导档案）
+- **新增条目**：`+11` 篇正式 `[事件]` 页面（Android `+6`：`CVE-2026-28647` `DeviceAdminAppsPreferenceController`、`CVE-2026-0098` 后台启动限制绕过、`CVE-2026-0072` Android XR 输入法监听、`CVE-2026-28625` AAOS、`CVE-2026-106400` Chrome Messages 点击劫持、`CVE-2026-0158` Pixel Camera 相册越权；macOS `+5`：Phorion ClickFix 终端免隔离属性绕过 Gatekeeper、Apple Sequoia 15.8.2 安全公告 HT149523、`CVE-2026-64789` 隔离属性绕过 Gatekeeper、`CVE-2026-28864` 钥匙串越权、`CVE-2026-112668` 逻辑缺陷提权至 Root）。
+- **新增一手源**：`+11` 条（全部通过 `corpus/manifest.json` 零重复校验）。
