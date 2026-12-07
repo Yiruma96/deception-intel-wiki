@@ -860,3 +860,7 @@
 ## [2026-12-08] ingest | Hop 192A-192B (v7.1.0) — +9 高危权限诱导 (Android +4 / macOS +5, 0 重复)
 - **Android (`Hop-192A`, +4)**：CYFIRMA 俄罗斯 TaxiSpy RAT（Firebase 驱动无障碍+`MediaProjection`实时 VNC 控屏）、CYFIRMA 印度 KYCShadow（假 KYC 核验+本地 `VpnService` 流量劫持+OTP 收割）、Google 安全博客 2025 防诈年报（Play Protect 增强防诈覆盖 185 市场 28 亿台设备拦截 2.66 亿次高危侧载）、NVD `CVE-2026-133615`（导出设备凭据认证 Activity 遭同机恶意 App 劫持 Intent 越权）。
 - **macOS (`Hop-192B`, +5)**：Huntress `/tmp` 目录 MacSync 窃密实战拦截复盘、Huntress GitHub 假 OpenClaw 安装器投递 GhostSocks 与窃密木马、NVD `CVE-2026-112534`（App Sandbox 绕过）、`CVE-2026-112511`（Screen Sharing `root` 任意符号链接）、`CVE-2026-65400`（Screen Sharing 免凭据认证绕过）。
+
+## [2026-12-08] ingest | Hop 193A-193B (v7.1.5) — +10 高危权限诱导 (Android +5 / macOS +5, 0 重复)
+- **Android (`Hop-193A`, +5)**：Zimperium 2026 APJ 移动金融欺诈报告（24 个家族围猎 214 款银行 App）、CYFIRMA Operation False Siren（伪造 Play 商店安装来源+27年假证书绕过侧载管控）、CYFIRMA GhostSpy RAT（无障碍自动装包自授权+Device Admin 防卸载+骨架视图绕过防截屏）、NVD `CVE-2025-26433`（Android 14/15 悬浮窗点击劫持）、NVD `CVE-2025-48597`（`frameworks/base` 点击劫持 CVSS 7.8 HIGH）。
+- **macOS (`Hop-193B`, +5)**：Google Mandiant UNC1069（劫持高管 Telegram + Deepfake 假 Zoom 会议音频故障诱导 macOS ClickFix）、Sekoia ErrTraffic ClickFix MaaS（Polygon EtherHiding + 仿冒 AI 平台）、Sekoia Phantom Meet 假 Google Meet 投递 macOS AMOS、NVD `CVE-2025-43412` 与 `CVE-2025-31189`（文件隔离绕过与 App Sandbox 逃逸）。
