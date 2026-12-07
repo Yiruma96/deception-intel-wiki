@@ -637,3 +637,7 @@
 ## 2026-12-07 — Hop 138A–138B（v4.1.5：Android 官方 Custom Permissions/DCL/debuggable/外部存储、OBTS v2/v4 Installer Plugins/DMG/XPC 与 Apple MDM WebClip/NetworkProxy/VPN.IKEv2 专题，+12 篇 100% 净新增，高危权限目录精确触达 1230 篇，全库达 2,238 篇）
 
 - **连续四轮 100% 净新增里程碑（高危权限精确触达 1,230 篇 & 一手信源突破 3,130+）**：覆盖 Android 官方 `Custom Permissions` 权限抢注、`Dynamic Code Loading` 热加载、`android:debuggable` 与外部存储明文落盘规范，以及 OBTS v4 `Installer Plugins`（`RemotePlugin.bundle` XPC 原生载荷）与 macOS 安装器检测指纹、OBTS v2 超 90% 样本借 XPC 规避动态分析、Apple 官方 `WebClip`（全屏无地址栏仿冒 App）、`NetworkProxyConfiguration`（支持手动安装全局 HTTP 代理）、`VPN.IKEv2` 描述文件规范与 `Sequoia 15.7.1`/`HT100100` 总目录，零重复落盘 **`+12` 篇**正式档案与 **`+12` 条**一手信源（全库 **3,132** 条信源 / **855** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 139A–139B（v4.2.0：Android 官方 PendingIntent Sender/GenAI 过度代理/导出组件/TLS 规范、CrowdStrike OBTS v3 统一日志谓词与 Apple MDM SystemPolicyManaged/ProfileRemovalPassword/WebContentFilter/Restrictions 专题，+11 篇 100% 净新增，全库达 2,249 篇，高危权限达 1241 篇）
+
+- **连续五轮 100% 净新增里程碑（高危权限突破 1,240+ & 全库逼近/触达 2,250）**：覆盖 Android 官方 `Sender of Pending Intents`（NLS 截获重放）、GenAI `Excessive Agency` 与 `Prompt Injection` 2026 官方安全规范、`android:exported`、`Unsafe HostnameVerifier`/`X509TrustManager` 与 `Log Info Disclosure`，以及 CrowdStrike OBTS v3 Apple Unified Log（`tccd`/`screensharingd`/`sudo`/假密码框溯源）和 Apple 官方 MDM `SystemPolicyManaged`/`ProfileRemovalPassword`/`WebContentFilter`/`Restrictions` 滥用与防御规范，零重复落盘 **`+11` 篇**正式档案与 **`+12` 条**一手信源（全库 **3,144** 条信源 / **855** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
