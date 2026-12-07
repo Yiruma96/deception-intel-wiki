@@ -912,3 +912,7 @@
 ## [2026-12-08] Hop 205A–205B（v7.7.5）｜高危权限诱导双端批量入库（+13，0 重复；连续 55 轮零重复，全库一手来源跨过 3,950+，正式档案达 2,983）
 - **Hop-205A（Android +8）**：NVD `CVE-2026-11175`（Chrome Android `<149` Messages 高危安全 UI 欺骗）、`CVE-2026-13941`（Chrome Android `<150` SiteSettings 权限页 UI 欺骗）、`CVE-2026-14126`（Chrome Android `<150` 域名欺骗）、`CVE-2025-11213` & `CVE-2025-12728`（Chrome Android Omnibox 手势诱导域名/UI 欺骗）、`CVE-2026-135561` & `CVE-2026-74975`（Firefox Android Downloads 组件下载欺骗）、`CVE-2022-20213`（Android Automotive AAOS `CWE-1021` 点击劫持）。
 - **Hop-205B（macOS +5）**：NVD `CVE-2026-43736`、`CVE-2026-86920`、`CVE-2026-20647`、`CVE-2025-43339`、`CVE-2025-24119`（macOS Golden Gate 27 / Tahoe 26 / Sequoia 15 授权状态管理、数据保护与沙箱逃逸隐私绕过）。
+
+## [2026-12-08] Hop 206A–206B（v8.0.0）｜高危权限诱导双端批量入库（+18，0 重复；历史性突破全库正式档案 3,000+ 大关，达 3,001 篇！连续 56 轮零重复）
+- **Hop-206A（Android +9）**：NVD `CVE-2026-2800`（Firefox Android `<148` WebAuthn 欺骗 CVSS 9.8）、`CVE-2025-10530`（Firefox Android `<143` WebAuthn 欺骗）、`CVE-2024-8897`（Firefox Android 开放重定向地址栏欺骗）、`CVE-2024-4766`（Firefox Android 隐藏全屏提示欺骗）、`CVE-2025-3067`（Chrome Android Custom Tabs 手势提权）、`CVE-2025-9865`（Chrome Android Toolbar 手势域名欺骗）、`CVE-2024-6995`（Chrome Android 全屏手势地址栏欺骗）、`CVE-2024-8034`（Chrome Android Custom Tabs UI 欺骗）、`CVE-2026-17961`（Chrome Android 会话导航限制绕过）。
+- **Hop-206B（macOS +9）**：NVD `CVE-2026-84628`（macOS Golden Gate 27 沙箱应用访问系统钥匙串）、`CVE-2026-86905`（越权删除钥匙串凭据）、`CVE-2026-84569`（系统剪贴板沙箱限制不足）、`CVE-2026-86979`、`CVE-2026-20625`（目录路径解析绕过）、`CVE-2026-28866`（符号链接校验绕过）、`CVE-2026-28830`、`CVE-2026-28930`、`CVE-2026-43782`。
