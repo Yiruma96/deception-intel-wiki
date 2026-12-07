@@ -960,3 +960,7 @@
 ## [2026-12-08] Hop 217A–217B（v8.5.5｜连续第 67 轮 100% 净新增零重复，历史性突破 4,100 全局一手验证来源！）
 - **新增条目**：`+12` 篇正式 `[事件]` 页面（Android `+8`：`CVE-2025-26443` 绕过未知来源安装、`CVE-2025-22441` `RemoteViews` 特权加载 Java、`CVE-2025-0082` `TelecomServiceImpl`、`CVE-2025-0086` `AccountManagerService`、`CVE-2025-0087` `UninstallerActivity`、Infosecurity TZRat 无线调试+`scrcpy`、SecurityWeek RatHat `SessionInstaller`+Go/FRP、`CVE-2026-107059` Nextcloud 强制切户；macOS `+4`：`CVE-2025-43286`、`CVE-2025-24255`、`CVE-2025-24236`、SecurityWeek ClickLock Stealer 进程查杀+四模块 ClickFix）。
 - **新增一手源**：`+12` 条（全部通过 `corpus/manifest.json` 零重复校验）。
+
+## [2026-12-08] Hop 218A–218B（v8.6.0｜连续第 68 轮 100% 净新增零重复，深挖 Android 通知监听/角色/锁屏边界与 macOS 第三方宿主 TCC 弹窗伪造簇）
+- **新增条目**：`+13` 篇正式 `[事件]` 页面（Android `+7`：`CVE-2025-22427` 锁屏上方授通知监听、`CVE-2025-22433` `IntentForwarderActivity`、`CVE-2025-26427` `Android/data` 遍历、`CVE-2025-26444` 零交互授 `ROLE_ASSISTANT`、`CVE-2025-22425` `InstallStart`、`CVE-2025-26442` NLS 过滤器校验、`CVE-2025-26428` `LockTaskController` 锁屏绕过；macOS `+6`：`CVE-2025-31268`、`CVE-2025-31201`、`CVE-2025-31191` 安全作用域书签沙箱逃逸、`CVE-2025-4280` Poedit Python TCC 伪造、`CVE-2025-4412` Viscosity `LaunchAgent` TCC 伪造、`CVE-2025-4081` DaVinci Resolve 动态库替换 TCC 伪造）。
+- **新增一手源**：`+13` 条（全部通过 `corpus/manifest.json` 零重复校验）。
