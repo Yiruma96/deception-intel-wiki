@@ -876,3 +876,7 @@
 ## [2026-12-08] ingest | Hop 196A-196B (v7.3.0) — +9 高危权限诱导 (Android +2 / macOS +7, 0 重复)
 - **Android (`Hop-196A`, +2)**：NVD `CVE-2024-6605`（Firefox Android `<128` 权限弹窗零防误触延迟点击劫持）、Rapid7 `CVE-2026-69901`（Microsoft Teams for Android CVSS 7.5 协同办公端侧 UI 欺骗）。
 - **macOS (`Hop-196B`, +7)**：Sophos 假 ChatGPT Atlas 谷歌广告 ClickFix（`sites.google.com`+`stats.php` 电报埋点+MacSync）、Rapid7 Operation ASTERIX（电话语音社工诱导安装仿冒 Trezor/Ledger/Exodus macOS 假钱包 App）、NVD `CVE-2024-44128`（Automator Quick Action 绕过 Gatekeeper）、`CVE-2024-22405`（`XADMaster` 解压库漏标 Quarantine 绕过 Gatekeeper）、`CVE-2025-43524`/`43273`/`43274`（macOS 应用沙箱逃逸与隐私越界漏洞簇）。
+
+## [2026-12-08] ingest | Hop 197A-197B (v7.3.5) — +9 高危权限诱导 (Android +3 / macOS +6, 0 重复)
+- **Android (`Hop-197A`, +3)**：Cyble `TsarBot` 银行木马（750+ 金融加密 App、假锁屏、黑屏遮罩与多端口 WebSocket 控屏）、Google I/O 2024 Play Protect 端侧 AI 实时威胁检测（Private Compute Core 监测敏感权限隐蔽滥用）、Google 2024 安卓生态安全年报（日扫 2,000 亿次全渠道侧载治理基线）。
+- **macOS (`Hop-197B`, +6)**：Unit 42 `Slow Pisces` 假编程挑战投递定制 Python `RN Stealer`（窃取 `login.keychain-db`/SSH/AWS/K8s/GCP 配置）、NVD `CVE-2025-43232`（隐私权限绕过）、`CVE-2025-30443`（隐私脆弱代码移除）、`CVE-2025-24134`（`CWE-200` 隐私控制绕过）、`CVE-2024-54547`（受保护用户数据越权访问）、`CVE-2024-40847`（代码签名限制绕过）。
