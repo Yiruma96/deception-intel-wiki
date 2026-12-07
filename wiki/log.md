@@ -544,3 +544,7 @@
 ## 2026-12-07 — Hop 118A–118B（Google 2026 官方防诈演进、VpnService ICMP 隐蔽隧道与 Apple Tahoe/Golden Gate 安全公告专题，+6 篇正式档案，高危权限目录达 1039 篇，全库达 2,047 篇）
 
 - **前沿系统防线与隐蔽通道齐补**：覆盖 `Ghost Traffic`（`arXiv:2607.04783`）Android `VpnService` 非 Root ICMP 隧道、Google 2026-05 Live Threat Detection（无障碍透明覆盖层与短信转发检测 + 银行 App 后台来电核验）、Google 2026-12 陌生通话期禁开开发者选项封堵 ADB 诱导链、Android 17 高级保护限定 `AccessibilityService` 仅限核验辅具类，以及 Apple `macOS Tahoe 26.4`（AMFI/Accounts/Admin）与 `Golden Gate 27`（特制 ZIP/DMG 双载体 Gatekeeper 绕过与 Apple Intelligence 越权），零重复落盘 **`+6` 篇**正式档案与 **`+6` 条**一手信源（全库 **2,931** 条信源 / **843** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 119A–119B（USENIX TapTrap 零权限点击劫持、Google Play Protect 185 国增强反诈战报与 Apple Sequoia 安全公告，+6 篇正式档案，高危权限目录达 1045 篇，全库突破 2,050 页达 2,053 篇）
+
+- **全库突破 2,050 页新里程碑**：覆盖 USENIX Security '25 `TapTrap` 零权限动画驱动点击劫持、Google Play Protect 增强型侧载反诈保护马来西亚落地与全球 185 国 28 亿终端 2.66 亿次拦截战报、Android 权限模型十年演进与 PHA 挑战综述（`arXiv:2601.00252`），以及 Apple `macOS Sequoia 15.8`（`CVE-2026-65369`/`CVE-2026-84527`）与 `Sequoia 15.7.2`（`CVE-2025-43348`/`CVE-2025-43412`）Gatekeeper 与 TCC 隔离绕过公告，零重复落盘 **`+6` 篇**正式档案与 **`+7` 条**一手信源（全库 **2,938** 条信源 / **843** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
