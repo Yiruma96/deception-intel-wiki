@@ -54,8 +54,8 @@
 - **四大安全顶会 + 人机交互顶会**：USENIX Security / IEEE S&P / ACM CCS / NDSS / CHI（如 `DARKFLEECE`、`UIGuard`、`AidUI`、`AppRay`、`LoanWatch`），同时与 `C:\my_research\llm_wiki` 学术主库形成互补。
 
 <!-- AUTO_STATS_START -->
-## 七、全网信源实测命中统计（自动更新于 2026-12-07 08:34）
-- 当前全库一手资料总计：**2916** 篇 | 在野样本独立剖析报告：**1350** 份 | 已覆盖独立信源域名：**843** 个
+## 七、全网信源实测命中统计（自动更新于 2026-12-07 08:44）
+- 当前全库一手资料总计：**2925** 篇 | 在野样本独立剖析报告：**1350** 份 | 已覆盖独立信源域名：**843** 个
 
 | 信源域名 / 来源 | 已落盘篇数 | 覆盖赛道 / 批次 |
 | :--- | :---: | :--- |
@@ -98,5 +98,5 @@
 | `www.chinanews.com.cn` | 17 | Hop 25A、Hop 29A、Hop 29B、Hop-34B、Hop-44A 等(11项) |
 | `www.huntress.com` | 16 | Hop 26A、Hop 28B、Hop-32A、Hop-37B、Hop-48A 等(7项) |
 | `www.sekoia.com` | 16 | Hop 23B、Hop 24B、Hop 26B、Hop 27B、Hop 28B 等(11项) |
-| `www.recordedfuture.com` | 15 | ClickFix命令诱导、Hop-32B、Hop-59A、Hop-62A、Hop-63B 等(8项) |
+| `arxiv.org` | 16 | Hop-35B、Hop-45B、Hop-68B、密码框诱导、高危权限诱导 |
 <!-- AUTO_STATS_END -->

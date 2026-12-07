@@ -536,3 +536,7 @@
 ## 2026-12-07 — Hop 116A–116B（2025–2026 前沿双端高危权限诱导波次，+1 篇正式档案，高危权限目录达 1024 篇，全库达 2,032 篇）
 
 - **前沿高危权限链纵深覆盖**：覆盖 Android `Manic` 语义分类无障碍键盘记录与 WebRTC 远控、`RATHat`/`Panda V6` 中文面板一键部署与全套设备管理员指令、伪装电子身份证静音通知叠加层木马、`Bazuka` 定制释放器假勒索/锁屏覆盖层、`CVE-2026-28656` `DeviceAdminAdd.java` 点击劫持提权，以及 macOS `AmnesiaStealer` `security unlock-keychain` + 废弃 API 抑制弹窗（含 macOS 26+ Safari 容器 TCC 边界）与 Huntress Aeza Group 假 CAPTCHA 原生风密码框钱包窃密，零重复落盘 **`+1` 篇**正式档案与 **`+1` 条**一手信源（全库 **2,916** 条信源 / **843** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 117A–117B（区域 CERT、2026 学术顶刊/arXiv 与 Apple 安全公告专题强补，+9 篇正式档案，高危权限目录达 1033 篇，全库突破 2,040 页达 2,041 篇）
+
+- **多源非饱和情报高净增落盘**：覆盖 CERT Polska `cifrat`、Broadcom `OverlayPhantom`、`arXiv:2608.08939`（无障碍/通知向移动 AI 智能体间接注入）、`arXiv:2601.12349`（动作重绑定与 TapTrap 零权限劫持）、Aviatrix `TZRat` AI 辅助导航与跨重启 ADB 隧道，以及 macOS `MALET & Katalina`、`Serpent` Apple Intelligence 钥匙串令牌窃取、EURECOM 28,380 样本实证与 Apple `Tahoe 26.7` / `Golden Gate 27.2` Gatekeeper/TCC/摄像头绕过公告，零重复落盘 **`+9` 篇**正式档案与 **`+9` 条**一手信源（全库 **2,925** 条信源 / **843** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
