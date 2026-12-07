@@ -752,3 +752,7 @@
 ## [2026-12-07] Hop 165A–165B（v5.6.5 里程碑：连续 15 波 100% 净新增零重复！全库达 2,579 篇、高危权限诱导达 1,571 篇、全库一手信源达 3,543 条！补齐 MITRE ATT&CK T1629.001 阻止卸载、T1629.003 禁用 Play Protect、T1414 移动剪贴板、T1059.002 NSAppleScript 绕过 osascript 监控、T1543.004 Launch Daemon，以及日本 IPA《AI 安全短信 2026 年 8 月号》官方通告，+6 篇 100% 净新增）
 - **新增 formal 词条**：`+6` 篇（跳过重复 `0`）；新增一手信源 `+6` 条（全库信源 `3543`）。
 - **核心增量**：Android 端补齐 MITRE `T1629.001`（`performGlobalAction(HOME/BACK)` 防卸载与 Device Admin）、`T1629.003`（关停 Google Play Protect/`VerifyApps`）与 `T1414` v3.1（Android 10+ 前台与默认 IME 剪贴板边界）；macOS 端补齐 MITRE `T1059.002` v1.3（`NSAppleScript`/`OSAScript` 原生 API 绕过命令行监控）、`T1543.004`（`/Library/LaunchDaemons/` 登录前 root 持久化）及日本 IPA 2026-08 官方通报 `claude.ai` 共享页 ClickFix 恶意广告处置。
+
+## [2026-12-07] Hop 166A–166B（v5.7.0 里程碑：全库一手信源突破 3,550+ 达 3,551 条！连续 16 波 100% 净新增零重复！全库达 2,587 篇、高危权限诱导达 1,579 篇！补齐 MITRE ATT&CK 2026 更新之 T1476 侧载分发、T1516 输入注入、T1636.002 通话记录窃取、T1429 音频窃听、T1655 应用仿冒、T1553.006 代码签名策略篡改、T1555.003 浏览器凭据窃取，以及 Zimperium BlankBot 安卓银行木马，+8 篇 100% 净新增）
+- **新增 formal 词条**：`+8` 篇（跳过重复 `0`）；新增一手信源 `+8` 条（全库信源 `3551`）。
+- **核心增量**：Android 端补齐 MITRE `T1476` v2.0（侧载初始入口）、`T1516` v1.2（无障碍输入注入自批与劫持银行页）、`T1636.002`（`CallLog.Calls` 通话记录窃取）、`T1429`（`RECORD_AUDIO` 静默窃听）、`T1655`（高仿冒牌 APK 鉴伪）及 Zimperium BlankBot（`MediaProjection`+`MediaRecorder`+无障碍+定制注入）；macOS 端补齐 MITRE `T1553.006` v2.0（诱导恢复模式执行 `csrutil disable` 瓦解 SIP）与 `T1555.003` v1.2（Chrome/Safari/Firefox 浏览器凭据库收割）。
