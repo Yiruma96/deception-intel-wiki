@@ -788,3 +788,7 @@
 ## [2026-12-07] Hop 174A–174B（v6.1.0 里程碑：全库磁盘正式档案突破 2,650+ 达 2,653 篇！连续 24 波 100% 净新增零重复！高危权限诱导达 1,645 篇、全库一手信源达 3621 条！五视角全链路补齐 ArcticRAT 含 VlockPJO 黑洞 VPN、不可关闭全黑遮罩、无线 ADB 清锁与 Grok AI 短信分拣，及 2026 四项 macOS TCC/Gatekeeper 漏洞 CVE-2026-84559/84570/28899/28900，+9 篇 100% 净新增）
 - **新增 formal 词条**：`+9` 篇（跳过重复 `0`）；新增一手信源 `+9` 条（全库信源 `3621`）。
 - **核心增量**：Android 端通过 Zimperium / Spectrum Security / Dark Reading / Aviatrix / 360 Netlab 五方交叉完整补齐 ArcticRAT（78 样本 129 指令、`VlockPJO` 空路由本地 VPN 致盲 Play Protect、HVNC + 不可关闭纯黑遮罩伪装息屏、锁屏 PIN 覆盖与无线 ADB 清锁、xAI Grok API 短信金融分拣）；macOS 端补齐 SentinelOne 四项 2026 漏洞（`CVE-2026-84559` 沙箱/TCC 受限文件绕过、`CVE-2026-84570` `syspolicyd` 短路绕过、`CVE-2026-28899` Gatekeeper 控制流绕过及 `CVE-2026-28900` ZIP 隔离传递伪造绕过）。
+
+## [2026-12-07] Hop 175A–175B（v6.1.5 双里程碑：[高危权限诱导] 突破 1,650+ 达 1,654 篇、已登记一手信源达 1,750 条！连续 25 波 100% 净新增零重复！全库磁盘正式档案达 2,662 篇、全库一手信源达 3630 条！补齐 StreamRat 57 万广告触达、Google Play Early Access 导流、Quishing+假 AI 工具、Infiniti Stealer 首个 ClickFix+Nuitka 编译 Python macOS 窃密、macOS 26.4 Paste blocked 评估及 CVE-2026-65368/112494，+9 篇 100% 净新增）
+- **新增 formal 词条**：`+9` 篇（跳过重复 `0`）；新增一手信源 `+9` 条（全库信源 `3630`）。
+- **核心增量**：Android 端补齐 Zimperium StreamRat（57 万人社媒假流媒体广告、安装期短暂断网致盲云查杀、无障碍+录屏）、Google Play Early Access 导流外部下载、二维码+假 AI 工具跨端转移、英国高仿服务应用潮及假 AI 工具官网后门；macOS 端补齐 Malwarebytes Infiniti Stealer（假 CAPTCHA ClickFix + Bash 去隔离并借 AppleScript 自关终端 + Nuitka 编译原生 Mach-O 窃取浏览器/钥匙串/`.env`/截屏）、Bitdefender macOS 26.4 `Possible malware. Paste blocked.` 与 `Paste Anyway` 风险评估，以及 NVD `CVE-2026-65368`（恶意 DMG 绕过 Gatekeeper）与 `CVE-2026-112494`（文件隔离绕过）。
