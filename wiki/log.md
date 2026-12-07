@@ -605,3 +605,7 @@
 ## 2026-12-07 — Hop 130A–130B（CSIRO/ACM IMC/NDSS USEC 2024 VPN 生态与心智误区、Android 默认拨号器 USSD 劫持、Android 2025-09/2026-03 在野与框架提权及 Apple Sequoia 15.0/15.2/15.3.1/15.6/15.7.4/15.7.5 专题，+12 篇净新增，高危权限目录突破 1,140 篇达 1142 篇，全库突破 2,150 页达 2,150 篇）
 
 - **双里程碑达成（全库 2,150+ & 高危权限 1,140+）**：覆盖 CSIRO 免费 Android VPN 75% 追踪/38% 恶意检出、ACM IMC 62 家商业 VPN 透明代理与地理欺骗、NDSS USEC 2024 59% 用户 VPN 安全心智误区、默认拨号器 USSD URI 免确认执行、Android 2025-09 在野定向利用（`CVE-2025-38352`/`CVE-2025-48543`）与 2026-03 25+ 项框架提权，以及 Apple `Sequoia 15.6`（`PackageKit` Entitlements 劫持）、`15.2`（`Passkeys` 误填）、`15.7.5`（`TCC` `CVE-2026-28828`）、`15.7.4`（`App Intents` 逃逸）、`15.0`（MDM 强制常开 Safari 扩展）与 `15.3.1` 定向利用修补，零重复落盘 **`+12` 篇**正式档案与 **`+13` 条**一手信源（全库 **3,039** 条信源 / **852** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 131A–131B（Brandefense 2026-11 HookBot 黑屏 VNC、Android 15/16 官方行为变更、EPC 支付威胁报告、Apple Sequoia 15.7.3/Sonoma 14.7.x 与 arXiv/MALET 2026 macOS 基准专题，+11 篇 100% 净新增，高危权限目录突破 1,150 篇达 1153 篇，全库突破 2,160 页达 2,161 篇）
+
+- **三重里程碑达成（全库 2,160+ & 高危权限 1,150+ & 一手信源 3,050+）**：覆盖 Brandefense 2026年11月 `HookBot`（CSIRT KNF 追踪）无障碍+黑屏 VNC `dispatchGesture` 盗刷链、Android 15 封堵 `BOOT_COMPLETED` 自启录屏与收紧 `SYSTEM_ALERT_WINDOW` 后台豁免、Android 16 `Local Network Protection`、`WebView` 原生桥与粘性广播风险规范、EPC 支付威胁报告，以及 Apple `Sequoia 15.7.3`（`AMFI`/`FaceTime` 远控密码框暴露/`MDM`）、`Sonoma 14.7.1/14.7.5`（免同意快捷指令/`TCC` 沙箱逃逸）、`Sequoia 15.0` 废止 `spctl` 与 `arXiv:2606.03218`/`MALET & Katalina` 2026 macOS 基准研究，零重复落盘 **`+11` 篇**正式档案与 **`+11` 条**一手信源（全库 **3,050** 条信源 / **853** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
