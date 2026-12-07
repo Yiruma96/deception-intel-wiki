@@ -560,3 +560,7 @@
 ## 2026-12-07 — Hop 122A–122B（NDSS 2026 MVPNalyzer/NDSS 2024 未保护覆盖层、Objective-See ClickFix/Heartbreaker 与 Android/Apple 安全公告，+6 篇 100% 净新增，高危权限目录突破 1,060 篇达 1062 篇，全库突破 2,070 页达 2,070 篇）
 
 - **双里程碑达成（高危权限 1,060+ & 全库 2,070+）**：覆盖 NDSS 2026 `MVPNalyzer`（`VpnService` 按 App ID 精细分流隐匿劫持）、NDSS 2024 `Beyond the Surface`（未保护系统窗口覆盖诱点改默认拨号/省电白名单/ADB）、Android 2026-09/11 安全公告（SUW/`adbd`/Telephonycore/MediaProvider），以及 Objective-See `ClickFix: Stopped at ⌘+V`（假 CEO 视频会议音频排障话术）、`Heartbreaker` 零检出多态勒索软件与 Apple `Tahoe 26.5` 特制 DMG 绕过 Gatekeeper（`CVE-2026-28954`），零重复落盘 **`+6` 篇**正式档案与 **`+6` 条**一手信源（全库 **2,955** 条信源 / **845** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 123B（Objective-See 256 钱包假密码框窃密/ES 网络钩子、OBTS v8 公证加载器与 CDHash 吊销失效及 Apple Tahoe 26.1/26.2 专题，+5 篇 100% 净新增，高危权限目录达 1067 篇，全库达 2,075 篇）
+
+- **macOS 纵深权限绕过与窃密专场**：覆盖 Objective-See `Catching macOS Stealers in the Wild`（三重数学混淆 AppleScript 假 `System Helper Installation` 密码框+查杀安全工具+256 钱包扩展与 Apple Notes）与 `macOS 26.4` 未公开 ES 网络事件 `ES_EVENT_TYPE_RESERVED_5/6`、OBTS v8 公证干净 Swift 加载器/`Docker Desktop` 隔离窃密与 `CDHash` 吊销失效/`gatekeeper_user_override` 审计，以及 Apple `Tahoe 26.1`（Finder/TCC/Admin）与 `Tahoe 26.2`（`CVE-2025-46291`），零重复落盘 **`+5` 篇**正式档案与 **`+5` 条**一手信源（全库 **2,960** 条信源 / **845** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
