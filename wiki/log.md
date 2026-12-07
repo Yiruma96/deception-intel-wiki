@@ -532,3 +532,7 @@
 ## 2026-12-07 — Hop 115A–115B（2025–2026 最新一手高危权限诱导强补，+6 篇 100% 净新增，高危权限目录达 1023 篇，全库突破 2,030 页达 2,031 篇）
 
 - **双端前沿新案全量零重复落盘**：覆盖 Android `Godfather Tech` 2026 欺诈套件、`arXiv:2603.02539` `NotificationListenerService` `PendingIntent` 来源混淆、车载 Android 中控屏住宅代理僵尸网络、Bitdefender `Midnight Mimosa` 固件轮换包名、`TZRat` 无线调试 `tz-admin@android`+`scrcpy` 无图标录屏、混淆线程全局 `VpnService` 中间人劫持，以及 macOS 伪造微软 `.mobileconfig` 2080 端口同步窃密、WWDC 2026 DDM/OS 27 Platform SSO 攻防基线、`screensharingd` `CVE-2026-65400` 穿透 TCC 与 Group-IB `ClickLock Stealer` 高仿 Cloudflare 终端进度条窃密，净增 **`+6` 篇**正式档案与 **`+8` 条**一手信源（全库 **2,915** 条信源 / **843** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 116A–116B（2025–2026 前沿双端高危权限诱导波次，+1 篇正式档案，高危权限目录达 1024 篇，全库达 2,032 篇）
+
+- **前沿高危权限链纵深覆盖**：覆盖 Android `Manic` 语义分类无障碍键盘记录与 WebRTC 远控、`RATHat`/`Panda V6` 中文面板一键部署与全套设备管理员指令、伪装电子身份证静音通知叠加层木马、`Bazuka` 定制释放器假勒索/锁屏覆盖层、`CVE-2026-28656` `DeviceAdminAdd.java` 点击劫持提权，以及 macOS `AmnesiaStealer` `security unlock-keychain` + 废弃 API 抑制弹窗（含 macOS 26+ Safari 容器 TCC 边界）与 Huntress Aeza Group 假 CAPTCHA 原生风密码框钱包窃密，零重复落盘 **`+1` 篇**正式档案与 **`+1` 条**一手信源（全库 **2,916** 条信源 / **843** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
