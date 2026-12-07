@@ -864,3 +864,7 @@
 ## [2026-12-08] ingest | Hop 193A-193B (v7.1.5) — +10 高危权限诱导 (Android +5 / macOS +5, 0 重复)
 - **Android (`Hop-193A`, +5)**：Zimperium 2026 APJ 移动金融欺诈报告（24 个家族围猎 214 款银行 App）、CYFIRMA Operation False Siren（伪造 Play 商店安装来源+27年假证书绕过侧载管控）、CYFIRMA GhostSpy RAT（无障碍自动装包自授权+Device Admin 防卸载+骨架视图绕过防截屏）、NVD `CVE-2025-26433`（Android 14/15 悬浮窗点击劫持）、NVD `CVE-2025-48597`（`frameworks/base` 点击劫持 CVSS 7.8 HIGH）。
 - **macOS (`Hop-193B`, +5)**：Google Mandiant UNC1069（劫持高管 Telegram + Deepfake 假 Zoom 会议音频故障诱导 macOS ClickFix）、Sekoia ErrTraffic ClickFix MaaS（Polygon EtherHiding + 仿冒 AI 平台）、Sekoia Phantom Meet 假 Google Meet 投递 macOS AMOS、NVD `CVE-2025-43412` 与 `CVE-2025-31189`（文件隔离绕过与 App Sandbox 逃逸）。
+
+## [2026-12-08] ingest | Hop 194A-194B (v7.2.0) — +10 高危权限诱导 (Android +3 / macOS +7, 0 重复)
+- **Android (`Hop-194A`, +3)**：CYFIRMA 仿冒印度银行 App 窃密监控链、NVD `CVE-2025-32349`（`frameworks/base` 多处悬浮窗点击劫持 CVSS 7.8 HIGH）、Check Point `Albiriox` MaaS（400 款金融加密 App 的 VNC+无障碍+黑屏遮罩端侧欺诈链）。
+- **macOS (`Hop-194B`, +7)**：Sekoia Lazarus `ClickFake Interview` 假招聘 ClickFix 行动、SentinelOne macOS 20 类离地工具综述（`/usr/bin/osascript` 假系统密码框）、NVD `CVE-2025-31213`（iCloud 钥匙串日志脱敏高危 CVSS 7.6）、`CVE-2025-43251`（钥匙串授权状态管理绕过）、`CVE-2025-43509`（数据保护绕过 CVSS 5.5）、`CVE-2025-24281`（`CWE-200` 敏感信息暴露）、`CVE-2025-24197`（逻辑校验缺陷隐私暴露）。
