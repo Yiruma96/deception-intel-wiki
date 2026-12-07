@@ -944,3 +944,7 @@
 ## [2026-12-08] Hop 213A–213B（v8.3.5｜连续第 63 轮 100% 净新增零重复，达 3,095 正式档案与 2,087 高危权限诱导档案）
 - **新增条目**：`+11` 篇正式 `[事件]` 页面（Android `+6`：`CVE-2026-28647` `DeviceAdminAppsPreferenceController`、`CVE-2026-0098` 后台启动限制绕过、`CVE-2026-0072` Android XR 输入法监听、`CVE-2026-28625` AAOS、`CVE-2026-106400` Chrome Messages 点击劫持、`CVE-2026-0158` Pixel Camera 相册越权；macOS `+5`：Phorion ClickFix 终端免隔离属性绕过 Gatekeeper、Apple Sequoia 15.8.2 安全公告 HT149523、`CVE-2026-64789` 隔离属性绕过 Gatekeeper、`CVE-2026-28864` 钥匙串越权、`CVE-2026-112668` 逻辑缺陷提权至 Root）。
 - **新增一手源**：`+11` 条（全部通过 `corpus/manifest.json` 零重复校验）。
+
+## [2026-12-08] Hop 214A–214B（v8.4.0｜连续第 64 轮 100% 净新增零重复，历史性突破 3,100+ 正式档案！）
+- **新增条目**：`+7` 篇正式 `[事件]` 页面（Android `+4`：UltraMob 受限设置绕过与无障碍自动关闭 Play Protect、`CVE-2026-0023` `PackageInstallerService` 归属权篡改、`CVE-2026-0021` `AppInfoBase` 跨用户权限绕过、`CVE-2026-0005` 锁屏固定边界绕过；macOS `+3`：Apple macOS Golden Gate 27.2 `LaunchServices`/TCC 安全公告 HT149521、`CVE-2026-112497` 沙箱逃逸、`CVE-2026-17709` Chrome on Mac Downloads CVSS 9.6 沙箱逃逸）。
+- **新增一手源**：`+7` 条（全部通过 `corpus/manifest.json` 零重复校验）。
