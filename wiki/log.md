@@ -880,3 +880,7 @@
 ## [2026-12-08] ingest | Hop 197A-197B (v7.3.5) — +9 高危权限诱导 (Android +3 / macOS +6, 0 重复)
 - **Android (`Hop-197A`, +3)**：Cyble `TsarBot` 银行木马（750+ 金融加密 App、假锁屏、黑屏遮罩与多端口 WebSocket 控屏）、Google I/O 2024 Play Protect 端侧 AI 实时威胁检测（Private Compute Core 监测敏感权限隐蔽滥用）、Google 2024 安卓生态安全年报（日扫 2,000 亿次全渠道侧载治理基线）。
 - **macOS (`Hop-197B`, +6)**：Unit 42 `Slow Pisces` 假编程挑战投递定制 Python `RN Stealer`（窃取 `login.keychain-db`/SSH/AWS/K8s/GCP 配置）、NVD `CVE-2025-43232`（隐私权限绕过）、`CVE-2025-30443`（隐私脆弱代码移除）、`CVE-2025-24134`（`CWE-200` 隐私控制绕过）、`CVE-2024-54547`（受保护用户数据越权访问）、`CVE-2024-40847`（代码签名限制绕过）。
+
+## [2026-12-08] ingest | Hop 198A-198B (v7.4.0) — +12 高危权限诱导 (Android +6 / macOS +6, 0 重复)
+- **Android (`Hop-198A`, +6)**：Zimperium 四大银行木马行动（RecruitRat/SaferRat/Astrinox/Massiv 围猎 800+ App）、Zimperium 2026 移动银行劫案报告（34 家族 1,243 金融品牌假冻结黑屏端侧盗刷）、Zimperium 俄罗斯 `Fantasy Hub` MaaS（默认短信角色劫持+WebRTC 实时监控）、Lookout 遭入侵企业 MDM 分发 Cerberus 案（波及 75% 企业终端）、Lookout `Alien` MaaS 与 `FluBot` 假 DHL/Flash Smishing 链。
+- **macOS (`Hop-198B`, +6)**：Jamf Threat Labs `CVE-2024-44131`（`FileProvider`/`fileproviderd` 符号链接竞态零弹窗 TCC 绕过窃取 iCloud）、NVD `CVE-2024-27853`（恶意 ZIP 绕过 Gatekeeper）、`CVE-2024-44135`（跨 App Sandbox 容器受保护文件读取 CVSS 5.5）、`CVE-2024-44216`（沙箱限制绕过）、`CVE-2024-54537`（应用沙箱跨界读写文件）、`CVE-2024-27809`（日志隐私脱敏不足泄露）。
