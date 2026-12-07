@@ -848,3 +848,7 @@
 ## [2026-12-08] ingest | Hop 189A-189B (v6.9.5) — +10 高危权限诱导 (Android +6 / macOS +4, 0 重复)
 - **Android (`Hop-189A`, +6)**：Cyble RedHook 越南银行/政务无障碍+悬浮窗远控、Seqrite 印度多阶段 RTO 罚单 APK 短信/通知监听链、Seqrite 仿冒 Axis Bank 息屏 XMRig 挖矿链、Lookout GravityRAT 假防务招聘门户高仿 Play 按钮侧载、McAfee Labs 假 Play 更新页+动态 DEX+FCM 挖矿、McAfee `.NET MAUI` 仿冒 IndusInd Bank 跨平台窃密链。
 - **macOS (`Hop-189B`, +4)**：Iru PamStealer Intel `x86_64` Rust 窃密木马（URL 直开完全磁盘访问+EtherHiding 剪贴板劫持）、SentinelOne `CVE-2026-84555`（`CWE-284` 免弹窗读取 TCC 受保护数据）、Huntress ClickFix 演进（假 Cookie 同意弹窗触发假 Cloudflare 验证）、Cisco Talos ClearFake 跨端假 Google CAPTCHA 分流 macOS Terminal `curl`。
+
+## [2026-12-08] ingest | Hop 190A-190B (v7.0.0) — +8 高危权限诱导 (Android +5 / macOS +3, 0 重复)
+- **Android (`Hop-190A`, +5)**：CloudSEK 印度 Party 多租户银行木马 MaaS（高仿 Play 页+不可见 Unicode+静默呼叫转移）、CloudSEK MR ROBOT 银行木马 MaaS（APK Shield 机器人+`*21#`呼叫转移+5,407条短信截获）、趋势科技 Google Play 14 款 DawDropper 工具/VPN 伪装 App（投递 Coper/Octo）、Bitdefender 新加坡社媒广告侧载+电话诱导无障碍盗刷案、Proofpoint 欧洲 FluBot 假 FedEx 短信连环诱导无障碍与通知权限链。
+- **macOS (`Hop-190B`, +3)**：Moonlock Corium 统一 ClickFix 控制面板（`ICMacOS` 远控升级、`ErrTraffic` 分流与 Script Editor 点击 Play 诱导）、Bitdefender macOS ClickFix 假验证码与磁盘空间不足修复诱导（MacSync/AMOS）、TrendAI 2,200 余个恶意 OpenClaw 智能体技能投递 AMOS 窃密器。
