@@ -568,3 +568,7 @@
 ## 2026-12-07 — Hop 124A–124B（NDSS OverlayChecker 五大 OEM 实测、英国 NCSC 2026 与 OBTS v6/v7 纵深专题，+7 篇 100% 净新增，高危权限目录突破 1,070 篇达 1074 篇，全库突破 2,080 页达 2,082 篇）
 
 - **双里程碑达成（高危权限 1,070+ & 全库 2,080+）**：覆盖 NDSS 2024 `OverlayChecker` 五大 OEM `49` 裸奔系统授权窗、英国 NCSC 2026 跨平台窃密与 FIDO2 防线对比，以及 OBTS v6/v7 五篇经典深水研究（弱校验 XPC 与 `bootstrap_look_up` 盲区、Terminal 继承 TCC 与 `xpc_pipe_routine` 无 Plist 断链、同用户进程隔离失效盗空密码管理器、`Electroniz3r` 继承 TCC 与 `com.apple.quarantine` 深层路径截断绕过 Gatekeeper），零重复落盘 **`+7` 篇**正式档案与 **`+7` 条**一手信源（全库 **2,967** 条信源 / **845** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 125A–125B（Black Hat USA 2025 XUnprotect、OBTS v6/v7/v9 BTM/PackageKit/DADBOD 与 USENIX/NDSS 权限钓鱼与 RIL 专题，+7 篇 100% 净新增，高危权限目录突破 1,080 篇达 1081 篇，全库达 2,089 篇）
+
+- **顶会与黑帽前沿齐补**：覆盖 Black Hat USA 2025 `XUnprotect`（逆向 `XProtect Remediator` 20+ 扫描器与 Provenance Sandbox）、OBTS v6/v7/v9（BTM 持久化与 MDM 规则、`PackageKit` `system_installd` 绕过 SIP/TCC、`DADBOD`/`EvidenceForge` 全量 ESF 关联），以及 USENIX SOUPS 2026 权限认知盲区在野实证（`N=77`）、USENIX Security `See No Evil` 虚假透明权限钓鱼与 NDSS `RILDEFENDER` 无线接口层短信内联拦截，零重复落盘 **`+7` 篇**正式档案与 **`+7` 条**一手信源（全库 **2,974** 条信源 / **846** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
