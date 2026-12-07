@@ -653,3 +653,7 @@
 ## 2026-12-07 — Hop 142A–142B（v4.3.5 里程碑：Android 15/12/11 行为变更与 Keystore/RKP、Apple Platform Security 2026-08 反 ClickFix 终端粘贴警示与全栈防线及 SystemLogging 私密日志侧信道专题，+13 篇 100% 净新增，高危权限目录达 1278 篇，全库突破 2,285 页达 2,286 篇）
 
 - **连续八轮 100% 净新增三重里程碑（全库突破 2,285+ & 高危权限突破 1,275+ & 高危权限信源突破 1,300+）**：覆盖 Android 15 通知监听 OTP 隐去与屏幕共享隐匿通知、Android 12/11 不可信触控阻断与包可见性过滤、Android Keystore/RKP 硬件证明防自证伪造，以及 Apple Platform Security 2026年8月官方三条件反 ClickFix 终端粘贴警示、Gatekeeper Provenance/随机只读路径、Notarization 吊销轮询与 `eslogger`、非沙箱 TCC 目录防护与 `SystemLogging`（`Enable-Private-Data=true`）明文私密日志侧信道，零重复落盘 **`+13` 篇**正式档案与 **`+15` 条**一手信源（全库 **3,185** 条信源 / **855** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 143A–143B（v4.4.0 四重里程碑：Android VpnService/ROLE_DIALER/DeviceAdmin/NetworkSecurityConfig/Android 10&9/剪贴板安全，Apple Platform Security Managed Device Attestation/ADE/Activation Lock/Configuration/Lockdown Mode/AutoFill&Keychain/Input Monitoring&Screen Recording/System Extensions&Shortcuts 专题，+14 篇 100% 净新增，高危权限目录达 1292 篇，全库突破 2,300 页达 2,300 篇）
+
+- **连续九轮 100% 净新增四重里程碑（全库突破 2,300+ & 事件页突破 2,000+ & 高危权限突破 1,290+ & 全库信源突破 3,200+）**：覆盖 Android `VpnService` 本地虚拟网卡与常驻 VPN、`RoleManager.ROLE_DIALER` 呼叫转移 MMI 码硬边界、Device Administration、Network Security Config 用户 CA 防线、Android 10/9 隐私与后台限制及安全剪贴板规范，以及 Apple Platform Security 2026-01 受管设备硬件证明、ADE/MDM 监管边界、Mac 激活锁 `LocalPolicy`、配置描述文件、Lockdown Mode、Password AutoFill/Keychain、输入监控与录屏 TCC 及 System Extensions/Shortcuts 安全基线，零重复落盘 **`+14` 篇**正式档案与 **`+20` 条**一手信源（全库 **3,205** 条信源 / **855** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
