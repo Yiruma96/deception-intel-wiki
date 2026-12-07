@@ -712,3 +712,7 @@
 ## [2026-12-07] Hop 155A–155B（v5.0.5 四重里程碑：全库突破 2,450+、事件突破 2,150+、高危权限诱导精确达 1,450 篇、全库一手信源历史性突破 3,400+！覆盖 Android CallRedirectionService 去电改拨、Android 17 本地网络权限强制执行、Android 16 行为变更、NetworkStatsManager/StorageStatsManager，以及 Apple MDM TopLevel 防删锁与 ConsentText、Declarations 载荷、消费端严禁描述文件红线与 ScheduleOSUpdateCommand，+11 篇 100% 净新增）
 - **新增 formal 词条**：`+11` 篇（跳过重复 `0`）；新增一手信源 `+14` 条。
 - **核心增量**：Android `CallRedirectionService`/`ROLE_CALL_REDIRECTION` 去电静默转接诈骗、Android 17 `ACCESS_LOCAL_NETWORK` 本地网络权限强制落地、Android 16 全体/目标行为变更与双年度节奏、`NetworkStatsManager`/`StorageStatsManager` 跨应用统计诱权，以及 Apple MDM `TopLevel`（`PayloadRemovalDisallowed`/`ConsentText`）、`Declarations` 载荷、消费端除 APN/VPN/Wi-Fi 外严禁分发描述文件官方红线及 `ScheduleOSUpdateCommand`（macOS 26.0 迁 DDM）。
+
+## [2026-12-07] Hop 156A–156B（v5.1.0 里程碑：全库精确达 2,470 篇、高危权限诱导突破 1,460+、全库信源突破 3,420+！覆盖 Android 2026-12 权限与 IPC 审计剧本/Data Access Auditing/AEP Photo Picker 强制准则/AOSP TEE Gatekeeper & AVB & SELinux，以及 Apple Hardened Runtime 异常借壳/Notarization/Authorization Services/App Sandbox 禁辅助功能根因/Security-Scoped Bookmarks 与 Core Graphics TCC 三联原语，+12 篇 100% 净新增）
+- **新增 formal 词条**：`+12` 篇（跳过重复 `0`）；新增一手信源 `+19` 条。
+- **核心增量**：Android 2026-12-02 权限与 IPC 审计修复手册（禁 `checkCallingOrSelfPermission` 与三态无死循环）、Data Access Auditing、AEP-PP-GAA Photo Picker 强制准则、AOSP Trusty TEE/Gatekeeper/AVB/SELinux/Protected Confirmation，以及 Apple `Hardened Runtime` 异常借壳、命令行公证、`Authorization Services`/`App Sandbox` 禁辅助功能根因、`Security-Scoped Bookmarks` 持久目录窃密与 Core Graphics `CGRequestScreenCaptureAccess`/`ListenEventAccess`/`PostEventAccess` 三联 TCC 指纹。

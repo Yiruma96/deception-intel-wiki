@@ -15,6 +15,9 @@ tags:
 
 # [样本] Android无障碍-L2高仿系统与品牌分步引导型（实测样本与比例分析）
 
+> 🧭 **所属界面文字与行为序列总梳理**：[【总览】权限诱骗（Android无障碍与macOS）及macOS密码框诱骗分类与占比总梳理](./%5B%E6%80%BB%E8%A7%88%5D%20%E6%9D%83%E9%99%90%E8%AF%B1%E9%AA%97%EF%BC%88Android%E6%97%A0%E9%9A%9C%E7%A2%8D%E4%B8%8EmacOS%EF%BC%89%E5%8F%8AmacOS%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E9%AA%97%E5%88%86%E7%B1%BB%E4%B8%8E%E5%8D%A0%E6%AF%94%E6%80%BB%E6%A2%B3%E7%90%86.md) ｜ **macOS 296 逐包总表**：[【总览】macOS 权限与密码框诱骗全量样本行为链及鸿蒙PC复现总表](./%5B%E6%80%BB%E8%A7%88%5D%20macOS%20%E6%9D%83%E9%99%90%E4%B8%8E%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E9%AA%97%E5%85%A8%E9%87%8F%E6%A0%B7%E6%9C%AC%E8%A1%8C%E4%B8%BA%E9%93%BE%E5%8F%8A%E9%B8%BF%E8%92%99PC%E5%A4%8D%E7%8E%B0%E6%80%BB%E8%A1%A8.md)
+
+
 ## 1. 类别定位与实采样本比例基线
 - **所属样本体系**：Android 418 实测 + 1,769 溯源库
 - **核心占比摘要**：1,699 恶意中 1,253/1,699 (73.7%) 含受限设置/引导线索；2022-2026 手势能力飙升至 32.4%
@@ -42,12 +45,12 @@ tags:
 重点监测“非官方包仿冒银行/系统品牌 + 出现`已下载服务`/`受限设置`菜单引导词 + `应用信息 → 受限设置 → 无障碍`跨页跳转链”，在进入应用信息页解锁受限设置前提前弹出高危阻断。
 
 ## 5. 关联 `[事件]` / `[APT]` 与本地溯源
-- [[[事件] Hydra安卓银行木马借应用商店文档扫描工具诱导无障碍权限]]
-- [[[事件] Hydra极简权限商店下载器与Tor洋葱隐匿银行覆盖层木马]]
-- [[[事件] BingoMod假杀毒软件VNC盗转1.5万欧元后自动恢复出厂设置毁证木马]]
-- [[[事件] MedusaV3与BingoMod与CraxsRAT与SpyNote远控木马]]
-- [[[事件] Brokewell与Anatsa与RemControl与Hirudo假更新绕受限设置]]
-- [[[事件] Brokewell同形异义字符假Chrome更新与WebView转储Cookie及假锁屏木马]]
+- [【事件】 Hydra安卓银行木马借应用商店文档扫描工具诱导无障碍权限](./%5B%E4%BA%8B%E4%BB%B6%5D%20Hydra%E5%AE%89%E5%8D%93%E9%93%B6%E8%A1%8C%E6%9C%A8%E9%A9%AC%E5%80%9F%E5%BA%94%E7%94%A8%E5%95%86%E5%BA%97%E6%96%87%E6%A1%A3%E6%89%AB%E6%8F%8F%E5%B7%A5%E5%85%B7%E8%AF%B1%E5%AF%BC%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%9D%83%E9%99%90.md)
+- [【事件】 Hydra极简权限商店下载器与Tor洋葱隐匿银行覆盖层木马](./%5B%E4%BA%8B%E4%BB%B6%5D%20Hydra%E6%9E%81%E7%AE%80%E6%9D%83%E9%99%90%E5%95%86%E5%BA%97%E4%B8%8B%E8%BD%BD%E5%99%A8%E4%B8%8ETor%E6%B4%8B%E8%91%B1%E9%9A%90%E5%8C%BF%E9%93%B6%E8%A1%8C%E8%A6%86%E7%9B%96%E5%B1%82%E6%9C%A8%E9%A9%AC.md)
+- [【事件】 BingoMod假杀毒软件VNC盗转1.5万欧元后自动恢复出厂设置毁证木马](./%5B%E4%BA%8B%E4%BB%B6%5D%20BingoMod%E5%81%87%E6%9D%80%E6%AF%92%E8%BD%AF%E4%BB%B6VNC%E7%9B%97%E8%BD%AC1.5%E4%B8%87%E6%AC%A7%E5%85%83%E5%90%8E%E8%87%AA%E5%8A%A8%E6%81%A2%E5%A4%8D%E5%87%BA%E5%8E%82%E8%AE%BE%E7%BD%AE%E6%AF%81%E8%AF%81%E6%9C%A8%E9%A9%AC.md)
+- [【事件】 MedusaV3与BingoMod与CraxsRAT与SpyNote远控木马](./%5B%E4%BA%8B%E4%BB%B6%5D%20MedusaV3%E4%B8%8EBingoMod%E4%B8%8ECraxsRAT%E4%B8%8ESpyNote%E8%BF%9C%E6%8E%A7%E6%9C%A8%E9%A9%AC.md)
+- [【事件】 Brokewell与Anatsa与RemControl与Hirudo假更新绕受限设置](./%5B%E4%BA%8B%E4%BB%B6%5D%20Brokewell%E4%B8%8EAnatsa%E4%B8%8ERemControl%E4%B8%8EHirudo%E5%81%87%E6%9B%B4%E6%96%B0%E7%BB%95%E5%8F%97%E9%99%90%E8%AE%BE%E7%BD%AE.md)
+- [【事件】 Brokewell同形异义字符假Chrome更新与WebView转储Cookie及假锁屏木马](../%5B%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E5%AF%BC%5D%20Credential%20Phishing/%5B%E4%BA%8B%E4%BB%B6%5D%20Brokewell%E5%90%8C%E5%BD%A2%E5%BC%82%E4%B9%89%E5%AD%97%E7%AC%A6%E5%81%87Chrome%E6%9B%B4%E6%96%B0%E4%B8%8EWebView%E8%BD%AC%E5%82%A8Cookie%E5%8F%8A%E5%81%87%E9%94%81%E5%B1%8F%E6%9C%A8%E9%A9%AC.md)
 - 本地一手数据源：`无障碍权限诱导攻击/调研结果/诱导手法汇总.md`、`无障碍权限诱导攻击/样本库/1769样本公开来源溯源表.csv`
 
 ## 6. 本地实采脱敏诱骗原话与伴随高危权限分布
@@ -75,3 +78,16 @@ tags:
 | **Brata** | `com.greatvault.mobile` | `f9dc40a7dd2a…` | [DEFAULT:service_name] Serviço de Assistência |
 | **BRATA** | `com.xd.craft.school` | `27e0ec79dbb7…` | Our app use this service for make your device safety |
 | **BingoMod** | `p50f9cd20.pe806e63b.pe1a3069b` | `1faeeec49012…` | [DEFAULT] Sicurezza Dispositivo |
+
+<!-- LINKED_ONDISK_SAMPLES_START -->
+## 7. 本库关联落盘单样本剖析直达（界面呈现文字与行为序列实证）
+
+- [【sample】 Android_Brata_4PermRecordLowOverlay_d9bc87ab](./samples/%5Bsample%5D%20Android_Brata_4PermRecordLowOverlay_d9bc87ab.md)（家族：`Brata` · `SHA-256=d9bc87ab45b0...`）
+- [【sample】 Android_BRATA_TokenBNL_5Perm_ZeroA11y_FlagSecure_TapAPK_6327b82a](./samples/%5Bsample%5D%20Android_BRATA_TokenBNL_5Perm_ZeroA11y_FlagSecure_TapAPK_6327b82a.md)（家族：`BRATA` · `SHA-256=6327b82aaab7...`）
+- [【sample】 Coper_com.ublocked47tallcloud_16219c34](./samples/%5Bsample%5D%20Coper_com.ublocked47tallcloud_16219c34.md)（家族：`Coper` · `SHA-256=16219c346d9b...`）
+- [【sample】 Coper_com.unfair.tuition_2d07ed26](./samples/%5Bsample%5D%20Coper_com.unfair.tuition_2d07ed26.md)（家族：`Coper` · `SHA-256=2d07ed267163...`）
+- [【sample】 Coper_com.wreck.chef_33ece839](./samples/%5Bsample%5D%20Coper_com.wreck.chef_33ece839.md)（家族：`Coper` · `SHA-256=33ece8395604...`）
+- [【sample】 Hook_GrabWeChatFakeSettings_aea84ebd](./samples/%5Bsample%5D%20Hook_GrabWeChatFakeSettings_aea84ebd.md)（家族：`Hook` · `SHA-256=aea84ebd9c11...`）
+- [【sample】 Android_202109_BRATA_VivoInternetGratis_8Perm_Full8DEX_VirtualDisplay_4c57c5ea](./samples/%5Bsample%5D%20Android_202109_BRATA_VivoInternetGratis_8Perm_Full8DEX_VirtualDisplay_4c57c5ea.md)（家族：`BRATA-VivoFreeNet-APK` · `SHA-256=4c57c5eae5a1...`）
+- [【sample】 Android_202401_Hydra_CommerzbankUpdate_TripleCrown_A11yAdminNotif_AbuAzizCert_3779e67d](./samples/%5Bsample%5D%20Android_202401_Hydra_CommerzbankUpdate_TripleCrown_A11yAdminNotif_AbuAzizCert_3779e67d.md)（家族：`Hydra-Commerzbank-TripleCrown-APK` · `SHA-256=3779e67d696b...`）
+<!-- LINKED_ONDISK_SAMPLES_END -->

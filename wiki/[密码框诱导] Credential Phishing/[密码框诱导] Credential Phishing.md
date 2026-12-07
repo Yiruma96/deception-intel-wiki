@@ -1,3 +1,13 @@
-# [密码框诱导] Credential Phishing
+# [密码框诱导] Credential Phishing（分类总导航 MOC）
 
-汇集银行木马覆盖层（Overlay）、网页内仿原生登录小窗（BitB）、Electron 桌面钱包 `app.asar` 篡改向导、AitM 强制降级 Passkey、NFC 贴卡中继窃 PIN、eSIM 换卡断网钓鱼及混淆号头短信窃取信用卡 CVV2 的真实事件与直接挂载样本剖析。
+汇集 **macOS 高仿系统认证密码弹窗（`139` 份主赛道落盘实样，含控件树可读模态框与 WebView/Canvas/Flutter/Qt 自绘空文本对抗框）**、**Android 移动银行与加密钱包动态覆盖层（`137` 份落盘实样）**、以及 **Web 脱机登录钓鱼表单 / BitB 小窗（`31` 份落盘实样）** 的界面文字内容、多步强迫交互序列、类级比例基线与事件档案。
+
+## 一、核心全景梳理与逐样本总表入口
+- 🎯 **[【核心总梳理】权限诱骗与 macOS 密码框诱骗（见第四章）：界面文字内容 × 行为序列分类与占比](../%5B%E9%AB%98%E5%8D%B1%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%5D%20Permission%20Inducement/%5B%E6%80%BB%E8%A7%88%5D%20%E6%9D%83%E9%99%90%E8%AF%B1%E9%AA%97%EF%BC%88Android%E6%97%A0%E9%9A%9C%E7%A2%8D%E4%B8%8EmacOS%EF%BC%89%E5%8F%8AmacOS%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E9%AA%97%E5%88%86%E7%B1%BB%E4%B8%8E%E5%8D%A0%E6%AF%94%E6%80%BB%E6%A2%B3%E7%90%86.md)**
+- 🖥️ **[【逐包复现总表】macOS 全量样本（含 133 份行为1A + 14 份行为1B 假密码框）界面文字与行为序列总表](../%5B%E9%AB%98%E5%8D%B1%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%5D%20Permission%20Inducement/%5B%E6%80%BB%E8%A7%88%5D%20macOS%20%E6%9D%83%E9%99%90%E4%B8%8E%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E9%AA%97%E5%85%A8%E9%87%8F%E6%A0%B7%E6%9C%AC%E8%A1%8C%E4%B8%BA%E9%93%BE%E5%8F%8A%E9%B8%BF%E8%92%99PC%E5%A4%8D%E7%8E%B0%E6%80%BB%E8%A1%A8.md)**
+- 📊 [【总览】 本地实采样本按类统计与比例基线索引](../%5B%E9%AB%98%E5%8D%B1%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%5D%20Permission%20Inducement/%5B%E6%80%BB%E8%A7%88%5D%20%E6%9C%AC%E5%9C%B0%E5%AE%9E%E9%87%87%E6%A0%B7%E6%9C%AC%E6%8C%89%E7%B1%BB%E7%BB%9F%E8%AE%A1%E4%B8%8E%E6%AF%94%E4%BE%8B%E5%9F%BA%E7%BA%BF%E7%B4%A2%E5%BC%95.md) ｜ [【总览】 闭环遗留问题答辩速查卡](../%5B%E9%AB%98%E5%8D%B1%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%5D%20Permission%20Inducement/%5B%E6%80%BB%E8%A7%88%5D%20%E9%97%AD%E7%8E%AF%E9%81%97%E7%95%99%E9%97%AE%E9%A2%98%E7%AD%94%E8%BE%A9%E9%80%9F%E6%9F%A5%E5%8D%A1.md)
+
+## 二、macOS 密码框诱骗类级实采比例基线与防误报白样本对照页（`3` 篇）
+- [【样本】 macOS行为1A-原生与脚本高仿系统密码框（实测样本与比例分析）](./%5B%E6%A0%B7%E6%9C%AC%5D%20macOS%E8%A1%8C%E4%B8%BA1A-%E5%8E%9F%E7%94%9F%E4%B8%8E%E8%84%9A%E6%9C%AC%E9%AB%98%E4%BB%BF%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E6%A1%86%EF%BC%88%E5%AE%9E%E6%B5%8B%E6%A0%B7%E6%9C%AC%E4%B8%8E%E6%AF%94%E4%BE%8B%E5%88%86%E6%9E%90%EF%BC%89.md)
+- [【样本】 macOS行为1B-自绘与跨平台框架假密码框UTG空文本对抗（实测样本与比例分析）](./%5B%E6%A0%B7%E6%9C%AC%5D%20macOS%E8%A1%8C%E4%B8%BA1B-%E8%87%AA%E7%BB%98%E4%B8%8E%E8%B7%A8%E5%B9%B3%E5%8F%B0%E6%A1%86%E6%9E%B6%E5%81%87%E5%AF%86%E7%A0%81%E6%A1%86UTG%E7%A9%BA%E6%96%87%E6%9C%AC%E5%AF%B9%E6%8A%97%EF%BC%88%E5%AE%9E%E6%B5%8B%E6%A0%B7%E6%9C%AC%E4%B8%8E%E6%AF%94%E4%BE%8B%E5%88%86%E6%9E%90%EF%BC%89.md)
+- [【样本】 macOS白1-合法应用自有主密码良性对照（假密码框防误报边界）](./%5B%E6%A0%B7%E6%9C%AC%5D%20macOS%E7%99%BD1-%E5%90%88%E6%B3%95%E5%BA%94%E7%94%A8%E8%87%AA%E6%9C%89%E4%B8%BB%E5%AF%86%E7%A0%81%E8%89%AF%E6%80%A7%E5%AF%B9%E7%85%A7%EF%BC%88%E5%81%87%E5%AF%86%E7%A0%81%E6%A1%86%E9%98%B2%E8%AF%AF%E6%8A%A5%E8%BE%B9%E7%95%8C%EF%BC%89.md)

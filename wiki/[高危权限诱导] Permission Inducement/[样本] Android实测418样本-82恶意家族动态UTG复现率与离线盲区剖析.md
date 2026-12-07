@@ -16,6 +16,9 @@ tags:
 
 # [样本] Android实测418样本-82恶意家族动态UTG复现率与离线盲区剖析
 
+> 🧭 **所属界面文字与行为序列总梳理**：[【总览】权限诱骗（Android无障碍与macOS）及macOS密码框诱骗分类与占比总梳理](./%5B%E6%80%BB%E8%A7%88%5D%20%E6%9D%83%E9%99%90%E8%AF%B1%E9%AA%97%EF%BC%88Android%E6%97%A0%E9%9A%9C%E7%A2%8D%E4%B8%8EmacOS%EF%BC%89%E5%8F%8AmacOS%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E9%AA%97%E5%88%86%E7%B1%BB%E4%B8%8E%E5%8D%A0%E6%AF%94%E6%80%BB%E6%A2%B3%E7%90%86.md) ｜ **macOS 296 逐包总表**：[【总览】macOS 权限与密码框诱骗全量样本行为链及鸿蒙PC复现总表](./%5B%E6%80%BB%E8%A7%88%5D%20macOS%20%E6%9D%83%E9%99%90%E4%B8%8E%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E9%AA%97%E5%85%A8%E9%87%8F%E6%A0%B7%E6%9C%AC%E8%A1%8C%E4%B8%BA%E9%93%BE%E5%8F%8A%E9%B8%BF%E8%92%99PC%E5%A4%8D%E7%8E%B0%E6%80%BB%E8%A1%A8.md)
+
+
 ## 1. 本地 418 款实采 APK 动态 UTG 跑测精确分桶
 本页直接统计本地 `datasets/android/样本库/`（**348 款恶意 APK，覆盖 82 个家族** + **70 款开源良性 APK**）在 `01_实测应用分析/` 中的实测跑通与盲区比例，为“为何必须端侧常驻运行期检测 + 静态审计互补”提供直接实验证据：
 
@@ -65,3 +68,16 @@ tags:
 ## 4. 本地一手数据源
 - `无障碍权限诱导攻击/datasets/android/样本库/`（348 恶意 APK + 70 良性 APK）
 - `无障碍权限诱导攻击/调研结果/01_实测应用分析/` 与 `诱导手法汇总.md`
+
+<!-- LINKED_ONDISK_SAMPLES_START -->
+## 7. 本库关联落盘单样本剖析直达（界面呈现文字与行为序列实证）
+
+- [【sample】 Android_Brata_4PermRecordLowOverlay_d9bc87ab](./samples/%5Bsample%5D%20Android_Brata_4PermRecordLowOverlay_d9bc87ab.md)（家族：`Brata` · `SHA-256=d9bc87ab45b0...`）
+- [【sample】 Android_BRATA_TokenBNL_5Perm_ZeroA11y_FlagSecure_TapAPK_6327b82a](./samples/%5Bsample%5D%20Android_BRATA_TokenBNL_5Perm_ZeroA11y_FlagSecure_TapAPK_6327b82a.md)（家族：`BRATA` · `SHA-256=6327b82aaab7...`）
+- [【sample】 Android_Cerberus_RawPkgLabelWhatsApp_e43ef02e](./samples/%5Bsample%5D%20Android_Cerberus_RawPkgLabelWhatsApp_e43ef02e.md)（家族：`Cerberus` · `SHA-256=e43ef02e91e3...`）
+- [【sample】 BrasDex_GoogleDocsDualBtnTrap_b1441243](./samples/%5Bsample%5D%20BrasDex_GoogleDocsDualBtnTrap_b1441243.md)（家族：`BrasDex` · `SHA-256=b14412435de7...`）
+- [【sample】 Coper_com.ublocked47tallcloud_16219c34](./samples/%5Bsample%5D%20Coper_com.ublocked47tallcloud_16219c34.md)（家族：`Coper` · `SHA-256=16219c346d9b...`）
+- [【sample】 Coper_com.unfair.tuition_2d07ed26](./samples/%5Bsample%5D%20Coper_com.unfair.tuition_2d07ed26.md)（家族：`Coper` · `SHA-256=2d07ed267163...`）
+- [【sample】 Coper_com.wreck.chef_33ece839](./samples/%5Bsample%5D%20Coper_com.wreck.chef_33ece839.md)（家族：`Coper` · `SHA-256=33ece8395604...`）
+- [【sample】 Crocodilus_nuttiness.pamperer.cosmetics_6d55d90d](./samples/%5Bsample%5D%20Crocodilus_nuttiness.pamperer.cosmetics_6d55d90d.md)（家族：`Crocodilus` · `SHA-256=6d55d90d021b...`）
+<!-- LINKED_ONDISK_SAMPLES_END -->

@@ -15,6 +15,9 @@ tags:
 
 # [样本] Android无障碍-L3跨页隐蔽协同与感知劫持型（实测样本与比例分析）
 
+> 🧭 **所属界面文字与行为序列总梳理**：[【总览】权限诱骗（Android无障碍与macOS）及macOS密码框诱骗分类与占比总梳理](./%5B%E6%80%BB%E8%A7%88%5D%20%E6%9D%83%E9%99%90%E8%AF%B1%E9%AA%97%EF%BC%88Android%E6%97%A0%E9%9A%9C%E7%A2%8D%E4%B8%8EmacOS%EF%BC%89%E5%8F%8AmacOS%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E9%AA%97%E5%88%86%E7%B1%BB%E4%B8%8E%E5%8D%A0%E6%AF%94%E6%80%BB%E6%A2%B3%E7%90%86.md) ｜ **macOS 296 逐包总表**：[【总览】macOS 权限与密码框诱骗全量样本行为链及鸿蒙PC复现总表](./%5B%E6%80%BB%E8%A7%88%5D%20macOS%20%E6%9D%83%E9%99%90%E4%B8%8E%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E9%AA%97%E5%85%A8%E9%87%8F%E6%A0%B7%E6%9C%AC%E8%A1%8C%E4%B8%BA%E9%93%BE%E5%8F%8A%E9%B8%BF%E8%92%99PC%E5%A4%8D%E7%8E%B0%E6%80%BB%E8%A1%A8.md)
+
+
 ## 1. 类别定位与实采样本比例基线
 - **所属样本体系**：Android 418 实测 + 1,769 溯源库
 - **核心占比摘要**：动态复现恶意 74/131 (56.5%) 伴随顶部通知横幅压栈；1,699 库中 249/1,699 (14.7%) 含覆盖层线索
@@ -41,12 +44,12 @@ tags:
 端侧 UTG 与系统事件协同监测：① 系统无障碍页处于前台期间伴随第三方应用高频率通知压栈/悬浮窗叠加；② 获权后立即拦截用户进入“应用管理/无障碍关闭页”的防撤权行为。
 
 ## 5. 关联 `[事件]` / `[APT]` 与本地溯源
-- [[[事件] MedusaV3与BingoMod与CraxsRAT与SpyNote远控木马]]
-- [[[事件] SharkBot 假杀软上架Play商店与本机ATS自动填单转账木马]]
-- [[[事件] SharkBot官方商店文件管理器Dropper地理围栏ATS银行木马]]
-- [[[事件] PixPirate内嵌YouTube教程无图标隐藏Dropper巴西PIX自动化木马]]
-- [[[事件] PixPirate无图标安卓银行木马巴西即时支付自动转账窃密]]
-- [[[事件] ERMACV3与PixPirate银行覆盖层与即时支付劫持]]
+- [【事件】 MedusaV3与BingoMod与CraxsRAT与SpyNote远控木马](./%5B%E4%BA%8B%E4%BB%B6%5D%20MedusaV3%E4%B8%8EBingoMod%E4%B8%8ECraxsRAT%E4%B8%8ESpyNote%E8%BF%9C%E6%8E%A7%E6%9C%A8%E9%A9%AC.md)
+- [【事件】 SharkBot 假杀软上架Play商店与本机ATS自动填单转账木马](./%5B%E4%BA%8B%E4%BB%B6%5D%20SharkBot%20%E5%81%87%E6%9D%80%E8%BD%AF%E4%B8%8A%E6%9E%B6Play%E5%95%86%E5%BA%97%E4%B8%8E%E6%9C%AC%E6%9C%BAATS%E8%87%AA%E5%8A%A8%E5%A1%AB%E5%8D%95%E8%BD%AC%E8%B4%A6%E6%9C%A8%E9%A9%AC.md)
+- [【事件】 SharkBot官方商店文件管理器Dropper地理围栏ATS银行木马](./%5B%E4%BA%8B%E4%BB%B6%5D%20SharkBot%E5%AE%98%E6%96%B9%E5%95%86%E5%BA%97%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86%E5%99%A8Dropper%E5%9C%B0%E7%90%86%E5%9B%B4%E6%A0%8FATS%E9%93%B6%E8%A1%8C%E6%9C%A8%E9%A9%AC.md)
+- [【事件】 PixPirate内嵌YouTube教程无图标隐藏Dropper巴西PIX自动化木马](./%5B%E4%BA%8B%E4%BB%B6%5D%20PixPirate%E5%86%85%E5%B5%8CYouTube%E6%95%99%E7%A8%8B%E6%97%A0%E5%9B%BE%E6%A0%87%E9%9A%90%E8%97%8FDropper%E5%B7%B4%E8%A5%BFPIX%E8%87%AA%E5%8A%A8%E5%8C%96%E6%9C%A8%E9%A9%AC.md)
+- [【事件】 PixPirate无图标安卓银行木马巴西即时支付自动转账窃密](./%5B%E4%BA%8B%E4%BB%B6%5D%20PixPirate%E6%97%A0%E5%9B%BE%E6%A0%87%E5%AE%89%E5%8D%93%E9%93%B6%E8%A1%8C%E6%9C%A8%E9%A9%AC%E5%B7%B4%E8%A5%BF%E5%8D%B3%E6%97%B6%E6%94%AF%E4%BB%98%E8%87%AA%E5%8A%A8%E8%BD%AC%E8%B4%A6%E7%AA%83%E5%AF%86.md)
+- [【事件】 ERMACV3与PixPirate银行覆盖层与即时支付劫持](../%5B%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E5%AF%BC%5D%20Credential%20Phishing/%5B%E4%BA%8B%E4%BB%B6%5D%20ERMACV3%E4%B8%8EPixPirate%E9%93%B6%E8%A1%8C%E8%A6%86%E7%9B%96%E5%B1%82%E4%B8%8E%E5%8D%B3%E6%97%B6%E6%94%AF%E4%BB%98%E5%8A%AB%E6%8C%81.md)
 - 本地一手数据源：`无障碍权限诱导攻击/调研结果/诱导手法汇总.md`、`无障碍权限诱导攻击/样本库/1769样本公开来源溯源表.csv`
 
 ## 6. 本地实采脱敏诱骗原话与伴随高危权限分布
@@ -74,3 +77,16 @@ tags:
 | **EventBot** | `com.example.eventbot` | `80854d5c3571…` | You must enable Antivirus in order to get full functionality of the application. Antivirus will not work correctly. |
 | **SpyMax** | `cmf0.c3b5bm90zq.patch` | `0b16d4a64734…` | [DEFAULT] service player |
 | **SpyNote** | `GOOD.BYE.GOOGLE` | `0a399c83c1dc…` | [DEFAULT] Android Telegram update |
+
+<!-- LINKED_ONDISK_SAMPLES_START -->
+## 7. 本库关联落盘单样本剖析直达（界面呈现文字与行为序列实证）
+
+- [【sample】 Crocodilus_nuttiness.pamperer.cosmetics_6d55d90d](./samples/%5Bsample%5D%20Crocodilus_nuttiness.pamperer.cosmetics_6d55d90d.md)（家族：`Crocodilus` · `SHA-256=6d55d90d021b...`）
+- [【sample】 Crocodilus_PlayPlus8Dex6So_c8dcf4ee](./samples/%5Bsample%5D%20Crocodilus_PlayPlus8Dex6So_c8dcf4ee.md)（家族：`Crocodilus` · `SHA-256=c8dcf4ee90bb...`）
+- [【sample】 Crocodilus_PolishIKOLokata_801f9560](./samples/%5Bsample%5D%20Crocodilus_PolishIKOLokata_801f9560.md)（家族：`Crocodilus` · `SHA-256=801f956057aa...`）
+- [【sample】 Android_202111_FluBot_Voicemail_WiFiMasterPkgSpoof_ResetPwd_36158735](./samples/%5Bsample%5D%20Android_202111_FluBot_Voicemail_WiFiMasterPkgSpoof_ResetPwd_36158735.md)（家族：`FluBot-SmsWorm` · `SHA-256=36158735c544...`）
+- [【sample】 Android_202611_SpyNote_WeChatMasquerade_99Perm_ClassGen12A11y_PackedDEX_2138f6e7](./samples/%5Bsample%5D%20Android_202611_SpyNote_WeChatMasquerade_99Perm_ClassGen12A11y_PackedDEX_2138f6e7.md)（家族：`SpyNote-WeChat-PackedAPK` · `SHA-256=2138f6e7b164...`）
+- [【sample】 Android_202611_SpyNote_WeChatPkgMasquerade_99Perm_A11y_ZeroLauncher_fb66eb76](./samples/%5Bsample%5D%20Android_202611_SpyNote_WeChatPkgMasquerade_99Perm_A11y_ZeroLauncher_fb66eb76.md)（家族：`SpyNote-WeChatMasq` · `SHA-256=fb66eb769214...`）
+- [【sample】 Android_AntivirusSuperCleaner_NotifA11y_a56dacc0](./samples/%5Bsample%5D%20Android_AntivirusSuperCleaner_NotifA11y_a56dacc0.md)（家族：`SharkBot-Cleaner` · `SHA-256=a56dacc09382...`）
+- [【sample】 Android_Click_Qibla100msArrowScopeExpand_1358c8a7](./samples/%5Bsample%5D%20Android_Click_Qibla100msArrowScopeExpand_1358c8a7.md)（家族：`Click-OverlayTrojan` · `SHA-256=1358c8a718d2...`）
+<!-- LINKED_ONDISK_SAMPLES_END -->
