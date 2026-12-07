@@ -708,3 +708,7 @@
 ## [2026-12-07] Hop 154A–154B（v5.0.0 里程碑：高危权限诱导已登记信源历史性突破 1,500+！首发收录 Android 17 标准短信 OTP 延迟/本地网络权限/Safer DCL 原生库强制只读与 Android 18 禁止 Intent 隐式 URI 授权及零点击续登，配合 Apple MDM AccountConfiguration/ShutDown/Restart/DisableRemoteDesktop 与 DDM 主动安全状态遥测，+12 篇 100% 净新增）
 - **新增 formal 词条**：`+12` 篇（跳过重复 `0`）；新增一手信源 `+15` 条。
 - **核心增量**：Android 17（`API 37`）标准短信 OTP 保护/本地网络权限/实体密码防回显/Safer DCL 原生 `.so` 只读/默认 CT、Android 18（`API 38`）禁隐式 URI 授权与零点击换机续登生物校验、`DevicePolicyManager`/`AppOpsManager` 权限治理，以及 Apple MDM `AccountConfigurationCommand`、`ShutDownDeviceCommand`、`RestartDeviceCommand`、`DisableRemoteDesktopCommand` 与 DDM `StatusSecurityCertificateList`/`StatusSecurityLockdownMode`。
+
+## [2026-12-07] Hop 155A–155B（v5.0.5 四重里程碑：全库突破 2,450+、事件突破 2,150+、高危权限诱导精确达 1,450 篇、全库一手信源历史性突破 3,400+！覆盖 Android CallRedirectionService 去电改拨、Android 17 本地网络权限强制执行、Android 16 行为变更、NetworkStatsManager/StorageStatsManager，以及 Apple MDM TopLevel 防删锁与 ConsentText、Declarations 载荷、消费端严禁描述文件红线与 ScheduleOSUpdateCommand，+11 篇 100% 净新增）
+- **新增 formal 词条**：`+11` 篇（跳过重复 `0`）；新增一手信源 `+14` 条。
+- **核心增量**：Android `CallRedirectionService`/`ROLE_CALL_REDIRECTION` 去电静默转接诈骗、Android 17 `ACCESS_LOCAL_NETWORK` 本地网络权限强制落地、Android 16 全体/目标行为变更与双年度节奏、`NetworkStatsManager`/`StorageStatsManager` 跨应用统计诱权，以及 Apple MDM `TopLevel`（`PayloadRemovalDisallowed`/`ConsentText`）、`Declarations` 载荷、消费端除 APN/VPN/Wi-Fi 外严禁分发描述文件官方红线及 `ScheduleOSUpdateCommand`（macOS 26.0 迁 DDM）。
