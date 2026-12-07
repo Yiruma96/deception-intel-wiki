@@ -952,3 +952,7 @@
 ## [2026-12-08] Hop 215A–215B（v8.4.5｜连续第 65 轮 100% 净新增零重复，历史性突破 `[高危权限诱导]` 2,100+ 正式档案！）
 - **新增条目**：`+7` 篇正式 `[事件]` 页面（Android `+5`：`CVE-2026-59038` `RemoteViews` 通知微件权限绕过、`CVE-2026-0026` `PermissionManagerServiceImpl` 覆写系统权限、`CVE-2026-0013` `DocumentsUI` `PickActivity` 混淆代理人、`CVE-2026-58932` `WifiServiceImpl` 混淆代理人、`CVE-2026-28575` `PackageInstallerSession` 会话移交逻辑缺陷；macOS `+2`：`CVE-2026-112543` 竞态条件沙箱逃逸、`CVE-2026-112495` 越界读取内核内存）。
 - **新增一手源**：`+7` 条（全部通过 `corpus/manifest.json` 零重复校验）。
+
+## [2026-12-08] Hop 216A–216B（v8.5.0｜每日 RSI 闭环，连续第 66 轮 100% 净新增零重复，三里程碑同步突破！）
+- **新增条目**：`+11` 篇正式 `[事件]` 页面（Android `+6`：ESET 无障碍“上帝模式”与伪装 AI 助手权限诱导、`CVE-2025-48555` `NotificationStation` 跨空间通知泄露、`CVE-2025-48586` `EditFdnContactScreen`、`CVE-2025-32346` `VoicemailSettingsActivity`、`CVE-2025-48532` `MediaProvider`、`CVE-2025-48628` `PrintManagerService`；macOS `+5`：Red Canary MacSync `curl | osascript` 无落盘窃密、Cisco Talos 假 IT 服务台语音钓鱼+木马化应用刮取钥匙串、Kandji `CVE-2023-40424` 自定义 TCC.db 跨用户绕过、`CVE-2026-20683` Sign In With Apple 认证越权、`CVE-2026-65348` 受保护文件系统修改）。
+- **新增一手源**：`+11` 条（全部通过 `corpus/manifest.json` 零重复校验）。
