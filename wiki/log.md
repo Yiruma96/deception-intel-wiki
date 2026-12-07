@@ -613,3 +613,7 @@
 ## 2026-12-07 — Hop 132A–132B（2026 在野 Android RatHat/Bazuka/TZRat/OverlayPhantom 与 macOS ClickLock Stealer/AMOS/SentinelOne ESF 专题，+5 篇净新增，高危权限目录突破 1,165 篇达 1158 篇，全库突破 2,170 页达 2,166 篇）
 
 - **双里程碑达成（全库 2,170+ & 高危权限 1,165+）**：集中入库 2026 年在野重磅木马报告——Android 端覆盖 Zimperium `RatHat`（`SessionInstaller` 绕过受限设置 + 全栈权限链）、ThreatFabric `Bazuka`（23 模块 + `self_adb` 无障碍重绑 + 假屏覆盖层）、ESET `TZRat`（仿 Chrome 加载页录屏）、Cyble `OverlayPhantom`（10 国 180+ 应用）、五大 OEM 受限设置解锁对照基线及 `PixStealer`/`Svpeng.ae`；macOS 端覆盖 Malwarebytes/Group-IB `ClickLock Stealer`（拒输密码循环强杀 Finder/Dock/浏览器锁机逼供）、Unit 42 与 Trend Micro `AMOS` 假工具包/破解软件终端诱导链、SentinelOne `CVE-2026-64708` ESF 检测基线及 Apple `Sonoma 14.7.2/14.7.3` 安全公告，零重复落盘 **`+5` 篇**正式档案与 **`+5` 条**一手信源（全库 **3,055** 条信源 / **854** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 133A–133B（日本 IPA/JPCERT、新加坡 CSA 区域 CERT 通报、MITRE OBTS v5 矩阵与 Apple Sonoma 14.8.x/Ventura 13.7.x 专题，+12 篇 100% 净新增，高危权限目录突破 1,170 篇达 1170 篇，全库突破 2,175 页达 2,178 篇）
+
+- **双里程碑达成（全库 2,175+ & 高危权限 1,170+）**：回归 100% 净新增高产源池，覆盖日本 IPA 2026年10月 AI 协同无障碍/`getevent` 还原 PIN 通报、IPA 2025 个人安全手册（Versioning 变身警示）与侧载敲诈警示、JPCERT/CC Android 侧载与 Apple 恶意描述文件跨端分流 FAQ、新加坡 CSA `SB-2024-038`（`Shortcuts` 隐私窥视）、MITRE OBTS v5 `T1553.001/002` Gatekeeper/Quarantine 矩阵，以及 Apple `Sonoma 14.8/14.8.2/14.8.7/14.8.8` 与 `Ventura 13.7/13.7.1/13.7.7` 安全公告，零重复落盘 **`+12` 篇**正式档案与 **`+13` 条**一手信源（全库 **3,068** 条信源 / **854** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
