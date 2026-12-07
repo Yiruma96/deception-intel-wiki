@@ -776,3 +776,7 @@
 ## [2026-12-07] Hop 171A–171B（v5.9.5 里程碑：全库一手信源正式突破 3,600 大关达 3600 条！连续 21 波 100% 净新增零重复！全库事件/APT 达 2,615 篇、高危权限诱导事件/APT 达 1,613 篇、已登记一手信源达 1,720 条！精准补齐 Android 本地 VPN 黑洞胁迫、默认拨号器与会话式安装器绕过受限设置，以及 macOS Electron TCC 弹窗冒充 CVE-2026-39309、CVE-2026-84587、Meow RAT 与 applescript:// 绕过 26.4 终端扫描，+6 篇 100% 净新增）
 - **新增 formal 词条**：`+6` 篇（跳过重复 `0`）；新增一手信源 `+6` 条（全库信源 `3600`）。
 - **核心增量**：Android 端补齐 Dream Group 假巴林民防 BH Alert（OctagonPanel / Ward RAT：本地 VPN 断网胁迫 + 未知来源 + 默认拨号器角色 + `TreeInspector.suspend`）与 HackTricks 三大后渗透机制（`PackageInstaller.createSession` 绕过受限设置、`ROLE_HOME` 默认桌面劫持与选择性 `VpnService` 黑洞）；macOS 端补齐 NVD `CVE-2026-39309`（Electron 子进程借父应用冒充 TCC 弹窗）、SentinelOne `CVE-2026-84587`（零弹窗读取 TCC 受保护数据）、SOC Prime / Netskope Meow (DEBUG) + 持久化 RAT（临时重签 + `com.apple.accountsd` + 钱包注入）及安全内参 `applescript://` 绕过 macOS 26.4 终端扫描链。
+
+## [2026-12-07] Hop 172A–172B（v6.0.0：连续 22 波 100% 净新增零重复！全库正式事件/APT 达 2,621 篇、高危权限诱导达 1,630 篇、全库一手信源达 3606 条！重磅补齐 Group-IB RedHook 无障碍自动连点 7 次版本号开启 ADB 无线调试配对提权、HOOK 107 指令、Android 官方 CallRedirectionService、FakeCall 默认拨号器、CVE-2025-24099 及 Apple 恶意 .mobileconfig/流氓 MDM 零漏洞社工链，+6 篇 100% 净新增）
+- **新增 formal 词条**：`+6` 篇（跳过重复 `0`）；新增一手信源 `+6` 条（全库信源 `3606`）。
+- **核心增量**：Android 端补齐 Group-IB RedHook（无障碍自动连点 7 次版本号 -> 无线调试 -> 读取配对码自助 ADB Shell 提权）、HOOK 107 条远控指令（勒索全屏覆盖+NFC 诈骗+77 款假面应用）、Android Developers 官方 `CallRedirectionService`/`RoleManager` 规范及 ControlF5 FakeCall 默认拨号器劫持；macOS/Apple 端补齐 SentinelOne `CVE-2025-24099`（授权校验提权）与 Security Scientist 恶意 `.mobileconfig`/流氓 MDM 零漏洞社工接管模型。
