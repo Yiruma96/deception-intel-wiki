@@ -928,3 +928,7 @@
 ## [2026-12-08] Hop 209A–209B（v8.1.5）｜高危权限诱导双端批量入库（+16，0 重复；跨过 3,050 正式档案，精准补齐 Android 17 QPR2 拨号重定向与 macOS TCC 借壳/录屏/MDM 描述文件缺口！连续 59 轮零重复）
 - **Hop-209A（Android 17 QPR2 +7）**：NVD `CVE-2026-59037`（`CallsManager.onCallRedirectionComplete` 通话重定向权限绕过）、`CVE-2026-58819`（`ArchivesProvider` 混淆代理人）、`CVE-2026-58864`（多处权限校验缺失）、`CVE-2026-28629`（`BluetoothPairingReceiver` 权限绕过）、`CVE-2026-58996`（`SubscriptionManagerService` 免电话权限窃取 SIM 信息）、`CVE-2026-59029`（`ActivityRecord.setTaskDescription` 混淆代理人）、`CVE-2026-55293`（`WifiAware` 数据路径权限绕过）。
 - **Hop-209B（macOS TCC/录屏/MDM +9）**：NVD `CVE-2026-54144`（OpenHuman 免手势劫持屏幕录制 TCC）、`CVE-2025-8672`（GIMP 内置 Python 仿冒 TCC 弹窗）、`CVE-2025-53811`（Mosh-Pro `RunAsNode` 仿冒 TCC）、`CVE-2025-8597`（MacVim `get-task-allow` 绕过 TCC）、`CVE-2025-7961`（Wulkano KAP 录屏应用代码注入绕过 TCC）、`CVE-2025-54871`（Electron Capture `RunAsNode` 绕过 TCC）、`CVE-2025-24088`（覆盖 MDM 描述文件强制策略）、`CVE-2026-34218`（ClearanceKit 启动窗口 MDM 策略失效）、`CVE-2025-4095`（Docker Desktop macOS 配置描述文件 RAM 策略失效）。
+
+## [2026-12-08] Hop 210A–210B（v8.2.0｜连续第 60 轮 100% 净新增零重复，双端突破 2,050+ 高危权限诱导页面与 2,150+ 一手源）
+- **新增条目**：`+14` 篇正式 `[事件]` 页面（Android `+6`：RatHat AI 无障碍树+无线 ADB 自配对远控链、`CVE-2026-49886`、`CVE-2026-55259`、`CVE-2026-58965`、`CVE-2026-55291`、`CVE-2026-58896`；macOS `+8`：CERT.PL 多应用 TCC 继承与弹窗伪造研究、Aviatrix AMOS 2026 假工具包与管理员口令链、Trend Micro AMOS 破解软件假 DMG/终端粘贴绕过 Gatekeeper 链、`CVE-2026-86876`、`CVE-2026-84545`、`CVE-2025-43296`、`CVE-2026-112480`、`CVE-2025-12843`）。
+- **新增一手源**：`+14` 条（全部通过 `corpus/manifest.json` 零重复校验）。
