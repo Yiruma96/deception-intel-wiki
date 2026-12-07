@@ -33,3 +33,6 @@ Check Point 2026 年 1 月披露朝鲜 Konni 定向针对区块链开发者，�
 
 ## 5. 权威一手信源
 - [Check Point Research: KONNI Targets Developers With AI Backdoors](https://research.checkpoint.com/2026/konni-targets-developers-with-ai-malware/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202610_Konni_DPRK_KBWSeoul_44KB_ModularPowerShellBackdoor_805e6e6c|Windows 2026-10 朝鲜 Konni（首次入库国家级 APT 分支）韩国区块链周 KBW 首尔定向后门 SANC_Nine_KBW_Seoul.ps1（44 KB 模块化反沙箱自退 + 互斥锁 + 120±20 秒抖动 C2 实样）]]（`2026-10-11` | `Windows` | `805e6e6c170e`）

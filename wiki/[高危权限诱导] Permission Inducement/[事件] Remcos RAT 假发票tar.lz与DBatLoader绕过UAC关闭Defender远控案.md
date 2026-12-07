@@ -47,6 +47,8 @@ SentinelOne（2024）披露合法商业软件 Remcos RAT 被大规模恶意滥�
 - [Analysis: New Remcos RAT Arrives Via Phishing Email - Trend Micro](https://www.trendmicro.com/en/research/19/h/analysis-new-remcos-rat-arrives-via-phishing-email.html)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202612_RemcosRAT_OfficeScanner_515KB_SelfReadScriptFullName_VBS_c661b942|Windows 2026-12 RemcosRAT 办公扫描件诱饵 scan0475643463.vbs（515 KB 自读取 WScript.ScriptFullName 尾部编码块无外链解密加载实样）]]（`2026-12-03` | `Windows` | `c661b9427968`）
+- [[samples/[sample] Windows_202309_BitRAT_ItalianOrslgroup_TokenSubReflectspend_TransferSh_DOC_17cfb90d|Windows 2023-09 BitRAT（首次入库商业远控家族）意大利语商业宏文档 Documento_Orslgroup_S.R.L.doc（用 reflectspend 替换字母 e 藏匿 curl transfer[.]sh/boat.exe 实样）]]（`2023-09-14` | `Windows` | `17cfb90deb53`）
 - [[samples/[sample] Windows_202612_RemcosRAT_Quote87992_HangulEmojiUnicodeDelim_VBS_2ebfbf4d|Windows 2026-12 RemcosRAT 商业报价单 Quote.87992.vbs（152 KB 韩文+办公符号+古老脚本 13 字符 Unicode 周期分隔符流加密实样）]]（`2026-12-03` | `Windows` | `2ebfbf4d03ce`）
 - [[samples/[sample] Windows_202608_RemcosRAT_Specification_CellBase64_ADODBStream_XLSM_0985cd77|Windows 2026-08 RemcosRAT 规格书宏表格 specification.xlsm（工作表单元格隐藏 Base64 + Workbook_Open 经 ADODB.Stream 释放 .js 实样）]]（`2026-08-04` | `Windows` | `0985cd773b33`）
 - [[samples/[sample] Windows_202611_RemcosRAT_Niceworking_IEEmulateIE8_WhitespacePaddedVBS_HTA_80471f05|Windows 2026-11 RemcosRAT 兼容模式 HTA 载荷 niceworking.hta（IE=EmulateIE8 强降级渲染 + 250 空格拉伸超长 VBScript 变量混淆实样）]]（`2026-11-26` | `Windows` | `80471f058c53`）

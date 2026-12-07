@@ -49,6 +49,7 @@ tags:
 - [SideWinder Utilizes New Infrastructure to Target Ports and Maritime Facilities - Arctic Wolf](https://arcticwolf.com/resources/blog/sidewinder-targets-ports-and-maritime-facilities-in-the-mediterranean-sea/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202506_SideWinder_PakistanMinistryOfInterior_MailGovtOrg_RemoteRTF_DOCX_d3fb61c0|Windows 2025-06 南亚 SideWinder 冒充巴基斯坦内政部公文 110,Ministry of Interior, New framework.docx（伪域 interior-gov-pk[.]mail-govt[.]org 远程模板注入 Profile.rtf 实样）]]（`2025-06-22` | `Windows` | `d3fb61c0211b`）
 - [[samples/[sample] Windows_202510_SideWinder_DigitalPakistanVision_FakePMOGovPk_RemoteRTF_DOCX_99ed9f44|Windows 2025-10 南亚 SideWinder 冒充巴基斯坦总理办公室 Digital Pakistan vision.docx（伪造 pmo-gov-pk[.]snagdrive[.]com 远程加载 Font_Updates.rtf 实样）]]（`2025-10-27` | `Windows` | `99ed9f44a02a`）
 - [[samples/[sample] Windows_202512_SideWinder_PakistanNewProvinces_FakeCommsGovPk_RemoteRTF_DOCX_30be03d9|Windows 2025-12 南亚 SideWinder 冒充巴基斯坦联邦通信部新省划设简报 Brief National Initiative for New Provinces.docx（伪域 www-communications-gov-pk[.]fetchdrive[.]org 远程注入实样）]]（`2025-12-11` | `Windows` | `30be03d9709a`）
 - [[samples/[sample] Windows_202611_SideWinder_IranTravelAdvisory_FakeNepalMoFA_RemoteRTFTemplate_DOCX_07213fea|Windows 2026-11 南亚 SideWinder APT 外交诱饵 Travel Advisory-Iran .docx（伪造尼泊尔外交部域名 mofa-gov-np[.]donwloaad-file[.]org 远程模板注入 Fontlayer.rtf 实样）]]（`2026-11-13` | `Windows` | `07213fea4752`）

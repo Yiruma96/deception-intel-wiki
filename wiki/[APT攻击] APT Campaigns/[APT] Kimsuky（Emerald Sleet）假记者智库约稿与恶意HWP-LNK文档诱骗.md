@@ -49,6 +49,7 @@ CISA 与美韩联合公告深度披露朝鲜 Kimsuky 标志性“无毒破冰”
 - [North Korea Using Social Engineering to Enable Hacking of Think Tanks, Academia, and Media - US/ROK Joint CSA](https://media.defense.gov/2023/Jun/01/2003234055/-1/-1/0/JOINT_CSA_DPRK_SOCIAL_ENGINEERING.PDF)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202606_Kimsuky_Caesar3Cipher_EfaabkHidden_FormatSlice_PS1_a557cb88|Windows 2026-06 朝鲜 Kimsuky 内联凯撒位移 +3 加密 PowerShell 载荷（运行时将 Efaabk 解密为 Hidden + 格式化切片拼装 -WindowStyle/-EncodedCommand 实样）]]（`2026-06-16` | `Windows` | `a557cb887387`）
 - [[samples/[sample] APT_202606_DPRK_Kimsuky_BlackwoodHotel_94KB_LNKPDFPolyglot_SchTask_56a90f24|APT 2026-06 朝鲜 Kimsuky 94 KB 多态文档 LNK Shadows of BlackwoodHotel.pdf.lnk（内嵌 FlateDecode PDF + 格式化拆词计划任务实样）]]（`56a90f247ccf` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] APT_202606_DPRK_Kimsuky_DualCaesarAntiVM_40KB_PS1_dfef3646|APT 2026-06 朝鲜 Kimsuky 组织 40 KB 双偏移凯撒反虚拟机后门 ynteok4g.idw.ps1（+19/+22 凯撒混淆 + vmtools 探测实样）]]（`dfef36469751` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] APT_Kimsuky_CropProposal_HancomPDF_XOR_Tar_Polyglot_LNK_202607_625f912f|朝鲜 Kimsuky APT 2026-07 农资提案多态 LNK（内嵌真 Hancom PDF + XOR 0xBF Tar 载荷 + 16 分钟计划任务自毁实样）]]（`625f912f4bdb`，`Windows`，永久落盘验证）

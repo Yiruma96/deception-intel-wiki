@@ -33,3 +33,6 @@ Huntress SOC 2026 年 8–9 月实网捕获：邮件点击进入带模糊文件�
 
 ## 5. 权威一手信源
 - [Huntress: Phishing Serves Browser-in-the-Browser Pages & Rogue RMM](https://www.huntress.com/blog/phishing-bitb-rmm-attacks)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202611_ConnectWise_FUDLoader_DualCloudflareTunnelWorkers_PreLandingDefenderExcl_BAT_10a39f74|Windows 2026-11 ConnectWise 商业 FUD 级加载器 Install_Adobe_PDF_loader.bat（显式 FUD_SESSION_ESCAPE 开关 + TryCloudflare/仿币安 Workers 双备 + 落盘前抢先加 Defender 排除实样）]]（`2026-11-24` | `Windows` | `10a39f744793`）

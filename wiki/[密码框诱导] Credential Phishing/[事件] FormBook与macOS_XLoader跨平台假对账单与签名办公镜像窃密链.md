@@ -18,6 +18,10 @@
 * [SentinelOne: XLoader's Latest Trick — New macOS Variant Disguised as Signed OfficeNote App](https://www.sentinelone.com/blog/xloaders-latest-trick-new-macos-variant-disguised-as-signed-officenote-app/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202612_GuLoader_ItalianBankWire_ContabileBonifico_CapsTokenSub_VBS_8e047f0f|Windows 2026-12 GuLoader 意大利语银行转账水单 Contabile bonifico.vbs（56.8 KB 丹麦变量 + 插入 Caps 占位符切片 PowerShell 实样）]]（`2026-12-03` | `Windows` | `8e047f0f9909`）
+- [[samples/[sample] Windows_202303_AuroraStealer_117KB_VBScriptDictPRNG_MSHTA_HTA_a774163c|Windows 2023-03 AuroraStealer（首次入库 Go 窃密 MaaS 家族）117 KB 混淆加载器 mshta.hta（Scripting.Dictionary 查表 + PRNG 动态密钥还原执行实样）]]（`2023-03-28` | `Windows` | `a774163cffc4`）
+- [[samples/[sample] Windows_202311_IcedID_ISO_BundledRundll32_TrojanizedWxWidgets313CustomDLL_a5124f40|Windows 2023-11 IcedID（首次入库顶级银行木马/勒索前哨）光盘映像 188_JDHSY373DE34DE.iso（打包 rundll32 + 伪装开源 wxWidgets 3.1.3 定制 DLL 侧载实样）]]（`2023-11-28` | `Windows` | `a5124f400e74`）
+- [[samples/[sample] Windows_202511_TrickBot_SettingsXMLRels_HTTPUserinfoAtSign_RemoteTemplate_DOCX_1a71a8bc|Windows 2025-11 TrickBot 零宏远程模板注入 .docx（word/_rels/settings.xml.rels 利用超长 9090... + @ 符号 HTTP Userinfo 语法绕过 URL 解析指向 lkbx[.]in 实样）]]（`2025-11-05` | `Windows` | `1a71a8bc099c`）
 - [[samples/[sample] Windows_202209_Dridex_Order6405138602_ChrWMICCreate_Rundll32GetXMLObject_VBS_859a131b|Windows 2022-09 Dridex（首次入库顶级银行木马家族）采购单 Order 6405138602.vbs（Chr 拼接 wmic process call create 经 WmiPrvSE 脱链拉起 rundll32 GetXMLObject 实样）]]（`2022-09-13` | `Windows` | `859a131b0865`）
 - [[samples/[sample] Windows_202611_VIPKeylogger_TurkishRFQ_SystemUptimeHTA_WhisprAgencySNAKEKMK_df074b32|Windows 2026-11 VIPKeylogger 土耳其采购邀标 ALMA TEKLİF İSTEĞİ.hta（最小化无边框伪装 System Uptime + 与 FormBook 共享 whispragency[.]com 分发 SNAKEKMK.ps1 实样）]]（`2026-11-25` | `Windows` | `df074b32c21f`）
 - [[samples/[sample] Windows_202611_GuLoader_SingaporeDBS_BankFundsTransfer_StringFormatObf_BAT_ba1bd66c|Windows 2026-11 GuLoader 冒充新加坡星展银行资金转账确认单 DBS_confirmation_of_funds_transfer.bat（丹麦变量 + .NET String.Format 占位符重排混淆实样）]]（`2026-11-27` | `Windows` | `ba1bd66c8360`）

@@ -48,6 +48,7 @@ ESET 披露俄 GRU 关联组织 APT28 发起的 Operation RoundPress 行动：�
 - [Operation RoundPress targeting high-value webmail servers - ESET](https://www.eset.com/blog/en/research/operation-roundpress/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202610_APT28_rmDOC_DownloadsA56CommandLoop_AutoSubmitHTMLCovertC2_66780499|Windows 2026-10 俄罗斯 GRU APT28 双向隐蔽浏览器 C2 宏文档 rm.doc（监控 Downloads\*.a56 取指令 + 拼接 .htm/.xhtml 经浏览器自动表单回传 + 清理下载痕迹实样）]]（`2026-10-20` | `Windows` | `6678049918dd`）
 - [[samples/[sample] Windows_202610_APT28_0032DOC_DualWebhook_ZeroClickIncludePicture_PT61MSystemTask_49e27649|Windows 2026-10 俄罗斯 GRU APT28 双 Webhook 间谍文档 0032.doc（零点击 INCLUDEPICTURE 已读回执 + Enable Content 宏建 61 分钟 SYSTEM 任务 + HTML 表单自动回传实样）]]（`2026-10-20` | `Windows` | `49e276498fc4`）
 - [[samples/[sample] APT_202601_Russia_Sandworm_GRU_FakeWindowsKB284726_InlineCSharpWiper_PS1_033cb31c|APT 2026-01 俄 GRU Sandworm（首次入库组织）假微软补丁 KB284726.ps1（内联 C# RandomByteWriter 覆写擦除器 + 自删重启实样）]]（`033cb31c081f` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] APT_202312_Russia_Turla_OLE2Macro_AutoOpen_WSyShell_Doc_2299ff9c|APT 2023-12 俄 FSB Turla 伪装 .docx 的 OLE2 宏文档（AutoOpen + WScript.Shell/WSy.Shell 实样）]]（`2299ff9c7e59` · `Windows` · 本地实样已落盘）

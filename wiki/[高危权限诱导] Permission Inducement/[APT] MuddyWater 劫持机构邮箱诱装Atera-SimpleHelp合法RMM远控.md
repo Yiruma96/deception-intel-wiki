@@ -48,6 +48,8 @@ Check Point（2024）与 Unit 42 披露伊朗 MOIS 旗下 MuddyWater 频繁利�
 - [Boggy Serpens Threat Assessment - Unit 42](https://unit42.paloaltonetworks.com/boggy-serpens-threat-assessment/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202603_OrcusRAT_BonjourHTA_OffscreenMoveTo_BitsadminGitHub_b4580444|Windows 2026-03 OrcusRAT（首次入库远控家族）伪装 Bonjour 的 869 字节离屏隐身 HTA（Window.MoveTo -4000,-4000 + bitsadmin 直拉 GitHub 载荷实样）]]（`2026-03-23` | `Windows` | `b45804444118`）
+- [[samples/[sample] Windows_202607_PureCrypter_ZA2ADone_RFC4648Base32Payload_PS1_81e6bc9a|Windows 2026-07 PureCrypter（首次入库商业加壳器家族）RFC-4648 Base32 内存加载脚本 ZA2A_DONE.ps1（纯 Base32 躲避 Base64 规则实样）]]（`2026-07-12` | `Windows` | `81e6bc9a79e4`）
 - [[samples/[sample] Windows_202610_Amadey_AdobeUpdater_NetSessionAdminCheck_SslipIO_HTA_7c0706ae|Windows 2026-10 Amadey（首次入库高产 Botnet 加载器）仿 Adobe 更新器 adobe-updater.hta（net session 权限探测分流 + sslip.io 裸 IP 域名拉取载荷实样）]]（`2026-10-20` | `Windows` | `7c0706ae79f3`）
 - [[samples/[sample] Windows_202611_Babadeda_FakeEdgeUpdateCore_DigiCertG42025_IntelUpdateSideload_MSI_18b133ab|Windows 2026-11 Babadeda（首次入库加密器家族）伪微软 Edge 更新核心 payload.msi（DigiCert G4 2025 时间戳 + ARPSYSTEMCOMPONENT 隐身 + IntelUpdate/WC1.dll 侧载实样）]]（`2026-11-27` | `Windows` | `18b133ab89c7`）
 - [[samples/[sample] Windows_202611_Koadic_DentalRadiograph_355MB_BasmalaKaomojiEmoticon_BAT_93f9fe69|Windows 2026-11 Koadic（首次入库后渗透 C2 框架）牙科 X 光片诱饵 Oral_Health_File_and_Radiograph.bat（3.55 MB 阿拉伯太斯米+颜文字 (⊙ω⊙)ヾ(⌐■_■)ノ 空宏膨胀实样）]]（`2026-11-30` | `Windows` | `93f9fe69ebf0`）

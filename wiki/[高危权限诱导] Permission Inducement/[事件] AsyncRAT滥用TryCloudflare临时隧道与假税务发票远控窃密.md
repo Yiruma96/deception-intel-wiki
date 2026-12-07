@@ -18,6 +18,8 @@
 * [Proofpoint: Security Brief — Threat Actors Take Taxes Into Account (2025-01)](https://www.proofpoint.com/us/blog/threat-insight/security-brief-threat-actors-take-taxes-account)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202611_XWorm_ComprobantesDePago_UTF16WideSpacedComment_JS_5121d713|Windows 2026-11 XWorm 西班牙语付款凭证 COMPROBANTES DE PAGO.js（227 KB UTF-16LE 宽字符散词注释膨胀对抗实样）]]（`2026-11-27` | `Windows` | `5121d713ffad`）
+- [[samples/[sample] Windows_202611_AsyncRAT_DraftBLDoc_ForgedGodotGDScriptBridgeMIT_JS_ed89b811|Windows 2026-11 AsyncRAT 海运提单草稿 DRAFT-BL-DOC.js（116 KB 伪造开源游戏引擎 godot gdscript bridge MIT 协议源码混淆实样）]]（`2026-11-30` | `Windows` | `ed89b811f3ed`）
 - [[samples/[sample] Windows_202604_VenomRAT_InvoicePaymentProcessing_ArabicHindiBanner_JS_d7de7d85|Windows 2026-04 VenomRAT（首次入库商业远控家族）付款发票 Invoice_PaymentProcessing_INV-26.js（阿拉伯语+印地语方框横幅注释伪装多语种混淆实样）]]（`2026-04-14` | `Windows` | `d7de7d851061`）
 - [[samples/[sample] Windows_202610_NanoCore_Sacombank_LLMModular_ScheduleServiceCOM_JS_00d3d01d|Windows 2026-10 NanoCore（首次入库远控家族）越南西贡商信银行诱饵 Sacombank_DIEN.js（第 5 例显式 LLM 模块化 JS + Schedule.Service COM 免 schtasks 延时 5 分钟持久化实样）]]（`2026-10-28` | `Windows` | `00d3d01d3a9e`）
 - [[samples/[sample] Windows_202611_AsyncRAT_SpanishTransfer_PDFFLNK_EdgeDistraction_HiddenAttrib_21f0a132|Windows 2026-11 AsyncRAT 西班牙语银行转账诱饵 Transferencia_231162026.pdff.lnk（启动 Edge 掩护 + 混写 PowErshElL 下载隐藏可执行体实样）]]（`2026-11-24` | `Windows` | `21f0a1326abe`）
