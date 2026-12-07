@@ -625,3 +625,7 @@
 ## 2026-12-07 — Hop 135A–135B（v4.0.0 里程碑：Android 官方 Dirty Stream/剪贴板/困惑代理人、CERT Polska BankBot/GMBot、CISA SB26-257、ACSC 2025 SIEM 指南、OBTS v2 假密码框与 arXiv 2026 AI 文件系统隔离专题，+13 篇净新增，全库突破 2,200 页达 2,204 篇，`[事件]` 突破 1,900 篇达 1,904 篇，高危权限达 1196 篇）
 
 - **v4.0.0 三重大里程碑达成（全库 2,200+ & `[事件]` 1,900+ & 50 轮高危权限净增 +800+）**：覆盖 Android 官方剪贴板 `EXTRA_IS_SENSITIVE`、Dirty Stream `FileProvider` 路径穿越、`ContentResolver` 困惑代理人、不安全导出广播接收器与 WebView `file://` 规范、波兰 CERT Polska `BankBot` 混入 Play 商店与 `GMBot` 主动 SMS 诱发覆盖层、美国 CISA `SB26-257`/KEV、OBTS v2 `sudo -S` 假系统密码框与众包 Developer ID 轮换、澳大利亚 ACSC 2025 macOS SIEM 日志基线、`arXiv:2604.13536` AI 文件系统隔离，以及 Apple `Sonoma 14.8.3` 与 `Ventura 13.7.3/13.7.6` 安全公告，零重复落盘 **`+13` 篇**正式档案与 **`+15` 条**一手信源（全库 **3,096** 条信源 / **855** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 136A–136B（v4.0.5 双里程碑：Android 16 AAPM、AndroidX Security State、Intent Redirection/ZipSlip、OBTS v2 合成点击、Apple MDM SystemPolicyControl/PPPC 规范与英国 NCSC macOS 指南，+10 篇 100% 净新增，高危权限目录突破 1,200 篇达 1206 篇，一手信源突破 3,100 条，全库达 2,214 篇）
+
+- **双大里程碑达成（高危权限目录突破 1,200+ & 全库一手信源突破 3,100+）**：覆盖 Android 16 高级保护模式（AAPM）一键禁侧载、AndroidX `Security State` + `Play Integrity`、`Intent Redirection`、`ZipSlip` 与 OWASP MASVS 2026-11 全景目录，以及 OBTS v2 Patrick Wardle `Mouse Keys` 合成点击绕过、Apple 官方 `SystemPolicyControl`（`EnableAssessment=false` 静默关 Gatekeeper）与 `PPPC`/全局代理 MDM 规范、英国 NCSC macOS 零接触托管指南和 Apple `Sonoma 14.7.7` 安全公告，零重复落盘 **`+10` 篇**正式档案与 **`+11` 条**一手信源（全库 **3,107** 条信源 / **855** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
