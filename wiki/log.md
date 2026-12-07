@@ -633,3 +633,7 @@
 ## 2026-12-07 — Hop 137A–137B（v4.1.0：Android 官方 DownloadManager/WebView URI/createPackageContext、UK NCSC Android 16、ACSC 签名白名单、OBTS v1/v4 与 Apple MDM CertificateRoot/ManagedLoginItems/NonRemovableExtensions 专题，+12 篇 100% 净新增，全库突破 2,225 页达 2,226 篇，高危权限达 1218 篇）
 
 - **里程碑达成（全库突破 2,225+ & 权威信源突破 3,120+）**：覆盖 Android 官方 `Unsafe Download Manager`、`WebView Unsafe URI Loading`、`createPackageContext`/`Cross-App Scripting`、英国 NCSC Android 16 工作托管指南、澳大利亚 ACSC 签名白名单基线，以及 OBTS v4（CSUIA XPC `$HOME/.profile` 逃逸与 Electron `NODE_OPTIONS` Unicode 绕过）、OBTS v1（Gatekeeper 摘除隔离后不再复检签名）、Apple 官方 MDM `CertificateRoot`/`ServiceManagementManagedLoginItems`/`NonRemovableSystemExtensions` 滥用面和 `Ventura 13.7.4`（`CVE-2025-43200` 定向利用）/`Sonoma 14.7.6` 安全公告，零重复落盘 **`+12` 篇**正式档案与 **`+13` 条**一手信源（全库 **3,120** 条信源 / **855** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 138A–138B（v4.1.5：Android 官方 Custom Permissions/DCL/debuggable/外部存储、OBTS v2/v4 Installer Plugins/DMG/XPC 与 Apple MDM WebClip/NetworkProxy/VPN.IKEv2 专题，+12 篇 100% 净新增，高危权限目录精确触达 1230 篇，全库达 2,238 篇）
+
+- **连续四轮 100% 净新增里程碑（高危权限精确触达 1,230 篇 & 一手信源突破 3,130+）**：覆盖 Android 官方 `Custom Permissions` 权限抢注、`Dynamic Code Loading` 热加载、`android:debuggable` 与外部存储明文落盘规范，以及 OBTS v4 `Installer Plugins`（`RemotePlugin.bundle` XPC 原生载荷）与 macOS 安装器检测指纹、OBTS v2 超 90% 样本借 XPC 规避动态分析、Apple 官方 `WebClip`（全屏无地址栏仿冒 App）、`NetworkProxyConfiguration`（支持手动安装全局 HTTP 代理）、`VPN.IKEv2` 描述文件规范与 `Sequoia 15.7.1`/`HT100100` 总目录，零重复落盘 **`+12` 篇**正式档案与 **`+12` 条**一手信源（全库 **3,132** 条信源 / **855** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
