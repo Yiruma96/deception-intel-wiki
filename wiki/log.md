@@ -621,3 +621,7 @@
 ## 2026-12-07 — Hop 134A–134B（日本警察厅 NPA/JC3 2026-09、波兰 CERT Polska 2026 FvncBot/cifrat、新加坡 CSA 侧载阻断与 Medusa、OBTS v3/v4 与 Apple Sonoma/Ventura 专题，+13 篇净新增，高危权限目录突破 1,180 篇达 1183 篇，全库突破 2,190 页达 2,191 篇）
 
 - **双里程碑达成（全库 2,190+ & 高危权限 1,180+）**：覆盖日本警察厅 NPA/JC3 2026年9月 `MoqHao`/`KeepSpy` 2万台感染与住宅代理报告、波兰 CERT Polska 2026年3–4月 `FvncBot` 四态覆盖层与 `cifrat` 全能 RAT/SOCKS5 剖析、`GMBot` 移动端 WebInjects 源头、新加坡 CSA+Google 全球首发互联网侧载高危权限自动阻断与 `Medusa` 预警、OBTS v3/v4（`diskarbitrationd` 三连 TCC 绕过、`Quarantine nights`、企业 MDM `.mobileconfig` 接管），以及 Apple `Sonoma 14.8.4/14.8.5` 与 `Ventura 13.7.2/13.7.5` 安全公告，零重复落盘 **`+13` 篇**正式档案与 **`+13` 条**一手信源（全库 **3,081** 条信源 / **855** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 135A–135B（v4.0.0 里程碑：Android 官方 Dirty Stream/剪贴板/困惑代理人、CERT Polska BankBot/GMBot、CISA SB26-257、ACSC 2025 SIEM 指南、OBTS v2 假密码框与 arXiv 2026 AI 文件系统隔离专题，+13 篇净新增，全库突破 2,200 页达 2,204 篇，`[事件]` 突破 1,900 篇达 1,904 篇，高危权限达 1196 篇）
+
+- **v4.0.0 三重大里程碑达成（全库 2,200+ & `[事件]` 1,900+ & 50 轮高危权限净增 +800+）**：覆盖 Android 官方剪贴板 `EXTRA_IS_SENSITIVE`、Dirty Stream `FileProvider` 路径穿越、`ContentResolver` 困惑代理人、不安全导出广播接收器与 WebView `file://` 规范、波兰 CERT Polska `BankBot` 混入 Play 商店与 `GMBot` 主动 SMS 诱发覆盖层、美国 CISA `SB26-257`/KEV、OBTS v2 `sudo -S` 假系统密码框与众包 Developer ID 轮换、澳大利亚 ACSC 2025 macOS SIEM 日志基线、`arXiv:2604.13536` AI 文件系统隔离，以及 Apple `Sonoma 14.8.3` 与 `Ventura 13.7.3/13.7.6` 安全公告，零重复落盘 **`+13` 篇**正式档案与 **`+15` 条**一手信源（全库 **3,096** 条信源 / **855** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
