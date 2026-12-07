@@ -884,3 +884,7 @@
 ## [2026-12-08] ingest | Hop 198A-198B (v7.4.0) — +12 高危权限诱导 (Android +6 / macOS +6, 0 重复)
 - **Android (`Hop-198A`, +6)**：Zimperium 四大银行木马行动（RecruitRat/SaferRat/Astrinox/Massiv 围猎 800+ App）、Zimperium 2026 移动银行劫案报告（34 家族 1,243 金融品牌假冻结黑屏端侧盗刷）、Zimperium 俄罗斯 `Fantasy Hub` MaaS（默认短信角色劫持+WebRTC 实时监控）、Lookout 遭入侵企业 MDM 分发 Cerberus 案（波及 75% 企业终端）、Lookout `Alien` MaaS 与 `FluBot` 假 DHL/Flash Smishing 链。
 - **macOS (`Hop-198B`, +6)**：Jamf Threat Labs `CVE-2024-44131`（`FileProvider`/`fileproviderd` 符号链接竞态零弹窗 TCC 绕过窃取 iCloud）、NVD `CVE-2024-27853`（恶意 ZIP 绕过 Gatekeeper）、`CVE-2024-44135`（跨 App Sandbox 容器受保护文件读取 CVSS 5.5）、`CVE-2024-44216`（沙箱限制绕过）、`CVE-2024-54537`（应用沙箱跨界读写文件）、`CVE-2024-27809`（日志隐私脱敏不足泄露）。
+
+## [2026-12-08] Hop 199A–199B（v7.4.5）｜高危权限诱导双端批量入库（+12，0 重复；跨过 PermDir 1,900+ 与 PermDir 一手源 2,000+）
+- **Hop-199A（Android +2）**：ThreatFabric Xenomorph 银行木马（Gymdrop 伪装清理应用无障碍自授权 + WebView 叠加）；NVD `CVE-2024-31324`（`WindowState.java` 横竖屏切换绕过点击劫持）。
+- **Hop-199B（macOS +10）**：Microsoft 新版 XCSSET（共享 Xcode 工程投毒）；NVD `CVE-2024-27837`（代码签名降级读取钥匙串）、`CVE-2023-40299`（Kong Insomnia 动态库注入仿冒 TCC）、`CVE-2023-23526`（iCloud 共享目录绕过 Gatekeeper）、`CVE-2023-27951`（归档解压绕过 Gatekeeper）、`CVE-2024-40801`、`CVE-2023-42889`、`CVE-2023-27928`、`CVE-2023-32386`、`CVE-2023-42937`（TCC/日志脱敏/临时文件隐私旁路）。
