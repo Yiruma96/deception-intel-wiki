@@ -784,3 +784,7 @@
 ## [2026-12-07] Hop 173A–173B（v6.0.5：连续 23 波 100% 净新增零重复！全库磁盘正式档案达 2,644 篇、事件/APT 达 2,627 篇、高危权限诱导达 1,636 篇、全库一手信源达 3612 条！重磅补齐 Zimperium Rokarolla 假 Play Protect 217 银行覆盖、Constella TZRat 39 语种与 AI 辅助 ADB/scrcpy、PRODAFT AntiDot/AppLite Banker、ThreatFabric Vultur、Huntress Go 语言 ClickFix DRAIN 窃密及 CVE-2026-43782，+6 篇 100% 净新增）
 - **新增 formal 词条**：`+6` 篇（跳过重复 `0`）；新增一手信源 `+6` 条（全库信源 `3612`）。
 - **核心增量**：Android 端补齐 Rokarolla（伪装 Google Play Protect 投放、217 款银行/加密覆盖、137 条指令、静音并关停 Play Protect）、TZRat 39 语种深度拆解（`tz-admin@android` 自配对、`scrcpy` 绕过 Android 14+ 录屏与疑似 AI 回传决策）、AntiDot/AppLite Banker（273 场活动 3,775 台感染、WebSocket+`MediaProjection`）及 Vultur（`Protection Guard` + `AlphaVNC`）；macOS 端补齐 Huntress Go 语言假 CAPTCHA ClickFix 钱包 `DRAIN` 木马与 SentinelOne `CVE-2026-43782`（MDM 配置描述文件 FDA 白名单限权）。
+
+## [2026-12-07] Hop 174A–174B（v6.1.0 里程碑：全库磁盘正式档案突破 2,650+ 达 2,653 篇！连续 24 波 100% 净新增零重复！高危权限诱导达 1,645 篇、全库一手信源达 3621 条！五视角全链路补齐 ArcticRAT 含 VlockPJO 黑洞 VPN、不可关闭全黑遮罩、无线 ADB 清锁与 Grok AI 短信分拣，及 2026 四项 macOS TCC/Gatekeeper 漏洞 CVE-2026-84559/84570/28899/28900，+9 篇 100% 净新增）
+- **新增 formal 词条**：`+9` 篇（跳过重复 `0`）；新增一手信源 `+9` 条（全库信源 `3621`）。
+- **核心增量**：Android 端通过 Zimperium / Spectrum Security / Dark Reading / Aviatrix / 360 Netlab 五方交叉完整补齐 ArcticRAT（78 样本 129 指令、`VlockPJO` 空路由本地 VPN 致盲 Play Protect、HVNC + 不可关闭纯黑遮罩伪装息屏、锁屏 PIN 覆盖与无线 ADB 清锁、xAI Grok API 短信金融分拣）；macOS 端补齐 SentinelOne 四项 2026 漏洞（`CVE-2026-84559` 沙箱/TCC 受限文件绕过、`CVE-2026-84570` `syspolicyd` 短路绕过、`CVE-2026-28899` Gatekeeper 控制流绕过及 `CVE-2026-28900` ZIP 隔离传递伪造绕过）。
