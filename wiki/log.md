@@ -556,3 +556,7 @@
 ## 2026-12-07 — Hop 121A–121B（Objective-See 恶意 Dylib 劫持 TCC/年度全景、USENIX DVa 与 Android 安全公告专题，+4 篇正式档案，高危权限目录达 1056 篇，全库达 2,064 篇）
 
 - **连续四轮 100% 净新增落盘**：覆盖 Objective-See `Detecting (Evil) Dylibs`（劫持 Photoshop `libtbb` 零弹窗继承 TCC 与 `DEVELOPER_DIR` 绕过 SIP）与第 10 届年度报告《The Mac Malware of 2025》、USENIX Security '24 `DVa`（无障碍恶意软件定向受害应用自动提取）、Android 2025-05 `Permission Controller`/`Documents UI` 双权限公告与 2026-06 `CVE-2025-48595` 在野利用与侧载缓解，零重复落盘 **`+4` 篇**正式档案与 **`+4` 条**一手信源（全库 **2,949** 条信源 / **844** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 122A–122B（NDSS 2026 MVPNalyzer/NDSS 2024 未保护覆盖层、Objective-See ClickFix/Heartbreaker 与 Android/Apple 安全公告，+6 篇 100% 净新增，高危权限目录突破 1,060 篇达 1062 篇，全库突破 2,070 页达 2,070 篇）
+
+- **双里程碑达成（高危权限 1,060+ & 全库 2,070+）**：覆盖 NDSS 2026 `MVPNalyzer`（`VpnService` 按 App ID 精细分流隐匿劫持）、NDSS 2024 `Beyond the Surface`（未保护系统窗口覆盖诱点改默认拨号/省电白名单/ADB）、Android 2026-09/11 安全公告（SUW/`adbd`/Telephonycore/MediaProvider），以及 Objective-See `ClickFix: Stopped at ⌘+V`（假 CEO 视频会议音频排障话术）、`Heartbreaker` 零检出多态勒索软件与 Apple `Tahoe 26.5` 特制 DMG 绕过 Gatekeeper（`CVE-2026-28954`），零重复落盘 **`+6` 篇**正式档案与 **`+6` 条**一手信源（全库 **2,955** 条信源 / **845** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
