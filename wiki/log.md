@@ -617,3 +617,7 @@
 ## 2026-12-07 — Hop 133A–133B（日本 IPA/JPCERT、新加坡 CSA 区域 CERT 通报、MITRE OBTS v5 矩阵与 Apple Sonoma 14.8.x/Ventura 13.7.x 专题，+12 篇 100% 净新增，高危权限目录突破 1,170 篇达 1170 篇，全库突破 2,175 页达 2,178 篇）
 
 - **双里程碑达成（全库 2,175+ & 高危权限 1,170+）**：回归 100% 净新增高产源池，覆盖日本 IPA 2026年10月 AI 协同无障碍/`getevent` 还原 PIN 通报、IPA 2025 个人安全手册（Versioning 变身警示）与侧载敲诈警示、JPCERT/CC Android 侧载与 Apple 恶意描述文件跨端分流 FAQ、新加坡 CSA `SB-2024-038`（`Shortcuts` 隐私窥视）、MITRE OBTS v5 `T1553.001/002` Gatekeeper/Quarantine 矩阵，以及 Apple `Sonoma 14.8/14.8.2/14.8.7/14.8.8` 与 `Ventura 13.7/13.7.1/13.7.7` 安全公告，零重复落盘 **`+12` 篇**正式档案与 **`+13` 条**一手信源（全库 **3,068** 条信源 / **854** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 134A–134B（日本警察厅 NPA/JC3 2026-09、波兰 CERT Polska 2026 FvncBot/cifrat、新加坡 CSA 侧载阻断与 Medusa、OBTS v3/v4 与 Apple Sonoma/Ventura 专题，+13 篇净新增，高危权限目录突破 1,180 篇达 1183 篇，全库突破 2,190 页达 2,191 篇）
+
+- **双里程碑达成（全库 2,190+ & 高危权限 1,180+）**：覆盖日本警察厅 NPA/JC3 2026年9月 `MoqHao`/`KeepSpy` 2万台感染与住宅代理报告、波兰 CERT Polska 2026年3–4月 `FvncBot` 四态覆盖层与 `cifrat` 全能 RAT/SOCKS5 剖析、`GMBot` 移动端 WebInjects 源头、新加坡 CSA+Google 全球首发互联网侧载高危权限自动阻断与 `Medusa` 预警、OBTS v3/v4（`diskarbitrationd` 三连 TCC 绕过、`Quarantine nights`、企业 MDM `.mobileconfig` 接管），以及 Apple `Sonoma 14.8.4/14.8.5` 与 `Ventura 13.7.2/13.7.5` 安全公告，零重复落盘 **`+13` 篇**正式档案与 **`+13` 条**一手信源（全库 **3,081** 条信源 / **855** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
