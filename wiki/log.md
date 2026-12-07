@@ -936,3 +936,7 @@
 ## [2026-12-08] Hop 211A–211B（v8.2.5｜连续第 61 轮 100% 净新增零重复，突破 3,050+ 正式事件/APT 档案）
 - **新增条目**：`+10` 篇正式 `[事件]` 页面（Android `+6`：ngCERT Mantax Otax 混合勒索间谍木马、ESET/Canon-ITS PromptSpy 生成式 AI 无障碍防卸载链、`CVE-2025-48564`、Group-IB CyberDakait 七大印度银行木马集群、McAfee Fakecalls 合法签名呼叫转移链、Bureau ID 银行叠加二次授权分析；macOS `+4`：XM Cyber 代码签名缓存+XPC 禁用 Kandji MDM `CVE-2026-39118`、SentinelOne `CVE-2025-43403`、SOC Prime macOS Mirage AppleScript/dscl 密码钓鱼与 Sigma 规则、Apple macOS Tahoe 26.2 MDM 配置工具位置越权 `CVE-2025-43513`）。
 - **新增一手源**：`+10` 条（全部通过 `corpus/manifest.json` 零重复校验）。
+
+## [2026-12-08] Hop 212A–212B（v8.3.0｜连续第 62 轮 100% 净新增零重复，突破 4,050+ 全局一手源）
+- **新增条目**：`+10` 篇正式 `[事件]` 页面（Android `+7`：CERT-In SecuriDropper 会话式安装绕过受限设置、`CVE-2026-58874` `SmsController`、`CVE-2026-28611` `NfcService` 静默支付劫持、`CVE-2026-45521` `AppFuseBridge`、`CVE-2026-0194`、`CVE-2026-56888`、`CVE-2026-28623`；macOS `+3`：Resecurity `CVE-2026-65400` 屏幕共享 Root 免密窃密实战、HackTricks 辅助功能 `PostEvent` 自授全量 TCC 链、`CVE-2026-112473` 屏幕共享旧版 VNC 密码越权写文件）。
+- **新增一手源**：`+10` 条（全部通过 `corpus/manifest.json` 零重复校验）。
