@@ -54,14 +54,14 @@
 - **四大安全顶会 + 人机交互顶会**：USENIX Security / IEEE S&P / ACM CCS / NDSS / CHI（如 `DARKFLEECE`、`UIGuard`、`AidUI`、`AppRay`、`LoanWatch`），同时与 `C:\my_research\llm_wiki` 学术主库形成互补。
 
 <!-- AUTO_STATS_START -->
-## 七、全网信源实测命中统计（自动更新于 2026-12-07 17:11）
-- 当前全库一手资料总计：**3460** 篇 | 在野样本独立剖析报告：**1299** 份 | 已覆盖独立信源域名：**855** 个
+## 七、全网信源实测命中统计（自动更新于 2026-12-07 17:34）
+- 当前全库一手资料总计：**3469** 篇 | 在野样本独立剖析报告：**1299** 份 | 已覆盖独立信源域名：**855** 个
 
 | 信源域名 / 来源 | 已落盘篇数 | 覆盖赛道 / 批次 |
 | :--- | :---: | :--- |
-| `developer.android.com` | 180 | 高危权限诱导 |
+| `developer.android.com` | 182 | 高危权限诱导 |
 | `support.apple.com` | 116 | 高危权限诱导 |
-| `developer.apple.com` | 108 | 高危权限诱导 |
+| `developer.apple.com` | 113 | 高危权限诱导 |
 | `securelist.com` | 93 | APT攻击、ClickFix命令诱导、Hop 22A、Hop 26B、Hop 27B 等(22项) |
 | `www.malwarebytes.com` | 78 | APT攻击、ClickFix命令诱导、Hop 22A、Hop 23B、Hop 28B 等(19项) |
 | `www.trendmicro.com` | 70 | APT攻击、ClickFix命令诱导、Hop 23B、Hop 24A、Hop 24B 等(23项) |
@@ -85,7 +85,7 @@
 | `www.zscaler.com` | 29 | APT攻击、ClickFix命令诱导、Hop 24A、Hop 26B、Hop 31A 等(14项) |
 | `www.jamf.com` | 29 | ClickFix命令诱导、Hop-37B、Hop-59B、密码框诱导、高危权限诱导 |
 | `objectivebythesea.org` | 29 | 高危权限诱导 |
-| `source.android.com` | 28 | 高危权限诱导 |
+| `source.android.com` | 29 | 高危权限诱导 |
 | `thehackernews.com` | 27 | APT攻击、Hop 24B、Hop-58A、Hop-58B、Hop-62A 等(9项) |
 | `www.cisa.gov` | 25 | Hop 22A、Hop 27A、Hop 27B、Hop 31A、Hop-32B 等(14项) |
 | `www.lookout.com` | 22 | Hop 24B、Hop-32A、Hop-58A、Hop-58B、密码框诱导、高危权限诱导 |
