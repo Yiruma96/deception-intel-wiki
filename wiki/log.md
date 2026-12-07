@@ -704,3 +704,7 @@
 ## [2026-12-07] Hop 153A–153B（v4.9.5 里程碑：首发收录 2026-12-05 Android 18 反 NFC 中继钓鱼金融 AID 细粒度权限门禁与 EXIF GPS 静默剥离，覆盖 HCE 路由、Play App Signing/Automatic protection、RECEIVER_NOT_EXPORTED，以及 Apple MDM AppLock/CertificatePreference/CertificatePKCS1/DeleteUser/UnlockUserAccount/ClearPasscode，+11 篇 100% 净新增，高危权限目录达 1428 篇，全库达 2,441 篇）
 - **新增 formal 词条**：`+11` 篇（跳过重复 `0`）；新增一手信源 `+13` 条（全库信源 `3,373` / 独立域名 `787`）。
 - **核心增量**：首发收录 Android 18（`targetSdkVersion 38`，2026-12-05）反 NFC 中继钓鱼金融 AID 权限门禁与 MediaStore EXIF GPS 静默剥离、HCE 路由机理、Play App Signing & Automatic protection、`RECEIVER_NOT_EXPORTED`，以及 Apple MDM `AppLock`、`CertificatePreference`、`CertificatePKCS1`、`DeleteUserCommand`、`UnlockUserAccountCommand`、`ClearPasscodeCommand`。
+
+## [2026-12-07] Hop 154A–154B（v5.0.0 里程碑：高危权限诱导已登记信源历史性突破 1,500+！首发收录 Android 17 标准短信 OTP 延迟/本地网络权限/Safer DCL 原生库强制只读与 Android 18 禁止 Intent 隐式 URI 授权及零点击续登，配合 Apple MDM AccountConfiguration/ShutDown/Restart/DisableRemoteDesktop 与 DDM 主动安全状态遥测，+12 篇 100% 净新增）
+- **新增 formal 词条**：`+12` 篇（跳过重复 `0`）；新增一手信源 `+15` 条。
+- **核心增量**：Android 17（`API 37`）标准短信 OTP 保护/本地网络权限/实体密码防回显/Safer DCL 原生 `.so` 只读/默认 CT、Android 18（`API 38`）禁隐式 URI 授权与零点击换机续登生物校验、`DevicePolicyManager`/`AppOpsManager` 权限治理，以及 Apple MDM `AccountConfigurationCommand`、`ShutDownDeviceCommand`、`RestartDeviceCommand`、`DisableRemoteDesktopCommand` 与 DDM `StatusSecurityCertificateList`/`StatusSecurityLockdownMode`。
