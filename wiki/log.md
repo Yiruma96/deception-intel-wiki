@@ -540,3 +540,7 @@
 ## 2026-12-07 — Hop 117A–117B（区域 CERT、2026 学术顶刊/arXiv 与 Apple 安全公告专题强补，+9 篇正式档案，高危权限目录达 1033 篇，全库突破 2,040 页达 2,041 篇）
 
 - **多源非饱和情报高净增落盘**：覆盖 CERT Polska `cifrat`、Broadcom `OverlayPhantom`、`arXiv:2608.08939`（无障碍/通知向移动 AI 智能体间接注入）、`arXiv:2601.12349`（动作重绑定与 TapTrap 零权限劫持）、Aviatrix `TZRat` AI 辅助导航与跨重启 ADB 隧道，以及 macOS `MALET & Katalina`、`Serpent` Apple Intelligence 钥匙串令牌窃取、EURECOM 28,380 样本实证与 Apple `Tahoe 26.7` / `Golden Gate 27.2` Gatekeeper/TCC/摄像头绕过公告，零重复落盘 **`+9` 篇**正式档案与 **`+9` 条**一手信源（全库 **2,925** 条信源 / **843** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 118A–118B（Google 2026 官方防诈演进、VpnService ICMP 隐蔽隧道与 Apple Tahoe/Golden Gate 安全公告专题，+6 篇正式档案，高危权限目录达 1039 篇，全库达 2,047 篇）
+
+- **前沿系统防线与隐蔽通道齐补**：覆盖 `Ghost Traffic`（`arXiv:2607.04783`）Android `VpnService` 非 Root ICMP 隧道、Google 2026-05 Live Threat Detection（无障碍透明覆盖层与短信转发检测 + 银行 App 后台来电核验）、Google 2026-12 陌生通话期禁开开发者选项封堵 ADB 诱导链、Android 17 高级保护限定 `AccessibilityService` 仅限核验辅具类，以及 Apple `macOS Tahoe 26.4`（AMFI/Accounts/Admin）与 `Golden Gate 27`（特制 ZIP/DMG 双载体 Gatekeeper 绕过与 Apple Intelligence 越权），零重复落盘 **`+6` 篇**正式档案与 **`+6` 条**一手信源（全库 **2,931** 条信源 / **843** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
