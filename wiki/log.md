@@ -892,3 +892,7 @@
 ## [2026-12-08] Hop 200A–200B（v7.5.0）｜高危权限诱导双端批量入库（+12，0 重复；连续 50 轮零重复，跨过事件/APT 2,900+ 与 PermDir 事件/APT 1,900+）
 - **Hop-200A（Android +6）**：ThreatFabric Hirudo（假更新投放并替换篡改版银行 App 绕过 Play Integrity）、StreamRat（Meta/TikTok 广告投放全设备接管）；NVD `CVE-2025-22436`（Autofill 点击劫持泄露）、`CVE-2023-20913`（`PhoneAccountSettingsActivity` 点击劫持启用恶意电话账户）、`CVE-2022-20443`（`Layer.cpp` 绕过交互限制）、`CVE-2022-20520`（多处 `onCreate` 点击劫持）。
 - **Hop-200B（macOS +6）**：NVD `CVE-2025-2235`（OpenText Connected MX 更新签名校验缺陷提权 root）、`CVE-2024-54490`（缺失硬化运行时读取钥匙串）、`CVE-2023-42929`、`CVE-2022-32854`、`CVE-2022-26767`、`CVE-2021-30964`（TCC/隐私偏好与继承权限绕过）。
+
+## [2026-12-08] Hop 201A–201B（v7.5.5）｜高危权限诱导双端批量入库（+12，0 重复；连续 51 轮零重复，全库一手来源跨过 3,900+）
+- **Hop-201A（Android +8）**：ThreatFabric Massiv（伪装 IPTV 侧载南欧 DTO 盗刷）、Perseus（伪装 IPTV 侧载监听备忘录与远控）；NVD `CVE-2024-31322`（`AccessibilityManagerService` 设置列表隐身保活）、`CVE-2022-27837`（三星无障碍 `PendingIntent` 系统权限读文件）、`CVE-2022-20279`（`DevicePolicyManager` 侧信道摸排包名）、`CVE-2022-20214`（车载设置点击劫持）、`CVE-2022-20212`（`RequestToggleWifiActivity` 点击劫持）、`CVE-2021-0523`（`WifiScanModeActivity` 点击劫持）。
+- **Hop-201B（macOS +4）**：NVD `CVE-2024-23745`（Dirty NIB 篡改绕过 Gatekeeper）、`CVE-2021-1873`（辅助功能 TCC 泄露安全输入框凭据）、`CVE-2021-30972`、`CVE-2021-31007`（隐私偏好设置绕过）。
