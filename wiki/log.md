@@ -649,3 +649,7 @@
 ## 2026-12-07 — Hop 141A–141B（v4.3.0：Android 14/13 行为变更、DNS/备份/调试/硬编码密钥规范与 Apple MDM Kext/SecurityPrefs/DNSProxy/Finder/Dock 专题，+12 篇 100% 净新增，高危权限目录达 1265 篇，全库突破 2,270 页达 2,273 篇）
 
 - **连续七轮 100% 净新增里程碑（高危权限精确触达 1,265 篇 & 一手信源精确触达 3,170 条）**：覆盖 Android 14 `MediaProjection` 逐次授权与收回 `USE_FULL_SCREEN_INTENT`、Android 13 拒通知致前台服务隐身效应、`Insecure DNS Setup`、2026-10 备份安全建议、测试调试后门与硬编码密钥规范，以及 Apple 官方 MDM `SystemPolicyKernelExtensions`、`SecurityPreferences`、`DNSProxy.ProviderConfiguration`、`Finder`（支持手动安装禁止前往文件夹）、`Dock.StaticItem` 与设备管理带外通知审计协议，零重复落盘 **`+12` 篇**正式档案与 **`+12` 条**一手信源（全库 **3,170** 条信源 / **855** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 142A–142B（v4.3.5 里程碑：Android 15/12/11 行为变更与 Keystore/RKP、Apple Platform Security 2026-08 反 ClickFix 终端粘贴警示与全栈防线及 SystemLogging 私密日志侧信道专题，+13 篇 100% 净新增，高危权限目录达 1278 篇，全库突破 2,285 页达 2,286 篇）
+
+- **连续八轮 100% 净新增三重里程碑（全库突破 2,285+ & 高危权限突破 1,275+ & 高危权限信源突破 1,300+）**：覆盖 Android 15 通知监听 OTP 隐去与屏幕共享隐匿通知、Android 12/11 不可信触控阻断与包可见性过滤、Android Keystore/RKP 硬件证明防自证伪造，以及 Apple Platform Security 2026年8月官方三条件反 ClickFix 终端粘贴警示、Gatekeeper Provenance/随机只读路径、Notarization 吊销轮询与 `eslogger`、非沙箱 TCC 目录防护与 `SystemLogging`（`Enable-Private-Data=true`）明文私密日志侧信道，零重复落盘 **`+13` 篇**正式档案与 **`+15` 条**一手信源（全库 **3,185** 条信源 / **855** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
