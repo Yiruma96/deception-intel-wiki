@@ -645,3 +645,7 @@
 ## 2026-12-07 — Hop 140A–140B（v4.2.5 四重里程碑：Android FileProvider/反序列化/AI 提示词注入与明文通信、OBTS v3/v5 APOLLO/iCloudHelper/AppKit 注入与 Apple MDM DNSSettings/SystemPolicyRule/Firewall 专题，+12 篇 100% 净新增，高危权限目录突破 1,250 篇达 1253 篇，全库突破 2,260 页达 2,261 篇）
 
 - **连续六轮 100% 净新增四重大里程碑（全库突破 2,260+ & `[事件]` 突破 1,960+ & 高危权限突破 1,250+ & 一手信源突破 3,150+）**：覆盖 Android 官方 `FileProvider` `<root-path>` 暴露、`Unsafe Deserialization`（`CVE-2023-35669`/`CVE-2023-20963`）、2026 年 AI 提示词注入与敏感上下文泄露防护、`Cleartext Communications` 与路径穿越/OAuth 规范，以及 OBTS v5（`GarageBand`/`iMovie` 动态库注入盗 `iCloudHelper` 令牌、`CVE-2021-30873` AppKit 窗口恢复通用进程注入）、OBTS v3 `APOLLO`（`TCC.db`/`QuarantineEventsV2`/`ExecPolicy` 关联取证）与 Apple 官方 MDM `DNSSettings`/`SystemPolicyRule`/`SetupAssistant`/`Firewall` 规范，零重复落盘 **`+12` 篇**正式档案与 **`+14` 条**一手信源（全库 **3,158** 条信源 / **855** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 141A–141B（v4.3.0：Android 14/13 行为变更、DNS/备份/调试/硬编码密钥规范与 Apple MDM Kext/SecurityPrefs/DNSProxy/Finder/Dock 专题，+12 篇 100% 净新增，高危权限目录达 1265 篇，全库突破 2,270 页达 2,273 篇）
+
+- **连续七轮 100% 净新增里程碑（高危权限精确触达 1,265 篇 & 一手信源精确触达 3,170 条）**：覆盖 Android 14 `MediaProjection` 逐次授权与收回 `USE_FULL_SCREEN_INTENT`、Android 13 拒通知致前台服务隐身效应、`Insecure DNS Setup`、2026-10 备份安全建议、测试调试后门与硬编码密钥规范，以及 Apple 官方 MDM `SystemPolicyKernelExtensions`、`SecurityPreferences`、`DNSProxy.ProviderConfiguration`、`Finder`（支持手动安装禁止前往文件夹）、`Dock.StaticItem` 与设备管理带外通知审计协议，零重复落盘 **`+12` 篇**正式档案与 **`+12` 条**一手信源（全库 **3,170** 条信源 / **855** 独立域名 / **798** 张样本卡，`Missing files: 0`）。

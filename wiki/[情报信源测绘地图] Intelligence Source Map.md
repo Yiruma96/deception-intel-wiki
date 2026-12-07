@@ -54,8 +54,8 @@
 - **四大安全顶会 + 人机交互顶会**：USENIX Security / IEEE S&P / ACM CCS / NDSS / CHI（如 `DARKFLEECE`、`UIGuard`、`AidUI`、`AppRay`、`LoanWatch`），同时与 `C:\my_research\llm_wiki` 学术主库形成互补。
 
 <!-- AUTO_STATS_START -->
-## 七、全网信源实测命中统计（自动更新于 2026-12-07 13:24）
-- 当前全库一手资料总计：**3158** 篇 | 在野样本独立剖析报告：**1299** 份 | 已覆盖独立信源域名：**855** 个
+## 七、全网信源实测命中统计（自动更新于 2026-12-07 13:40）
+- 当前全库一手资料总计：**3170** 篇 | 在野样本独立剖析报告：**1299** 份 | 已覆盖独立信源域名：**855** 个
 
 | 信源域名 / 来源 | 已落盘篇数 | 覆盖赛道 / 批次 |
 | :--- | :---: | :--- |
@@ -67,10 +67,10 @@
 | `unit42.paloaltonetworks.com` | 54 | APT攻击、ClickFix命令诱导、Hop 23B、Hop 27A、Hop 27B 等(19项) |
 | `support.apple.com` | 53 | 高危权限诱导 |
 | `www.sentinelone.com` | 51 | ClickFix命令诱导、Hop 24A、Hop 27B、Hop 31B、Hop-35B 等(14项) |
+| `developer.android.com` | 50 | 高危权限诱导 |
 | `www.proofpoint.com` | 48 | APT攻击、ClickFix命令诱导、Hop 23B、Hop 24B、Hop 28B 等(23项) |
 | `www.eset.com` | 46 | APT攻击、Hop 23B、Hop 27A、Hop 27B、Hop 30B 等(17项) |
 | `news.cctv.com` | 44 | Hop 25B、Hop 29A、Hop 29B、Hop-34B、Hop-39B 等(12项) |
-| `developer.android.com` | 44 | 高危权限诱导 |
 | `zimperium.com` | 43 | Hop 22A、Hop 26B、Hop-47A、Hop-58B、Hop-63A 等(8项) |
 | `www.welivesecurity.com` | 43 | APT攻击、ClickFix命令诱导、Hop 22A、Hop 27A、Hop 27B 等(12项) |
 | `www.group-ib.com` | 41 | APT攻击、Hop 22A、Hop 23A、Hop 24B、Hop 28A 等(13项) |
@@ -86,6 +86,7 @@
 | `objectivebythesea.org` | 29 | 高危权限诱导 |
 | `thehackernews.com` | 27 | APT攻击、Hop 24B、Hop-58A、Hop-58B、Hop-62A 等(9项) |
 | `www.cisa.gov` | 25 | Hop 22A、Hop 27A、Hop 27B、Hop 31A、Hop-32B 等(14项) |
+| `developer.apple.com` | 24 | 高危权限诱导 |
 | `www.lookout.com` | 22 | Hop 24B、Hop-32A、Hop-58A、Hop-58B、密码框诱导、高危权限诱导 |
 | `blog.talosintelligence.com` | 21 | APT攻击、ClickFix命令诱导、Hop 24B、Hop 27B、Hop-67B 等(7项) |
 | `arxiv.org` | 21 | Hop-35B、Hop-45B、Hop-68B、密码框诱导、高危权限诱导 |
@@ -97,6 +98,5 @@
 | `www.mcafee.com` | 18 | Hop-58A、密码框诱导、金融欺诈、高危权限诱导 |
 | `cloud.google.com` | 18 | APT攻击、ClickFix命令诱导、Hop-32A、Hop-40B、Hop-46A 等(10项) |
 | `www.fbi.gov` | 18 | Hop 22A、Hop 26A、Hop-35B、Hop-36B、Hop-41A 等(10项) |
-| `developer.apple.com` | 18 | 高危权限诱导 |
 | `gat.fujian.gov.cn` | 17 | Hop 25B、Hop 29A、Hop 29B、Hop-39A、Hop-49B 等(9项) |
 <!-- AUTO_STATS_END -->
