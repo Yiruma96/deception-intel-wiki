@@ -8,17 +8,24 @@ sha256: baa676b671e771bf04b245e648f49516b338e1f49cbd9b4d237cc36d57ab858d
 package: localfile.x64
 app_name: "Visual Studio / Google Chrome / Lark / Finder"
 date_analyzed: 2026-12-06
-parent_event: "../[APT] RustDoor与GateDoor伪装Visual Studio更新的朝鲜关联macOS后门.md"
-attack_surface: macOS_APT_ContextAware_FakePasswordBox
-coercion_mechanisms: [context_aware_brand_icon_hijack, single_button_no_cancel, 150s_persistent_modal, developer_compilation_pretext]
-evasion_techniques: [rust_native_macho, json_driven_dialog_v2, rc_shell_persistence, hidden_chflags_binary, dscl_authonly_oracle]
-solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] RustDoor与GateDoor伪装Visual Studio更新的朝鲜关联macOS后门.md"
+attack_surface: ["macOS-native-implant", "fake-password-dialog"]
+coercion_mechanisms: ["context-aware-brand-icon-hijack", "single-button-persistent-modal"]
+evasion_techniques: ["json-driven-dialog-config", "launchagents-rc-persistence"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 tags: [sample-analysis, APT, DPRK, RustDoor, macOS, 密码框诱导, 动态冒用VisualStudio, 冒用Lark飞书图标, 单按钮150秒假密码框, Safari_Cookies窃取, 私钥PEM_PPK窃密]
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\baa676b671e771bf\\baa676b671e771bf04b245e648f49516b338e1f49cbd9b4d237cc36d57ab858d.macho"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\baa676b671e771bf04b245e648f49516b338e1f49cbd9b4d237cc36d57ab858d.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\baa676b671e771bf\\\\baa676b671e771bf04b245e648f49516b338e1f49cbd9b4d237cc36d57ab858d.macho"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\baa676b671e771bf04b245e648f49516b338e1f49cbd9b4d237cc36d57ab858d.zip"
 sample_on_disk: true
+track: APT攻击
+source_pool: local_verified_archive
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] RustDoor与GateDoor伪装Visual Studio更新的朝鲜关联macOS后门.md"
+deception_subtype: ui_fake_password_modal
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # 实测样本逆向剖析：RustDoor 朝鲜 DPRK APT 后门（`localfile.x64` / `baa676b6`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -68,3 +75,25 @@ sample_on_disk: true
 2. **HSDR 与 page-tagger（通杀「动态借用真实第三方 App 图标」高级伪装）**：
    - **核心对抗洞察**：当一个 `osascript` / 未公证进程弹出的密文密码框，其加载的 `with icon POSIX file` 路径竟然指向**另一个无关已安装应用包内部的 `.icns` 图标**（如宿主进程是 `localfile.x64` 或 `osascript`，图标却偷借 `/Applications/Lark.app/.../app.icns` 或 `/Applications/Google Chrome.app/.../app.icns`），这就是 **100% 零误报的跨包图标盗用假密码框铁证**！
    - 端侧 3B Agent 在拦截提示中可直接揭穿：「当前弹出『Visual Studio / Lark』密码框的真实进程并非该软件，而是盗用其图标的未知后台程序」。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`ui_fake_password_modal`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 二进制内含 Password/dialog 字串与 osascript 调用，假密码对话框的窗口文本与品牌图标可被 SG 在 UI 呈现层截获。
+- **落盘二进制精确校验**：`SHA-256 = baa676b671e771bf04b245e648f49516b338e1f49cbd9b4d237cc36d57ab858d` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//baa676b671e771bf//baa676b671e771bf04b245e648f49516b338e1f49cbd9b4d237cc36d57ab858d.macho)
+
+**实证复核摘要**：3.0 MB Rust 原生 Mach-O 后门，虽可打印率仅 0.276，但 5,020 条字符串中明文可见 osascript dialog、Password、LaunchAgents 等行为证据，假密码框诱骗成立。静态层面可核到 UI 对话与持久化组件；具体 150 秒模态时长与多品牌图标细节超出 ground_truth 明文可核范围，已作证据收紧。
+
+**本地磁盘实测证据锚点**：
+- 3.0 MB Mach-O（可打印率 0.276，5,020 条字符串）明文可见 Password、dialog、osascript -e、text returned: 等假密码对话窃取路径字串。
+- 字符串含 launchctl unload -w /Users//Library/LaunchAgents 与 .docks、icon.icns 配置片段，佐证图标劫持与持久化组件。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- “150 秒持续时长”与多品牌图标劫持细节未在 ground_truth 明文串中直接体现，仅能由 dialog/osascript/Password 字串推断。
+<!-- CLAUDE_AUDIT_END -->

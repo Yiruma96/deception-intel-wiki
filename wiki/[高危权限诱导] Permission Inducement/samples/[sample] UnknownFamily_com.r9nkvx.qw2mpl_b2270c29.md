@@ -7,11 +7,23 @@ track: 高危权限诱导
 source: MalwareBazaar
 first_seen: "2026-10-19 23:39:40"
 analyzed_at: 2026-12-03
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\b2270c29b3d0a49a\\b2270c29b3d0a49a716730d6ef108cffec0b1a4b159dd02e93333fb85e492b99.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\b2270c29b3d0a49a716730d6ef108cffec0b1a4b159dd02e93333fb85e492b99.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\b2270c29b3d0a49a\\\\b2270c29b3d0a49a716730d6ef108cffec0b1a4b159dd02e93333fb85e492b99.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\b2270c29b3d0a49a716730d6ef108cffec0b1a4b159dd02e93333fb85e492b99.zip"
 sample_on_disk: true
+platform: Android
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Brokewell与Anatsa与RemControl与Hirudo假更新绕受限设置.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Brokewell与Anatsa与RemControl与Hirudo假更新绕受限设置.md"
+deception_subtype: other
+analysis_depth: static_metadata_plus_beh_boundary
+attack_surface: ["on_device_ocr", "mqtt_webrtc_remote_channel"]
+coercion_mechanisms: ["app_verification_lure"]
+evasion_techniques: ["encrypted_manifest_anti_analysis", "randomized_package_name"]
+solvable_layers: ["HSDR", "3B-Agent"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [样本剖析] UnknownFamily / com.r9nkvx.qw2mpl（`b2270c29b3d0`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -74,3 +86,26 @@ sample_on_disk: true
 ## 四、端侧检测智能体研判与关联模式
 - 对应攻击模式归属：[[攻击模式与套路]]
 - 后续深度分析建议：可将该解压样本 `b2270c29b3d0a49a716730d6ef108cffec0b1a4b159dd02e93333fb85e492b99.apk` 送入 `C:\my_huawei\APKAudit` 执行代码面深审或真机 UTG 跑测，回填 UI 诱导页面截图与状态转移链。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`other`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — AndroidManifest.xml 加密、无 UI 文案可提取，SG 的页面文本判定不可达。
+- **落盘二进制精确校验**：`SHA-256 = b2270c29b3d0a49a716730d6ef108cffec0b1a4b159dd02e93333fb85e492b99` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//b2270c29b3d0a49a//b2270c29b3d0a49a716730d6ef108cffec0b1a4b159dd02e93333fb85e492b99.apk)
+
+**实证复核摘要**：MD 记录名为 NKV Verify 的 48MB 未知家族 APK，静态仅见 4 dex 与端侧 OCR、MQTT、WebRTC 原生库组合；AndroidManifest.xml 加密属反分析特征，权限、a11y 与 UI 均不可静态核验，恶意子类判定受静态边界严格限制。
+
+**本地磁盘实测证据锚点**：
+- APK 共 772 条目、4 个 dex（classes.dex 至 classes4.dex），含 libmlkit_google_ocr_pipeline.so、libmqttx.so、libjingle_peerconnection_so.so 及 crashlytics 系列库
+- 解析报错为 AndroidManifest.xml is encrypted, password required for extraction，cert_files 为空、权限与签名均未能核验
+
+**自查纠偏记录（较旧版报告修正项）**：
+- apk_parse_error：AndroidManifest.xml 加密需口令，manifest_permissions 与 a11y_and_perm_hits 缺失，批次 PERM_NO_A11Y 等权限类结论无法实测确认
+- packer_hits 未采集且 manifest 加密，静态无法排除加壳或保护壳，任何具体权限/行为断言均属越界
+<!-- CLAUDE_AUDIT_END -->

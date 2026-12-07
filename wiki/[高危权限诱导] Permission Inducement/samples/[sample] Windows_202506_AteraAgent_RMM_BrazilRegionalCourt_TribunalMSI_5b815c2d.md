@@ -1,23 +1,28 @@
 ---
 title: "Windows 2025-06 AteraAgent 巴西地区法院主题正版商业 RMM MSI Tribunal-Regional---681.msi（PubNub 实时信令实样）"
 type: sample-analysis
-track: "高危权限诱导"
-platform: "Windows"
+track: 高危权限诱导
+platform: Windows
 family: "AteraAgent-BrazilCourt-MSI"
-sha256: "5b815c2db7a4416592a59bdfe945d7c5fbacb5513fd18aa19b6e0d2576965223"
+sha256: 5b815c2db7a4416592a59bdfe945d7c5fbacb5513fd18aa19b6e0d2576965223
 first_seen: "2025-06-18"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\5b815c2db7a44165\5b815c2db7a4416592a59bdfe945d7c5fbacb5513fd18aa19b6e0d2576965223.msi"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\5b815c2db7a4416592a59bdfe945d7c5fbacb5513fd18aa19b6e0d2576965223.zip"
-parent_page: "[APT] MuddyWater 劫持机构邮箱诱装Atera-SimpleHelp合法RMM远控.md"
-attack_surface: ["Windows-Commercial-RMM-Abuse", "Windows-Valid-Vendor-Signed-MSI"]
-coercion_mechanisms: ["brazilian-regional-court-judicial-summons-fear"]
-evasion_techniques: ["authentic-atera-networks-msi-installer", "pubnub-legitimate-cloud-messaging-c2"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\5b815c2db7a44165\\5b815c2db7a4416592a59bdfe945d7c5fbacb5513fd18aa19b6e0d2576965223.msi"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\5b815c2db7a4416592a59bdfe945d7c5fbacb5513fd18aa19b6e0d2576965223.zip"
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[APT] MuddyWater 劫持机构邮箱诱装Atera-SimpleHelp合法RMM远控.md"
+attack_surface: ["commercial-RMM-abuse", "vendor-signed-MSI"]
+coercion_mechanisms: ["judicial-summons-fear"]
+evasion_techniques: ["vendor-signed-installer", "trusted-RMM-tool-abuse"]
 solvable_layers: ["HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[APT] MuddyWater 劫持机构邮箱诱装Atera-SimpleHelp合法RMM远控.md"
+deception_subtype: commercial_rmm_abuse
+analysis_depth: opaque_binary_behavior_only
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Windows 2025-06 AteraAgent 巴西地区法院主题正版商业 RMM MSI Tribunal-Regional---681.msi（PubNub 实时信令实样）
 
 ## 1. 样本档案与本地落盘索引
@@ -51,3 +56,25 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`HSDR + 3B-Agent`
 - **分层拦截落点与评审支撑**：`HSDR` 与 `3B-Agent` 对下载文件名呈现司法/财务文档特征却实际安装商业 RMM（`AteraAgent`）且目标租户非本企业白名单的行为 100% 实时拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`commercial_rmm_abuse`
+- **静态分析深度 (`analysis_depth`)**：`opaque_binary_behavior_only`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 不含 SG：正版 Atera 签名 MSI，printable_ratio=0.0 且无任何可读行为串，SG 无静态判定依据，不应盲标。
+- **落盘二进制精确校验**：`SHA-256 = 5b815c2db7a4416592a59bdfe945d7c5fbacb5513fd18aa19b6e0d2576965223` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/5b815c2db7a44165/5b815c2db7a4416592a59bdfe945d7c5fbacb5513fd18aa19b6e0d2576965223.msi)
+
+**实证复核摘要**：该样本是巴西地区法院主题投递链中的正版 AteraAgent RMM MSI，ground_truth 仅能确认为不可读 OLE 容器，PubNub 信令等行为未在本轮实测中复现；按静态边界仅能作商业 RMM 滥用的外部语境判定。
+
+**本地磁盘实测证据锚点**：
+- 实样 SHA-256 与 MD 一致（5b81…5223），为 2,994,176 字节 OLE/MSI（magic d0cf11e0），printable_ratio=0.0、1249 条二进制串但无 URL/行为明文。
+- 正版 AteraAgent RMM 安装包本身签名合法，静态字节层不可判恶意，恶意性依赖投递链与租户绑定等外部上下文。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ground_truth 的 interesting_strings 与 urls 均为空，MD 所述 PubNub 实时信令实样超出本次可证范围
+<!-- CLAUDE_AUDIT_END -->

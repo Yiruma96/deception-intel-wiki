@@ -1,22 +1,27 @@
 ---
 title: "朝鲜 APT37（ScarCruft）ROKRAT 2025-12 涉朝人权讲题诱饵 LNK（伪造 PDF 悬停属性提示 + PowerShell 块注释混淆实样）"
 type: sample_analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "APT37 (ScarCruft / ROKRAT)"
-sha256: "4f2617a971b9c78c8b215d6cb65525ff56f0633a3bcd381695a19efe08156a04"
+sha256: 4f2617a971b9c78c8b215d6cb65525ff56f0633a3bcd381695a19efe08156a04
 first_seen: "2025-12-02"
-source_pool: "live_malwarebazaar"
-parent_event: "[APT] ScarCruft（APT37）RokRAT朝鲜语时政LNK与合法云盘C2诱骗.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] ScarCruft（APT37）RokRAT朝鲜语时政LNK与合法云盘C2诱骗.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\4f2617a971b9c78c\4f2617a971b9c78c8b215d6cb65525ff56f0633a3bcd381695a19efe08156a04.lnk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\4f2617a971b9c78c8b215d6cb65525ff56f0633a3bcd381695a19efe08156a04.zip"
-attack_surface: ["Windows-LNK-FakeTooltip-Deception", "APT-HumanRights-ThinkTank-SpearPhishing"]
-coercion_mechanisms: ["nk-human-rights-youth-academy-lure", "fake-windows-explorer-pdf-tooltip-metadata"]
-evasion_techniques: ["fake-lnk-description-type-pdf-355kb", "inline-powershell-comment-noise-add-appprovisionedpackage", "gcm-wildcard-get-childitem", "temp-fallback-self-search-0x9811"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\4f2617a971b9c78c\\4f2617a971b9c78c8b215d6cb65525ff56f0633a3bcd381695a19efe08156a04.lnk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\4f2617a971b9c78c8b215d6cb65525ff56f0633a3bcd381695a19efe08156a04.zip"
+attack_surface: ["Windows-LNK-FakeTooltip", "Spearphishing-HumanRights-Lure"]
+coercion_mechanisms: ["nk-human-rights-lure", "fake-document-tooltip"]
+evasion_techniques: ["obfuscated-blob-payload", "metadata-only-lure"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] ScarCruft（APT37）RokRAT朝鲜语时政LNK与合法云盘C2诱骗.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # 朝鲜 APT37（ScarCruft）ROKRAT 2025-12 涉朝人权讲题诱饵 LNK（伪造 PDF 悬停属性提示 + PowerShell 块注释混淆实样）
 
 > **实测定位**：Wave 42 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,26 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 - **诱导心理机制**：`nk-human-rights-youth-academy-lure`, `fake-windows-explorer-pdf-tooltip-metadata`
 - **对抗逃逸特征**：`fake-lnk-description-type-pdf-355kb`, `inline-powershell-comment-noise-add-appprovisionedpackage`, `gcm-wildcard-get-childitem`, `temp-fallback-self-search-0x9811`
 - **分层落地判定**：`SG` 针对 `.lnk` 描述字段刻意仿写 `Type: PDF Document\nSize:` 多行悬停伪装且命令行密集出现 `<#...#>` 块注释与 `gcm *et-Child*` 直接 100% 判黑；`HSDR` 拦截快捷方式触发 PowerShell `BinaryReader` 切片落盘。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 不含 SG：LNK 内无任何可见 UI 文案或密码输入，诱骗信息位于快捷方式元数据，UI 文本门控无从触达。
+- **落盘二进制精确校验**：`SHA-256 = 4f2617a971b9c78c8b215d6cb65525ff56f0633a3bcd381695a19efe08156a04` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/4f2617a971b9c78c/4f2617a971b9c78c8b215d6cb65525ff56f0633a3bcd381695a19efe08156a04.lnk)
+
+**实证复核摘要**：经字节核验，38,929 字节 LNK 通过 cmd[.]exe 启动链承载混淆负载，与 APT37 ROKRAT 投递器定位相符；但 MD 所述伪造 PDF 提示与内联 PowerShell 注释混淆未能在 GT 字符串层复现，静态证据需重写并注明编码负载边界。
+
+**本地磁盘实测证据锚点**：
+- LNK 内嵌命令指向 `%windir%\system32\cmd[.]exe`，符合快捷方式启动链特征，样本 SHA-256 与 MD 一致（38,929 字节）。
+- 提取字符串以高分块二进制为主（printable_ratio 0.491，137 条串），仅见 `cmd[.]exe` 与 `S[7IACAFBBAEAAAEFJXCJTCCTZy` 编码块，未见明文 PowerShell 或伪造提示文本。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 所述伪造 PDF 悬停提示与内联 PowerShell 块注释未在 GT 字符串中出现，仅见 cmd[.]exe 与两段编码/压缩块
+- MD 声明 SG 可解，但 GT 无可见 UI 文本证据，SG 适用性存疑
+<!-- CLAUDE_AUDIT_END -->

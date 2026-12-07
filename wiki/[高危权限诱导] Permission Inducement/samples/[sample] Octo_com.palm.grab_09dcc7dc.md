@@ -9,13 +9,24 @@ package: com.palm.grab
 app_name: "Chrome"
 target_sdk: 28
 date_analyzed: 2026-12-06
-parent_event: "../[事件] Octo2借仿冒Chrome与NordVPN叠加Zombinder诱装plugin插件黑屏远控.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Octo2借仿冒Chrome与NordVPN叠加Zombinder诱装plugin插件黑屏远控.md"
 tags: [sample-analysis, Octo, Android, A1无障碍诱导, A2设备管理器, A4通知监听, 小米安全中心权限, AndroidDebug签名, 伪JSON加密载荷, 2025样本]
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\09dcc7dcdb4827bc\\09dcc7dcdb4827bcb6e8750016a8faabdc956902d55451e208d777064f634490.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\09dcc7dcdb4827bcb6e8750016a8faabdc956902d55451e208d777064f634490.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\09dcc7dcdb4827bc\\\\09dcc7dcdb4827bcb6e8750016a8faabdc956902d55451e208d777064f634490.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\09dcc7dcdb4827bcb6e8750016a8faabdc956902d55451e208d777064f634490.zip"
 sample_on_disk: true
+track: 高危权限诱导
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Octo2借仿冒Chrome与NordVPN叠加Zombinder诱装plugin插件黑屏远控.md"
+deception_subtype: android_zero_a11y_dropper
+analysis_depth: static_metadata_plus_beh_boundary
+attack_surface: ["fake_chrome_impersonation", "encrypted_payload_delivery"]
+coercion_mechanisms: ["oem_security_privilege_lure", "install_as_system_trust_app"]
+evasion_techniques: ["encrypted_asset_payload", "native_lib_packing"]
+solvable_layers: ["SG"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # 实测样本逆向剖析：Octo 2025-02 变体（`com.palm.grab` / `Chrome` / `09dcc7dc`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -71,3 +82,26 @@ sample_on_disk: true
    - 在无障碍获权后，若监测到该非媒体类进程连续调用 **`MODIFY_AUDIO_SETTINGS` / `ACCESS_NOTIFICATION_POLICY`（强制静音/开勿扰）+ `REORDER_TASKS` + 打开银行或系统安全中心界面**，立即判定为「黑屏静默接管前兆」并强行恢复前台警示与声音通知。
 3. **3B Agent 终端提示**：
    - 当国产手机用户遇到自称 `Chrome` 的第三方侧载应用引导前往无障碍或安全中心开启「自启动/后台弹出」时，3B Agent 校验包名（`com.palm.grab != com.android.chrome`）与 Debug 证书，第一时间弹窗拆穿仿冒身份。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG` — 含 SG：包名仿冒 Chrome、AndroidDebug 签名块与四架构 libvixt.so 加密载荷构成可静态门控的特征，但仅限元数据层。
+- **落盘二进制精确校验**：`SHA-256 = 09dcc7dcdb4827bcb6e8750016a8faabdc956902d55451e208d777064f634490` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//09dcc7dcdb4827bc//09dcc7dcdb4827bcb6e8750016a8faabdc956902d55451e208d777064f634490.apk)
+
+**实证复核摘要**：实测样本为单 dex、四架构原生库的仿 Chrome 包，关键 JS 资源以口令加密导致静态提取中断，行为面不可完整还原。依 PERM_NO_A11Y 证据，该样本不构成无障碍诱导子轨道，应重分类为零无障碍权限投递型 dropper；受加密资源与字段缺失限制，深度核验未完成。
+
+**本地磁盘实测证据锚点**：
+- APK 实测 1,716,166 字节、单 classes.dex，内嵌 arm64-v8a/armeabi-v7a/x86_64/x86 四架构 libvixt.so，原生库层具备载荷隐藏空间
+- assets/MathMenu.js 与 assets/HelpDialog.js 因口令加密无法提取，仅解出 META-INF/ANDROIDD.RSA 单一签名块，静态解析在资源层即中断
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 标签声称 A1 无障碍诱导，但系统 flag PERM_NO_A11Y 与 ground_truth 未含 BIND_ACCESSIBILITY_SERVICE/AccessibilityService 命中，子轨道应为 android_zero_a11y_dropper
+- ground_truth 缺失 packer_hits / total_dex_bytes / a11y_and_perm_hits 字段（E8-MISSING-TAXONOMY-FIELDS），且 apk_parse_error 因加密资源中断，完整权限清单不可核验
+<!-- CLAUDE_AUDIT_END -->

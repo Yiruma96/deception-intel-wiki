@@ -1,23 +1,28 @@
 ---
 title: "Windows 2026-10 NetSupport 商业 RMM 投毒脚本 stage2.js（整库木马化 jQuery 3.6.0 + 冒充征信巨头 TransUnion 拉取载荷实样）"
 type: sample-analysis
-track: "高危权限诱导"
-platform: "Windows"
+track: 高危权限诱导
+platform: Windows
 family: "NetSupport-TrojanizedJQuery-JS"
-sha256: "1d40d231fcc6ad7c005a049c6f0d38d494ca0551ddc15d211c5d30f8d4bd27aa"
+sha256: 1d40d231fcc6ad7c005a049c6f0d38d494ca0551ddc15d211c5d30f8d4bd27aa
 first_seen: "2026-10-23"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\1d40d231fcc6ad7c\1d40d231fcc6ad7c005a049c6f0d38d494ca0551ddc15d211c5d30f8d4bd27aa.js"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\1d40d231fcc6ad7c005a049c6f0d38d494ca0551ddc15d211c5d30f8d4bd27aa.zip"
-parent_page: "[APT] MuddyWater 劫持机构邮箱诱装Atera-SimpleHelp合法RMM远控.md"
-attack_surface: ["Windows-Commercial-RMM-Abuse", "Windows-WSH-Trojanized-OSS-Library"]
-coercion_mechanisms: ["transunion-credit-bureau-domain-impersonation", "legitimate-jquery-360-library-camouflage"]
-evasion_techniques: ["full-jquery-360-mit-library-code-padding", "single-line-internalCacheInit-backdoor-hook", "wscript-quit-silent-termination"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\1d40d231fcc6ad7c\\1d40d231fcc6ad7c005a049c6f0d38d494ca0551ddc15d211c5d30f8d4bd27aa.js"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\1d40d231fcc6ad7c005a049c6f0d38d494ca0551ddc15d211c5d30f8d4bd27aa.zip"
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[APT] MuddyWater 劫持机构邮箱诱装Atera-SimpleHelp合法RMM远控.md"
+attack_surface: ["windows-rmm-abuse", "trojanized-oss-library"]
+coercion_mechanisms: ["credit-bureau-domain-impersonation", "legit-library-camouflage"]
+evasion_techniques: ["oss-library-code-padding", "wscript-quit-silent-exit"]
+solvable_layers: ["HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[APT] MuddyWater 劫持机构邮箱诱装Atera-SimpleHelp合法RMM远控.md"
+deception_subtype: commercial_rmm_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Windows 2026-10 NetSupport 商业 RMM 投毒脚本 stage2.js（整库木马化 jQuery 3.6.0 + 冒充征信巨头 TransUnion 拉取载荷实样）
 
 ## 1. 样本档案与本地落盘索引
@@ -52,3 +57,25 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 针对“浏览器前端库（`jQuery`）文件中混入 `WScript.Quit` / `ActiveXObject` 与外部 `.tar.gz`/`.zip` 下载器”零误报静态判黑；`HSDR` 阻断 `wscript.exe` 下载并启动 `client32.exe`（NetSupport）。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`commercial_rmm_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 整库冒用 jQuery 3.6.0 官方代码作外衣，并以仿冒 TransUnion 的域名分发载荷，具静态可判的诱骗与仿冒语义。
+- **落盘二进制精确校验**：`SHA-256 = 1d40d231fcc6ad7c005a049c6f0d38d494ca0551ddc15d211c5d30f8d4bd27aa` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/1d40d231fcc6ad7c/1d40d231fcc6ad7c005a049c6f0d38d494ca0551ddc15d211c5d30f8d4bd27aa.js)
+
+**实证复核摘要**：整库 jQuery 3.6.0 填充、尾部单行 backdoor 钩子的投毒脚本，回连冒充 TransUnion 的域名拉取 tar.gz 载荷，字节级可核；RMM 家族本体不在本文件内，归因需注意边界。
+
+**本地磁盘实测证据锚点**：
+- 9,460 字节纯文本 JS，头部为 jQuery v3.6.0 官方 MIT 注释，尾部仅追加 _internalCacheInit() 钩子并以 WScript.Quit(0) 静默退出。
+- 回连 hxxps://download[.]transunionbiba[.]lat/assets/pkg/package[.]tar[.]gz，并向同一仿冒域 track?id=… 上报阶段状态。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ground_truth 仅见 stage2 脚本与下载 URL，未包含 NetSupport RMM 二进制本体，RMM 归因依赖 MD 与 URL 语义。
+<!-- CLAUDE_AUDIT_END -->

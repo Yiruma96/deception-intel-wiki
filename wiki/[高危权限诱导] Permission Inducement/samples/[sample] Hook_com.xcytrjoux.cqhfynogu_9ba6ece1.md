@@ -3,19 +3,26 @@ title: "[sample] Hook (com.xcytrjoux.cqhfynogu / 9ba6ece1) 2025-01 Chrome Update
 category: "[高危权限诱导] Permission Inducement"
 date: "2026-12-06"
 family: "Hook"
-platform: "Android"
-sha256: "9ba6ece1a921ccf5dd5a13e4fcbf4fa64601d3503a5995ea30f6826eff94afa1"
+platform: Android
+sha256: 9ba6ece1a921ccf5dd5a13e4fcbf4fa64601d3503a5995ea30f6826eff94afa1
 package: "com.xcytrjoux.cqhfynogu"
-parent_event: "../[事件] Hook v3安卓木马假冒Google Pay与NFC及勒索覆盖层诱导输PIN卡密.md"
-local_sample_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\9ba6ece1a921ccf5\9ba6ece1a921ccf5dd5a13e4fcbf4fa64601d3503a5995ea30f6826eff94afa1.apk"
-local_archive_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\9ba6ece1a921ccf5dd5a13e4fcbf4fa64601d3503a5995ea30f6826eff94afa1.zip"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Hook v3安卓木马假冒Google Pay与NFC及勒索覆盖层诱导输PIN卡密.md"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\9ba6ece1a921ccf5\\9ba6ece1a921ccf5dd5a13e4fcbf4fa64601d3503a5995ea30f6826eff94afa1.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\9ba6ece1a921ccf5dd5a13e4fcbf4fa64601d3503a5995ea30f6826eff94afa1.zip"
 sample_on_disk: true
-attack_surface: ["android_accessibility", "android_device_admin", "android_notification_listener", "android_overlay", "android_banking_overlay"]
-coercion_mechanisms: ["fake_chrome_update_impersonation", "single_space_device_admin_stealth"]
-evasion_techniques: ["encrypted_packed_dex_zero_static_lures", "no_launcher_icon_manifest", "aosp_debug_cert_signing"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+attack_surface: ["android_manifest_encrypted", "multi_dex_payload"]
+coercion_mechanisms: ["unverifiable_update_lure_claim"]
+evasion_techniques: ["encrypted_android_manifest", "multi_dex_split"]
+solvable_layers: ["HSDR", "3B-Agent"]
+track: 高危权限诱导
+source_pool: live_malwarebazaar
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Hook v3安卓木马假冒Google Pay与NFC及勒索覆盖层诱导输PIN卡密.md"
+deception_subtype: android_zero_a11y_dropper
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # [sample] Hook (`com.xcytrjoux.cqhfynogu` / `9ba6ece1`) 2025-01 `Chrome Update` 三联特权服务 + 单空格 `DeviceAdmin` 与加壳隐藏 DEX 逆向剖析
 
 ## 1. 样本元数据与本地落盘路径
@@ -39,3 +46,26 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 ## 3. 面向检测体系的分层可解决性与评审边界
 
 - **SG + HSDR + 3B-Agent（可 100% 穿透加壳 ✅）**：即使外层 DEX 零可读代码，**SG** 仅凭 Manifest 契约异常组合即可高置信标黑；一旦运行期解壳后弹出 Chrome 更新诱导页并跳设置，**HSDR + page-tagger** 立即可在渲染层二次锁死。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — AndroidManifest.xml 加密不可解析，无任何可验证的诱导 UI 文本或无障碍入口，SG 无可靠可见面。
+- **落盘二进制精确校验**：`SHA-256 = 9ba6ece1a921ccf5dd5a13e4fcbf4fa64601d3503a5995ea30f6826eff94afa1` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/9ba6ece1a921ccf5/9ba6ece1a921ccf5dd5a13e4fcbf4fa64601d3503a5995ea30f6826eff94afa1.apk)
+
+**实证复核摘要**：实测清单被加密，无法取得任何 BIND_ACCESSIBILITY_SERVICE/AccessibilityService 证据（PERM_NO_A11Y），按严苛口径归为无无障碍的投递器子轨；MD 的三联特权服务与覆盖层描述均超出静态可证边界。
+
+**本地磁盘实测证据锚点**：
+- apk_parse_error 明确为 AndroidManifest.xml 加密需密码，全部权限面不可静态枚举
+- APK 含 5 个 dex（classes.dex~classes5.dex）、441 个条目、约 5.05MB，无原生 so，属清单加密的多 dex 载荷
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 宣称无障碍/DeviceAdmin/NotificationListener 三联特权服务与银行覆盖层，但实测 AndroidManifest.xml 加密需密码提取，a11y_and_perm_hits 缺失、flag 为 PERM_NO_A11Y，无法证实任何无障碍能力
+- MD 宣称无启动图标与 AOSP 调试证书签名，ground_truth 仅见 META-INF/ANDROIDD.RSA，其余不可验证
+<!-- CLAUDE_AUDIT_END -->

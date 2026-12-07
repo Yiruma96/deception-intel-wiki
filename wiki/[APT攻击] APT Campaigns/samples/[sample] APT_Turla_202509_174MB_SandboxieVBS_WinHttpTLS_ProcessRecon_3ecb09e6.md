@@ -1,22 +1,27 @@
 ---
 title: "俄 FSB Turla APT 2025-09 1.74MB 侦察脚本 Sandboxie.vbs（进程枚举 + WinHttp 忽略 TLS 校验外传实样）"
 type: sample_analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "Turla (Secret Blizzard)"
-sha256: "3ecb09e659bcb500f9f40d022579a09acb11aec3a92c03e7d3fd2e56982d9eea"
+sha256: 3ecb09e659bcb500f9f40d022579a09acb11aec3a92c03e7d3fd2e56982d9eea
 first_seen: "2025-09-29"
-source_pool: "live_malwarebazaar"
-parent_event: "[APT] Turla Secret Blizzard ApolloShadow 运营商中间人劫持安装伪造根证书.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Turla Secret Blizzard ApolloShadow 运营商中间人劫持安装伪造根证书.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\3ecb09e659bcb500\3ecb09e659bcb500f9f40d022579a09acb11aec3a92c03e7d3fd2e56982d9eea.vbs"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\3ecb09e659bcb500f9f40d022579a09acb11aec3a92c03e7d3fd2e56982d9eea.zip"
-attack_surface: ["Windows-VBS-APT-Recon-Implant", "Windows-WinHttp-TLS-Bypass"]
-coercion_mechanisms: ["security-tool-sandboxie-masquerade"]
-evasion_techniques: ["1.74mb-obfuscated-vbs-bloat", "winhttp-option4-13056-tls-ignore", "wmi-process-enumeration-exfil", "rundll32-curl-stage2"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\3ecb09e659bcb500\\3ecb09e659bcb500f9f40d022579a09acb11aec3a92c03e7d3fd2e56982d9eea.vbs"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\3ecb09e659bcb500f9f40d022579a09acb11aec3a92c03e7d3fd2e56982d9eea.zip"
+attack_surface: ["Windows VBS script", "WinHttp C2 exfil"]
+coercion_mechanisms: ["security-tool masquerade"]
+evasion_techniques: ["WinHttp TLS-validation-ignore", "XOR blob obfuscation"]
+solvable_layers: ["SG", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Turla Secret Blizzard ApolloShadow 运营商中间人劫持安装伪造根证书.md"
+deception_subtype: rat_loader_dropper
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # 俄 FSB Turla APT 2025-09 1.74MB 侦察脚本 Sandboxie.vbs（进程枚举 + WinHttp 忽略 TLS 校验外传实样）
 
 > **实测定位**：Wave 41 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,27 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 - **诱导心理机制**：`security-tool-sandboxie-masquerade`
 - **对抗逃逸特征**：`1.74mb-obfuscated-vbs-bloat`, `winhttp-option4-13056-tls-ignore`, `wmi-process-enumeration-exfil`, `rundll32-curl-stage2`
 - **分层落地判定**：`SG` 针对 `>500 KB` `.vbs` 同时出现 `WinHttp.WinHttpRequest.5.1` + `Option(4) = 13056` + 进程枚举 + `rundll32`/`curl` 直接标黑；`HSDR` 在 `wscript.exe` 枚举全机安全进程后向自签名 HTTPS 站点 POST 明文列表并拉起 `rundll32` 时阻断；`3B-Agent` 关联 Turla 战术指纹。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`rat_loader_dropper`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, 3B-Agent` — 样本全文可打印（printable_ratio=1.0），并且包含 HtmlFile+XOR 解密、WMI 进程枚举、WinHttp Option(4)=13056 忽略 TLS 校验并 POST 外传等明文行为特征，因此 SG 静态规则能够覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 3ecb09e659bcb500f9f40d022579a09acb11aec3a92c03e7d3fd2e56982d9eea` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/3ecb09e659bcb500/3ecb09e659bcb500f9f40d022579a09acb11aec3a92c03e7d3fd2e56982d9eea.vbs)
+
+**实证复核摘要**：1.74MB 纯文本 VBS（printable_ratio=1.0），字节级可见 XOR 解密、WMI 主机/进程信息收集与 WinHttp 忽略 TLS 校验的 POST 外传链，与 MD 手法描述吻合；但 urls 为空、C2 运行时拼接，家族归因与上游投递链已超出静态边界。
+
+**本地磁盘实测证据锚点**：
+- text_tail 实测：经 WScript.Network 收集计算机名/用户名/域，并用 WMI "Select * from Win32_Process" 枚举进程后拼接；urls 为空，C2 地址由运行时变量 conc 拼接，静态不可见。
+- text_head/text_tail 实测：以 CreateObject("HtmlFile") 写入 HTML 文档实现 XOR 解密，尾部 WinHttp.WinHttpRequest.5.1 设 Option(4)=13056 关闭 TLS 校验后 POST 外传。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 文件名标注 174MB，实测 size=1,742,813 字节（约 1.74MB），MD 标题 1.74MB 与实际一致
+- Turla/Secret Blizzard 家族归因与 first_seen 2025-09-29 无法由静态字节独立复核
+- ui_pwd_hits 含 cvv/bank 但 has_pwd_input=false，未见 UI 密码框，诱骗面仅为 Sandboxie 文件名伪装
+<!-- CLAUDE_AUDIT_END -->

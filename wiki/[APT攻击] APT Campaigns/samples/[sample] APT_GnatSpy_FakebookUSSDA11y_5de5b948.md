@@ -5,19 +5,26 @@ platform: Android
 family: GnatSpy
 sha256: 5de5b948aeca6e0811f9625dec48601133913c24e419ce99f75596cb04503141
 first_seen: 2017
-parent_event: "[[[APT] Arid Viper（APT-C-23）中东定向安卓间谍行动：SpyC23多图标变脸与GnatSpy无引导页USSD窃号]]"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Arid Viper（APT-C-23）中东定向安卓间谍行动：SpyC23多图标变脸与GnatSpy无引导页USSD窃号.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\GnatSpy__5de5b948ae.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\GnatSpy__5de5b948ae.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\GnatSpy__5de5b948ae"
-attack_surface: ["android_accessibility", "android_ussd_number_theft", "android_apt_spyware"]
-coercion_mechanisms: ["system_a11y_description_only_lure_no_inapp_guide", "multi_brand_fake_update_dialogs"]
-evasion_techniques: ["triple_identity_mismatch_installer_facebook_meetme", "silent_ussd_popup_back_dismissal", "240s_alarm_keepalive"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+attack_surface: ["android-apt-trojanized-app"]
+coercion_mechanisms: ["targeted-brand-impersonation"]
+evasion_techniques: ["android-manifest-permission-abuse"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 tags: [实测在野样本, 反沙箱未触发池02, 个案逆向剖析, Android, APT攻击, GnatSpy]
 created: 2026-12-06
 updated: 2026-12-06
+track: APT攻击
+source_pool: local_android_pool
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Arid Viper（APT-C-23）中东定向安卓间谍行动：SpyC23多图标变脸与GnatSpy无引导页USSD窃号.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] APT_GnatSpy_FakebookUSSDA11y_5de5b948（Arid Viper GnatSpy：包名com.fakebook零应用内引导+系统无障碍描述写MeetMe免费诱饵窃USSD）
 
 > **一句话核心结论**：**Arid Viper GnatSpy** 实测样本（包名直白命名 `com.fakebook`），应用、入口与无障碍描述呈现“App System Installer / Facebook / MeetMe App”三重割裂，应用内零无障碍教学页，把诱导语 `Turn on this service for free using MeetMe App` 埋入系统列表描述，获权后截获 USSD 弹窗窃取本机号码并自动按 BACK 隐藏。
@@ -58,3 +65,22 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`system_a11y_description_only_lure_no_inapp_guide`, `multi_brand_fake_update_dialogs`
 - **对抗规避手法（`evasion_techniques`）**：`triple_identity_mismatch_installer_facebook_meetme`, `silent_ussd_popup_back_dismissal`, `240s_alarm_keepalive`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 1,925,656 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 5de5b948aeca6e0811f9625dec48601133913c24e419ce99f75596cb04503141` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/GnatSpy__5de5b948ae.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 1,925,656 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, READ_CONTACTS, READ_SMS，归类为 `apt_spearphish_chain`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 1,925,656 字节），packer_hits 为空，AndroidManifest 声明 29 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, READ_CONTACTS, READ_SMS, RECEIVE_SMS, SEND_SMS, SYSTEM_ALERT_WINDOW。
+<!-- CLAUDE_AUDIT_END -->

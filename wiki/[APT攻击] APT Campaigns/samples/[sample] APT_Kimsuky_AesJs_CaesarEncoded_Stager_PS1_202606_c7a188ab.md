@@ -1,22 +1,27 @@
 ---
 title: "朝鲜 Kimsuky APT 2026-06 轻量级过渡加载器（%TEMP%\aes.js 释放 + 凯撒混淆 -EncodedCommand 实样）"
 type: sample_analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "Kimsuky (Emerald Sleet)"
-sha256: "c7a188ab266894b9e7835d44ae4f118cf45901794f7052d1234df3390c284f43"
+sha256: c7a188ab266894b9e7835d44ae4f118cf45901794f7052d1234df3390c284f43
 first_seen: "2026-06-16"
-source_pool: "live_malwarebazaar"
-parent_event: "[APT] Kimsuky假冒Daily NK韩文媒体邮件诱开CHM触发Shortcut窃密.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Kimsuky假冒Daily NK韩文媒体邮件诱开CHM触发Shortcut窃密.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\c7a188ab266894b9\c7a188ab266894b9e7835d44ae4f118cf45901794f7052d1234df3390c284f43.ps1"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\c7a188ab266894b9e7835d44ae4f118cf45901794f7052d1234df3390c284f43.zip"
-attack_surface: ["Windows-PowerShell-JS-Stager", "APT-MultiStage-Loader"]
-coercion_mechanisms: ["post-lure-staging-dropper"]
-evasion_techniques: ["caesar-shift-10-14-cmd-args", "temp-aes-js-staging", "hidden-encodedcommand-spawn", "random-8char-artifact-generator"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\c7a188ab266894b9\\c7a188ab266894b9e7835d44ae4f118cf45901794f7052d1234df3390c284f43.ps1"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\c7a188ab266894b9e7835d44ae4f118cf45901794f7052d1234df3390c284f43.zip"
+attack_surface: ["PowerShell stager", "multi-stage loader"]
+coercion_mechanisms: ["upstream spearphish lure"]
+evasion_techniques: ["Caesar/ROT13 obfuscation", "hidden encoded command"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Kimsuky假冒Daily NK韩文媒体邮件诱开CHM触发Shortcut窃密.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # 朝鲜 Kimsuky APT 2026-06 轻量级过渡加载器（%TEMP%\aes.js 释放 + 凯撒混淆 -EncodedCommand 实样）
 
 > **实测定位**：Wave 38 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -55,3 +60,25 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 - **诱导心理机制**：`post-lure-staging-dropper`
 - **对抗逃逸特征**：`caesar-shift-10-14-cmd-args`, `temp-aes-js-staging`, `hidden-encodedcommand-spawn`, `random-8char-artifact-generator`
 - **分层落地判定**：`SG` 同样以凯撒字符位移代码模板 + `'-Encode'+'dComman'+'d'` 切片特征秒级命中；`HSDR` 在 PowerShell 向 `%TEMP%` 写入 `.js` 并紧接派生隐藏 `-EncodedCommand` 子进程时阻断；`3B-Agent` 关联三日 Kimsuky 家族图谱高危告警。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 含明确 SG 信号：明文可见 %TEMP%\aes.js 下载落盘与 -EncodedCommand/-WindowStyle Hidden 隐藏执行链。
+- **落盘二进制精确校验**：`SHA-256 = c7a188ab266894b9e7835d44ae4f118cf45901794f7052d1234df3390c284f43` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/c7a188ab266894b9/c7a188ab266894b9e7835d44ae4f118cf45901794f7052d1234df3390c284f43.ps1)
+
+**实证复核摘要**：该样本为 Kimsuky 链路的明文 PowerShell 过渡加载器，静态可见远程下载、%TEMP% 落盘与隐藏编码命令执行；文件本身无 UI 欺骗元素，诱骗位于上游邮件/CHM 环节，分析为全文字节级核验。
+
+**本地磁盘实测证据锚点**：
+- 头部以字符串拼接请求 hxxp://ryo[.]gamer[.]free/aes[.]js 并落盘 %TEMP%\aes.js，另有 ROT13 串 uggc://elb[.]tnzre[.]serr 解出同一域名。
+- 尾部以位移 10/14 还原 -ExecutionPolicy Bypass、-WindowStyle Hidden、-EncodedCommand 并隐藏派生；5,047 字节全明文，SHA-256 与 MD 一致。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- urls 字段为空，但正文以字符串拼接构造下载地址，静态提取未归一化
+<!-- CLAUDE_AUDIT_END -->

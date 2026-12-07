@@ -30,6 +30,3 @@ Objective-See在2024年度macOS恶意软件报告中披露PyStealer窃密战役�
 - [The Mac Malware of 2024: PyStealer Ad-Hoc Signed Fake PDF Application](https://objective-see.org/downloads/MacMalware_2024.pdf)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] macOS_Covid_UPXFakeAppleTracker_78318061|[sample] macOS_Covid_UPXFakeAppleTracker_78318061（SentinelOne披露OSX.Covid 704KB UPX加壳样本：借疫情热点冒充苹果官方组件投毒macOS）]]（`sha256:783180617285` · 本地实样已落盘）
-- [[samples/[sample] macOS_Pwnet_UPXFontFixDropper_9a879286|[sample] macOS_Pwnet_UPXFontFixDropper_9a879286（OSX.Pwnet UPX加壳僵尸后门：假字体修复包fontfix.zip投放与LaunchAgents持久化）]]（`sha256:9a8792864ac0` · 本地实样已落盘）
-- [[samples/[sample] macOS_Revir_FakeImageDMGDropper_b1e52289|[sample] macOS_Revir_FakeImageDMGDropper_b1e52289（OSX.Revir/Imuler伪装图像与DMG文档双载体诱点执行并拉取二阶段后门）]]（`sha256:b1e52289977e` · 本地实样已落盘）

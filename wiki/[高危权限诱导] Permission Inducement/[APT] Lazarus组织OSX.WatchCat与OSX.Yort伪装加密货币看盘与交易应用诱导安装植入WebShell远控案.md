@@ -30,4 +30,3 @@ SentinelOne（Phil Stokes）与Objective-See剖析朝鲜Lazarus组织针对macOS
 - [The Mac Malware of 2020: Lazarus OSX.WatchCat and OSX.Yort Backdoor Analysis](https://objective-see.org/downloads/MacMalware_2020.pdf)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] macOS_LazarusYort_DotHiddenFlash_ValidMacDevCert_e472ffb6|[sample] macOS_LazarusYort_DotHiddenFlash_ValidMacDevCert_e472ffb6（朝鲜Lazarus OSX.Yort实样：持有有效Apple开发者签名Oleg Krasilnikov+点号隐藏Mach-O .Flash Player+截屏与钥匙串窃密）]]（`sha256:e472ffb6fb34` · 本地实样已落盘）

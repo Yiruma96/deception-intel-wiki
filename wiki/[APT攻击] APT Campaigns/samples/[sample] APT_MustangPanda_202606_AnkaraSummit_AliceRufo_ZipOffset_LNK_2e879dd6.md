@@ -1,22 +1,27 @@
 ---
 title: "Mustang Panda APT 2026-06 安卡拉峰会简报诱饵 LNK（跨目录反搜父 ZIP 偏移 1029 字节切片提取实样）"
 type: sample_analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "MustangPanda (Earth Preta)"
-sha256: "2e879dd65f29a3785e37e1cc4c5dfe66e61c71e7304fc9d4fd1cf70fd660fce7"
+sha256: 2e879dd65f29a3785e37e1cc4c5dfe66e61c71e7304fc9d4fd1cf70fd660fce7
 first_seen: "2026-06-23"
-source_pool: "live_malwarebazaar"
-parent_event: "[APT] Mustang Panda（Earth Preta）外交公文ZIP与白加黑DLL侧载PlugX.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Mustang Panda（Earth Preta）外交公文ZIP与白加黑DLL侧载PlugX.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\2e879dd65f29a378\2e879dd65f29a3785e37e1cc4c5dfe66e61c71e7304fc9d4fd1cf70fd660fce7.lnk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\2e879dd65f29a3785e37e1cc4c5dfe66e61c71e7304fc9d4fd1cf70fd660fce7.zip"
-attack_surface: ["Windows-LNK-ParentZip-ByteOffset-Extract", "APT-Diplomatic-SpearPhishing"]
-coercion_mechanisms: ["nato-ankara-summit-diplomatic-briefing-lure"]
-evasion_techniques: ["recursive-home-zip-lookup", "raw-byte-offset-1029-extraction", "case-randomized-writeallbytes", "hidden-powershell-cmd-chain"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\2e879dd65f29a378\\2e879dd65f29a3785e37e1cc4c5dfe66e61c71e7304fc9d4fd1cf70fd660fce7.lnk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\2e879dd65f29a3785e37e1cc4c5dfe66e61c71e7304fc9d4fd1cf70fd660fce7.zip"
+attack_surface: ["lnk-shell-link", "cmd-execution"]
+coercion_mechanisms: ["ankara-summit-diplomatic-lure", "nato-briefing-theme"]
+evasion_techniques: ["raw-byte-offset-extraction", "case-randomized-writeallbytes"]
+solvable_layers: ["SG", "HSDR"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Mustang Panda（Earth Preta）外交公文ZIP与白加黑DLL侧载PlugX.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # Mustang Panda APT 2026-06 安卡拉峰会简报诱饵 LNK（跨目录反搜父 ZIP 偏移 1029 字节切片提取实样）
 
 > **实测定位**：Wave 40 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,26 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 - **诱导心理机制**：`nato-ankara-summit-diplomatic-briefing-lure`
 - **对抗逃逸特征**：`recursive-home-zip-lookup`, `raw-byte-offset-1029-extraction`, `case-randomized-writeallbytes`, `hidden-powershell-cmd-chain`
 - **分层落地判定**：`SG` 针对 `.lnk` 命令行出现 `ls -Pa $Home -Re -in '*.zip'` + `[System.IO.File]::OpenRead` + 偏移切片 + `'Writ'+'EAlLb'+'ytEs'` 设立 Mustang Panda 零误报专属特征；`HSDR` 阻断 `powershell -w h` 切片原始 ZIP 后调用 `tar` 或拉起非系统目录签名白程序侧载未知 DLL；`3B-Agent` 识别外交公文归档链。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR` — 是：LNK 直接指向系统 cmd.exe，可作为静态高危执行链命中；具体命令行与 PowerShell 环节未在实测串中呈现。
+- **落盘二进制精确校验**：`SHA-256 = 2e879dd65f29a3785e37e1cc4c5dfe66e61c71e7304fc9d4fd1cf70fd660fce7` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/2e879dd65f29a378/2e879dd65f29a3785e37e1cc4c5dfe66e61c71e7304fc9d4fd1cf70fd660fce7.lnk)
+
+**实证复核摘要**：样本为 2.2KB Windows LNK，实测静态指向系统 cmd.exe，符合 Mustang Panda 外交简报诱饵的投递器定位；偏移切片与隐藏命令链等关键细节未获实测支撑，静态边界止于元数据与单一行为串。
+
+**本地磁盘实测证据锚点**：
+- LNK 2,195 字节，SHA-256 2e879dd6…fce7 与 MD 一致，magic 4c000000 为标准 Shell Link 头
+- 可打印串中出现 cmd[.]exe 与 C:\Windows\System32\cmd[.]exe；urls 与密码输入均为空
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 称偏移 1029 字节切片提取、隐藏 PowerShell 命令链与大小写随机化 WriteAllBytes，ground_truth 无对应字段可复核
+- 实测 7 条可打印串仅见 cmd 相关路径，未见 PowerShell 参数或外联 URL，命令链细节无法证实
+<!-- CLAUDE_AUDIT_END -->

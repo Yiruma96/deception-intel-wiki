@@ -5,30 +5,28 @@ platform: Android
 family: Monokle-STC-APT
 sha256: 61f9f376728b19a992d6ea5bddb907eaeabf5fa85aaf97bd4c5d4030b523d9a7
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Monokle__61f9f37672.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Monokle__61f9f37672.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\Monokle__61f9f37672"
 source_pool: Pool02_UTG_NoA11y
 package_name: "org.thoughtcrime.securesms"
 year: 2019
 target_sdk: 26
 permission_count: 79
-attack_surface:
-  - apt_trojanized_signal_official_pkg
-  - android_silent_triple_settings_jump_loop
-coercion_mechanisms:
-  - zero_rationale_background_a11y_notif_overlay_jump_chain
-evasion_techniques:
-  - forged_microsoft_devoloper_typo_cert_79_perms
-  - hijacked_org_thoughtcrime_securesms_pkg
-  - fake_androidsecurity_and_androidnotificationsecure_labels
-solvable_layers:
-  - SG
-  - HSDR
-parent_event: "[APT] Monokle俄罗斯STC定向安卓间谍框架：Root静默写入与Xposed钩子免注册劫持无障碍.md"
+attack_surface: ["trojanized_official_app", "a11y_sms_screen_capture"]
+coercion_mechanisms: ["silent_permission_escalation"]
+evasion_techniques: ["official_app_repackaging", "excessive_permissions_79"]
+solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Monokle俄罗斯STC定向安卓间谍框架：Root静默写入与Xposed钩子免注册劫持无障碍.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-27
+track: APT攻击
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Monokle俄罗斯STC定向安卓间谍框架：Root静默写入与Xposed钩子免注册劫持无障碍.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] APT_Monokle_TrojanSignal79PermMicrosoftCert_61f9f376（俄罗斯STC APT Monokle木马化Signal 79权限：伪Microsoft/Devoloper证书+AndroidSecurity连环静默拉三权）
 
 > **一句话画像**：俄罗斯 STC `Monokle` APT 重打包 **`org.thoughtcrime.securesms`（Signal）** 79 权限实样（自签伪造 `O=Microsoft, CN=Devid Mur, OU=Devoloper`）：补齐 Monokle 跨全球四大主流加密通讯客户端（**Skype + Telegram + BBM + Signal**）的完整实测四联闭环；后台静默连续拉起无障碍（`AndroidSecurity`）、通知监听（`AndroidNotificationSecure`）与悬浮窗授权页直至全部获权。
@@ -67,3 +65,26 @@ wave: overnight-wave-27
   - **SG（静态图谱）**：核验官方包名-真证书强绑定（识别冒充 `com.sec.android.app.sysupdate`/`org.thoughtcrime.securesms`/`googie.` 及伪 `Brian Acton`/`Microsoft Devoloper`/`Google Inc.` 证书）、`isAccessibilityTool=true` 伪造、Manifest 属性污染、`LEANBACK_LAUNCHER` 无图标入口、字面量 `null` / `U+FFF8` 别名与全链路同形字归一化。
   - **HSDR（高敏行为识别）**：拦截全屏黑屏遮罩 + `performAction(CLICK)` 自授权、5 秒自消/100ms 延迟设置页叠窗、3–35 秒循环跳转及爱加密/DPT/原生 SO 运行期解密加载。
   - **page-tagger / 3B-Agent（语义研判）**：覆盖假已开启 `Switch`、暗黑“假取消按钮”、中文委婉替代词（“开启辅助权限”）、从众劝诱（“80% 用户已开启”）与银行令牌动态换标页面，严守良性工具误报率 `< 1%`。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 有条件含 SG：样本具备 AccessibilityService/AccessibilityNodeInfo 与 SYSTEM_ALERT_WINDOW、MediaProjection，运行时设置跳转与悬浮 UI 文案可被 UI 文本门控捕获（伪造标签本身未在可见字段中字节验证）
+- **落盘二进制精确校验**：`SHA-256 = 61f9f376728b19a992d6ea5bddb907eaeabf5fa85aaf97bd4c5d4030b523d9a7` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/Monokle__61f9f37672.apk)
+
+**实证复核摘要**：这是木马化官方 IM 的 Android APT 样本，辅助功能、短信、录屏与悬浮窗能力经字节级确认，属 android_accessibility_abuse 子类而非零无障碍投递器。证书伪造与包名劫持等名义细节受 GT 节选所限未完全复核，置信度记为中。
+
+**本地磁盘实测证据锚点**：
+- APK 为 40,632,703 字节、3,592 条目、3 个 dex，SHA-256 61f9f376… 与 MD 一致，packer_hits 为空（未加壳）
+- a11y_and_perm_hits 含 BIND_ACCESSIBILITY_SERVICE/AccESsibilityService/AccessibilityNodeInfo，叠加 READ_SMS、SEND_SMS、SYSTEM_ALERT_WINDOW、MediaProjection/createVirtualDisplay、PACKAGE_USAGE_STATS，权限清单计 79 项
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 宣称自签伪造 O=Microsoft 证书与劫持 org.thoughtcrime.securesms 包名，但可见 ground_truth 字段仅见 META-INF/MY.RSA 与权限清单，证书主题与包名比对未确认（GT 节选截断）
+- 批次标记 DUP_PKG_CLUSTER：该样本与同包名样本构成簇重复，需去重后再计入手法比例
+<!-- CLAUDE_AUDIT_END -->

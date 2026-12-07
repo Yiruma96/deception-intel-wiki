@@ -1,22 +1,27 @@
 ---
 title: "Android Ermac 拼写错误加密钱包诱饵 CrpyoCollector（34 权限 + 11 别名 + 黑屏窃密实样）"
 type: sample_analysis
-track: "密码框诱导"
-platform: "Android"
+track: 密码框诱导
+platform: Android
 family: "Ermac"
-sha256: "4ccf02c87de6c0bf718d9f8cdf6c61a9edc909fab1cdd7d497572e30fea1f580"
+sha256: 4ccf02c87de6c0bf718d9f8cdf6c61a9edc909fab1cdd7d497572e30fea1f580
 first_seen: "2022-12-13"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] ERMACV3与PixPirate银行覆盖层与即时支付劫持.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] ERMACV3与PixPirate银行覆盖层与即时支付劫持.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\4ccf02c87de6c0bf\4ccf02c87de6c0bf718d9f8cdf6c61a9edc909fab1cdd7d497572e30fea1f580.apk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\4ccf02c87de6c0bf718d9f8cdf6c61a9edc909fab1cdd7d497572e30fea1f580.zip"
-attack_surface: ["Android-Crypto-Wallet-Overlay-Phishing", "Android-Multi-Alias-Icon-Morphing", "Android-BlackScreen-Overlay"]
-coercion_mechanisms: ["crypto-yield-collector-app-lure"]
-evasion_techniques: ["11-launcher-activity-aliases", "screen-brightness-zero-stealth", "dynamic-dex-loader", "leaked-aosp-testkey"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\4ccf02c87de6c0bf\\4ccf02c87de6c0bf718d9f8cdf6c61a9edc909fab1cdd7d497572e30fea1f580.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\4ccf02c87de6c0bf718d9f8cdf6c61a9edc909fab1cdd7d497572e30fea1f580.zip"
+attack_surface: ["android-overlay-phishing", "accessibility-credential-harvest"]
+coercion_mechanisms: ["fake-banking-login-overlay"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] ERMACV3与PixPirate银行覆盖层与即时支付劫持.md"
+deception_subtype: mobile_banking_overlay
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Android Ermac 拼写错误加密钱包诱饵 CrpyoCollector（34 权限 + 11 别名 + 黑屏窃密实样）
 
 > **实测定位**：Wave 39 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,22 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`crypto-yield-collector-app-lure`
 - **对抗逃逸特征**：`11-launcher-activity-aliases`, `screen-brightness-zero-stealth`, `dynamic-dex-loader`, `leaked-aosp-testkey`
 - **分层落地判定**：`SG` 不依赖应用品牌名，直接以“11 Launcher 别名 + `a11y+admin` + `screen_brightness_zero` + 泄露 AOSP 证书”通杀整个 Ermac 换皮家族；`page-tagger` 与 `3B-Agent` 重点拦截覆盖在真实钱包 App 之上的助记词输入弹窗。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（3 DEX, 2,180,504 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 4ccf02c87de6c0bf718d9f8cdf6c61a9edc909fab1cdd7d497572e30fea1f580` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/4ccf02c87de6c0bf/4ccf02c87de6c0bf718d9f8cdf6c61a9edc909fab1cdd7d497572e30fea1f580.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（3 个 DEX 共 2,180,504 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES，归类为 `mobile_banking_overlay`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 3 个未加壳 DEX（总计 2,180,504 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES, READ_CONTACTS, READ_SMS, RECEIVE_SMS；内嵌 HTML/JS 资产 1 份。
+<!-- CLAUDE_AUDIT_END -->

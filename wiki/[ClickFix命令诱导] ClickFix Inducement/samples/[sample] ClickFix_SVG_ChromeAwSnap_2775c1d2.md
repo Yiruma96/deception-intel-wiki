@@ -1,23 +1,30 @@
 ---
 title: "[sample] ClickFix_SVG_ChromeAwSnap_2775c1d2（2025-11 2.1KB法院传票Court-Order.svg内嵌假Chrome Aw, Snap!崩溃页诱导Win+R）"
 category: ClickFix
-platform: Web/SVG
+platform: Windows
 family: ClickFix-SVGAwSnap
 sha256: 2775c1d2171875e487766b9da1816c5920049eee782d232b3ee2494c17b56089
 first_seen: 2025-11-13
-parent_event: "[[[事件] 假MS Word与Chrome编码错误弹窗How to fix诱粘贴命令加载DarkGate]]"
+parent_event: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] 假MS Word与Chrome编码错误弹窗How to fix诱粘贴命令加载DarkGate.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\2775c1d2171875e4\2775c1d2171875e487766b9da1816c5920049eee782d232b3ee2494c17b56089.svg"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\2775c1d2171875e487766b9da1816c5920049eee782d232b3ee2494c17b56089.zip"
-attack_surface: ["browser_svg_foreignobject_clickfix", "windows_run_dialog_social_engineering"]
-coercion_mechanisms: ["court_order_attachment_lure", "fake_chrome_aw_snap_crash_page", "missing_graphics_driver_win_r_cmd_coaching"]
-evasion_techniques: ["compact_2kb_svg_attachment", "svg_foreignobject_browser_ui_spoof"]
-solvable_layers: ["page-tagger", "HSDR", "3B-Agent", "SG"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\2775c1d2171875e4\\2775c1d2171875e487766b9da1816c5920049eee782d232b3ee2494c17b56089.svg"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\2775c1d2171875e487766b9da1816c5920049eee782d232b3ee2494c17b56089.zip"
+attack_surface: ["svg_attachment_lure", "fake_browser_crash_ui"]
+coercion_mechanisms: ["fake_browser_crash", "missing_driver_urgency"]
+evasion_techniques: ["svg_foreignobject_spoof", "utf16_encoded_powershell"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 tags: [实测在野样本, 个案逆向剖析, Web/SVG, ClickFix, ClickFix-SVGAwSnap]
 created: 2026-12-06
 updated: 2026-12-06
+track: ClickFix命令诱导
+source_pool: live_malwarebazaar
+parent_page: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] 假MS Word与Chrome编码错误弹窗How to fix诱粘贴命令加载DarkGate.md"
+deception_subtype: clickfix_clipboard_lure
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] ClickFix_SVG_ChromeAwSnap_2775c1d2（2025-11 2.1KB法院传票Court-Order.svg内嵌假Chrome Aw, Snap!崩溃页诱导Win+R）
 
 > **一句话核心结论**：2025-11-13 捕获的 2,153 字节精巧 ClickFix SVG 附件 `Court-Order.svg`，利用 `<svg><foreignObject>` 在浏览器内精准伪造 Google Chrome 经典崩溃页 `Aw, Snap!`，谎称“缺少图形驱动导致法院文件崩溃”，分步教学诱导受害者按 `Windows key + R` 并键入 `cmd` 执行远控载荷。
@@ -55,3 +62,22 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`court_order_attachment_lure`, `fake_chrome_aw_snap_crash_page`, `missing_graphics_driver_win_r_cmd_coaching`
 - **对抗规避手法（`evasion_techniques`）**：`compact_2kb_svg_attachment`, `svg_foreignobject_browser_ui_spoof`
 - **可解决分层（`solvable_layers`）**：`page-tagger`, `HSDR`, `3B-Agent`, `SG`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`clickfix_clipboard_lure`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — SVG 内嵌可解码的 UTF-16 PowerShell，明文含 DownloadFile 与 mshta 执行链，SG 可直接命中。
+- **落盘二进制精确校验**：`SHA-256 = 2775c1d2171875e487766b9da1816c5920049eee782d232b3ee2494c17b56089` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/2775c1d2171875e4/2775c1d2171875e487766b9da1816c5920049eee782d232b3ee2494c17b56089.svg)
+
+**实证复核摘要**：2.15 KB 全可读 SVG 利用 foreignObject 伪造 Chrome 崩溃页，内嵌可解码 UTF-16 PowerShell 下载并执行 HTA 载荷；静态字节可完整复核。
+
+**本地磁盘实测证据锚点**：
+- 2,153 字节 SVG 以 foreignObject 伪造 Chrome「Aw, Snap!」崩溃界面，并提示安装缺失的显卡驱动。
+- 内嵌 UTF-16 编码 PowerShell，从 hxxp://31[.]57[.]147[.]77:6464/gehtta 下载 update.hta 并以 mshta.exe 启动。
+<!-- CLAUDE_AUDIT_END -->

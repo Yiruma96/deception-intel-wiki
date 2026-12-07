@@ -1,22 +1,27 @@
 ---
 title: "Windows 2026-11 NetSupport / SnappyClient 伪装 EdgeSecure 极简 10KB MSI（冒充 GitHub Desktop 投放商业 RMM 实样）"
 type: sample_analysis
-track: "高危权限诱导"
-platform: "Windows"
+track: 高危权限诱导
+platform: Windows
 family: "NetSupport (SnappyClient)"
-sha256: "90bba4c2d5e07c42ebd2df49c2387a2a73bac01c970ddc9b7a98030c825b04a7"
+sha256: 90bba4c2d5e07c42ebd2df49c2387a2a73bac01c970ddc9b7a98030c825b04a7
 first_seen: "2026-11-05"
-source_pool: "live_malwarebazaar"
-parent_event: "[APT] MuddyWater 劫持机构邮箱诱装Atera-SimpleHelp合法RMM远控.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[APT] MuddyWater 劫持机构邮箱诱装Atera-SimpleHelp合法RMM远控.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\90bba4c2d5e07c42\90bba4c2d5e07c42ebd2df49c2387a2a73bac01c970ddc9b7a98030c825b04a7.msi"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\90bba4c2d5e07c42ebd2df49c2387a2a73bac01c970ddc9b7a98030c825b04a7.zip"
-attack_surface: ["Windows-MSI-WScript-Dropper", "Windows-Commercial-RMM-Abuse"]
-coercion_mechanisms: ["fake-github-desktop-installer-lure", "fake-edgesecure-product-branding"]
-evasion_techniques: ["tiny-10kb-msi-downloader", "wscript-remote-exe-fetch", "commercial-netsupport-rmm-payload"]
-solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\90bba4c2d5e07c42\\90bba4c2d5e07c42ebd2df49c2387a2a73bac01c970ddc9b7a98030c825b04a7.msi"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\90bba4c2d5e07c42ebd2df49c2387a2a73bac01c970ddc9b7a98030c825b04a7.zip"
+attack_surface: ["tiny-msi-downloader", "service-install-persistence"]
+coercion_mechanisms: ["fake-installer-branding"]
+evasion_techniques: ["tiny-10kb-container", "cab-payload-concealment"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[APT] MuddyWater 劫持机构邮箱诱装Atera-SimpleHelp合法RMM远控.md"
+deception_subtype: commercial_rmm_abuse
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # Windows 2026-11 NetSupport / SnappyClient 伪装 EdgeSecure 极简 10KB MSI（冒充 GitHub Desktop 投放商业 RMM 实样）
 
 > **实测定位**：Wave 39 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -55,3 +60,26 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`fake-github-desktop-installer-lure`, `fake-edgesecure-product-branding`
 - **对抗逃逸特征**：`tiny-10kb-msi-downloader`, `wscript-remote-exe-fetch`, `commercial-netsupport-rmm-payload`
 - **分层落地判定**：`SG` 针对 `<50 KB` 极简无商业签名 MSI 却包含 `wscript` + 外网 `.exe` URL 设立秒级阻断规则；`HSDR` 在 `msiexec.exe` 派生 `wscript` 下载可执行体并落地 `client32.exe`（NetSupport）时强拦截；`page-tagger` 与 `3B-Agent` 联动识别假 GitHub Desktop 分发页。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`commercial_rmm_abuse`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 10KB MSI 无可读 UI 文本，SG 不适用
+- **落盘二进制精确校验**：`SHA-256 = 90bba4c2d5e07c42ebd2df49c2387a2a73bac01c970ddc9b7a98030c825b04a7` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/90bba4c2d5e07c42/90bba4c2d5e07c42ebd2df49c2387a2a73bac01c970ddc9b7a98030c825b04a7.msi)
+
+**实证复核摘要**：10KB MSI 在容器层确认服务安装表与内嵌 cab，属典型微型投递器；NetSupport RMM 载荷与 GitHub Desktop 伪装在 ground_truth 中无字节证据，需重写证据并下调 SG 可解层。
+
+**本地磁盘实测证据锚点**：
+- OLE/MSI 仅 10,752 字节、printable_ratio=0.875，表结构含 ServiceInstall/ServiceControl/Password/Arguments 与 cab1[.]cab，符合微型投递器形态
+- sha256_actual=90bba4c2d5e07c42ebd2df49c2387a2a73bac01c970ddc9b7a98030c825b04a7 与 MD 一致
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ground_truth 无 NetSupport、EdgeSecure、GitHub Desktop 或 wscript 明文，RMM 载荷与品牌诱饵仅见于 MD 标题
+- MD 标注 SG 与 10KB 无 UI 文本容器不符
+<!-- CLAUDE_AUDIT_END -->

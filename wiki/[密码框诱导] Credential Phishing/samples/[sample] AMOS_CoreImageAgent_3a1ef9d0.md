@@ -3,19 +3,26 @@ title: "[sample] AMOS (CoreImageAgent-1.4.137 / 3a1ef9d0) 2026-12-06 6.7MB通用
 category: "[密码框诱导] Credential Phishing"
 date: "2026-12-06"
 family: "AMOS"
-platform: "macOS"
-sha256: "3a1ef9d0cc9efbec67f9c9d31318bc7208b0ce98c2ae067896587e9ae3d504eb"
+platform: macOS
+sha256: 3a1ef9d0cc9efbec67f9c9d31318bc7208b0ce98c2ae067896587e9ae3d504eb
 package: "CoreImageAgent-1.4.137"
-parent_event: "../[事件] Atomic macOS Stealer AMOS 2025演进新增持久化后门与ClickFix分发.md"
-local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\3a1ef9d0cc9efbec\\3a1ef9d0cc9efbec67f9c9d31318bc7208b0ce98c2ae067896587e9ae3d504eb.macho"
-local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\3a1ef9d0cc9efbec67f9c9d31318bc7208b0ce98c2ae067896587e9ae3d504eb.zip"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] Atomic macOS Stealer AMOS 2025演进新增持久化后门与ClickFix分发.md"
+local_sample_path: "C:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\3a1ef9d0cc9efbec\\\\3a1ef9d0cc9efbec67f9c9d31318bc7208b0ce98c2ae067896587e9ae3d504eb.macho"
+local_archive_path: "C:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\3a1ef9d0cc9efbec67f9c9d31318bc7208b0ce98c2ae067896587e9ae3d504eb.zip"
 sample_on_disk: true
-attack_surface: ["macos_fake_password_dialog", "macos_keychain_theft", "macos_browser_wallet_theft"]
-coercion_mechanisms: ["spoofed_apple_coreimage_identifier", "fake_system_password_prompt_chain"]
-evasion_techniques: ["macho_universal_fat_arm64_x86_64", "adhoc_codesign_spoofed_system_id", "full_string_obfuscation_base64_blobs"]
-solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+attack_surface: ["macOS-fat-Mach-O-infostealer", "obfuscated-strings"]
+coercion_mechanisms: ["fake-system-password-prompt"]
+evasion_techniques: ["full-string-base64-obfuscation", "adhoc-codesign-spoof"]
+solvable_layers: ["3B-Agent"]
+track: 密码框诱导
+source_pool: local_verified_archive
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Atomic macOS Stealer AMOS 2025演进新增持久化后门与ClickFix分发.md"
+deception_subtype: ui_fake_password_modal
+analysis_depth: opaque_binary_behavior_only
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] AMOS (`CoreImageAgent-1.4.137` / `3a1ef9d0`) 2026-12-06 6.7 MB 通用胖二进制 Mach-O 仿冒 Apple 系统守护进程逆向剖析
 
 ## 1. 样本元数据与本地落盘路径
@@ -38,3 +45,27 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 ## 3. 面向检测体系的分层可解决性与评审边界
 
 - **SG（Ad-Hoc 冒名系统守护进程 + 高熵字符串块）+ HSDR + page-tagger + 3B-Agent（四层可穿透 ✅）**：直接论证面向鸿蒙 PC / macOS 的**“窗口真实宿主身份校验（对抗系统认证伪造）+ 高敏口令校验行为联动”**为何能无视 2026 年最新全密文 Mach-O 混淆。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`ui_fake_password_modal`
+- **静态分析深度 (`analysis_depth`)**：`opaque_binary_behavior_only`
+- **诚实可解层级 (`solvable_layers`)**：`3B-Agent` — 不含 SG：printable_ratio 0.001 且字符串抽样全为随机 Base64 样串，静态不可解，MD 标注 SG 属越界。
+- **落盘二进制精确校验**：`SHA-256 = 3a1ef9d0cc9efbec67f9c9d31318bc7208b0ce98c2ae067896587e9ae3d504eb` · [本地样本直达](file:///C://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//3a1ef9d0cc9efbec//3a1ef9d0cc9efbec67f9c9d31318bc7208b0ce98c2ae067896587e9ae3d504eb.macho)
+
+**实证复核摘要**：样本为 6.7 MB 全串混淆的 fat Mach-O，按静态边界只能做行为层观测；AMOS 假密码弹窗定性来自家族与 MD 语境，无法由现有字节复核，MD 的 SG/page-tagger 可解层标注需改写。
+
+**本地磁盘实测证据锚点**：
+- 6,710,672 字节 fat Mach-O（magic `cafebabe`，2 个架构切片），printable_ratio 0.001、binary_string_count 16,281，所列 interesting_strings 全为随机 Base64 样串。
+- sha256 与 MD 一致（3a1ef9d0…504eb），仅能确认通用胖二进制形态与全串混淆特征，未见明文 URL、路径或 UI 文案。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ground_truth 的字符串抽样全为随机 Base64 样串，MD 所称假系统密码弹窗与仿冒 CoreImageAgent 无法由字节复核
+- MD 将 SG、page-tagger 列入 solvable_layers，但本件为不透明非网页二进制，静态不可解，应降为行为观测
+- MD 缺 source_pool 与标准 parent_page 字段（E8 标记）
+<!-- CLAUDE_AUDIT_END -->

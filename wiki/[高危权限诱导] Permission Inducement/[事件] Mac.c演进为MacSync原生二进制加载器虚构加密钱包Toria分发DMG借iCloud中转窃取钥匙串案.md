@@ -31,4 +31,3 @@ Moonlock Labs与卡巴斯基Securelist联合追踪由暗网廉价AppleScript窃�
 - [Moonlock Lab Investigation: Mac.c Stealer Targeting iCloud Keychain and Crypto Wallets](https://moonlock.com/new-mac-stealer-spreading)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] macOS_MacSync_Launcher_DMG_WhaleComplexSite_202607_12f1e8ea|macOS MacSync Launcher.dmg（2026-07 极简 115KB GPT 镜像与 whale-complex-site 投递实样）]]（`12f1e8ea44fa`，`macOS`，永久落盘验证）

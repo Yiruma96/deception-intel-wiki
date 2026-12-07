@@ -1,22 +1,27 @@
 ---
 title: "Android 2026-02 Coper 仿 Google Chrome（零桌面图标 + 39 权限三高危组件 + Debug/NP 双重签名实样）"
 type: sample_analysis
-track: "高危权限诱导"
-platform: "Android"
+track: 高危权限诱导
+platform: Android
 family: "Coper"
-sha256: "90ac64358498e62a5718e92d9ede7c7e0fb30aa39c6cc94d4ac38010208cc255"
+sha256: 90ac64358498e62a5718e92d9ede7c7e0fb30aa39c6cc94d4ac38010208cc255
 first_seen: "2026-02-03"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] Coper银行木马仿冒应用弹出设置授权指引诱开无障碍窃密截码.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Coper银行木马仿冒应用弹出设置授权指引诱开无障碍窃密截码.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\90ac64358498e62a\90ac64358498e62a5718e92d9ede7c7e0fb30aa39c6cc94d4ac38010208cc255.apk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\90ac64358498e62a5718e92d9ede7c7e0fb30aa39c6cc94d4ac38010208cc255.zip"
-attack_surface: ["Android-Accessibility-Abuse", "Android-DeviceAdmin-Persistence", "Android-Notification-Listener"]
-coercion_mechanisms: ["fake-google-chrome-update-lure", "hidden-zero-launcher-persistence"]
-evasion_techniques: ["zero-launcher-activity-hiding", "dual-cert-debug-plus-nanjing-np", "heavy-packer-stub-dex", "single-char-arsc-key"]
-solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\90ac64358498e62a\\90ac64358498e62a5718e92d9ede7c7e0fb30aa39c6cc94d4ac38010208cc255.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\90ac64358498e62a5718e92d9ede7c7e0fb30aa39c6cc94d4ac38010208cc255.zip"
+attack_surface: ["native_library_loading", "hidden_launcher_persistence"]
+coercion_mechanisms: ["fake_chrome_update_lure", "brand_impersonation"]
+evasion_techniques: ["native_payload_hiding", "minimal_apk_stub"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Coper银行木马仿冒应用弹出设置授权指引诱开无障碍窃密截码.md"
+deception_subtype: android_zero_a11y_dropper
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # Android 2026-02 Coper 仿 Google Chrome（零桌面图标 + 39 权限三高危组件 + Debug/NP 双重签名实样）
 
 > **实测定位**：Wave 38 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -55,3 +60,26 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`fake-google-chrome-update-lure`, `hidden-zero-launcher-persistence`
 - **对抗逃逸特征**：`zero-launcher-activity-hiding`, `dual-cert-debug-plus-nanjing-np`, `heavy-packer-stub-dex`, `single-char-arsc-key`
 - **分层落地判定**：`SG` 针对“品牌名 `Google Chrome` + 非 Google 包名 + `Android Debug`/`CN=np` 证书 + `launchers=0` + `a11y+admin+notif`”五联强特征直接零漏报判黑（完全不受主 DEX 加壳影响）；`HSDR` 在运行期阻断壳解密后拉起的无障碍自动点击与通知窃听；`page-tagger` 与 `3B-Agent` 联合兜底。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 清单与 UI 文案均未落地产出，SG 无可判文本，不能诚实认定其可解。
+- **落盘二进制精确校验**：`SHA-256 = 90ac64358498e62a5718e92d9ede7c7e0fb30aa39c6cc94d4ac38010208cc255` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/90ac64358498e62a/90ac64358498e62a5718e92d9ede7c7e0fb30aa39c6cc94d4ac38010208cc255.apk)
+
+**实证复核摘要**：同类 Coper 样本（libSxnHDX.so 覆盖四 ABI、单 dex、约 1.17MB）清单未能产出，“零桌面图标/39 权限”无法复核，且无无障碍服务声明；静态边界下应按 zero-a11y dropper 处理。
+
+**本地磁盘实测证据锚点**：
+- 实测 19 条目、单 classes.dex 与四 ABI libSxnHDX.so，META-INF 仅 ANDROIDD.RSA，APK 解析因压缩方法不支持而中断
+- ground_truth 无权限清单、a11y 命中与 total_dex_bytes 字段，零桌面图标与权限膨胀均不可复核
+
+**自查纠偏记录（较旧版报告修正项）**：
+- APK 解析失败且 manifest_permissions、a11y_and_perm_hits 缺失，MD 的“39 权限三高危组件/无障碍/通知监听”声明无实测支撑
+- cert_files 仅 ANDROIDD.RSA，双签名与南京 NP 说法仅 MD 单方陈述；单字符 ARSC 混淆亦未见 ground_truth 字段复核
+<!-- CLAUDE_AUDIT_END -->

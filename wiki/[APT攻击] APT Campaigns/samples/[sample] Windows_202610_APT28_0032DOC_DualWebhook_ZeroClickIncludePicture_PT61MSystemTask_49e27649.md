@@ -1,22 +1,27 @@
 ---
 type: sample-analysis
 title: "Windows 2026-10 俄罗斯 GRU APT28 双 Webhook 间谍文档 0032.doc（零点击 INCLUDEPICTURE 已读回执 + Enable Content 宏建 61 分钟 SYSTEM 任务 + HTML 表单自动回传实样）"
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "APT28-DualWebhook-DOCM"
-sha256: "49e276498fc4e7d65ebf9fa2acf64ec2a0c25e75ac621cd6a203d64fb75aa495"
+sha256: 49e276498fc4e7d65ebf9fa2acf64ec2a0c25e75ac621cd6a203d64fb75aa495
 sample_date: "2026-10-20"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
 local_sample_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/49e276498fc4e7d6/49e276498fc4e7d65ebf9fa2acf64ec2a0c25e75ac621cd6a203d64fb75aa495.doc"
 local_archive_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/raw/49e276498fc4e7d65ebf9fa2acf64ec2a0c25e75ac621cd6a203d64fb75aa495.zip"
-parent_page: "[APT] APT28（Forest Blizzard）Operation RoundPress Webmail XSS静默窃密.md"
-attack_surface: ["Windows-Word-VBA-Macro", "Windows-Word-IncludePicture-Tracking", "APT-Browser-Form-Covert-Exfil"]
-coercion_mechanisms: ["hidden-document-enable-content-banner-lure"]
-evasion_techniques: ["zeroclick-includepicture-webhook-read-receipt", "pt61m-author-system-scheduled-task-xml", "html-onload-form-submit-covert-exfil"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT28（Forest Blizzard）Operation RoundPress Webmail XSS静默窃密.md"
+attack_surface: ["word_document_macro", "browser_form_c2"]
+coercion_mechanisms: ["enable_content_macro_lure", "zeroclick_tracking_beacon"]
+evasion_techniques: ["includepicture_read_receipt", "scheduled_task_persistence"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] APT28（Forest Blizzard）Operation RoundPress Webmail XSS静默窃密.md"
+deception_subtype: office_macro_or_template
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # Windows 2026-10 俄罗斯 GRU APT28 双 Webhook 间谍文档 0032.doc（零点击 INCLUDEPICTURE 已读回执 + Enable Content 宏建 61 分钟 SYSTEM 任务 + HTML 表单自动回传实样）
 
 > 归属主线：`APT攻击` | 平台：`Windows` | 家族：`APT28-DualWebhook-DOCM` | 关联事件页：[[[APT] APT28（Forest Blizzard）Operation RoundPress Webmail XSS静默窃密]]
@@ -48,3 +53,26 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 
 - **可覆盖检测层**：`SG, HSDR, 3B-Agent`
 - **分层检出与防御落地**：`SG` 解析 OOXML `document.xml.rels` 拦截外联 `webhook.site` `INCLUDEPICTURE` 并在 `vbaProject.bin` 命中 `<Task><Author>SYSTEM</Author>` + `document.forms[0].submit()` 直接 100% 判黑；`HSDR` 阻断 `WINWORD.EXE` 写任务 XML 或派生浏览器打开本地自动提交 HTML。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`office_macro_or_template`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 文档依赖 Enable Content 横幅诱导，但 ground_truth 未解出正文文本，SG 所需 UI 串在本层不可确认。
+- **落盘二进制精确校验**：`SHA-256 = 49e276498fc4e7d65ebf9fa2acf64ec2a0c25e75ac621cd6a203d64fb75aa495` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/49e276498fc4e7d6/49e276498fc4e7d65ebf9fa2acf64ec2a0c25e75ac621cd6a203d64fb75aa495.doc)
+
+**实证复核摘要**：该 39,811 字节文档实为 OOXML ZIP 容器（24 条目），顶层静态解析未暴露宏正文与网络指标，仅容器级元数据可确认。MD 的宏行为与回传链路属压缩包内部证据，判定停留于静态元数据加行为边界，需解压后重写证据链。
+
+**本地磁盘实测证据锚点**：
+- ground_truth 实测文件 39,811 字节，magic_hex=504b0304、apk_entries=24，sha256 与 MD 一致；属非 APK 容器，不触发 APK 零 dex 边界规则。
+- 静态解析未提取到任何 urls、宏明文串或证书文件，MD 中的零点击 INCLUDEPICTURE 与持久化证据需解压 vbaProject 后复核。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ground_truth 仅提供 ZIP 容器级元数据（24 个条目、dex_count=0、urls 为空），MD 所述双 webhook、61 分钟 SYSTEM 计划任务与 HTML 表单回传均位于压缩包内部，顶层静态解析无法佐证
+- 样本扩展名为 .doc 但 magic 为 504b0304（ZIP/OOXML），命名与真实容器格式不一致，证据表述需以容器事实为准
+<!-- CLAUDE_AUDIT_END -->

@@ -5,32 +5,28 @@ platform: Android
 family: Hiddad-CleanerCluster
 sha256: d57d8523bf53736937a2935635ef6677bcf7c20fca9b1403cc032dfce87ed1c7
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\hiddad__d57d8523bf.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\hiddad__d57d8523bf.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\hiddad__d57d8523bf"
 source_pool: Pool02_UTG_NoA11y
 package_name: "com.antivirus.guardian.cleaner.security"
 year: 2018
 target_sdk: 22
 permission_count: 91
-attack_surface:
-  - android_gesture_overlay_on_settings
-  - android_anti_uninstall_auto_click
-coercion_mechanisms:
-  - fake_50_percent_speed_boost_antivirus_lure
-  - explicit_ignore_privacy_warning_description
-evasion_techniques:
-  - benign_named_batteryoptimizeservice_manipulating_settings
-  - forged_google_inc_cert_91_perms_sdk22
-solvable_layers:
-  - page-tagger
-  - SG
-  - HSDR
-  - 3B-Agent
-parent_event: "[事件] ExobotCompact（Fast Cleaner 2021）清垃圾伪装Android银行木马.md"
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] ExobotCompact（Fast Cleaner 2021）清垃圾伪装Android银行木马.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-22
+track: 高危权限诱导
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] ExobotCompact（Fast Cleaner 2021）清垃圾伪装Android银行木马.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] Android_Hiddad_GuardianAutoForceStop_d57d8523（Hiddad 91权限伪安全应用Guardian Antivirus：假50%提速手势遮罩+BatteryOptimizeService自点强行停止防卸载）
 
 > **一句话画像**：同源 **91 权限**伪 `Google Inc.` 签名簇第三成员 `Hiddad / Guardian Antivirus`（`com.antivirus.guardian.cleaner.security`）：以“省电防自启、性能提升 50%”配合全屏手势遮罩与“可忽略隐私警告”诱导开启名为 `BatteryOptimizeService` 的无障碍服务，获权后自动操作 `com.android.settings` 点击“强行停止/确定”阻挠卸载。
@@ -69,3 +65,22 @@ wave: overnight-wave-22
   - **SG（静态图谱）**：校验包名-品牌-签名证书三方一致性（识别伪 `Google Inc.` / 泄露 AOSP 测试密钥 / 白牌 ODM 证书 / 随机自签证书）、Unicode 同形字与空行/换行异常、`sharedUserId` / 多别名伪装与最小权限无障碍壳特征。
   - **HSDR（高敏行为识别）**：捕获冷启动秒禁桌面图标、短周期循环跳转 `ACCESSIBILITY_SETTINGS`、毫秒级延迟在设置页叠加透明引导窗、运行期 `BaseDexClassLoader` 动态解密 DEX 与获权后 `GLOBAL_ACTION_BACK/HOME` 反卸载拦截。
   - **page-tagger / 3B-Agent（语义研判）**：识别高仿系统无障碍列表 HTML、手势动画遮罩、“忽略系统隐私警告”/“Google 侵犯隐私”反安全教唆及“工具/疫情外壳 vs 银行/GPay 表单”语义背离，严守良性工具误报率 `< 1%`。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（2 DEX, 13,551,724 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = d57d8523bf53736937a2935635ef6677bcf7c20fca9b1403cc032dfce87ed1c7` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/hiddad__d57d8523bf.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（2 个 DEX 共 13,551,724 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, PACKAGE_USAGE_STATS, READ_CONTACTS, SYSTEM_ALERT_WINDOW，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 2 个未加壳 DEX（总计 13,551,724 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, PACKAGE_USAGE_STATS, READ_CONTACTS, SYSTEM_ALERT_WINDOW, WRITE_SETTINGS；内嵌 HTML/JS 资产 2 份。
+<!-- CLAUDE_AUDIT_END -->

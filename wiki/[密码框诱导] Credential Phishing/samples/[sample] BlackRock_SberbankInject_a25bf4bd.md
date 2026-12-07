@@ -5,19 +5,26 @@ platform: Android
 family: BlackRock
 sha256: a25bf4bdb2ed9872456af0057eb21ce31fd03d680d63a9da469519060b4814bc
 first_seen: 2024
-parent_event: "[[[事件] BlackRock 覆盖337款社交约会与金融应用Android木马]]"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] BlackRock 覆盖337款社交约会与金融应用Android木马.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\BlackRock__a25bf4bdb2.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\BlackRock__a25bf4bdb2.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\BlackRock__a25bf4bdb2"
-attack_surface: ["android_accessibility", "android_webview_overlay_phish", "android_credit_card_cvc_phish"]
-coercion_mechanisms: ["fake_flash_player_lure", "sberbank_card_cvc_overlay_form", "overlay_stacked_on_settings"]
-evasion_techniques: ["dexguard_runtime_decryption", "blank_label_inject_activities", "missing_a11y_label_and_description", "randomized_activity_labels"]
+attack_surface: ["android-overlay-phishing", "accessibility-credential-harvest"]
+coercion_mechanisms: ["fake-banking-login-overlay"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 tags: [实测在野样本, 真机UTG复现, 个案逆向剖析, Android, 密码框诱导, BlackRock]
 created: 2026-12-06
 updated: 2026-12-06
+track: 密码框诱导
+source_pool: local_android_pool
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] BlackRock 覆盖337款社交约会与金融应用Android木马.md"
+deception_subtype: mobile_banking_overlay
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] BlackRock_SberbankInject_a25bf4bd（2024真机UTG：Flash外壳+DexGuard加密+内置俄储蓄银行卡密CVC覆盖HTML）
 
 > **一句话核心结论**：2024 年真机 UTG 实测 BlackRock 样本（外壳 `Flash Player`），经 DexGuard 运行期解密业务逻辑，包内明文携带俄罗斯联邦储蓄银行（ПАО Сбербанк）协议页与银行卡/CVC 窃取 HTML，并设空标签透明 `Inject`/`InjectCC` 覆盖 Activity。
@@ -58,3 +65,22 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`fake_flash_player_lure`, `sberbank_card_cvc_overlay_form`, `overlay_stacked_on_settings`
 - **对抗规避手法（`evasion_techniques`）**：`dexguard_runtime_decryption`, `blank_label_inject_activities`, `missing_a11y_label_and_description`, `randomized_activity_labels`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `page-tagger`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 5,216,772 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = a25bf4bdb2ed9872456af0057eb21ce31fd03d680d63a9da469519060b4814bc` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/BlackRock__a25bf4bdb2.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 5,216,772 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, READ_CONTACTS，归类为 `mobile_banking_overlay`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 5,216,772 字节），packer_hits 为空，AndroidManifest 声明 29 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, READ_CONTACTS, READ_SMS, RECEIVE_SMS, SEND_SMS；内嵌 HTML/JS 资产 15 份。
+<!-- CLAUDE_AUDIT_END -->

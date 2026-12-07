@@ -7,13 +7,24 @@ track: 密码框诱导
 source: MalwareBazaar / ThreatFabric
 first_seen: "2025-10"
 analyzed_at: 2026-12-06
-analysis_depth: deep_manual
+analysis_depth: deep_byte_verified
 ui_self_check: "受害者安装伪装为 Preemix Box 且签名冒充 Google Chrome 的 Sturnus 木马后，先被假应用更新页（overlay.html）诱导开启无障碍/设备管理器/通知监听，随后在打开银行 App 时遭 HTML 登录覆盖层窃密，后台转账时被全屏假「Android System Update」黑屏页（black.html）遮挡视线。"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\0cf970d2ee94c444\\0cf970d2ee94c44408ab6cbcaabfee468ac202346b9980f240c2feb9f6eb246d.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\0cf970d2ee94c44408ab6cbcaabfee468ac202346b9980f240c2feb9f6eb246d.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\0cf970d2ee94c444\\\\0cf970d2ee94c44408ab6cbcaabfee468ac202346b9980f240c2feb9f6eb246d.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\0cf970d2ee94c44408ab6cbcaabfee468ac202346b9980f240c2feb9f6eb246d.zip"
 sample_on_disk: true
+platform: Android
+source_pool: local_verified_archive
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Sturnus借HTML覆盖层与无障碍窃取欧洲网银凭据及加密聊天.md"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] Sturnus借HTML覆盖层与无障碍窃取欧洲网银凭据及加密聊天.md"
+deception_subtype: mobile_banking_overlay
+attack_surface: ["android-overlay-phishing", "accessibility-credential-harvest"]
+coercion_mechanisms: ["fake-banking-login-overlay"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [深度样本剖析] Sturnus / Preemix Box（`com.uvxuthoq.noscjahae` · `0cf970d2ee94` · 假系统更新黑屏页 × 三重特权服务 × HTML 覆盖层实证）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -60,3 +71,22 @@ sample_on_disk: true
 
 - **假系统更新全屏覆盖强判据（`page-tagger` + 窗口归属校验）**：任何**非系统 OTA 包名**（如 `com.uvxuthoq.noscjahae`）通过 `WebView` 全屏渲染含 `"Android System Update"` + `"Installing system update"` + `"Do not turn off your device"` + 进度条的纯黑遮罩页，属于 **100% 恶意黑屏掩护特征**，零误报（真实 Android 系统 OTA 绝不由随机三方包名在普通 WebView 内渲染）。
 - **伪大厂自签证书 + 极简无障碍描述（SG 静态锚点）**：证书 `O=Google Inc / CN=Google Chrome` 但公钥指纹非官方 Google 签名、同时挂载无障碍 + 设备管理器 + 通知监听三大服务，静态与运行期均可直接高置信拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 4,083,312 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 0cf970d2ee94c44408ab6cbcaabfee468ac202346b9980f240c2feb9f6eb246d` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//0cf970d2ee94c444//0cf970d2ee94c44408ab6cbcaabfee468ac202346b9980f240c2feb9f6eb246d.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 4,083,312 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES, READ_CONTACTS，归类为 `mobile_banking_overlay`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 4,083,312 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES, READ_CONTACTS, READ_SMS, RECEIVE_SMS, SEND_SMS；内嵌 HTML/JS 资产 11 份。
+<!-- CLAUDE_AUDIT_END -->

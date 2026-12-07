@@ -20,18 +20,14 @@
 
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] Android_202504_Anubis_TrojanizedTurkishFinance_FakeGoogleCert_9fc2e5d3|Android 2025-04 Anubis 重打包土耳其金融应用 Döviz Altın Borsa（伪造 Google Inc. 证书 + 重置锁屏密码原语实样）]]（`9fc2e5d32b4a` · `Android` · 本地实样已落盘）
 - [[samples/[sample] Android_Ermac_CrpyoCollector_TypoCrypto_11Aliases_4ccf02c8|Android Ermac 拼写错误加密钱包诱饵 CrpyoCollector（34 权限 + 11 别名 + 黑屏窃密实样）]]（`4ccf02c87de6`，`Android`，永久落盘验证）
 - [[samples/[sample] Android_TeaBot_VoiceMail_17Perms_KeyguardWebView_b88e7421|[sample] Android_TeaBot_VoiceMail_17Perms_KeyguardWebView_b88e7421（TeaBot/Anatsa银行木马仿VoiceMail：仅17权限+三英文随机词包名angry.grant.doll+泄露AOSP密钥+锁屏与WebView覆盖）]]（`sha256:b88e7421bc61` · 本地实样已落盘）
 
 | 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |
 | `Cerberus` / `com.cave.series` | `8beae1f6b21cec17...` | 桌面名 27 个纯空格隐身 + 无障碍/设备管理器伪装土耳其语 `ANDROID GUNCELLEME` + `<force-lock/>` & `<wipe-data/>` + Android Debug 签名 | [查看完整逆向](./samples/%5Bsample%5D%20Cerberus_com.cave.series_8beae1f6.md) |
-| `Cerberus` / `com.hmxuxgdngpi.bkqrlzkuwzuj` | `a52d2105d680d029...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `READ_CONTACTS`, `READ_SMS`, `RECEIVE_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Cerberus_com.hmxuxgdngpi.bkqrlzkuwzuj_a52d2105.md) |
-| `Ermac` / `com.jakedegivuwuwe.yewo` | `d0279f6afa15e292...` | 高危权限: `CALL_PHONE`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_CONTACTS`, `READ_SMS` | [查看完整逆向](./samples/%5Bsample%5D%20Ermac_com.jakedegivuwuwe.yewo_d0279f6a.md) |
 
 ### 汇聚信源与样本
 * [Hunt.io: ERMAC V3.0 Banking Trojan Source Code Leak Analysis (2025)](https://hunt.io/blog/ermac-v3-banking-trojan-source-code-leak)
 * [Zimperium: Mobile Fraud in 2026 — Malware Actively Targeting Mobile Banking Apps in LATAM (PixPirate) (2026)](https://zimperium.com/blog/mobile-fraud-in-2026-malware-is-actively-targeting-mobile-banking-apps-in-latam)
 - [PixPirate (`com.dam.ninth` / `911fa473`) — 基于国产Auto.js Rhino引擎的巴西即时支付木马与TYPE_ACCESSIBILITY_OVERLAY遮蔽实测逆向](samples/[sample]%20PixPirate_com.dam.ninth_911fa473.md)
-- [[[sample] BrasDex_GoogleDocsDualBtnTrap_b1441243]] — 巴西即时支付木马 **BrasDex** 极具欺骗性的交互陷阱样本（`com.mydocs.documents`，`Google Docs`）：弹窗表面提供“继续（Continuar）”与“取消（Cancelar）”两个按钮，逆向实证**两个按钮竟绑定同一个监听器，点取消同样强制跳转系统无障碍设置**诱开 `Ativar Google Docs`。

@@ -1,23 +1,28 @@
 ---
 title: "APT 2025-06 伊朗 APT35 三重多态加载器 APT35.PS1（LNK 切出 PDF+ZIP 双面文件 + odbcconf regsvr LOLBin 实样）"
 type: sample-analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "APT35-TriplePolyglot-OdbcConf"
-sha256: "9acff7d8ab658232fbe8d6ca645366532489b57699fca899d7f6376bcd4a868b"
+sha256: 9acff7d8ab658232fbe8d6ca645366532489b57699fca899d7f6376bcd4a868b
 first_seen: "2025-06-09"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\9acff7d8ab658232\9acff7d8ab658232fbe8d6ca645366532489b57699fca899d7f6376bcd4a868b.ps1"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\9acff7d8ab658232fbe8d6ca645366532489b57699fca899d7f6376bcd4a868b.zip"
-parent_page: "[APT] OilRig（APT34）LinkedIn假招聘恶意宏文档与反沙箱DNS隧道后门.md"
-attack_surface: ["Windows-LNK-PDF-ZIP-Triple-Polyglot", "Windows-OdbcConf-LOLBin-Abuse"]
-coercion_mechanisms: ["decoy-arda-pdf-foreground-display"]
-evasion_techniques: ["triple-polyglot-lnk-pdf-zip-chaining", "odbcconf-regsvr-lolbin-bypass", "self-removing-lnk-evidence-cleanup"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\9acff7d8ab658232\\9acff7d8ab658232fbe8d6ca645366532489b57699fca899d7f6376bcd4a868b.ps1"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\9acff7d8ab658232fbe8d6ca645366532489b57699fca899d7f6376bcd4a868b.zip"
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] OilRig（APT34）LinkedIn假招聘恶意宏文档与反沙箱DNS隧道后门.md"
+attack_surface: ["Windows-PowerShell-Loader", "OdbcConf-LOLBin-Abuse"]
+coercion_mechanisms: ["decoy-pdf-foreground-display"]
+evasion_techniques: ["triple-polyglot-pdf-zip", "odbcconf-lolbin-regsvr"]
+solvable_layers: ["HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] OilRig（APT34）LinkedIn假招聘恶意宏文档与反沙箱DNS隧道后门.md"
+deception_subtype: rat_loader_dropper
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # APT 2025-06 伊朗 APT35 三重多态加载器 APT35.PS1（LNK 切出 PDF+ZIP 双面文件 + odbcconf regsvr LOLBin 实样）
 
 ## 1. 样本档案与本地落盘索引
@@ -51,3 +56,22 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 针对脚本内“搜 `%PDF` 切片 + 复制 `.pdf` 为 `.zip` 解压 + `odbcconf /a {regsvr`”实现 100% 高精度定黑；`HSDR` 对 `odbcconf.exe` 加载 `%LocalAppData%` 非系统目录模块强制拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`rat_loader_dropper`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 不含 SG：纯 PowerShell 加载脚本，前台 PDF 仅作视觉诱饵，无任何密码框或登录界面。
+- **落盘二进制精确校验**：`SHA-256 = 9acff7d8ab658232fbe8d6ca645366532489b57699fca899d7f6376bcd4a868b` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/9acff7d8ab658232/9acff7d8ab658232fbe8d6ca645366532489b57699fca899d7f6376bcd4a868b.ps1)
+
+**实证复核摘要**：APT35 三重多态链的 PowerShell 落地脚本已完整字节核验，LNK 切出 PDF/ZIP、odbcconf LOLBin 侧载与自删清理均可直接复现。脚本不含界面型社会工程元素。
+
+**本地磁盘实测证据锚点**：
+- 770 字节明文脚本按 %PDF 偏移切出 PDF 并前台启动，随后将同名文件复制为 osf.zip、Expand-Archive 解压并执行 odbcconf /a {regsvr Wow}
+- 脚本结尾删除 Arda.lnk 与 zip 以清理痕迹，ground_truth 中 urls 为空，未发现网络地址
+<!-- CLAUDE_AUDIT_END -->

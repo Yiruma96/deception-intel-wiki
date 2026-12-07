@@ -1,22 +1,27 @@
 ---
 title: "Web 2026-01 假冒 Facebook 账号恢复支持中心 PDF 钓鱼实样（/URI -> maneger-accouintr-solutieonst[.]site）"
 type: sample_analysis
-track: "密码框诱导"
-platform: "Web"
+track: 密码框诱导
+platform: Web
 family: "Facebook-AccountRecovery-PDF-Phish"
-sha256: "b046d04b61f3ebfd9410c8b4f365118e29470fb6c54529c2425f553eb6364d8e"
+sha256: b046d04b61f3ebfd9410c8b4f365118e29470fb6c54529c2425f553eb6364d8e
 first_seen: "2026-01-09"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] FaceStealer修图健身应用强制内置假Facebook登录框窃密集群.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] FaceStealer修图健身应用强制内置假Facebook登录框窃密集群.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\b046d04b61f3ebfd\b046d04b61f3ebfd9410c8b4f365118e29470fb6c54529c2425f553eb6364d8e.pdf"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\b046d04b61f3ebfd9410c8b4f365118e29470fb6c54529c2425f553eb6364d8e.zip"
-attack_surface: ["Web-PDF-URI-Credential-Phishing", "SocialMedia-AccountRecovery-Lure"]
-coercion_mechanisms: ["facebook-account-suspension-recovery-urgency"]
-evasion_techniques: ["pdf-attachment-link-gateway-bypass", "multi-typo-lookalike-domain-site-tld"]
-solvable_layers: ["SG", "page-tagger", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\b046d04b61f3ebfd\\b046d04b61f3ebfd9410c8b4f365118e29470fb6c54529c2425f553eb6364d8e.pdf"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\b046d04b61f3ebfd9410c8b4f365118e29470fb6c54529c2425f553eb6364d8e.zip"
+attack_surface: ["PDF-URI-redirect", "account-recovery-lure"]
+coercion_mechanisms: ["account-recovery-urgency"]
+evasion_techniques: ["typosquat-domain", "link-gateway-bypass"]
+solvable_layers: ["page-tagger", "3B-Agent"]
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] FaceStealer修图健身应用强制内置假Facebook登录框窃密集群.md"
+deception_subtype: web_credential_phishing
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Web 2026-01 假冒 Facebook 账号恢复支持中心 PDF 钓鱼实样（/URI -> maneger-accouintr-solutieonst[.]site）
 
 > **实测定位**：Wave 42 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,25 @@ solvable_layers: ["SG", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`facebook-account-suspension-recovery-urgency`
 - **对抗逃逸特征**：`pdf-attachment-link-gateway-bypass`, `multi-typo-lookalike-domain-site-tld`
 - **分层落地判定**：`SG` 提取 PDF `/URI` 并识别文档标题品牌（Facebook）与落地 `.site` 拼写扰动域的强背离；`page-tagger` 在着陆页捕捉假 Facebook 登录框与多步申诉表单；`3B-Agent` 结合品牌声称与域信誉零误报阻断。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`web_credential_phishing`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`page-tagger, 3B-Agent` — PDF 本体无登录框 DOM，SG 仅能凭外链 URL 弱命中，实际判定依赖外链页面层。
+- **落盘二进制精确校验**：`SHA-256 = b046d04b61f3ebfd9410c8b4f365118e29470fb6c54529c2425f553eb6364d8e` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/b046d04b61f3ebfd/b046d04b61f3ebfd9410c8b4f365118e29470fb6c54529c2425f553eb6364d8e.pdf)
+
+**实证复核摘要**：样本为 PDF 凭据钓鱼投递件，字节级校验一致，/URI 指向拼写仿冒的账号恢复域名；文件本体无密码输入框，凭据采集发生在外部页面，结论限于静态元数据与外链行为边界。
+
+**本地磁盘实测证据锚点**：
+- PDF 内嵌 /URI 指向 hxxps://www[.]maneger-accouintr-solutieonst[.]site/step1，属拼写仿冒域名跳转。
+- SHA-256 与 MD 一致；ui_pwd_hits 仅含 cvv 关键词，has_pwd_input=false。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- PDF 本体 has_pwd_input=false，凭据采集依赖外部站点而非文件内 UI。
+<!-- CLAUDE_AUDIT_END -->

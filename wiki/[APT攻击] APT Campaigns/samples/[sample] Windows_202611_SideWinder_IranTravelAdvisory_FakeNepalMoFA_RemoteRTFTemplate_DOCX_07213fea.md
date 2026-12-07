@@ -1,22 +1,27 @@
 ---
 type: sample-analysis
 title: "Windows 2026-11 南亚 SideWinder APT 外交诱饵 Travel Advisory-Iran .docx（伪造尼泊尔外交部域名 mofa-gov-np[.]donwloaad-file[.]org 远程模板注入 Fontlayer.rtf 实样）"
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "SideWinder-RemoteTemplate-DOCX"
-sha256: "07213fea47525bfdcd70b5355390c97761cee899929a885a55f8f060b59ffc12"
+sha256: 07213fea47525bfdcd70b5355390c97761cee899929a885a55f8f060b59ffc12
 sample_date: "2026-11-13"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
 local_sample_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/07213fea47525bfd/07213fea47525bfdcd70b5355390c97761cee899929a885a55f8f060b59ffc12.doc"
 local_archive_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/raw/07213fea47525bfdcd70b5355390c97761cee899929a885a55f8f060b59ffc12.zip"
-parent_page: "[APT] SideWinder 南亚海事国防与核能DOCX远程模板注入RTF漏洞链.md"
-attack_surface: ["Windows-OOXML-RemoteTemplate-Injection", "APT-Diplomatic-Spearphishing"]
-coercion_mechanisms: ["middle-east-iran-diplomatic-travel-advisory-lure"]
-evasion_techniques: ["zero-macro-docx-external-rtf-template-fetch", "forged-nepal-mofa-subdomain-typosquat"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] SideWinder 南亚海事国防与核能DOCX远程模板注入RTF漏洞链.md"
+attack_surface: ["Windows-OOXML-RemoteTemplate", "APT-Spearphishing-Doc"]
+coercion_mechanisms: ["diplomatic-travel-advisory-lure"]
+evasion_techniques: ["remote-template-fetch", "container-only-no-embedded-payload"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] SideWinder 南亚海事国防与核能DOCX远程模板注入RTF漏洞链.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # Windows 2026-11 南亚 SideWinder APT 外交诱饵 Travel Advisory-Iran .docx（伪造尼泊尔外交部域名 mofa-gov-np[.]donwloaad-file[.]org 远程模板注入 Fontlayer.rtf 实样）
 
 > 归属主线：`APT攻击` | 平台：`Windows` | 家族：`SideWinder-RemoteTemplate-DOCX` | 关联事件页：[[[APT] SideWinder 南亚海事国防与核能DOCX远程模板注入RTF漏洞链]]
@@ -47,3 +52,26 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 
 - **可覆盖检测层**：`SG, HSDR, 3B-Agent`
 - **分层检出与防御落地**：`SG` 解析所有 `.docx` 内 `word/_rels/*.rels` 的 `TargetMode="External"` 外部链接，凡指向 `.rtf`/`.dotm`/拼写仿冒政府子域名立即 100% 静态判黑；`HSDR` 阻断 `WINWORD.EXE` 从非受信域名自动拉取并渲染远程 RTF 模板。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — ground_truth 仅解析出 OOXML 容器结构，未提取任何诱导文本或远程模板外链，SG 层可解性无法字节级证实。
+- **落盘二进制精确校验**：`SHA-256 = 07213fea47525bfdcd70b5355390c97761cee899929a885a55f8f060b59ffc12` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/07213fea47525bfd/07213fea47525bfdcd70b5355390c97761cee899929a885a55f8f060b59ffc12.doc)
+
+**实证复核摘要**：样本为纯容器型 OOXML 诱饵文档，自身不含载荷，符合远程模板注入的外层投递形态；但受静态解析边界限制，MD 所述伪造外交部域名与 Fontlayer.rtf 链条未获 ground_truth 印证，相关证据需按实测重写。
+
+**本地磁盘实测证据锚点**：
+- 实测 16,841 字节、magic_hex 以 504b0304 开头的 OOXML 包，apk_entries=23，dex_count=0、so_files 为空，无内嵌可执行体
+- ground_truth 解析的 urls 与 a11y_and_perm_hits 均为空，远程模板外链未能从本地字节直接提取
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 标题声称远程模板指向伪造尼泊尔外交部域名，但 ground_truth 的 urls 为空，该域名未能在容器内字节级复现
+- flags 中 PACKED_OR_ZERO_DEX 系 APK 判定器对非 APK OOXML 的误触发，dex_count==0 对 DOCX 无意义
+<!-- CLAUDE_AUDIT_END -->

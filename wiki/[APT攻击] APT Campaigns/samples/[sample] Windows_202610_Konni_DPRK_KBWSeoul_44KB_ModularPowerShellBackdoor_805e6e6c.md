@@ -1,22 +1,27 @@
 ---
 type: sample-analysis
 title: "Windows 2026-10 朝鲜 Konni（首次入库国家级 APT 分支）韩国区块链周 KBW 首尔定向后门 SANC_Nine_KBW_Seoul.ps1（44 KB 模块化反沙箱自退 + 互斥锁 + 120±20 秒抖动 C2 实样）"
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "Konni-KBWSeoul-Backdoor-PS1"
-sha256: "805e6e6c170e6a35e062ea85d1a5f63b3b022359d27fa55537a54eb376db8094"
+sha256: 805e6e6c170e6a35e062ea85d1a5f63b3b022359d27fa55537a54eb376db8094
 sample_date: "2026-10-11"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
 local_sample_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/805e6e6c170e6a35/805e6e6c170e6a35e062ea85d1a5f63b3b022359d27fa55537a54eb376db8094.ps1"
 local_archive_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/raw/805e6e6c170e6a35e062ea85d1a5f63b3b022359d27fa55537a54eb376db8094.zip"
-parent_page: "[APT] Konni APT Discord假项目ZIP含PDF与LNK诱双击释放PowerShell后门.md"
-attack_surface: ["Windows-PowerShell-APT-Backdoor", "Web3-Conference-Targeted-Espionage"]
-coercion_mechanisms: ["korea-blockchain-week-kbw-seoul-event-invitation-lure"]
-evasion_techniques: ["invoke-environmentcheck-suspicious-self-exit", "120s-plus-20s-jitter-beacon-loop", "global-mutex-single-instance-lock"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Konni APT Discord假项目ZIP含PDF与LNK诱双击释放PowerShell后门.md"
+attack_surface: ["powershell_backdoor", "apt_espionage"]
+coercion_mechanisms: ["event_invitation_lure"]
+evasion_techniques: ["sandbox_environment_check", "jittered_beacon_loop"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Konni APT Discord假项目ZIP含PDF与LNK诱双击释放PowerShell后门.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Windows 2026-10 朝鲜 Konni（首次入库国家级 APT 分支）韩国区块链周 KBW 首尔定向后门 SANC_Nine_KBW_Seoul.ps1（44 KB 模块化反沙箱自退 + 互斥锁 + 120±20 秒抖动 C2 实样）
 
 > 归属主线：`APT攻击` | 平台：`Windows` | 家族：`Konni-KBWSeoul-Backdoor-PS1` | 关联事件页：[[[APT] Konni APT Discord假项目ZIP含PDF与LNK诱双击释放PowerShell后门]]
@@ -47,3 +52,26 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 
 - **可覆盖检测层**：`SG, HSDR, 3B-Agent`
 - **分层检出与防御落地**：`SG` 针对 PowerShell 含 `Invoke-EnvironmentCheck` + `IsEnvironmentSuspicious` + `Process-TaskCommands` + `Sleep-Jitter` 特征图谱 100% 静态判黑；`HSDR` 阻断无签名长驻 PowerShell 进程周期性心跳通信并读取敏感凭证。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 样本为纯后台信标后门，无 UI 文本或页面元素，SG 层无输入可判。
+- **落盘二进制精确校验**：`SHA-256 = 805e6e6c170e6a35e062ea85d1a5f63b3b022359d27fa55537a54eb376db8094` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/805e6e6c170e6a35/805e6e6c170e6a35e062ea85d1a5f63b3b022359d27fa55537a54eb376db8094.ps1)
+
+**实证复核摘要**：样本为约 44 KB 全明文可读的 Konni 模块化 PowerShell 后门，具备反沙箱进程检测、互斥体单实例与抖动信标，已做字节级核验。其攻击面完全位于脚本静态特征与主机行为链，不涉及界面交互。
+
+**本地磁盘实测证据锚点**：
+- ground_truth 实测 44,185 字节、printable_ratio=1.0、sha256 与 MD 一致；text_head 含 vmwaretray/vboxservice/vboxtray 与 x64dbg/ollydbg/ida/dnspy 等反沙箱与反调试进程名单。
+- urls 实测含 hxxps://api[.]ipify[.]org 与 hxxps://checkip[.]amazonaws[.]com 等出口 IP 探测端点；tail 显示 Global 互斥体单实例锁与 120 秒 ±20 秒抖动休眠循环。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 的 solvable_layers 含 SG，但实测脚本无任何面向用户的界面文本，SG 层不成立
+- C2 主机字段在脚本头部为空串（$global:gServerURL = ""），与 MD 所述可运行后门存在待填充字段的差异
+<!-- CLAUDE_AUDIT_END -->

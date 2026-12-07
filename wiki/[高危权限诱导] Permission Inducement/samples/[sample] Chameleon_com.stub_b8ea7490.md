@@ -7,12 +7,24 @@ track: 高危权限诱导
 source: MalwareBazaar
 first_seen: "2024-09-27 19:22:43"
 analyzed_at: 2026-12-03
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\b8ea74902684dcce\\b8ea74902684dcced62a5ca2c1d6932659decfefcbdb2615bfe5899e05eb1451.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\b8ea74902684dcced62a5ca2c1d6932659decfefcbdb2615bfe5899e05eb1451.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\b8ea74902684dcce\\\\b8ea74902684dcced62a5ca2c1d6932659decfefcbdb2615bfe5899e05eb1451.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\b8ea74902684dcced62a5ca2c1d6932659decfefcbdb2615bfe5899e05eb1451.zip"
 local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\02_跑通有UTG但未触发无障碍\\Chameleon__b8ea749026"
 sample_on_disk: true
+platform: Android
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Octo2与Chameleon与Zombinder受限设置绕过及降级锁屏.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Octo2与Chameleon与Zombinder受限设置绕过及降级锁屏.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: static_metadata_plus_beh_boundary
+attack_surface: ["webview_login_lure", "sideload_install"]
+coercion_mechanisms: ["fake_crm_login", "install_prompt"]
+evasion_techniques: ["tiny_stub_payload", "remote_html_asset"]
+solvable_layers: ["SG", "3B-Agent"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [样本剖析] Chameleon / com.stub（`b8ea74902684`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -48,3 +60,26 @@ sample_on_disk: true
 ## 四、端侧检测智能体研判与关联模式
 - 对应攻击模式归属：[[攻击模式与套路]]
 - 后续深度分析建议：可将该解压样本 `b8ea74902684dcced62a5ca2c1d6932659decfefcbdb2615bfe5899e05eb1451.apk` 送入 `C:\my_huawei\APKAudit` 执行代码面深审或真机 UTG 跑测，回填 UI 诱导页面截图与状态转移链。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, 3B-Agent` — 静态层面同时命中 AccessibilityService、REQUEST_INSTALL_PACKAGES、WebView 登录页资产与可疑域名 hxxps://crmlogin[.]info，具备 SG 可判信号。
+- **落盘二进制精确校验**：`SHA-256 = b8ea74902684dcced62a5ca2c1d6932659decfefcbdb2615bfe5899e05eb1451` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//b8ea74902684dcce//b8ea74902684dcced62a5ca2c1d6932659decfefcbdb2615bfe5899e05eb1451.apk)
+
+**实证复核摘要**：该样本为 10KB 级单 dex 的轻量存根，静态可见无障碍服务声明、安装包权限、WebView 登录页资产与远端域名，与“高危权限诱导”跟踪口径一致。但 dex 体量极小且未做动态触发验证，无法确证其真实诱导流程与无障碍滥用是否被实际激活，结论限于静态元数据与行为边界。
+
+**本地磁盘实测证据锚点**：
+- APK 仅含 1 个 dex（总 10,396 字节）与 17 个条目，内置 assets/iluqsryxvf.html，且 ui_pwd_hits 命中 password/login/webview，指向 WebView 承载的伪造登录页。
+- 静态命中 AccessibilityService 与 REQUEST_INSTALL_PACKAGES，并提取到远端域名 hxxps://crmlogin[.]info，符合“伪装员工 CRM 登录诱导安装”的路径。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 标注 flags 含 PERM_NO_A11Y，但 ground_truth 的 a11y_and_perm_hits 明确含 AccessibilityService，二者矛盾。
+- 标注 family 为 Chameleon，但实测仅 17 个条目、单 dex 10,396 字节，更像存根/投递壳而非完整家族样本。
+<!-- CLAUDE_AUDIT_END -->

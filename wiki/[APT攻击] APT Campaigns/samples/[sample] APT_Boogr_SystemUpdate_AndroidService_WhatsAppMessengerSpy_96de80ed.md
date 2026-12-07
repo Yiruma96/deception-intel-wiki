@@ -1,31 +1,28 @@
 ---
 title: "[sample] APT_Boogr_SystemUpdate_AndroidService_WhatsAppMessengerSpy_96de80ed（定向IM间谍实样System Update：泄露AOSP密钥+中性无描述Android Service+冷启动仅推电池白名单并隐标+专职窃取WhatsApp与Messenger聊天）"
 category: APT攻击
-platform: Android/APK
+platform: Android
 family: Boogr-IMSpy
 sha256: 96de80ed5ff6ac9faa1b3a2b0d67cee8259fda9f6ad79841c341b1c3087e4c92
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\boogr__96de80ed5f.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\boogr__96de80ed5f.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\boogr__96de80ed5f"
 source_pool: Pool02_UTG_NoA11y
-attack_surface:
-  - android_accessibility_im_chat_surveillance
-  - android_battery_whitelist_persistence
-coercion_mechanisms:
-  - system_update_lure_plus_neutral_android_service_label
-  - battery_whitelist_only_distraction_and_icon_hide
-evasion_techniques:
-  - leaked_aosp_platform_test_key_signing
-  - zero_a11y_guidance_omitted_description
-  - targeted_whatsapp_messenger_scraping
-solvable_layers:
-  - SG
-  - HSDR
-parent_event: "[APT] 木马化Telegram官方包名与区域定向Kodular间谍应用的免无障碍静默窃密行动.md"
+attack_surface: ["android-apt-trojanized-app"]
+coercion_mechanisms: ["targeted-brand-impersonation"]
+evasion_techniques: ["android-manifest-permission-abuse"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] 木马化Telegram官方包名与区域定向Kodular间谍应用的免无障碍静默窃密行动.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-31
+track: APT攻击
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] 木马化Telegram官方包名与区域定向Kodular间谍应用的免无障碍静默窃密行动.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] APT_Boogr_SystemUpdate_AndroidService_WhatsAppMessengerSpy_96de80ed（定向IM间谍实样System Update：泄露AOSP密钥+中性无描述Android Service+冷启动仅推电池白名单并隐标+专职窃取WhatsApp与Messenger聊天）
 
 > **一句话画像**：定向即时通讯监控间谍实样 `System Update`（`com.update.system.important`，32 项权限，泄露 AOSP 公钥 `android@android.com`）：冷启动**刻意不对无障碍做任何诱导弹窗**，仅强推电池优化白名单后立刻隐藏桌面图标，而系统无障碍列表中潜伏着名为 **`Android Service`**、无 `description` 与 `settingsActivity` 的裸条目，一旦获权即专职定向抓取 **WhatsApp 与 Messenger 加密聊天界面明文回传**。
@@ -61,3 +58,22 @@ wave: overnight-wave-31
 - **命中依据与防误报要点**：
   - **SG（静态图谱）**：命中泄露 AOSP 密钥 `android@android.com` + 伪系统包名 `com.update.system.important` + 桌面名 `System Update` 与无描述无障碍 `Android Service` 错配。
   - **HSDR（高敏行为识别）**：在无障碍服务跨包持续读取 WhatsApp/Messenger 聊天界面节点树并向未知服务器回传时实时熔断。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 3,105,724 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 96de80ed5ff6ac9faa1b3a2b0d67cee8259fda9f6ad79841c341b1c3087e4c92` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/boogr__96de80ed5f.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 3,105,724 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, MediaProjection, READ_CONTACTS，归类为 `apt_spearphish_chain`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 3,105,724 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, MediaProjection, READ_CONTACTS, READ_SMS, RECEIVE_SMS, SYSTEM_ALERT_WINDOW。
+<!-- CLAUDE_AUDIT_END -->

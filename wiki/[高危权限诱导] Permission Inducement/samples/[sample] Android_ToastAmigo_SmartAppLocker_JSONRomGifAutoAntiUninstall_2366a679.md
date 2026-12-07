@@ -1,35 +1,28 @@
 ---
 title: "[sample] Android_ToastAmigo_SmartAppLocker_JSONRomGifAutoAntiUninstall_2366a679（TOASTAMIGO进阶实样Smart AppLocker：明文JSON任务表按ROM分流+全屏GIF录屏教学遮罩+无障碍自动点确定与拦截卸载警告）"
 category: 高危权限诱导
-platform: Android/APK
+platform: Android
 family: TOASTAMIGO
 sha256: 2366a679bfb69522f37cfe92507e1b028e10b84d4e784568b14211941b5236d5
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\TOASTAMIGO__2366a679bf.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\TOASTAMIGO__2366a679bf.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\TOASTAMIGO__2366a679bf"
 source_pool: Pool02_UTG_NoA11y
-attack_surface:
-  - android_accessibility_hijack
-  - android_gif_overlay_coaching
-  - android_anti_uninstall_auto_cancel
-coercion_mechanisms:
-  - rom_adaptive_json_task_table_routing
-  - fullscreen_gif_tutorial_overlay_get_it_button
-  - auto_click_cancel_on_disable_uninstall_warning
-evasion_techniques:
-  - package_namespace_transposition_agomi_goami
-  - a11y_label_vs_guide_text_mismatch
-  - commercial_packer_stub_launcher
-solvable_layers:
-  - SG
-  - HSDR
-  - page-tagger
-  - 3B-Agent
-parent_event: "[事件] TOASTAMIGO伪装应用锁借全屏半透明遮罩与GIF动图覆盖设置页诱导无障碍劫持国产启动器.md"
+attack_surface: ["android_a11y_hijack", "gif_overlay_coaching", "anti_uninstall_intercept"]
+coercion_mechanisms: ["fullscreen_gif_overlay_coaching", "a11y_auto_confirm"]
+evasion_techniques: ["libjiagu_packer_stub", "packed_dex_concealment"]
+solvable_layers: ["HSDR", "page-tagger", "3B-Agent"]
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] TOASTAMIGO伪装应用锁借全屏半透明遮罩与GIF动图覆盖设置页诱导无障碍劫持国产启动器.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-31
+track: 高危权限诱导
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] TOASTAMIGO伪装应用锁借全屏半透明遮罩与GIF动图覆盖设置页诱导无障碍劫持国产启动器.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] Android_ToastAmigo_SmartAppLocker_JSONRomGifAutoAntiUninstall_2366a679（TOASTAMIGO进阶实样Smart AppLocker：明文JSON任务表按ROM分流+全屏GIF录屏教学遮罩+无障碍自动点确定与拦截卸载警告）
 
 > **一句话画像**：`TOASTAMIGO` 工程化演进实样 `Smart AppLocker`（`com.agomi.applocker`，20 项权限，同属广州 `O=Youmi` 证书链）：内置**明文 JSON 任务表按国产/国际 ROM 与系统版本自动分流跳转路径**，在系统设置页上叠放**全屏半透明 GIF 动图录屏教学遮罩**引导开启无障碍，获权后自动帮用户点选确认框，并对后续“关闭服务/卸载应用”警告自动点击取消按钮实现防卸载驻留。
@@ -66,3 +59,26 @@ wave: overnight-wave-31
   - **SG（静态图谱）**：扫描 assets 中针对系统设置控件 ID/文本的 ROM 分流 JSON 任务表与加壳无障碍入口组合。
   - **HSDR（高敏行为识别）**：在系统“停用无障碍/卸载应用”确认窗触发时，严格禁止无障碍服务代点“取消”按钮。
   - **page-tagger / 3B-Agent**：拦截设置页全屏 GIF 教学遮罩及引导文案（`App Locker`）与真实服务名（`Smart AppLocker`）错配诱导。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, page-tagger, 3B-Agent` — DEX 由 libjiagu 加固壳保护，静态文本证据不足，按静态边界不主张 SG 可解；诱导遮罩更多依赖运行时观察。
+- **落盘二进制精确校验**：`SHA-256 = 2366a679bfb69522f37cfe92507e1b028e10b84d4e784568b14211941b5236d5` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/TOASTAMIGO__2366a679bf.apk)
+
+**实证复核摘要**：TOASTAMIGO 加固实样，静态可确认无障碍与悬浮窗/使用统计权限以及 GIF 渲染原生库，但核心业务逻辑被 libjiagu 壳封装；MD 的明文 JSON 任务表与遮罩文案需运行时或脱壳后复核。
+
+**本地磁盘实测证据锚点**：
+- 实测含 libjiagu 及其 a64/ls/x64/x86 五枚 SO 与 libpl_droidsonroids_gif.so，指向加固壳加 GIF 渲染能力
+- manifest 含 BIND_ACCESSIBILITY_SERVICE、AccessibilityService、SYSTEM_ALERT_WINDOW、PACKAGE_USAGE_STATS 与 WRITE_SETTINGS
+
+**自查纠偏记录（较旧版报告修正项）**：
+- packer_hits 显示 libjiagu 加固，MD 宣称的“明文 JSON 任务表”缺乏静态佐证，应降级表述
+- ui_pwd_hits 含 password/login/cvv，但无真实密码框 UI 证据，不宜标为密码弹窗子类
+<!-- CLAUDE_AUDIT_END -->

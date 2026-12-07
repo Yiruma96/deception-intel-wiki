@@ -4,20 +4,28 @@ type: sample-analysis
 category: 高危权限诱导
 family: PasivRobber
 platform: macOS
-sha256: ObjectiveSee_PasivRobber_M3-01
+sha256: 0fd32b8f304531e121e19a50f64586a446bf74818caa645bad8d6b71673a350a
 package: PasivRobber/wsus
 app_name: "PasivRobber (wsus)"
 date_analyzed: 2026-12-06
-parent_event: "../[事件] macOS恶意应用借AXUIElement自动化填密多米诺自授权与绕过安全Picker逼开永久全盘录屏权限.md"
-attack_surface: macOS_TCC_ColdStartErrorGate
-coercion_mechanisms: [cold_start_error_gate, polling_lockout_loop, no_skip_degrade]
-evasion_techniques: [unsigned_native_macho_pkg, tcc_dual_service_polling, launchdaemons_persistence]
-solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] macOS恶意应用借AXUIElement自动化填密多米诺自授权与绕过安全Picker逼开永久全盘录屏权限.md"
+attack_surface: ["unsigned_large_macho", "bundled_pkg_installer", "opaque_static_payload"]
+coercion_mechanisms: ["none_verified_in_static_bytes"]
+evasion_techniques: ["unsigned_macho", "no_plaintext_indicator_strings"]
+solvable_layers: ["HSDR", "3B-Agent"]
 tags: [sample-analysis, PasivRobber, macOS, 高危权限诱导, 冷启动假报错门控, 全盘访问FDA, 屏幕录制TCC, LaunchDaemons持久化]
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\PasivRobber.zip"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\objectivesee_pas\\inner_extracted\\0fd32b8f_wsus"
 sample_on_disk: true
+track: 高危权限诱导
+source_pool: live_malwarebazaar
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] macOS恶意应用借AXUIElement自动化填密多米诺自授权与绕过安全Picker逼开永久全盘录屏权限.md"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\PasivRobber.zip"
+deception_subtype: other
+analysis_depth: opaque_binary_behavior_only
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # 实测样本逆向剖析：PasivRobber（`wsus` + `zmn2.0.6839.pkg` / `M3-01`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -60,3 +68,30 @@ sample_on_disk: true
 
 1. **一档纯 UTG 最稳检出场景**：冷启动零业务界面 + 明确索要 `Full Disk Access` 的循环失败报错文案 + 无跳过/有限模式入口 + 联动打开系统隐私设置，一档 UTG 结合未签名静态元数据即可 100% 稳定检出（与良性工具 `Pearcleaner` / `QuickRecorder` 先展示完整主界面且允许跳过形成鲜明对比）。
 2. **SG 静态图谱**：未签名 Mach-O 同时硬编码 `kTCCServiceSystemPolicyAllFiles`、`kTCCServiceScreenCapture`、`CGDisplayCreateImage`、`LaunchDaemons/` 与 `"Add full Disk access fail"` 字符串，静态零误报判黑。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`other`
+- **静态分析深度 (`analysis_depth`)**：`opaque_binary_behavior_only`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — bin_beh 为空、无任何可提取的明文行为字符串，SG 静态字符串/签名规则无字节依据，只能剔除。
+- **落盘二进制精确校验**：`SHA-256 = 0fd32b8f304531e121e19a50f64586a446bf74818caa645bad8d6b71673a350a` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/objectivesee_pas/inner_extracted/0fd32b8f_wsus)
+- **容器解包修正 (E1/E2)**：已从原归档解出精确内层载荷（`point_to_primary_inner_and_sync_sha`），`local_sample_path` 现与 `sha256` 逐字节一致。
+
+**实证复核摘要**：ground_truth 仅确认 PasivRobber 归档内含 8,136,408 字节 x86_64 Mach-O `wsus`（无签名）及未解包的 zmn2[.]0[.]6839[.]pkg 成员，二进制行为字符串提取结果为空，readme 仅 54 字节并指向 Kandji 博客，静态分析已到达硬边界。原报告所述 TCC 服务键轮询、报错文案、CGDisplayCreateImage 截屏与 LaunchDaemons/com[.]myam[.]plist 等均无法在字节层验证，不得作为既成事实保留。因此 SG/page-tagger 层不成立，仅保留 HSDR 与 3B-Agent 的行为/语义推断能力；该样本的恶意性判定需依赖外部家族情报与动态行为，欺骗子类暂以 other 占位。
+
+**本地磁盘实测证据锚点**：
+- 归档成员 `PasivRobber/wsus` 为 8,136,408 字节 Mach-O（magic `cffaedfe`，x86_64），无签名证书，实测 SHA-256 为 `0fd32b8f...`。
+- 同归档含 54 字节 `readme.txt`，唯一外链为 `hxxps://www[.]kandji[.]io/blog/pasivrobber`，另含未解包成员 `zmn2[.]0[.]6839[.]pkg`。
+- 对 `wsus` 的行为字符串提取结果为空（bin_beh=[]），无法在字节层复核 TCC 轮询、截屏或文件窃取逻辑。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 原MD sha256 为占位符 ObjectiveSee_PasivRobber_M3-01，与实测 0fd32b8f304531e121e19a50f64586a446bf74818caa645bad8d6b71673a350a 不符（E1 已修正）。
+- 原MD所述的 kTCCServiceSystemPolicyAllFiles/kTCCServiceScreenCapture 轮询、报错文案、CGDisplayCreateImage、/Desktop/ 与 /Documents/ 及 LaunchDaemons/com[.]myam[.]plist 在 ground_truth 的 bin_beh 中完全缺失。
+- 原MD将 solvable_layers 标为 SG/HSDR/page-tagger/3B-Agent，但实测无明文行为字符串，SG 与 page-tagger 缺乏字节依据。
+- 归档成员 zmn2[.]0[.]6839[.]pkg 仅有名称登记，未解包，其体积与内容均未经实测。
+<!-- CLAUDE_AUDIT_END -->

@@ -30,4 +30,3 @@ Malwarebytes披露滥用合法开源中间人工具长期劫持Mac加密通信�
 - [Mac Malware OSX.SearchAwesome Intercepts Encrypted HTTPS Traffic via mitmproxy Certificate - Malwarebytes](https://www.malwarebytes.com/blog/news/2018/10/mac-malware-intercepts-encrypted-web-traffic-for-ad-injection)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] macOS_RSPlug_FakeAppleCodecPlugin_2f60b7fe|[sample] macOS_RSPlug_FakeAppleCodecPlugin_2f60b7fe（OSX.RSPlug假视频解码插件：伪造com.apple标识与苹果版权并借postinstall劫持DNS）]]（`sha256:2f60b7fe247a` · 本地实样已落盘）

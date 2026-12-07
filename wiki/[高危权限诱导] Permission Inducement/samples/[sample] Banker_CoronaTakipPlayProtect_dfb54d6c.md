@@ -5,19 +5,26 @@ platform: Android
 family: Banker
 sha256: dfb54d6c468271c73865d45e54b9dd942a18e716d608cf9233f1122cf79bab8c
 first_seen: 2020
-parent_event: "[[[事件] 假冒新冠追踪应用CORONA TAKIP以应用激活批准伪装无障碍并四步教唆关闭Play Protect]]"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] 假冒新冠追踪应用CORONA TAKIP以应用激活批准伪装无障碍并四步教唆关闭Play Protect.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Banker__dfb54d6c46.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Banker__dfb54d6c46.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\Banker__dfb54d6c46"
-attack_surface: ["android_accessibility", "android_webview_remote_guide", "android_play_protect_disable"]
-coercion_mechanisms: ["covid_tracker_social_engineering_lure", "system_approval_style_a11y_label", "four_step_disable_play_protect_activity"]
-evasion_techniques: ["remote_webview_lure_hosting", "headless_direct_settings_jump", "missing_a11y_description", "fake_cross_package_settings_activity"]
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 tags: [实测在野样本, 真机UTG复现, 个案逆向剖析, Android, 高危权限诱导, Banker]
 created: 2026-12-06
 updated: 2026-12-06
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] 假冒新冠追踪应用CORONA TAKIP以应用激活批准伪装无障碍并四步教唆关闭Play Protect.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] Banker_CoronaTakipPlayProtect_dfb54d6c（真机UTG：疫情诱饵+无障碍冒称应用激活批准+4步教唆关闭Play Protect）
 
 > **一句话核心结论**：真机 UTG 实测土耳其疫情主题木马 `CORONA TAKIP`，全部说辞托管于远端 WebView，由无界面 `ActivityAccessibility` 直跳系统无障碍页诱开伪称 `UYGULAMA AKTIFLESTIRME ONAYI`（应用激活批准）的服务，并内置专职 `ActivityPlayProtect` 分 4 步教唆关闭 Google Play 保护。
@@ -58,3 +65,22 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`covid_tracker_social_engineering_lure`, `system_approval_style_a11y_label`, `four_step_disable_play_protect_activity`
 - **对抗规避手法（`evasion_techniques`）**：`remote_webview_lure_hosting`, `headless_direct_settings_jump`, `missing_a11y_description`, `fake_cross_package_settings_activity`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `page-tagger`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 369,920 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = dfb54d6c468271c73865d45e54b9dd942a18e716d608cf9233f1122cf79bab8c` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/Banker__dfb54d6c46.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 369,920 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, MediaProjection, PACKAGE_USAGE_STATS，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 369,920 字节），packer_hits 为空，AndroidManifest 声明 26 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, MediaProjection, PACKAGE_USAGE_STATS, READ_CONTACTS, READ_SMS, RECEIVE_SMS。
+<!-- CLAUDE_AUDIT_END -->

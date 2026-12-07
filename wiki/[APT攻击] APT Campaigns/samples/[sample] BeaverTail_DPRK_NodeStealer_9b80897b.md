@@ -4,19 +4,26 @@ category: "[APT攻击] APT Campaigns"
 date: "2026-12-06"
 family: "BeaverTail"
 apt_group: "Lazarus / Contagious Interview (DPRK)"
-platform: "macOS/Windows/Linux"
-sha256: "9b80897b72f3550e594975408677a5a5d6b0b626971e485ead3d85cc7a3530ce"
+platform: Cross-Platform
+sha256: 9b80897b72f3550e594975408677a5a5d6b0b626971e485ead3d85cc7a3530ce
 package: "4a1588e2...js"
-parent_event: "../[APT] FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密.md"
-local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\9b80897b72f3550e\\9b80897b72f3550e594975408677a5a5d6b0b626971e485ead3d85cc7a3530ce.zip"
-local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\9b80897b72f3550e594975408677a5a5d6b0b626971e485ead3d85cc7a3530ce.zip"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密.md"
+local_sample_path: "C:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\9b80897b72f3550e\\\\9b80897b72f3550e594975408677a5a5d6b0b626971e485ead3d85cc7a3530ce.zip"
+local_archive_path: "C:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\9b80897b72f3550e594975408677a5a5d6b0b626971e485ead3d85cc7a3530ce.zip"
 sample_on_disk: true
-attack_surface: ["macos_keychain_theft", "browser_login_data_theft", "crypto_wallet_extension_theft", "stage2_python_backdoor_drop"]
-coercion_mechanisms: ["fake_tech_interview_npm_repo_lure", "cross_platform_js_execution"]
-evasion_techniques: ["esbuild_759kb_node_bundle", "base64_encoded_sensitive_paths", "10min_periodic_reharvest_loop", "portable_python_runtime_deployment"]
+attack_surface: ["nodejs_javascript_execution", "npm_dependency_bundle", "archive_zip_delivery"]
+coercion_mechanisms: ["none_observed_in_static_slice"]
+evasion_techniques: ["bundled_npm_dependencies", "hash_named_single_js_payload", "large_bundle_string_noise"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
+track: APT攻击
+source_pool: local_verified_archive
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密.md"
+deception_subtype: silent_infostealer_dropper
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] BeaverTail / DPRK Contagious Interview (`9b80897b`) 759 KB 打包 Node.js 跨平台钥匙串与 200 配置目录钱包窃密器逆向剖析
 
 ## 1. 样本元数据与本地落盘路径
@@ -41,3 +48,28 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 ## 3. 面向检测体系的分层可解决性与评审边界
 
 - **HSDR（高敏文件访问监控）+ SG（包体与依赖异常审计）可稳检（✅）**：此类假面试 npm 工程窃密并不弹出假密码框，而是直接诱导开发者运行面试代码；端侧 **HSDR** 捕获非浏览器/非系统进程（`node`）短时间内批量读取 `login.keychain-db`、多配置档 `Login Data` 及 `~/.config/solana/id.json` 并发起外联上传，是高置信拦截锚点。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`silent_infostealer_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 该载荷是明文 UMD 打包的 JavaScript 文件，而非加密、加壳或编译期被抹除明文的二进制文件；其字符串与语法层都可以解析，因此 SG 静态层原理上适用；但当前取证切片只呈现库级字符串，恶意语义还需要对全文复核后才能确认。
+- **落盘二进制精确校验**：`SHA-256 = 9b80897b72f3550e594975408677a5a5d6b0b626971e485ead3d85cc7a3530ce` · [本地样本直达](file:///C://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//9b80897b72f3550e//9b80897b72f3550e594975408677a5a5d6b0b626971e485ead3d85cc7a3530ce.zip)
+
+**实证复核摘要**：该样本是 ZIP 容器内的单一 760 KB UMD 打包 JavaScript（首四字节 2166756e，SHA-256 9b80897b…），其字符串切片只呈现 ajv、mime-db 与公共后缀列表等 npm 生态库数据，未出现恶意 C2、钥匙串或钱包路径的字节证据。原报告所述的跨平台分支、macOS 钥匙串窃取、200 个配置目录回采与便携 Python 投放等行为，在本批 ground_truth 中均无法验证，DPRK 归因也无法从字节层得到佐证。该样本本身是明文且可解析的脚本，静态全文复核在原理上可行；但现有取证切片不足以独立坐实恶意结论，因此保留该样本，同时重写证据链，并删除尚未验证的行为与 IOC 断言。
+
+**本地磁盘实测证据锚点**：
+- ZIP 归档实测大小为 192,851 字节，SHA-256 与文件名一致，内含唯一成员 4a1588e2…js（760,635 字节），首四字节为 2166756e（即 “!fun”，表明这是 UMD 打包头部）。
+- 该 JS 中提取到的 URL 均为 npm 生态的合法引用：hxxp://json-schema[.]org/draft-07/schema、hxxp://github[.]com/garycourt/uri-js 等，未发现恶意 C2。
+- 行为字符串命中项包括 mime-db 内容类型表以及 bplaced[.]net、square7[.]net 等公共后缀/托管域名列表，属于库数据，而不是窃密外联证据。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 宣称的三种平台分支（d/l/w）、macOS 钥匙串窃取、200 个配置目录钱包扫描、10 分钟回采循环与便携 Python 运行时部署，在 ground_truth 中没有任何对应的字节证据。
+- MD 称捆绑了 ajv/tweetnacl/tough-cookie，但 ground_truth 只能印证 ajv 系列引用（hxxp://json-schema[.]org、hxxp://github[.]com/garycourt/uri-js）以及 mime-db 和公共后缀表字符串，而 tweetnacl/tough-cookie 未在取证切片中体现。
+- 成员体积记录的口径不一致：MD 记为 758,990 字符，实测为 760,635 字节。
+<!-- CLAUDE_AUDIT_END -->

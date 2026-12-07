@@ -7,13 +7,24 @@ track: 高危权限诱导
 source: MalwareBazaar / Lookout
 first_seen: "2025-03-14 10:19:25"
 analyzed_at: 2026-12-06
-analysis_depth: deep_manual
+analysis_depth: static_metadata_plus_beh_boundary
 ui_self_check: "受害者从应用商店安装朝鲜 APT37 伪装成「Software Update Utility（소프트웨어 업데이트 도구）」的 KoSpy APK 后，前台被正常系统更新界面掩护降低警觉，后台经 Firebase Firestore 拉取二阶段无障碍与窃密插件并支持动态推送韩/英双语诱导提示。"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\75d9353c8fd8f0f8\\75d9353c8fd8f0f88769bca71cf2eaaafee35f1f713ca28bd99c66546f056071.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\75d9353c8fd8f0f88769bca71cf2eaaafee35f1f713ca28bd99c66546f056071.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\75d9353c8fd8f0f8\\\\75d9353c8fd8f0f88769bca71cf2eaaafee35f1f713ca28bd99c66546f056071.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\75d9353c8fd8f0f88769bca71cf2eaaafee35f1f713ca28bd99c66546f056071.zip"
 sample_on_disk: true
+platform: Android
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[APT] KoSpy 朝鲜APT37伪装文件管理与安全工具上架Play商店Android间谍软件.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[APT] KoSpy 朝鲜APT37伪装文件管理与安全工具上架Play商店Android间谍软件.md"
+deception_subtype: android_zero_a11y_dropper
+attack_surface: ["dynamic-code-loading", "package-install"]
+coercion_mechanisms: ["fake-update-ui-cover", "remote-config-prompt-injection"]
+evasion_techniques: ["firebase-firestore-c2", "dynamic-second-stage-loading"]
+solvable_layers: ["SG", "HSDR", "3B-Agent"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # [深度样本剖析] KoSpy（朝鲜 APT37） / Software Update Utility（`com.tool.updater` · `75d9353c8fd8` · 商店白壳掩护 × Firebase 两阶段动态加载实证）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -55,3 +66,26 @@ sample_on_disk: true
 
 - **针对 APT“干净白壳 + 延迟云控激活”盲区**：安装时纯静态分析看不到二阶段载荷；必须依靠 **常驻 SG + HSDR 运行期行为链**锁定「工具类系统更新伪装 App（`com.tool.updater`）在安装数日后通过 `InMemoryDexClassLoader` / `DexClassLoader` 动态加载外部 DEX 并突然触发 `PackageInstaller$Session` 或系统无障碍/录屏引导」。
 - **与同家族强迫变体联动识别**：对比同日捕获的 `KoSpy` 另一实测包 `com.kakao.update`（`3ca78cec`，直弹假权限阻塞窗），可见 APT37 会依据投放渠道（商店审核 vs. 鱼叉侧载）灵活切换「白壳延迟加载」与「直接假窗口索权」两种界面诱骗策略。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — MD 记录前台更新界面掩护与远程下发韩/英双语诱导提示，文案层可被 SG 覆盖，但本轮字节证据未直接复现诱导 UI。
+- **落盘二进制精确校验**：`SHA-256 = 75d9353c8fd8f0f88769bca71cf2eaaafee35f1f713ca28bd99c66546f056071` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//75d9353c8fd8f0f8//75d9353c8fd8f0f88769bca71cf2eaaafee35f1f713ca28bd99c66546f056071.apk)
+
+**实证复核摘要**：字节层证据显示这是权限面极窄的投放器：自身仅具备安装包拉起、全屏 Intent 与开机自启能力，与“商店白壳掩护 + 远程两阶段加载”的叙事一致，但无障碍能力不在本层静态可见范围内。
+
+**本地磁盘实测证据锚点**：
+- manifest 仅 10 项权限，含 `REQUEST_INSTALL_PACKAGES`、`USE_FULL_SCREEN_INTENT`、`RECEIVE_BOOT_COMPLETED`，无短信/无障碍/存储类高危权限。
+- 单 DEX 共 2,830,464 字节、800 条目、无 so 文件、`packer_hits` 为空，URL 仅命中 `hxxps://play[.]google[.]com/store`。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 描述二阶段无障碍与窃密插件下发，但本层实测 a11y_and_perm_hits 仅命中 `REQUEST_INSTALL_PACKAGES`，无任何无障碍字符串
+- E8-PLATFORM-NONSTANDARD 标记与 Android APK 实测格式不符
+<!-- CLAUDE_AUDIT_END -->

@@ -9,13 +9,24 @@ package: com.example.eventbot
 app_name: "Flash Update"
 target_sdk: 22
 date_analyzed: 2026-12-06
-parent_event: "../[事件] EventBot伪装办公软件无障碍监听200家银行与锁屏PIN木马.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] EventBot伪装办公软件无障碍监听200家银行与锁屏PIN木马.md"
 tags: [sample-analysis, EventBot, Android, A1无障碍诱导, 20秒定时循环浮层, 本地HTML截图教学, 假系统更新全屏遮罩, 拦截返回键防卸载, 真机UTG实测]
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\EventBot__05782e267b.apk"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\无障碍权限诱导攻击\\\\datasets\\\\android\\\\样本库\\\\恶意样本\\\\EventBot__05782e267b.apk"
 local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\EventBot__05782e267b"
 sample_on_disk: true
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] EventBot伪装办公软件无障碍监听200家银行与锁屏PIN木马.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+attack_surface: ["android_accessibility", "overlay_screen_capture"]
+coercion_mechanisms: ["fake_update_mask", "timed_overlay_loop"]
+evasion_techniques: ["return_key_interception", "mediaprojection_capture"]
+solvable_layers: ["SG", "HSDR"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # 实测样本逆向剖析：EventBot（`com.example.eventbot` / `Flash Update` / `05782e26`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -70,3 +81,26 @@ sample_on_disk: true
    - **全屏假更新遮罩检测**：第三方非系统签名应用拉起隐藏状态栏/导航栏的全屏 `TYPE_APPLICATION_OVERLAY` 视图并显示 `System updating` / `系统更新中` 等字样，立即强杀悬浮窗并提示用户正遭黑屏/假更新远控。
 3. **page-tagger 与 3B Agent**：
    - 将 **「两步截图教学 + `will not work correctly` + 无取消按钮」** 的桌面悬浮框列为极高置信诱骗版式，并在真机拒权后首次重弹时直接建议卸载。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR` — UI 字符串命中 password/login/signin/bank，叠加悬浮窗与假更新遮罩场景，SG 文本层可覆盖银行登录诱导文案。
+- **落盘二进制精确校验**：`SHA-256 = 05782e267bd62de78a3db22b1a83ddd3c72cbef95f5a5bc9defdd42a4f5786ec` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//无障碍权限诱导攻击//datasets//android//样本库//恶意样本//EventBot__05782e267b.apk)
+
+**实证复核摘要**：EventBot 样本的单 dex、无障碍服务、悬浮窗、安装包请求和 MediaProjection 组合在字节面得到证实，且 password/login/signin/bank 字符串支持银行凭证覆盖层方向。静态边界：没有 URL 与 HTML 资产，MD 的 20 秒循环、本地截图 WebView 与回连链路需要动态验证。
+
+**本地磁盘实测证据锚点**：
+- 单 dex（合计 2,798,848 字节）未加壳，同时声明 BIND_ACCESSIBILITY_SERVICE/AccessibilityService、SYSTEM_ALERT_WINDOW、REQUEST_INSTALL_PACKAGES、READ_SMS/RECEIVE_SMS 与 MediaProjection，具备无障碍监听、悬浮窗覆盖与屏幕捕获的复合能力。
+- ui_pwd_hits 命中 password/login/signin/sign-in/bank，与面向银行凭证的覆盖层诱骗场景一致；REQUEST_IGNORE_BATTERY_OPTIMIZATIONS 与 RECEIVE_BOOT_COMPLETED 支撑后台持久化。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- html_assets 为空，MD 所述“本地截图 WebView 浮层”缺乏 HTML 资产佐证（可能为动态生成或存放于 dex/资源中）。
+- urls 为空，MD 所述后台循环回连/C2 链路无端点级字节佐证；20 秒定时与拦截返回键的时序行为亦无法由静态 JSON 复核。
+<!-- CLAUDE_AUDIT_END -->

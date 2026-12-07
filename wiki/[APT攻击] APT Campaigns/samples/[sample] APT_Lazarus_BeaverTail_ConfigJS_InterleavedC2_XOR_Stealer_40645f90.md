@@ -1,23 +1,28 @@
 ---
 title: "朝鲜 Lazarus BeaverTail config.js（6KB 纯 Node.js 10 字节交织切片 C2 与 slice(1) 异或窃密实样）"
 type: sample_analysis
-track: "APT攻击"
-platform: "Cross-Platform"
+track: APT攻击
+platform: Cross-Platform
 family: "BeaverTail (Lazarus)"
-sha256: "40645f9052e03fed3a33a7e0f58bc2c263eeae02cbc855b9308511f5dc134797"
+sha256: 40645f9052e03fed3a33a7e0f58bc2c263eeae02cbc855b9308511f5dc134797
 archive_sha256: "48934e0a9365ebc80f447c5b45760f5bcad9e3ea47e1032462b9acbb564713dd"
 first_seen: "2023-12-22"
-source_pool: "local_malwarebazaar_mac"
-parent_event: "[APT] FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密.md"
+source_pool: local_malwarebazaar_mac
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\40645f9052e03fed\config.js"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\malwarebazaar\40645f9052e03fed3a33a7e0f58bc2c263eeae02cbc855b9308511f5dc134797.zip"
-attack_surface: ["Supply-Chain-NodeJS-Backdoor", "Developer-Interview-Lure", "Cross-OS-Browser-Wallet-Stealer"]
-coercion_mechanisms: ["fake-web3-coding-test-config-import"]
-evasion_techniques: ["10-char-interleaved-base64-c2", "4byte-utf8-key-xor-string-table", "slice1-prefix-stripped-base64", "dynamic-require-os-fs-path"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\40645f9052e03fed\\config.js"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\malwarebazaar\\40645f9052e03fed3a33a7e0f58bc2c263eeae02cbc855b9308511f5dc134797.zip"
+attack_surface: ["nodejs_supply_chain_module", "browser_wallet_credential_stealer"]
+coercion_mechanisms: ["fake_web3_coding_test_lure"]
+evasion_techniques: ["slice1_prefix_base64", "rotating_4byte_xor_string_table"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密.md"
+deception_subtype: silent_infostealer_dropper
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # 朝鲜 Lazarus BeaverTail config.js（6KB 纯 Node.js 10 字节交织切片 C2 与 slice(1) 异或窃密实样）
 
 > **实测定位**：Wave 38 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -56,3 +61,27 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 - **诱导心理机制**：`fake-web3-coding-test-config-import`
 - **对抗逃逸特征**：`10-char-interleaved-base64-c2`, `4byte-utf8-key-xor-string-table`, `slice1-prefix-stripped-base64`, `dynamic-require-os-fs-path`
 - **分层落地判定**：`SG` 针对 `.js` 文件中出现 `slice(1)` + `Buffer.from(..., 'base64')` + 4 字节 XOR 循环 + `:1224` 端口解码逻辑建立 BeaverTail 专属零误报规则；`HSDR` 在 `node` 进程读取浏览器扩展钱包目录并直连裸 IP 1224 端口时即时阻断；`3B-Agent` 关联开发者代码库导入越界行为判定朝鲜 APT 供应链投毒。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`silent_infostealer_dropper`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 不含 SG：该样本是纯 Node.js 模块，没有 UI 表面；cvv、bank 仅为代码字符串，has_pwd_input=false
+- **落盘二进制精确校验**：`SHA-256 = 40645f9052e03fed3a33a7e0f58bc2c263eeae02cbc855b9308511f5dc134797` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/40645f9052e03fed/config.js)
+
+**实证复核摘要**：BeaverTail 纯 Node.js 窃密模块，双向字符串混淆与主目录遍历均已字节级验证；因无任何 UI 密码框，按严苛口径从密码框诱导改归 silent_infostealer_dropper 子轨，而非网页或弹窗类凭据钓鱼。
+
+**本地磁盘实测证据锚点**：
+- 全明文 config.js（6,504 字节，printable_ratio 1.0）：先 slice(1) 去前缀再做 base64 解码，并以 3&ii 轮转 4 字节密钥异或还原 require('charCodeAt'/'path'/'os') 字符串表
+- 尾部逻辑遍历 ~/ 下目录批量落盘，以 6e5 ms（10 分钟）间隔最多重跑 5 次，全程无任何 UI 密码输入
+
+**自查纠偏记录（较旧版报告修正项）**：
+- urls 为空属预期行为：C2 地址由异或字符串表在运行时还原，静态清单中没有明文 URL
+- MD 将 SG 列入可解层，但样本没有 UI 文本，建议改为 HSDR/3B-Agent
+- 样本原按疑似密码框诱导收录（ui_pwd_hits 含 cvv/bank），实测 has_pwd_input=false，应改归后台窃密子轨（silent_infostealer_dropper）
+<!-- CLAUDE_AUDIT_END -->

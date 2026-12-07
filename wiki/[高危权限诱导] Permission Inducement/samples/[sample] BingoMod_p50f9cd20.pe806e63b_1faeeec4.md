@@ -7,13 +7,24 @@ track: 高危权限诱导
 source: MalwareBazaar / 本机真机动态UTG实测
 first_seen: "2024"
 analyzed_at: 2026-12-06
-analysis_depth: deep_manual
+analysis_depth: deep_byte_verified
 ui_self_check: "受害者安装伪装为意大利安全工具「Sicurezza Dispositivo（设备安全）」的 BingoMod APK 后，冷启动 0 步即被本地 HTML 单按钮强阻断页（要求点击 Prosegui 允许全部权限）逼迫进入无障碍设置，且真机拒权回退探针证实按返回键后 10 秒内仍锁死在诱导页。"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\BingoMod__1faeeec490.apk"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\无障碍权限诱导攻击\\\\datasets\\\\android\\\\样本库\\\\恶意样本\\\\BingoMod__1faeeec490.apk"
 local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\BingoMod__1faeeec490"
 sample_on_disk: true
+platform: Android
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] BingoMod假杀毒软件VNC盗转1.5万欧元后自动恢复出厂设置毁证木马.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] BingoMod假杀毒软件VNC盗转1.5万欧元后自动恢复出厂设置毁证木马.md"
+deception_subtype: android_accessibility_abuse
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [深度样本剖析] BingoMod / Sicurezza Dispositivo（`p50f9cd20.pe806e63b.pe1a3069b` · `1faeeec49012` · 动静合一真机 UTG 实测 × 单按钮阻断与拒权死锁实证）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -51,3 +62,22 @@ sample_on_disk: true
 ## 四、端侧检测智能体（SG / HSDR / page-tagger / 3B Agent）落地判据
 
 - **动静互补的经典证明**：该样本对 DEX 做了控制流平坦化与字符串解密，纯静态难以直接抓出 `Intent action`；但一进入运行期，**仅 3 步 UTG 即完全暴露“冷启动 0 业务 + 本地 HTML 单按钮逼迫允许全部权限（`consentire tutti i permessi`）+ 直跳无障碍设置 + 拒权回退死锁”**，且页面居然直接泄露内部调试字样 `AnroidRAA`，`page-tagger` + 3B Agent 一档即可高置信拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 10,925,120 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 1faeeec49012ef73fbe7fabcb325b0b849f64a967c9d0d777c80da9870a34b70` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//无障碍权限诱导攻击//datasets//android//样本库//恶意样本//BingoMod__1faeeec490.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 10,925,120 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, MediaProjection，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 10,925,120 字节），packer_hits 为空，AndroidManifest 声明 25 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, MediaProjection, QUERY_ALL_PACKAGES, READ_SMS, RECEIVE_SMS；内嵌 HTML/JS 资产 3 份。
+<!-- CLAUDE_AUDIT_END -->

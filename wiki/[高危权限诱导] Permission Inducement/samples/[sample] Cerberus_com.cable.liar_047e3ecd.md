@@ -9,18 +9,25 @@ package: com.cable.liar
 app_name: "Android Güncelleme"
 target_sdk: 30
 date_analyzed: 2026-12-06
-parent_event: "../[事件] Cerberus 无障碍覆盖与短信拦截Android银行木马.md"
-attack_surface: Android_Overlay_PasswordBox_And_A1_A2
-coercion_mechanisms: [turkish_system_update_lure, blank_desc_accessibility, force_lock_wipe_device_admin]
-evasion_techniques: [aosp_testkey_signing, picsart_65_decoy_asset_stuffing, dynamic_dex_loader, restricted_event_mask_0x820]
-solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Cerberus 无障碍覆盖与短信拦截Android银行木马.md"
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 tags: [sample-analysis, Cerberus, Android, 密码框诱导, A1无障碍诱导, A2设备管理器, AOSP测试密钥, PicsArt资产填充噪声, wipe-data, 土耳其语伪装, 2025样本]
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\047e3ecdb04d695b\\047e3ecdb04d695b7e8a3c2789c29ec57da19f58bdcdb1d97fa926205ce718eb.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\047e3ecdb04d695b7e8a3c2789c29ec57da19f58bdcdb1d97fa926205ce718eb.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\047e3ecdb04d695b\\\\047e3ecdb04d695b7e8a3c2789c29ec57da19f58bdcdb1d97fa926205ce718eb.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\047e3ecdb04d695b7e8a3c2789c29ec57da19f58bdcdb1d97fa926205ce718eb.zip"
 local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\Cerberus__047e3ecdb0"
 sample_on_disk: true
+track: 高危权限诱导
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Cerberus 无障碍覆盖与短信拦截Android银行木马.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # 实测样本逆向剖析：Cerberus 2025-01 变体（`com.cable.liar` / `Android Güncelleme` / `047e3ecd`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -53,3 +60,22 @@ sample_on_disk: true
    - **事件掩码收敛告警**：本样本证明黑产已开始把 `accessibilityEventTypes` 从 `0xFFFFFFFF` 收缩到精准覆盖银行切换所需的 **`0x00000820`（`WINDOW_STATE_CHANGED | WINDOW_CONTENT_CHANGED`）**；检测规则必须以 `0x820` + `canRetrieveWindowContent=true` + `SYSTEM_ALERT_WINDOW` + `RECEIVE_SMS` 作为等效银行覆盖层强特征！
    - **异源大厂噪声识别**：系统更新伪装包（`Android Güncelleme`）却携带 65 份 PicsArt 修图资源 + AOSP 公开测试密钥 + `wipe-data` 设备管理器，反而构成极高置信的打包器投毒铁证。
 2. **HSDR 与 3B Agent**：针对 `Android Güncelleme` 假系统更新引导进入无障碍或设备管理（要求允许清除全部数据 `wipe-data`）直接强阻断。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 2,011,944 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 047e3ecdb04d695b7e8a3c2789c29ec57da19f58bdcdb1d97fa926205ce718eb` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//047e3ecdb04d695b//047e3ecdb04d695b7e8a3c2789c29ec57da19f58bdcdb1d97fa926205ce718eb.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 2,011,944 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES, READ_CONTACTS，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 2,011,944 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES, READ_CONTACTS, READ_SMS, RECEIVE_SMS, REQUEST_INSTALL_PACKAGES；内嵌 HTML/JS 资产 1 份。
+<!-- CLAUDE_AUDIT_END -->

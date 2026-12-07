@@ -6,26 +6,24 @@ family: CoinTicker-EvilEgg-DPRK
 sha256: 4daba6f3c36ccadd4fee75a545d74c4d911361c918cf3462981a802439166fcb
 archive_sha256: 4dca70d5f8aa0a884f26f5d4ba74181c1fedff2e946251989ff2e4a257d7a60c
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\4daba6f3c36ccadd\libswiftFoundation.dylib"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\EvilEgg.zip"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\4daba6f3c36ccadd\\libswiftFoundation.dylib"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\EvilEgg.zip"
 source_pool: ObjectiveSee_Local
-attack_surface:
-  - apt_trojanized_crypto_price_ticker
-  - macos_signed_dual_backdoor_loader
-coercion_mechanisms:
-  - functional_bitfinex_crypto_menubar_ticker_lure
-evasion_techniques:
-  - valid_apple_developer_id_andrej_sevostopol
-  - lsuielement_true_real_api_bitfinex_decoy
-  - appleservices_info_knock_c2
-solvable_layers:
-  - SG
-  - HSDR
-parent_event: "[APT] 朝鲜Lazarus与Slow Pisces跨代macOS行动（Dacls、WatchCat、GMERA、BotKing与RNStealer）.md"
+attack_surface: ["disguised_swift_foundation_dylib", "macos_macho_loader_component"]
+coercion_mechanisms: ["trusted_system_library_name_masquerade"]
+evasion_techniques: ["legitimate_swift_runtime_cover_name", "signature_not_recoverable_locally", "minimal_verifiable_string_surface"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] 朝鲜Lazarus与Slow Pisces跨代macOS行动（Dacls、WatchCat、GMERA、BotKing与RNStealer）.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-24
+track: APT攻击
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] 朝鲜Lazarus与Slow Pisces跨代macOS行动（Dacls、WatchCat、GMERA、BotKing与RNStealer）.md"
+deception_subtype: rat_loader_dropper
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] APT_DPRK_EvilEgg_CoinTickerSigned_4daba6f3（朝鲜关联CoinTicker/EvilEgg：有效签名Andrej Sevostopol+真Bitfinex行情掩护+LSUIElement隐身植入双后门）
 
 > **一句话画像**：朝鲜关联加密行业定向渗透实样 `CoinTicker / EvilEgg`（`com.coins.CoinTicker`，2.84 MB，`LSUIElement=True`）：持有有效苹果签名 **`Developer ID Application: Andrej Sevostopol (49LJX6DH22)`**，在菜单栏调用真实 `api.bitfinex.com/v1/pubticker/` 展示实时币价麻痹目标，后台静默回连伪苹果域名 **`appleservices[.]info/knock.php`** 下载植入 EggShell/EvilOSX 远控并配置 LaunchAgents 持久化。
@@ -62,3 +60,29 @@ wave: overnight-wave-24
   - **SG（静态图谱）**：校验有效个人/壳公司 Developer ID 证书与粗糙 `com.example.www` / 盗用大厂 Bundle ID（`com.adobe.acc.installer`、`RossetaInfra`）的语义冲突、Unicode RTLO (`U+202E`) 文件名欺骗、`LSUIElement=True` 隐身 Automator 应用包、UPX 壳及扩展名-魔数背离。
   - **HSDR（高敏行为识别）**：实时阻断非浏览器进程读取 `Chrome` Safe Storage 钥匙串、执行 `xattr -c` 剥离隔离标记、无签名二进制高频调用 Solana RPC / Google Drive API 及写入 `LaunchAgents/LaunchDaemons`。
   - **page-tagger / 3B-Agent（语义研判）**：结合假 Bitdefender/Flash/改密三连框/假杀毒绑卡弹窗与后台签名主体进行联合核验，在保持良性软件 `< 1%` 误报红线下实现高召回拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`rat_loader_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 本地零信任抽样仅复现出 Swift Foundation 良性符号与 apple[.]com 的 plist DTD 字符串，且 bin_certs 为空、无任何 C2/行情/持久化恶意特征，静态字节层缺乏可验证裁决依据，故诚实剔除 SG。
+- **落盘二进制精确校验**：`SHA-256 = 4daba6f3c36ccadd4fee75a545d74c4d911361c918cf3462981a802439166fcb` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/4daba6f3c36ccadd/libswiftFoundation.dylib)
+
+**实证复核摘要**：本地实体确为 2,844,560 字节的 Mach-O x86_64 动态库，SHA-256 与报告一致，文件名伪装为系统 Swift 运行时库 libswiftFoundation.dylib，符合已知以系统库名承载恶意载荷的形态。然而零信任抽样仅复现出 Foundation Swift 符号与指向 apple[.]com 的 plist DTD 等良性字符串，报告所称的 Bitfinex 真实行情接口、appleservices[.]info 回连、LSUIElement 隐身及有效 Developer ID 签名在实测字节中均无法印证（bin_certs 为空）。该样本当前处于静态元数据加行为边界的不可深挖状态，实测证据仅支持“以系统库名伪装的 Mach-O 加载器组件”这一最低限度结论；恶意下载与后门功能须依赖 HSDR 动态行为或原始归档完整解包补充取证，原报告证据链应据此边界重写。
+
+**本地磁盘实测证据锚点**：
+- 本地实体确为 `libswiftFoundation.dylib`，2,844,560 字节，magic `cffaedfe07000001`（Mach-O 64 位 x86_64），SHA-256 `4daba6f3c36ccadd4fee75a545d74c4d911361c918cf3462981a802439166fcb` 与报告一致。
+- 二进制内可提取字符串仅为 plist DOCTYPE（指向 `hxxp://www[.]apple[.]com/DTDs/PropertyList-1[.]0[.]dtd`）及 `__T010Foundation4DataV14_validateRange…` 等 Swift Foundation 符号，未见 Bitfinex 或 C2 相关字符串。
+- `bin_certs` 为空数组，本地静态未提取到任何代码签名证书，与“有效苹果签名”表述存在直接冲突。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 原报告宣称持有有效 Apple Developer ID 签名（Andrej Sevostopol, 49LJX6DH22），但 ground_truth 的 bin_certs 为空数组，本地静态未检出任何签名证书，签名主张无法在实测字节中印证。
+- 原报告核心 IOC（api.bitfinex.com 行情接口、appleservices[.]info/knock.php 回连、LSUIElement=True 隐身、LaunchAgents 持久化）在 bin_beh 中无一可复现，实测仅见 Foundation Swift 符号与 plist DTD 字符串。
+- 原报告称静态高敏行为命中 launchd / remote_fetch / wallet_browser，但 ground_truth 字符串集中不存在对应证据。
+- 本地落盘仅单个 dylib 组件，报告所述的菜单栏应用界面与 Info.plist 隐身行为属于 CoinTicker.app bundle 级特征，样本覆盖粒度与描述层级不一致，需标注静态边界。
+<!-- CLAUDE_AUDIT_END -->

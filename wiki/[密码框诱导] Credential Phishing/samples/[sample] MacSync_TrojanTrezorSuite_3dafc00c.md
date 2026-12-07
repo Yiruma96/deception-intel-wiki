@@ -6,19 +6,26 @@ family: MacSync-TrezorTrojan
 sha256: 3dafc00c3c65b1abe74a9933c3ff94455fee4e982e16f4378748997664facb6c
 archive_sha256: 838cfbe38060c0f7936fc265f8de6f3071839747f3004a22a1c2128699ade680
 first_seen: 2025-2026
-parent_event: "[[[事件] 假冒Trezor硬件钱包数据泄露通知诱导克隆Trezor Suite输入助记词盗币案]]"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] 假冒Trezor硬件钱包数据泄露通知诱导克隆Trezor Suite输入助记词盗币案.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\malwarebazaar\3dafc00c3c65b1abe74a9933c3ff94455fee4e982e16f4378748997664facb6c.zip"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\malwarebazaar\3dafc00c3c65b1abe74a9933c3ff94455fee4e982e16f4378748997664facb6c.zip"
-attack_surface: ["macos_hardware_wallet_app_replacement", "macos_native_fake_pwd_dialog"]
-coercion_mechanisms: ["trojanized_trezor_suite_seed_phrase_trap", "native_appkit_dialog_impersonation"]
-evasion_techniques: ["spoofed_io_trezor_trezorsuite_adhoc_id", "universal_fat_139kb_swap_binary"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\3dafc00c3c65b1ab\\inner_extracted\\3dafc00c_3dafc00c3c65b1abe74a9933c3ff94455fee4e982e16f4378748997664facb6c.macho"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\malwarebazaar\\3dafc00c3c65b1abe74a9933c3ff94455fee4e982e16f4378748997664facb6c.zip"
+attack_surface: ["macos_fat_macho_payload", "hardware_wallet_brand_lure", "embedded_c2_endpoint"]
+coercion_mechanisms: ["trezor_brand_impersonation_lure"]
+evasion_techniques: ["universal_fat_multi_arch", "no_embedded_signing_cert_detected", "hashed_c2_beacon_path"]
+solvable_layers: ["HSDR", "3B-Agent"]
 tags: [实测在野样本, 个案逆向剖析, macOS, 密码框诱导, MacSync-TrezorTrojan]
 created: 2026-12-07
 updated: 2026-12-07
+track: 密码框诱导
+source_pool: live_malwarebazaar
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] 假冒Trezor硬件钱包数据泄露通知诱导克隆Trezor Suite输入助记词盗币案.md"
+deception_subtype: ui_fake_password_modal
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] MacSync_TrojanTrezorSuite_3dafc00c（铁证配对二阶段木马化io.trezor.TrezorSuite硬件钱包二进制直连jmpbowl.space）
 
 > **一句话核心结论**：与第 15 轮 AppleScript（`81b40952`）构成端到端配对铁证的二阶段木马化硬件钱包二进制（139 KB Universal Fat）：Ad-Hoc 伪造官方标识 `io.trezor.TrezorSuite`，直连同源 C2 `jmpbowl[.]space/trezor/start/a754c907...` 借原生界面套取冷钱包 24 词助记词。
@@ -33,7 +40,7 @@ updated: 2026-12-07
 | 原始文件名 / 体积 | `3dafc00c3c65b1abe74a9933c3ff94455fee4e982e16f4378748997664facb6c.macho` / `139,120` 字节 |
 | 载荷形态 / 签名链 | `Mach-O Universal Fat` / `Ad-Hoc 临时签名` (`id=io.trezor.TrezorSuite`) |
 | 静态行为命中 | `native_ui_dialog` |
-| 本地样本实体路径 | [3dafc00c3c65b1abe74a9933c3ff94455fee4e982e16f4378748997664facb6c.zip](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/mac/malware/malwarebazaar/3dafc00c3c65b1abe74a9933c3ff94455fee4e982e16f4378748997664facb6c.zip) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\malwarebazaar\3dafc00c3c65b1abe74a9933c3ff94455fee4e982e16f4378748997664facb6c.zip`) |
+| 本地样本实体路径 | [3dafc00c3c65b1abe74a9933c3ff94455fee4e982e16f4378748997664facb6c.zip](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/3dafc00c3c65b1ab/inner_extracted/3dafc00c_3dafc00c3c65b1abe74a9933c3ff94455fee4e982e16f4378748997664facb6c.macho) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\3dafc00c3c65b1ab\inner_extracted\3dafc00c_3dafc00c3c65b1abe74a9933c3ff94455fee4e982e16f4378748997664facb6c.macho`) |
 
 ## 2. 实测逆向证据与攻击手法剖析
 
@@ -54,3 +61,30 @@ updated: 2026-12-07
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`trojanized_trezor_suite_seed_phrase_trap`, `native_appkit_dialog_impersonation`
 - **对抗规避手法（`evasion_techniques`）**：`spoofed_io_trezor_trezorsuite_adhoc_id`, `universal_fat_139kb_swap_binary`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`ui_fake_password_modal`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 该载荷为 139 KB 的 Universal Fat Mach-O，`bin_beh` 仅命中 1 条 C2 URL，未见弹窗、助记词或 AppleScript 等行为字符串，`bin_certs` 也为空；静态 SG 层既无法还原诱骗界面，也无法核实签名身份，故剔除 SG。
+- **落盘二进制精确校验**：`SHA-256 = 3dafc00c3c65b1abe74a9933c3ff94455fee4e982e16f4378748997664facb6c` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/3dafc00c3c65b1ab/inner_extracted/3dafc00c_3dafc00c3c65b1abe74a9933c3ff94455fee4e982e16f4378748997664facb6c.macho)
+- **容器解包修正 (E1/E2)**：已从原归档解出精确内层载荷（`point_to_extracted_inner`），`local_sample_path` 现与 `sha256` 逐字节一致。
+
+**实证复核摘要**：该样本为 139,120 字节的 macOS Universal Fat Mach-O（`cafebabe`，双架构），SHA-256 与报告一致，ZIP 内仅含该单一载荷。字节层唯一可确认的恶意线索是内嵌的 `hxxps://jmpbowl[.]space/trezor/start/<64hex>` C2 端点，其路径携带 Trezor 品牌词与一次性哈希，符合硬件钱包钓鱼二阶段载荷的通信特征。`bin_certs` 与 `bin_beh` 均未提供签名身份或界面行为证据，故报告中“Ad-Hoc 伪造 `io.trezor.TrezorSuite`”“原生假密码弹窗”“24 词助记词套取”以及跨样本配对均无法在本地字节中复核；静态层无法还原诱骗界面，本结论仅基于元数据与单一 URL 边界。
+
+**本地磁盘实测证据锚点**：
+- 本地落盘为 139,120 字节 Mach-O Universal Fat（magic `cafebabe00000002`，双架构），实算 SHA-256 为 `3dafc00c3c65b1abe74a9933c3ff94455fee4e982e16f4378748997664facb6c`，与报告首部哈希一致。
+- ZIP 解包共 1 个成员，即该 `.macho` 本体，无附加释放文件；该成员的 size/sha256 与内层文件完全一致。
+- 字符串层仅命中 1 条 C2 端点 `hxxps://jmpbowl[.]space/trezor/start/a754c907…10d4df`，`bin_certs` 与行为关键词均未检出。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 报告称样本为 Ad-Hoc 临时签名并伪造标识 `io.trezor.TrezorSuite`，但 ground_truth 的 `bin_certs` 为空数组，无任何签名身份、Ad-Hoc 或 bundle id 字段可供字节级复核。
+- 报告称静态行为命中 `native_ui_dialog`，并“借原生界面套取冷钱包 24 词助记词”，但 `bin_beh` 仅含 1 条 URL、无行为关键词，原生假密码弹窗与助记词窃取在本地字节中均无证据。
+- 报告的 `local_sample_path` 仍指向 `.zip`，与 E1 落盘修正要求的 `unpacked/3dafc00c…/inner_extracted/*.macho` 不一致；且 `archive_sha256: 838cfbe3…` 未出现在 ground_truth 中，无法复核。
+- 报告宣称与第 15 轮 AppleScript（`81b40952`）构成“端到端配对铁证”及父事件链路，ground_truth 中无对应配对样本或父事件字节证据，该关联无法在本样本内验证。
+<!-- CLAUDE_AUDIT_END -->

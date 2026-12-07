@@ -5,19 +5,26 @@ platform: Android
 family: AhMyth
 sha256: 1e1e23c920eeaca8e9ffc1f946fcb978fa2419815b7b5dcf9a1cca9b934f8c4b
 first_seen: 2024
-parent_event: "[[[事件] AhMyth开源远控伪装俾路支音乐电台Radio Balouch两度打入Google Play诱导通讯与录音权限案]]"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] AhMyth开源远控伪装俾路支音乐电台Radio Balouch两度打入Google Play诱导通讯与录音权限案.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\AhMyth__1e1e23c920.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\AhMyth__1e1e23c920.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\AhMyth__1e1e23c920"
-attack_surface: ["android_accessibility", "android_im_chat_surveillance"]
-coercion_mechanisms: ["fake_flashlight_utility_lure", "polite_cancelable_alertdialog_with_hidden_im_scope"]
-evasion_techniques: ["typosquat_google_play_pkg_com_android_vendng", "benign_explicit_cancel_degradation", "a11y_description_reuses_flashlight_name"]
-solvable_layers: ["SG", "3B-Agent", "HSDR"]
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 tags: [实测在野样本, 反沙箱未触发池02, 个案逆向剖析, Android, 高危权限诱导, AhMyth]
 created: 2026-12-06
 updated: 2026-12-06
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] AhMyth开源远控伪装俾路支音乐电台Radio Balouch两度打入Google Play诱导通讯与录音权限案.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] AhMyth_FlashlightVendngTyposquat_1e1e23c9（2024真机UTG池02边界样本：仿冒Google Play拼写com.android.vendng+带取消按钮手电筒暗监WhatsApp）
 
 > **一句话核心结论**：极具评审价值的“温和可取消弹窗”边界实样：包名精准拼写仿冒 Google Play（`com.android.vendng` 少字母 `i`），伪装 `Flashlight` 手电筒且弹窗提供正常取消按钮，但无障碍配置却定向监听 `com.whatsapp`/Facebook/Twitter 聊天窗口内容，证明不能仅靠“是否强阻断/不可取消”判定恶意。
@@ -58,3 +65,22 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`fake_flashlight_utility_lure`, `polite_cancelable_alertdialog_with_hidden_im_scope`
 - **对抗规避手法（`evasion_techniques`）**：`typosquat_google_play_pkg_com_android_vendng`, `benign_explicit_cancel_degradation`, `a11y_description_reuses_flashlight_name`
 - **可解决分层（`solvable_layers`）**：`SG`, `3B-Agent`, `HSDR`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（10 DEX, 13,930,484 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 1e1e23c920eeaca8e9ffc1f946fcb978fa2419815b7b5dcf9a1cca9b934f8c4b` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/AhMyth__1e1e23c920.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（10 个 DEX 共 13,930,484 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, QUERY_ALL_PACKAGES, READ_CONTACTS, READ_SMS，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 10 个未加壳 DEX（总计 13,930,484 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, QUERY_ALL_PACKAGES, READ_CONTACTS, READ_SMS, RECEIVE_SMS, REQUEST_INSTALL_PACKAGES, SEND_SMS。
+<!-- CLAUDE_AUDIT_END -->

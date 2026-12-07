@@ -3,19 +3,26 @@ title: "[sample] Hydra (com.grand.snail / c0e391e2) Commerzbank德国商业银�
 category: "[高危权限诱导] Permission Inducement"
 date: "2026-12-06"
 family: "Hydra"
-platform: "Android"
-sha256: "c0e391e254b74359896d287069883652a4b8bfd9ce2fd20a3cd7b441e1cbd600"
+platform: Android
+sha256: c0e391e254b74359896d287069883652a4b8bfd9ce2fd20a3cd7b441e1cbd600
 package: "com.grand.snail"
-parent_event: "../[事件] Hydra安卓银行木马借应用商店文档扫描工具诱导无障碍权限.md"
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Hydra__c0e391e254.apk"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Hydra安卓银行木马借应用商店文档扫描工具诱导无障碍权限.md"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Hydra__c0e391e254.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\Hydra__c0e391e254"
 sample_on_disk: true
-attack_surface: ["android_accessibility", "android_overlay", "android_media_projection", "android_device_admin", "android_default_sms", "android_banking_overlay"]
-coercion_mechanisms: ["fullscreen_4step_non_backable_dialog", "oncancel_immediate_relaunch", "120s_alarm_persistent_recheck", "play_protect_disable_lure", "oem_xiaomi_samsung_dedicated_dialogs"]
-evasion_techniques: ["blank_a11y_label_and_description", "settings_alias_camouflage", "google_do_not_disable_admin_label", "hide_app_icon"]
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Hydra安卓银行木马借应用商店文档扫描工具诱导无障碍权限.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] Hydra (`com.grand.snail` / `c0e391e2`) Commerzbank 德国商业银行全屏四步禁返回教学 + 关 Play Protect 与小米/三星专页弹窗逆向剖析
 
 ## 1. 样本元数据与本地落盘路径
@@ -48,3 +55,22 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 ## 4. 面向检测体系的分层可解决性与评审边界
 
 - **四层高置信全覆盖（✅）**：`page-tagger` + `3B-Agent` 在首屏四步教学弹窗与“关闭 Play Protect 扫描选项”拆盾话术处 100% 检出；SG 同步检出 10 项全量隐私权限、`Settings` 别名伪装、`"Google - do not disable this app"` 设备管理器与零描述 `InjAccessibilityService`；HSDR 捕获禁返回键弹窗重拉与 120 秒闹钟复检链。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 2,319,820 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = c0e391e254b74359896d287069883652a4b8bfd9ce2fd20a3cd7b441e1cbd600` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/Hydra__c0e391e254.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 2,319,820 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, MediaProjection，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 2,319,820 字节），packer_hits 为空，AndroidManifest 声明 34 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, MediaProjection, QUERY_ALL_PACKAGES, READ_CONTACTS, READ_SMS。
+<!-- CLAUDE_AUDIT_END -->

@@ -1,22 +1,27 @@
 ---
 title: "俄 FSB Turla / Amadey 乌克兰定向脚本 nnas.ps1（597KB 内嵌 Base64 PE 执行 av.exe + 被黑 WordPress 回传实样）"
 type: sample_analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "Turla / Amadey (UKR)"
-sha256: "d7e528b55b2eeb6786509664a70f641f14d0c13ceec539737eef26857355536e"
+sha256: d7e528b55b2eeb6786509664a70f641f14d0c13ceec539737eef26857355536e
 first_seen: "2024-12-11"
-source_pool: "live_malwarebazaar"
-parent_event: "[APT] Turla Secret Blizzard ApolloShadow 运营商中间人劫持安装伪造根证书.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Turla Secret Blizzard ApolloShadow 运营商中间人劫持安装伪造根证书.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\d7e528b55b2eeb67\d7e528b55b2eeb6786509664a70f641f14d0c13ceec539737eef26857355536e.ps1"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\d7e528b55b2eeb6786509664a70f641f14d0c13ceec539737eef26857355536e.zip"
-attack_surface: ["Windows-PowerShell-Embedded-PE", "Web-Compromised-WP-C2"]
-coercion_mechanisms: ["ukraine-targeted-staged-script-implant"]
-evasion_techniques: ["597kb-inline-base64-pe-embedding", "fake-av-exe-execution-capture", "compromised-wordpress-wp-login-exfil"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\d7e528b55b2eeb67\\d7e528b55b2eeb6786509664a70f641f14d0c13ceec539737eef26857355536e.ps1"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\d7e528b55b2eeb6786509664a70f641f14d0c13ceec539737eef26857355536e.zip"
+attack_surface: ["PowerShell embedded-PE execution", "compromised WordPress exfil endpoint"]
+coercion_mechanisms: ["ukraine-targeted staged implant"]
+evasion_techniques: ["597KB inline base64 PE embedding", "wp-login.php masqueraded exfil"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Turla Secret Blizzard ApolloShadow 运营商中间人劫持安装伪造根证书.md"
+deception_subtype: silent_infostealer_dropper
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # 俄 FSB Turla / Amadey 乌克兰定向脚本 nnas.ps1（597KB 内嵌 Base64 PE 执行 av.exe + 被黑 WordPress 回传实样）
 
 > **实测定位**：Wave 41 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,26 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 - **诱导心理机制**：`ukraine-targeted-staged-script-implant`
 - **对抗逃逸特征**：`597kb-inline-base64-pe-embedding`, `fake-av-exe-execution-capture`, `compromised-wordpress-wp-login-exfil`
 - **分层落地判定**：`SG` 针对 `.ps1` 内嵌超长 `FromBase64String('TVqQAA...')` 并向 `/wp-content/wp-login.php` POST 回传执行输出直接判黑；`HSDR` 在 PowerShell 落地执行 `av.exe` 并将全量回显外传至陌生 WordPress 站点时强制阻断。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`silent_infostealer_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 样本不含任何 UI 诱骗或 SG 要素（无密码框、无登录界面），其中的 "login" 仅是回传端点；SG 层只能凭内嵌 Base64 PE 与硬编码回传 URL 等静态特征命中。
+- **落盘二进制精确校验**：`SHA-256 = d7e528b55b2eeb6786509664a70f641f14d0c13ceec539737eef26857355536e` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/d7e528b55b2eeb67/d7e528b55b2eeb6786509664a70f641f14d0c13ceec539737eef26857355536e.ps1)
+
+**实证复核摘要**：纯文本 PowerShell 投递器（printable_ratio=1.0），静态核验边界止于外层脚本：解码执行内嵌 PE 并外传结果，但 PE 载荷本身未解析，家族归属未获证实。全程无 UI 密码弹窗或网页登录框，"login" 仅为回传路径，应改归静默投递/窃密子轨。
+
+**本地磁盘实测证据锚点**：
+- 内嵌 Base64 载荷以 TVqQAAMAAAAEAAAA（MZ/PE 头）开头，脚本将其解码写入 av.exe 并立即执行，随后收集 Get-ChildItem 输出。
+- 执行结果经 Base64 编码后由 Invoke-RestMethod POST 至已入侵 WordPress 站点路径 hxxps://citactica[.]com/wp-content/wp-login[.]php。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 标题标注 Turla / Amadey 家族，但 ground_truth 仅覆盖外层 PS1，内嵌 PE 载荷未解析，家族归属缺乏字节级验证。
+- ui_pwd_hits=["login"] 易被误读为凭据钓鱼，实为 hxxps://citactica[.]com/wp-content/wp-login[.]php 回传端点，has_pwd_input=false，不存在任何 UI 密码框。
+<!-- CLAUDE_AUDIT_END -->

@@ -5,19 +5,26 @@ platform: Android
 family: EventBot
 sha256: b57d2cef4419ca3dfac736825dc0e444e52d22bb517ca185d415f13af856d966
 first_seen: 2020
-parent_event: "[[[事件] ERMAC v3.0 源码泄露与700+银行加密应用覆盖木马]]"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] ERMAC v3.0 源码泄露与700+银行加密应用覆盖木马.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\EventBot__b57d2cef44.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\EventBot__b57d2cef44.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\EventBot__b57d2cef44"
-attack_surface: ["android_accessibility", "android_overlay", "android_lockscreen_pin_capture"]
-coercion_mechanisms: ["fake_microsoft_word_will_not_work_lure", "15s_while_true_type2003_webview_overlay_loop"]
-evasion_techniques: ["cold_start_instant_finish_background_thread", "unobfuscated_com_example_eventbot_pkg"]
+attack_surface: ["android_accessibility", "android_overlay"]
+coercion_mechanisms: ["fake_app_lure", "forced_accessibility_overlay"]
+evasion_techniques: ["cold_start_instant_finish", "background_thread_overlay_loop"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 tags: [实测在野样本, 反沙箱未触发池02, 个案逆向剖析, Android, 密码框诱导, EventBot]
 created: 2026-12-06
 updated: 2026-12-06
+track: 密码框诱导
+source_pool: local_android_pool
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] ERMAC v3.0 源码泄露与700+银行加密应用覆盖木马.md"
+deception_subtype: mobile_banking_overlay
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] EventBot_MSWordType2003Loop_b57d2cef（真机UTG池02：com.example.eventbot假Microsoft Word每15秒拉起type=2003不可取消WebView浮窗）
 
 > **一句话核心结论**：原始构建包名直白保留 `com.example.eventbot` 的 **EventBot** 实测样本（冒充 `Microsoft Word`），冷启动立即 `finish()` 转由后台 `while(true)` 线程每 15 秒弹起 `setCancelable(false)` 且 `setType(2003)` 的系统悬浮 WebView 强逼开启无障碍。
@@ -58,3 +65,26 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`fake_microsoft_word_will_not_work_lure`, `15s_while_true_type2003_webview_overlay_loop`
 - **对抗规避手法（`evasion_techniques`）**：`cold_start_instant_finish_background_thread`, `unobfuscated_com_example_eventbot_pkg`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `page-tagger`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 含 SG：APK 内 password/login/signin/bank 等口令相关 UI 字符串与 BLIND_ACCESSIBILITY/SYSTEM_ALERT_WINDOW/READ_SMS 等权限词汇均可被静态门控直接命中。
+- **落盘二进制精确校验**：`SHA-256 = b57d2cef4419ca3dfac736825dc0e444e52d22bb517ca185d415f13af856d966` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/EventBot__b57d2cef44.apk)
+
+**实证复核摘要**：该 APK 经静态实测为未加固的 EventBot 家族样本：具备无障碍服务、悬浮窗、短信读取与安装包权限组合，并含 bank/login/password 等 UI 口令相关字符串，支撑其归入银行覆盖层木马子类。静态边界：动态度量所述的假 Word 标签与 15 秒 type=2003 浮窗循环无法由 ground_truth 复核，且批次存在来源池/父事件字段缺失与包名重复簇问题，证据应按静态可复核事实重写。
+
+**本地磁盘实测证据锚点**：
+- a11y_and_perm_hits 命中 BIND_ACCESSIBILITY_SERVICE、AccessibilityService、AccessibilityNodeInfo、SYSTEM_ALERT_WINDOW，并伴随 READ_SMS/RECEIVE_SMS、REQUEST_INSTALL_PACKAGES、MediaProjection，构成无障碍+覆盖层+SMS 窃取组合。
+- ui_pwd_hits 命中 password/login/signin/sign-in/bank；dex_count=1、total_dex_bytes=2,796,904、packer_hits 为空，sha256 与 MD 一致，静态层面可深度取证且无加固阻断。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ground_truth urls 为空，未提取到 C2 或钓鱼 URL；MD 中‘假 Microsoft Word 标签’与‘每 15 秒 type=2003 不可取消浮窗循环’为动态度量结论，静态字段无法复核。
+- MD 路径标注‘跑通有 UTG 但未触发无障碍’，即核心诱导行为在真机上未闭环复现，动态度量样本与静态定性之间存在行为边界。
+<!-- CLAUDE_AUDIT_END -->

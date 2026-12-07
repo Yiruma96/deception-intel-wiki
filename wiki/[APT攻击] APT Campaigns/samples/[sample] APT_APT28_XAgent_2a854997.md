@@ -6,19 +6,26 @@ family: XAgent
 sha256: 2a854997a44f4ba7e307d408ea2d9c1d84dde035c5dab830689aa45c5b5746ea
 archive_sha256: 50c52228d058ae32a288180030c5ab7e0f676ef06095adb32f3674829d33cced
 first_seen: Historical/LocalPool
-parent_event: "[[[APT] APT28 XAgent macOS跨平台间谍木马窃取Firefox密码与TCC监控]]"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] APT28 XAgent macOS跨平台间谍木马窃取Firefox密码与TCC监控.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\Xagent.zip"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\Xagent.zip"
-attack_surface: ["macos_apt_implant", "macos_tcc_a11y_abuse", "macos_browser_credential_theft", "macos_screen_capture"]
-coercion_mechanisms: ["apt28_komplex_pdf_dropper_chain"]
-evasion_techniques: ["apple_typosquat_c2_domains", "direct_sqlite_moz_logins_query", "tcc_database_probing"]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\2a854997a44f4ba7\\inner_extracted\\2a854997_XAgent"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\Xagent.zip"
+attack_surface: ["macos_apt_implant", "firefox_credential_theft", "typosquat_c2_infrastructure"]
+coercion_mechanisms: ["apt28_targeted_campaign_delivery"]
+evasion_techniques: ["apple_typosquat_c2_domains", "randomized_path_and_symbol_names", "shell_execution_via_bin_sh"]
 solvable_layers: ["SG", "HSDR"]
 tags: [实测在野样本, 个案逆向剖析, macOS, APT攻击, XAgent]
 created: 2026-12-06
 updated: 2026-12-06
+track: APT攻击
+source_pool: live_malwarebazaar
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT28 XAgent macOS跨平台间谍木马窃取Firefox密码与TCC监控.md"
+deception_subtype: silent_infostealer_dropper
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] APT_APT28_XAgent_2a854997（APT28 macOS间谍框架六维能力全开：TCC+辅助功能+截屏+Firefox密码SQL+仿苹果C2）
 
 > **一句话核心结论**：真实 Objective-See `Xagent.zip` 实测 APT28 macOS 间谍木马（`2a854997a44f`，116 KB），一次命中六大高危能力面：辅助功能 API、TCC 数据库探测、提权接口、截屏/击键监听、直查 `moz_logins` 窃取 Firefox 密码，并以 `apple-iclods[.]org` 等仿冒苹果域名隐蔽回传。
@@ -34,7 +41,7 @@ updated: 2026-12-06
 | 归档内核心路径 | `XAgent/XAgent` |
 | Mach-O 架构 / 签名链 | `x86_64` / `无签名` (`id=N/A`) |
 | 静态命中行为特征 | `a11y_ax_api, app_data_harvest, auth_exec_privs, browser_or_wallet_theft, screen_or_key_capture, tcc_db_access` |
-| 本地实体归档路径（密码 `infect3d / infected`） | [Xagent.zip](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/mac/malware/objective_see/Xagent.zip) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\Xagent.zip`) |
+| 本地实体归档路径（密码 `infect3d / infected`） | [Xagent.zip](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/2a854997a44f4ba7/inner_extracted/2a854997_XAgent) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\2a854997a44f4ba7\inner_extracted\2a854997_XAgent`) |
 
 ## 2. 实测逆向证据与攻击手法剖析
 
@@ -55,3 +62,31 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`apt28_komplex_pdf_dropper_chain`
 - **对抗规避手法（`evasion_techniques`）**：`apple_typosquat_c2_domains`, `direct_sqlite_moz_logins_query`, `tcc_database_probing`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`silent_infostealer_dropper`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR` — 无签名 x86_64 Mach-O 内明文保留 `getFirefoxPassword`、Firefox 配置路径与多个仿冒苹果 C2 域名，静态字符串层可稳定命中，故保留 SG；但原报告所述 TCC/辅助功能/截屏特征在真实字节中不可见。
+- **落盘二进制精确校验**：`SHA-256 = 2a854997a44f4ba7e307d408ea2d9c1d84dde035c5dab830689aa45c5b5746ea` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/2a854997a44f4ba7/inner_extracted/2a854997_XAgent)
+- **容器解包修正 (E1/E2)**：已从原归档解出精确内层载荷（`point_to_extracted_inner`），`local_sample_path` 现与 `sha256` 逐字节一致。
+
+**实证复核摘要**：本地实测 `2a854997_XAgent` 为无签名 x86_64 Mach-O（385,068 字节），zip 内仅含 `XAgent/readme.txt` 与 `XAgent/XAgent` 两个成员；readme 明确指向 Bitdefender 2017 年 APT28 XAgent 分析，属真实在野 APT 植入体而非误报。二进制字节级证实 Firefox 密码窃取模块符号与源码路径、四组仿冒苹果域名加裸 IP 的 C2 集群，以及随机路径/符号名生成与 /bin/sh 调用。原报告宣称的 TCC 数据库探测、辅助功能 API、截屏/击键监听与 moz_logins SQL 在真实字节中均无对应证据，且体积与归档哈希口径失真，应重写证据链而非延续既有六维能力叙述。
+
+**本地磁盘实测证据锚点**：
+- Mach-O（magic `cffaedfe`，x86_64）中实测保留开发者源码路径 `/Users/kazak/Desktop/Project/XAgentOSX/XAgentOSX/Source/Modules/PasswordFirefox/` 及 `-[Password getFirefoxPassword]`、`getFirefoxPassword` 符号，证实 Firefox 密码窃取模块。
+- 实测四个仿冒苹果域名 hxxp://apple-iclods[.]org/、hxxp://apple-checker[.]org/、hxxp://apple-search[.]info、hxxp://apple-uptoday[.]org/ 以及裸 IP hxxp://23[.]227[.]196[.]215/。
+- 实测 `+[Launcher generateRandomPathAndName]`、`-[HTTPChannel createRandomSymbols:]` 与 `/bin/sh` 引用，表明随机化落盘与 Shell 命令执行能力。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 体积口径错误：原 MD 称归档 116,784 字节 / 116 KB，实测内层 Mach-O 为 385,068 字节（约 376 KB）。
+- 归档 SHA-256 `50c52228...` 未在 ground_truth 中出现，实测文件哈希为 `2a854997...`；且原 local_sample_path 指向 zip 归档而非 E1 修正后的已解包内层路径。
+- 原 MD 声称的 `a11y_ax_api`、`tcc_db_access`、`auth_exec_privs`、`screen_or_key_capture`、`app_data_harvest` 六维能力标签在真实字节行为命中中均不存在，实测仅有 Firefox 密码窃取、Security.framework 引用、writeToFile 与 /bin/sh。
+- 原 MD 引用的 `Password FROM moz_logins WHERE timePasswordChanged/1000 BETWEEN ? AND ?` SQL 语句未出现在 ground_truth 字符串中，仅有 `getFirefoxPassword` 方法与 PasswordFirefox 模块路径可证。
+- 原 MD 标注的 `infect3d / infected` 压缩包口令未在 ground_truth 中体现。
+<!-- CLAUDE_AUDIT_END -->

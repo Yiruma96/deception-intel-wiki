@@ -1,23 +1,28 @@
 ---
 title: "Android 2024-01 Hydra 仿德国商业银行安全证书 Commerzbank Sicherheitszertifikat（5 图标别名 + 教唆关 Play Protect 实样）"
 type: sample-analysis
-track: "密码框诱导"
-platform: "Android"
+track: 密码框诱导
+platform: Android
 family: "Hydra-Commerzbank"
-sha256: "789d04c93488adf85d8d7988c0d050648cd91ad469f9e63e04d290523dfb1d93"
+sha256: 789d04c93488adf85d8d7988c0d050648cd91ad469f9e63e04d290523dfb1d93
 first_seen: "2024-01-15"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\789d04c93488adf8\789d04c93488adf85d8d7988c0d050648cd91ad469f9e63e04d290523dfb1d93.apk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\789d04c93488adf85d8d7988c0d050648cd91ad469f9e63e04d290523dfb1d93.zip"
-parent_page: "[事件] Hydra冒充德国商业银行安全证书教唆关闭Play Protect窃取网银凭据.md"
-attack_surface: ["Android-Accessibility-Abuse", "Android-Bank-Overlay-Phishing", "Android-PlayProtect-Disable-Coaching"]
-coercion_mechanisms: ["german-commerzbank-security-certificate-pretext", "explicit-disable-play-protect-coaching", "battery-optimization-whitelist-prompt"]
-evasion_techniques: ["5-launcher-activity-alias-icon-morphing", "dynamic-dex-loader-packing", "minimal-xyz-self-signed-cert"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\789d04c93488adf8\\789d04c93488adf85d8d7988c0d050648cd91ad469f9e63e04d290523dfb1d93.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\789d04c93488adf85d8d7988c0d050648cd91ad469f9e63e04d290523dfb1d93.zip"
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Hydra冒充德国商业银行安全证书教唆关闭Play Protect窃取网银凭据.md"
+attack_surface: ["android-overlay-phishing", "accessibility-credential-harvest"]
+coercion_mechanisms: ["fake-banking-login-overlay"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] Hydra冒充德国商业银行安全证书教唆关闭Play Protect窃取网银凭据.md"
+deception_subtype: mobile_banking_overlay
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Android 2024-01 Hydra 仿德国商业银行安全证书 Commerzbank Sicherheitszertifikat（5 图标别名 + 教唆关 Play Protect 实样）
 
 ## 1. 样本档案与本地落盘索引
@@ -54,3 +59,22 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + page-tagger + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 针对 `enablePlayProtect_message` + 银行品牌冒充 + 5 启动别名 + `CN=x,O=z` 证书零误报判黑；`page-tagger` 对“教唆关闭 Play Protect/安全防护”高危诱导页直接红牌阻断。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 62,328 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 789d04c93488adf85d8d7988c0d050648cd91ad469f9e63e04d290523dfb1d93` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/789d04c93488adf8/789d04c93488adf85d8d7988c0d050648cd91ad469f9e63e04d290523dfb1d93.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 62,328 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES, READ_CONTACTS，归类为 `mobile_banking_overlay`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 62,328 字节），packer_hits 为空，AndroidManifest 声明 34 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES, READ_CONTACTS, READ_SMS, RECEIVE_SMS, REQUEST_INSTALL_PACKAGES。
+<!-- CLAUDE_AUDIT_END -->

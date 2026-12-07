@@ -1,23 +1,28 @@
 ---
 title: "Android 16（SDK 36）2026-12 乌兹别克婚礼照 Tօ ’ ʏdan arxivi(10).jpeg 一阶段投放器（=d2bm+jw= 加密 ARSC + 深圳青戈科技签名实样）"
 type: sample-analysis
-track: "高危权限诱导"
-platform: "Android"
+track: 高危权限诱导
+platform: Android
 family: "Evangelion-Dropper-Uzbek"
-sha256: "a96be0f707bcca2893d255d8d02afe11948f53f94ee86c7eb961f12440738b69"
+sha256: a96be0f707bcca2893d255d8d02afe11948f53f94ee86c7eb961f12440738b69
 first_seen: "2026-12-06"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\a96be0f707bcca28\a96be0f707bcca2893d255d8d02afe11948f53f94ee86c7eb961f12440738b69.apk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\a96be0f707bcca2893d255d8d02afe11948f53f94ee86c7eb961f12440738b69.zip"
-parent_page: "[事件] 2026年Q2至Q3安卓Mamont与Creduz银行木马大规模转向Dropper壳化分发绕过受限设置统计实证.md"
-attack_surface: ["Android-PackageInstaller-Session-Dropper", "Android-Encrypted-ARSC-Lure", "Android-Homoglyph-Social-Engineering"]
-coercion_mechanisms: ["uzbek-wedding-photo-jpeg-disguise", "encrypted-update-prompt-lure", "fake-chrome-hidden-identity"]
-evasion_techniques: ["android16-sdk36-targeting", "per-build-polymorphic-arsc-encryption", "armenian-smallcaps-homoglyph-app-name", "forged-chinese-tech-company-self-signed-cert"]
-solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\a96be0f707bcca28\\a96be0f707bcca2893d255d8d02afe11948f53f94ee86c7eb961f12440738b69.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\a96be0f707bcca2893d255d8d02afe11948f53f94ee86c7eb961f12440738b69.zip"
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] 2026年Q2至Q3安卓Mamont与Creduz银行木马大规模转向Dropper壳化分发绕过受限设置统计实证.md"
+attack_surface: ["installer sideload dropper", "VPN service binding"]
+coercion_mechanisms: ["photo-archive decoy"]
+evasion_techniques: ["minimal a11y surface", "brand-named self-signed cert"]
+solvable_layers: ["SG", "HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] 2026年Q2至Q3安卓Mamont与Creduz银行木马大规模转向Dropper壳化分发绕过受限设置统计实证.md"
+deception_subtype: android_zero_a11y_dropper
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # Android 16（SDK 36）2026-12 乌兹别克婚礼照 Tօ ’ ʏdan arxivi(10).jpeg 一阶段投放器（=d2bm+jw= 加密 ARSC + 深圳青戈科技签名实样）
 
 ## 1. 样本档案与本地落盘索引
@@ -55,3 +60,26 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + page-tagger + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 针对“高熵统一前缀密文 ARSC + 假 `.jpeg` 扩展名 + `hidden_app_name=Chrome` + `package_installer_session`”建立结构特征检测；`page-tagger` 在运行期 UI 渲染解密后弹窗时直接捕获诱导语义。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 未见可验证的假密码框 UI，SG 仅能凭 REQUEST_INSTALL_PACKAGES 与零无障碍清单的投放器静态特征弱命中。
+- **落盘二进制精确校验**：`SHA-256 = a96be0f707bcca2893d255d8d02afe11948f53f94ee86c7eb961f12440738b69` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/a96be0f707bcca28/a96be0f707bcca2893d255d8d02afe11948f53f94ee86c7eb961f12440738b69.apk)
+
+**实证复核摘要**：基于解析级静态证据，该 APK 为单 dex 零无障碍清单投放器，具备安装包投放与 VPN 服务绑定，未发现可验证的假密码 UI 或 C2 域名；按严苛口径应改判零无障碍投放器子轨。
+
+**本地磁盘实测证据锚点**：
+- 单 classes.dex（1,116,720 字节），无 .so、无 packer 命中，APK 共 142 条目；清单含 REQUEST_INSTALL_PACKAGES、BIND_VPN_SERVICE，但无任何无障碍权限。
+- 证书为 META-INF/ONEDROID.RSA；urls 为空；ui_pwd_hits 仅命中 password/signin/cvv/webview 字符串，不构成假密码 UI 证据。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 所称加密 ARSC、同形字应用名与假 Chrome 身份均无法由 ground_truth 字段证实，ui_pwd_hits 仅为字符串级命中
+- 清单 24 项权限中无 BIND_ACCESSIBILITY_SERVICE/AccessibilityService，与高危权限诱导主干的 a11y 诱导叙事不匹配
+<!-- CLAUDE_AUDIT_END -->

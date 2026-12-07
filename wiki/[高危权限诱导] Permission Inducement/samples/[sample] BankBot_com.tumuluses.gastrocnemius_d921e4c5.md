@@ -9,13 +9,24 @@ package: com.tumuluses.gastrocnemius
 app_name: "Music Downloader"
 target_sdk: 28
 date_analyzed: 2026-12-06
-parent_event: "../[事件] BankBot-YNRK仿冒数字身份核验覆盖层诱开无障碍并输入银行凭据.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] BankBot-YNRK仿冒数字身份核验覆盖层诱开无障碍并输入银行凭据.md"
 tags: [sample-analysis, BankBot, Android, A1无障碍诱导, 9.6MB_XOR加密载荷, 阿拉伯同形方法混淆, NPStringFog, 双图标别名, 伪PlayStore空通知, 拒权死循环, 2026样本, 真机UTG实测]
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\BankBot__d921e4c59b.apk"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\无障碍权限诱导攻击\\\\datasets\\\\android\\\\样本库\\\\恶意样本\\\\BankBot__d921e4c59b.apk"
 local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\BankBot__d921e4c59b"
 sample_on_disk: true
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] BankBot-YNRK仿冒数字身份核验覆盖层诱开无障碍并输入银行凭据.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: static_metadata_plus_beh_boundary
+attack_surface: ["android_accessibility", "android_app_enumeration"]
+coercion_mechanisms: ["fake_app_cover_lure", "a11y_grant_pressure"]
+evasion_techniques: ["npmanager_packer", "no_plaintext_iocs_in_stub"]
+solvable_layers: ["HSDR"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # 实测样本逆向剖析：BankBot 2026 变体（`com.tumuluses.gastrocnemius` / `Music Downloader` / `d921e4c5`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -65,3 +76,27 @@ sample_on_disk: true
    - **反常结构组合**：① 主 `classes.dex < 120 KB` 且包含大量非 ASCII 阿拉伯变音符单字符同形方法名 + `NPStringFog`；② 根目录藏有 `> 5 MB` 无标准文件头的加密大块（`od3KUaQxbf`）或 `assets/` 含 `> 50` 个等熵随机长名二进制；③ 全包仅声明 `≤ 3` 项普通权限却绑定了**无描述、支持全屏手势（`canPerformGestures=True`）+ 全局读窗的 `AccessibilityService`** 及休眠 `activity-alias`，构成 2026 新一代 BankBot/Anatsa 加密工厂的极高置信指纹。
 2. **HSDR 与 page-tagger 运行期兜底**：
    - 当恶意应用在自有诱导页上把跳转按钮刻意命名为系统级词 **`ALLOW`** 且无取消键、跳转系统设置时伴随状态栏推送催权通知、并在按 Back 拒权后 `≤ 2s` 内重弹同一界面（`RELAUNCHED_LURE_DIALOG`），无论底层如何用 XOR 损坏 DEX 头规避静检，动态 UI 链均可 100% 捕获阻断。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR` — 样本经 NPManager 加壳、ui_pwd_hits 为空，无任何可判 UI 文本，不满足 SG 前提。
+- **落盘二进制精确校验**：`SHA-256 = d921e4c59b048aa4085712054c1fa0cac28994f8857b519f27a297b8f2c5d77d` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//无障碍权限诱导攻击//datasets//android//样本库//恶意样本//BankBot__d921e4c59b.apk)
+
+**实证复核摘要**：实测 5.2MB APK 经 NPManager 加壳，清单级无障碍声明与包枚举/保活权限确证其无障碍滥用支线；真实覆盖层与窃密逻辑位于加密载荷中，静态仅能到清单与壳边界，MD 的载荷体积及混淆细节须按该边界改写。
+
+**本地磁盘实测证据锚点**：
+- 清单确含 BIND_ACCESSIBILITY_SERVICE 与 AccessibilityService，叠加 QUERY_ALL_PACKAGES、FOREGROUND_SERVICE、REQUEST_IGNORE_BATTERY_OPTIMIZATIONS，呈典型银行木马无障碍+驻留组合
+- packer_hits=npmanager 且 likely_packed_or_zero_dex=true，classes.dex 仅 81,152 字节、urls 与 ui_pwd_hits 全空，证书 META-INF/APKEASYT.RSA 留有 APK Easy Tool 重打包痕迹
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 标题称 '9.6MB XOR 载荷'，而 GT 实测 APK 仅 5,212,446 字节，需注明为解壳后载荷口径或修正
+- '700+ 阿拉伯变音同形方法混淆/伪 Play Store 通知/双图标别名/拒权死循环'等细节处于加壳静态边界外，GT 不可复核
+- 批注 E8-MISSING-TAXONOMY-FIELDS 提示文档缺少部分分类字段
+<!-- CLAUDE_AUDIT_END -->

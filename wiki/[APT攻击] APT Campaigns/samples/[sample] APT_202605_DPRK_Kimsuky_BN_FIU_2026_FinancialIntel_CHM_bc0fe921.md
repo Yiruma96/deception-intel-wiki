@@ -1,23 +1,28 @@
 ---
 title: "APT 2026-05 朝鲜 Kimsuky 冒充金融情报机构诱饵 BN_FIU_2026.chm（15.8 KB 精简 ITSF 帮助文件实样）"
 type: sample-analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "Kimsuky-FIU-CHM"
-sha256: "bc0fe921f3dae89df12adbd034ff58b875223dd3c3119aba6eaa023ad818d653"
+sha256: bc0fe921f3dae89df12adbd034ff58b875223dd3c3119aba6eaa023ad818d653
 first_seen: "2026-05-30"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\bc0fe921f3dae89d\bc0fe921f3dae89df12adbd034ff58b875223dd3c3119aba6eaa023ad818d653.chm"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\bc0fe921f3dae89df12adbd034ff58b875223dd3c3119aba6eaa023ad818d653.zip"
-parent_page: "[APT] Kimsuky假冒Daily NK韩文媒体邮件诱开CHM触发Shortcut窃密.md"
-attack_surface: ["Windows-CHM-CompiledHelp-Execution", "Financial-Intelligence-Unit-Spearphishing"]
-coercion_mechanisms: ["financial-intelligence-unit-fiu-compliance-authority-lure"]
-evasion_techniques: ["compact-15kb-itsf-lzx-chm-container", "hh-exe-trusted-viewer-abuse"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\bc0fe921f3dae89d\\bc0fe921f3dae89df12adbd034ff58b875223dd3c3119aba6eaa023ad818d653.chm"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\bc0fe921f3dae89df12adbd034ff58b875223dd3c3119aba6eaa023ad818d653.zip"
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Kimsuky假冒Daily NK韩文媒体邮件诱开CHM触发Shortcut窃密.md"
+attack_surface: ["chm_help_execution", "financial_intel_lure_document"]
+coercion_mechanisms: ["financial_authority_lure", "wallet_topic_bait"]
+evasion_techniques: ["itsf_lzx_compacted_container", "trusted_hh_viewer_execution"]
+solvable_layers: ["HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Kimsuky假冒Daily NK韩文媒体邮件诱开CHM触发Shortcut窃密.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # APT 2026-05 朝鲜 Kimsuky 冒充金融情报机构诱饵 BN_FIU_2026.chm（15.8 KB 精简 ITSF 帮助文件实样）
 
 ## 1. 样本档案与本地落盘索引
@@ -50,3 +55,26 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 针对外来轻量级 `.chm` 解包检查隐蔽执行脚本；`HSDR` 对 `hh.exe` 产生任意子进程实施零容忍拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 证据不足：仅暴露 wallet 内部条目名，无诱饵文案或命令明文，按静态边界禁标 SG。
+- **落盘二进制精确校验**：`SHA-256 = bc0fe921f3dae89df12adbd034ff58b875223dd3c3119aba6eaa023ad818d653` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/bc0fe921f3dae89d/bc0fe921f3dae89df12adbd034ff58b875223dd3c3119aba6eaa023ad818d653.chm)
+
+**实证复核摘要**：15.8 KB ITSF CHM 仅暴露 wallet.hhc/hhk 条目名，可支持金融或钱包诱饵主题；但 Shortcut 执行链与窃密行为未获字节验证，证据表述须限定在压缩容器元数据边界。
+
+**本地磁盘实测证据锚点**：
+- ITSF 魔数 49545346 证实为 15,888 B CHM 容器，SHA-256 匹配
+- 仅检出 wallet.hhc 与 wallet.hhk 条目名，与金融/钱包类诱饵主题一致，无执行链明文
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 所称的 Shortcut 窃密执行链未在实测字符串中体现，仅有 wallet.hhc/wallet.hhk 内部条目名
+- printable_ratio 0.161 且无命令/URL 明文，诱饵正文仍被 ITSF 压缩封装，SG 层证据缺失
+<!-- CLAUDE_AUDIT_END -->

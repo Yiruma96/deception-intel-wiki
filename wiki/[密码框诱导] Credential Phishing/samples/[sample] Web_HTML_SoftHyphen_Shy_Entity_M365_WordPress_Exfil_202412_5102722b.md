@@ -1,22 +1,27 @@
 ---
 title: "Web 2024-12 软连字符 &shy; 与十进制实体拆分绕过凭据钓鱼 HTML（tmpCA68.HtM / P&shy;as&shy;sw&shy;ord 实样）"
 type: sample_analysis
-track: "密码框诱导"
-platform: "Web"
+track: 密码框诱导
+platform: Web
 family: "SoftHyphen-Entity-HTML-Phish"
-sha256: "5102722bb679241d5097ca150e5f582892d8fb73799e1e47e6fa90027513af68"
+sha256: 5102722bb679241d5097ca150e5f582892d8fb73799e1e47e6fa90027513af68
 first_seen: "2024-12-10"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] 伪造企业电子传真eFax通知与HTML附件本地渲染模糊扫描件诱导输入办公邮箱密码案.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] 伪造企业电子传真eFax通知与HTML附件本地渲染模糊扫描件诱导输入办公邮箱密码案.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\5102722bb679241d\5102722bb679241d5097ca150e5f582892d8fb73799e1e47e6fa90027513af68.htm"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\5102722bb679241d5097ca150e5f582892d8fb73799e1e47e6fa90027513af68.zip"
-attack_surface: ["Web-Credential-Phishing-Form", "Web-Compromised-WP-Exfil"]
-coercion_mechanisms: ["fake-protected-file-view-lure", "autofocus-password-modal"]
-evasion_techniques: ["html-soft-hyphen-shy-keyword-split", "decimal-html-entity-cta-encoding", "gyazo-image-hotlink", "compromised-wp-block-php-exfil"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\5102722bb679241d\\5102722bb679241d5097ca150e5f582892d8fb73799e1e47e6fa90027513af68.htm"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\5102722bb679241d5097ca150e5f582892d8fb73799e1e47e6fa90027513af68.zip"
+attack_surface: ["HTML-credential-form", "compromised-WP-exfil"]
+coercion_mechanisms: ["fake-protected-file-lure", "autofocus-password-prompt"]
+evasion_techniques: ["soft-hyphen-shy-keyword-split", "decimal-HTML-entity-encoding"]
 solvable_layers: ["SG", "page-tagger", "3B-Agent"]
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] 伪造企业电子传真eFax通知与HTML附件本地渲染模糊扫描件诱导输入办公邮箱密码案.md"
+deception_subtype: web_credential_phishing
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Web 2024-12 软连字符 &shy; 与十进制实体拆分绕过凭据钓鱼 HTML（tmpCA68.HtM / P&shy;as&shy;sw&shy;ord 实样）
 
 > **实测定位**：Wave 38 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -55,3 +60,22 @@ solvable_layers: ["SG", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`fake-protected-file-view-lure`, `autofocus-password-modal`
 - **对抗逃逸特征**：`html-soft-hyphen-shy-keyword-split`, `decimal-html-entity-cta-encoding`, `gyazo-image-hotlink`, `compromised-wp-block-php-exfil`
 - **分层落地判定**：`SG` 在扫描 HTML 前必须先执行完整 HTML 实体解码并剔除 `U+00AD`（`&shy;`）与零宽字符，且将出现 `&shy;` 切割 `Password`/`Login` 等敏感词直接视为高置信对抗特征；`page-tagger` 读取浏览器渲染后 DOM 文本完全不受实体与 `&shy;` 影响，直接识别“本地 HTML + 密码框 + 提交至异源 `/wp-includes/*.php`”；`3B-Agent` 实现 100% 识别。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`web_credential_phishing`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, page-tagger, 3B-Agent` — HTML 明文含 type=password 输入框与提交逻辑及外传域名，静态层可直接提取，含 SG。
+- **落盘二进制精确校验**：`SHA-256 = 5102722bb679241d5097ca150e5f582892d8fb73799e1e47e6fa90027513af68` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/5102722bb679241d/5102722bb679241d5097ca150e5f582892d8fb73799e1e47e6fa90027513af68.htm)
+
+**实证复核摘要**：该 HTML 通过软连字符 `&shy;` 与十进制实体拆分 password 等关键词，配合假受保护文件页诱导输入凭据；字节级核验确认表单与外传域名，整页可解。
+
+**本地磁盘实测证据锚点**：
+- 正文含 `<input id=didd ... type=password name=password placeholder="&#69;...P&shy;as&shy;sw&shy;ord" autofocus required>`，表单直接采集口令
+- 外链含图床 hxxps://i[.]gyazo[.]com/d3a1f36450ca824d55e587c68a65de6d[.]png 及疑似外传域 hxxps://www[.]reciclatgestamayo[.]co...
+<!-- CLAUDE_AUDIT_END -->

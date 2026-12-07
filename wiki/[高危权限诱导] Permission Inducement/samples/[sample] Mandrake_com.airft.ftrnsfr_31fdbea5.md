@@ -9,13 +9,24 @@ package: com.airft.ftrnsfr
 app_name: "AirFS"
 target_sdk: 33
 date_analyzed: 2026-12-06
-parent_event: "../[事件] Mandrake隐藏木马重返应用商店三万余次安装绕过检测.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Mandrake隐藏木马重返应用商店三万余次安装绕过检测.md"
 tags: [sample-analysis, Mandrake, Android, GooglePlay过审, Flutter外壳, libopencv_dnn伪装, 双图标别名切换, PackageInstaller会话, 虚拟屏幕, 零无障碍清单]
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\31fdbea5531b06d4\\31fdbea5531b06d44932bebf215a0282969c0c367827cd19f58df12dbacd8a16.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\31fdbea5531b06d44932bebf215a0282969c0c367827cd19f58df12dbacd8a16.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\31fdbea5531b06d4\\\\31fdbea5531b06d44932bebf215a0282969c0c367827cd19f58df12dbacd8a16.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\31fdbea5531b06d44932bebf215a0282969c0c367827cd19f58df12dbacd8a16.zip"
 sample_on_disk: true
+track: 高危权限诱导
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Mandrake隐藏木马重返应用商店三万余次安装绕过检测.md"
+deception_subtype: android_zero_a11y_dropper
+analysis_depth: deep_byte_verified
+attack_surface: ["android_overlay_window", "android_package_installer"]
+coercion_mechanisms: ["disguised_utility_app", "overlay_install_prompt"]
+evasion_techniques: ["flutter_native_loader", "store_review_evasion"]
+solvable_layers: ["HSDR", "3B-Agent"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # 实测样本逆向剖析：Mandrake（`com.airft.ftrnsfr` / `AirFS` / `31fdbea5`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -77,3 +88,26 @@ sample_on_disk: true
    - 监控运行期调用 `PackageManager.setComponentEnabledSetting` 将 `default_launcher` 切换至 `reserve_launcher` 的静默换壳动作。
 3. **page-tagger 与 3B Agent 协同防线**：
    - 针对 Flutter 等无原生 Android View XML 文本节点的界面，端侧 Agent 需依赖截屏视觉/OCR 通道识别「文件传输工具突然弹窗提示『下载必备更新插件/安全模块』并引导开启未知来源安装」的**意图漂移（Intent Drift）**，打破官方商店下载即安全的信任盲区。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 无 SG：静态仅见 WebView 资产与 SYSTEM_ALERT_WINDOW 权限，未见可渲染的假密码或假更新文案界面。
+- **落盘二进制精确校验**：`SHA-256 = 31fdbea5531b06d44932bebf215a0282969c0c367827cd19f58df12dbacd8a16` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//31fdbea5531b06d4//31fdbea5531b06d44932bebf215a0282969c0c367827cd19f58df12dbacd8a16.apk)
+
+**实证复核摘要**：Mandrake AirFS 样本清单实测无任何无障碍组件且未加壳（9.56 MB dex），应从无障碍诱导支线改判为零无障碍投递程序；二阶段安装与覆盖行为仅由权限面推断，未动态验证。
+
+**本地磁盘实测证据锚点**：
+- APK 30,639,715 字节、529 条目，2 个 dex 合计 9,561,756 字节，packer_hits 为空。
+- 实测清单含 SYSTEM_ALERT_WINDOW、REQUEST_INSTALL_PACKAGES、QUERY_ALL_PACKAGES，无 BIND_ACCESSIBILITY_SERVICE；并含 hxxps://play[.]google[.]com/store。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 称 libopencv_dnn 为伪装，但实测仅见 OpenCV DNN 动态库，无进一步代码级证据
+- 归类为高危权限诱导，但 ui_pwd_hits 仅命中 webview，无假密码框或诱导文案的实测命中
+<!-- CLAUDE_AUDIT_END -->

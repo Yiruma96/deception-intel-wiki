@@ -3,19 +3,26 @@ title: "[sample] GoldDigger (com.plofy.aow / c036132c) 2025-03 冒充菲律宾�
 category: "[高危权限诱导] Permission Inducement"
 date: "2026-12-06"
 family: "GoldDigger"
-platform: "Android"
-sha256: "c036132c2dbcc26afe2691532c84fa8e57bf59181d31b9abe7eaad31f73fa74c"
+platform: Android
+sha256: c036132c2dbcc26afe2691532c84fa8e57bf59181d31b9abe7eaad31f73fa74c
 package: "com.plofy.aow"
-parent_event: "../[事件] GoldDigger仿冒越南政务门户应用诱开无障碍与假客服弹窗盗刷.md"
-local_sample_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\c036132c2dbcc26a\c036132c2dbcc26afe2691532c84fa8e57bf59181d31b9abe7eaad31f73fa74c.apk"
-local_archive_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\c036132c2dbcc26afe2691532c84fa8e57bf59181d31b9abe7eaad31f73fa74c.zip"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] GoldDigger仿冒越南政务门户应用诱开无障碍与假客服弹窗盗刷.md"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\c036132c2dbcc26a\\c036132c2dbcc26afe2691532c84fa8e57bf59181d31b9abe7eaad31f73fa74c.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\c036132c2dbcc26afe2691532c84fa8e57bf59181d31b9abe7eaad31f73fa74c.zip"
 sample_on_disk: true
-attack_surface: ["android_accessibility", "android_overlay", "android_biometric_face_liveness", "android_pin_harvesting", "android_oem_installed_apps"]
-coercion_mechanisms: ["brand_impersonation_philippines_egovph", "baac_pin_catch_overlay_window", "fake_gov_service_a11y_lure"]
-evasion_techniques: ["custom_yvb_aes_string_encryption", "md5_random_cert_subject", "leaked_chinese_dev_strings", "oem_get_installed_apps_perm"]
-solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+attack_surface: ["android_accessibility", "banking_overlay"]
+coercion_mechanisms: ["fake_government_app", "a11y_enable_lure"]
+evasion_techniques: ["libdpt_packer", "multi_abi_payload"]
+solvable_layers: ["HSDR", "3B-Agent"]
+track: 高危权限诱导
+source_pool: live_malwarebazaar
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] GoldDigger仿冒越南政务门户应用诱开无障碍与假客服弹窗盗刷.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] GoldDigger (`com.plofy.aow` / `c036132c`) 2025-03 冒充菲律宾国家政务 `eGOVph` + `[.yvb]` 加密串与简体中文校验串泄露逆向剖析
 
 ## 1. 样本元数据与本地落盘路径
@@ -40,3 +47,26 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 ## 3. 面向检测体系的分层可解决性与评审边界
 
 - **SG + HSDR + page-tagger + 3B-Agent（四层全命中 ✅）**：SG 可直接捕获“非官方签名冒充国家政务门户 `eGOVph` + `FocusService` 无障碍 + `close_baac_pin_catch_window` / `[.yvb]` 特征 + 33 项全量隐私与相机录音权限”；端侧 `page-tagger` + `3B-Agent` 在诱导开启无障碍及假 PIN/人脸采集界面零延迟拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 因 libdpt 加壳，静态 UI 文本仅剩“login”，不足以支持 SG 文本判定，因此禁止盲目标记 SG。
+- **落盘二进制精确校验**：`SHA-256 = c036132c2dbcc26afe2691532c84fa8e57bf59181d31b9abe7eaad31f73fa74c` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/c036132c2dbcc26a/c036132c2dbcc26afe2691532c84fa8e57bf59181d31b9abe7eaad31f73fa74c.apk)
+
+**实证复核摘要**：GoldDigger 样本被 libdpt 加壳，静态仅可见清单权限与壳文件结构；无障碍、悬浮窗、短信与 QUERY_ALL_PACKAGES 的组合足以支撑无障碍银行木马分支判定，但 MD 的 .yvb 加密串与简体中文泄露串须脱壳后复核。
+
+**本地磁盘实测证据锚点**：
+- APK 虽仅含 classes.dex，却命中 libdpt 壳：assets/vwwwwwvwww/{arm,arm64,x86,x86_64}/libdpt.so 与 libDoShjvnH、libUaljhqhi、libhSoUyReO 等混淆命名 so，代码主体静态不可见。
+- Manifest 仍声明 BIND_ACCESSIBILITY_SERVICE、AccessibilityService、SYSTEM_ALERT_WINDOW、READ_SMS、READ_CONTACTS、QUERY_ALL_PACKAGES、DISABLE_KEYGUARD、DUMP、CAMERA 与后台位置权限，符合无障碍银行木马的能力面。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- packer_hits 含 libdpt，MD 所述 [.yvb] AES 串加密与简体中文泄露串无法从 ground_truth 复核。
+- MD 的 solvable_layers 含 SG，但加壳样本静态 UI 文本不足，SG 分层主张缺乏字节依据。
+<!-- CLAUDE_AUDIT_END -->

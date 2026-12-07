@@ -1,23 +1,28 @@
 ---
 title: "Android 2025-01 Hook 银行木马 Chrome Update（33 权限三冠组件 + 零桌面图标 + 汤加 TO 随机词证书实样）"
 type: sample-analysis
-track: "高危权限诱导"
-platform: "Android"
+track: 高危权限诱导
+platform: Android
 family: "Hook-Banker"
-sha256: "c68ac554dc7b0c8fec61b7d5527a05e1ecb1c2eac904a460ae839c43c69c67df"
+sha256: c68ac554dc7b0c8fec61b7d5527a05e1ecb1c2eac904a460ae839c43c69c67df
 first_seen: "2025-01-09"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\c68ac554dc7b0c8f\c68ac554dc7b0c8fec61b7d5527a05e1ecb1c2eac904a460ae839c43c69c67df.apk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\c68ac554dc7b0c8fec61b7d5527a05e1ecb1c2eac904a460ae839c43c69c67df.zip"
-parent_page: "[事件] Coper银行木马仿冒应用弹出设置授权指引诱开无障碍窃密截码.md"
-attack_surface: ["Android-Accessibility-Abuse", "Android-DeviceAdmin-Lock", "Android-Notification-Listener", "Android-VNC-RemoteControl"]
-coercion_mechanisms: ["fake-chrome-update-installer-pretext", "hidden-zero-launcher-persistence"]
-evasion_techniques: ["zero-launcher-activity-hiding", "fully-packed-zero-plaintext-dex", "tonga-to-random-dictionary-cert"]
-solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\c68ac554dc7b0c8f\\c68ac554dc7b0c8fec61b7d5527a05e1ecb1c2eac904a460ae839c43c69c67df.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\c68ac554dc7b0c8fec61b7d5527a05e1ecb1c2eac904a460ae839c43c69c67df.zip"
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Coper银行木马仿冒应用弹出设置授权指引诱开无障碍窃密截码.md"
+attack_surface: ["android_accessibility_service_abuse", "device_admin_abuse", "notification_listener_interception"]
+coercion_mechanisms: ["fake_chrome_update_pretext", "hidden_zero_launcher_persistence"]
+evasion_techniques: ["packed_encrypted_dex", "launcher_activity_hiding", "random_word_certificate"]
+solvable_layers: ["HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Coper银行木马仿冒应用弹出设置授权指引诱开无障碍窃密截码.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # Android 2025-01 Hook 银行木马 Chrome Update（33 权限三冠组件 + 零桌面图标 + 汤加 TO 随机词证书实样）
 
 ## 1. 样本档案与本地落盘索引
@@ -53,3 +58,28 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + page-tagger + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 针对 `Chrome Update` 仿冒名 + `launchers=0` + 三冠组件 + 随机词国别自签即可在不脱壳前提下零误报判黑；`HSDR` 与 `page-tagger` 运行期拦截无障碍滥用。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 报告自述全量加壳、零明文 DEX，且 ground_truth 无任何代码/字符串证据，按不透明容器处理，剔除 SG 静态层。
+- **落盘二进制精确校验**：`SHA-256 = c68ac554dc7b0c8fec61b7d5527a05e1ecb1c2eac904a460ae839c43c69c67df` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/c68ac554dc7b0c8f/c68ac554dc7b0c8fec61b7d5527a05e1ecb1c2eac904a460ae839c43c69c67df.apk)
+
+**实证复核摘要**：实样为 5,582,002 字节的 APK 容器，哈希与体积均与报告吻合，文件真实性可确认。报告自述全量加壳、零明文 DEX，却仍将 SG 列为可解层，二者矛盾，且本批 ground_truth 未提供任何解包或字符串证据。按零信任口径应视为不透明代码容器，仅保留行为侧与智能体推理层，所有静态结论需解包复核后重写。
+
+**本地磁盘实测证据锚点**：
+- 本地磁盘实存同名 APK：`c68ac554dc7b0c8fec61b7d5527a05e1ecb1c2eac904a460ae839c43c69c67df.apk`，实测 5,582,002 字节，与报告体积一致。
+- 实测 SHA-256 为 `c68ac554dc7b0c8fec61b7d5527a05e1ecb1c2eac904a460ae839c43c69c67df`，与文件名及 frontmatter 完全一致。
+- 文件头魔数 `50 4b 03 04` 证实为 APK 容器；ground_truth 未含任何 DEX 明文字节或解包清单。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- E7-SG-OVERCLAIM：报告自述 fully-packed/zero-plaintext DEX，却仍将 SG 列为可解层，静态能力声明与自述加壳状态矛盾。
+- ground_truth 无 DEX/manifest/证书解包数据，33 项权限、零桌面图标、汤加随机词证书等均无法复核。
+- frontmatter 的 solvable_layers 含 page-tagger，但样本为 APK 而非网页载荷，该层适用性缺乏依据。
+<!-- CLAUDE_AUDIT_END -->

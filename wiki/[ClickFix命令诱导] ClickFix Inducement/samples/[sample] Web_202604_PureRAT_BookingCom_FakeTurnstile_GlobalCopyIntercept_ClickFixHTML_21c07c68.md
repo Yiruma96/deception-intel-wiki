@@ -1,22 +1,27 @@
 ---
 type: sample-analysis
 title: "Web 2026-04 PureRAT 仿 Booking.com 酒店后台人机校验 ClickFix HTML（官方 SVG 徽标 + 全局复制劫持 + 禁用右键菜单实样）"
-track: "ClickFix"
-platform: "Web"
+track: ClickFix命令诱导
+platform: Web
 family: "PureRAT-BookingClickFix-HTML"
-sha256: "21c07c68a32d37b4dfcdcf4d321e26105f7f41a079d7a6e9c66867737409a935"
+sha256: 21c07c68a32d37b4dfcdcf4d321e26105f7f41a079d7a6e9c66867737409a935
 sample_date: "2026-04-22"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
 local_sample_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/21c07c68a32d37b4/21c07c68a32d37b4dfcdcf4d321e26105f7f41a079d7a6e9c66867737409a935.html"
 local_archive_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/raw/21c07c68a32d37b4dfcdcf4d321e26105f7f41a079d7a6e9c66867737409a935.zip"
-parent_page: "[事件] Booking.com I Paid Twice酒店后台住客投诉跳转ClickFix植入PureRAT.md"
-attack_surface: ["Web-ClickFix-FakeTurnstile-HTML", "Hospitality-Targeted-RAT"]
-coercion_mechanisms: ["booking-com-checking-if-you-are-human-turnstile-lure"]
-evasion_techniques: ["global-clipboard-copy-event-hijack", "contextmenu-disable-anti-inspect", "official-bookingcom-cdn-svg-logo-hotlink"]
+parent_page: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] Booking.com I Paid Twice酒店后台住客投诉跳转ClickFix植入PureRAT.md"
+attack_surface: ["fake Booking.com captcha", "hospitality RAT lure"]
+coercion_mechanisms: ["human-check checkbox lure", "brand impersonation"]
+evasion_techniques: ["global clipboard hijack", "contextmenu disabled"]
 solvable_layers: ["SG", "page-tagger", "HSDR", "3B-Agent"]
+parent_event: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] Booking.com I Paid Twice酒店后台住客投诉跳转ClickFix植入PureRAT.md"
+deception_subtype: clickfix_clipboard_lure
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Web 2026-04 PureRAT 仿 Booking.com 酒店后台人机校验 ClickFix HTML（官方 SVG 徽标 + 全局复制劫持 + 禁用右键菜单实样）
 
 > 归属主线：`ClickFix` | 平台：`Web` | 家族：`PureRAT-BookingClickFix-HTML` | 关联事件页：[[[事件] Booking.com I Paid Twice酒店后台住客投诉跳转ClickFix植入PureRAT]]
@@ -47,3 +52,22 @@ solvable_layers: ["SG", "page-tagger", "HSDR", "3B-Agent"]
 
 - **可覆盖检测层**：`SG, page-tagger, HSDR, 3B-Agent`
 - **分层检出与防御落地**：`page-tagger` + `3B-Agent` 在页面同时出现“仿 Booking/Cloudflare 人机验证 + 覆写剪贴板为终端命令 + 禁用 `contextmenu`”瞬间 100% 阻断并清零剪贴板；`HSDR` 兜底阻断 `explorer.exe` 派生下载命令。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`clickfix_clipboard_lure`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, page-tagger, HSDR, 3B-Agent` — 涉及 SG：页面含有完整的仿 Booking.com 人机校验诱导文案与品牌徽标，UI 文本门控可直接覆盖
+- **落盘二进制精确校验**：`SHA-256 = 21c07c68a32d37b4dfcdcf4d321e26105f7f41a079d7a6e9c66867737409a935` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/21c07c68a32d37b4/21c07c68a32d37b4dfcdcf4d321e26105f7f41a079d7a6e9c66867737409a935.html)
+
+**实证复核摘要**：20 KB 全可打印 HTML，字节核验一致；静态可见全局复制劫持、双通道剪贴板写入与反调试右键禁用，符合 ClickFix 剪贴板诱导特征，PureRAT 归属来自 MD 与父事件页。
+
+**本地磁盘实测证据锚点**：
+- 尾部脚本在全局 copy 事件中通过 execCommand 与 window.clipboardData 两路写入命令，并输出 "command set to clipboard"。
+- 页面禁用右键（contextmenu preventDefault），并调用外部托管资源 cdn[.]worldvectorlogo[.]com/logos/bookingcom-1[.]svg 作为官方徽标。
+<!-- CLAUDE_AUDIT_END -->

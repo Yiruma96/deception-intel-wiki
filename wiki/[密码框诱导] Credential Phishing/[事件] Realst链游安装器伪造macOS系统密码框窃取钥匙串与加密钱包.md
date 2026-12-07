@@ -35,4 +35,3 @@ SentinelOne 披露大规模 Rust 编写的 macOS 窃密家族 Realst（捕获 59
 - [SentinelOne: Massive Rust Infostealer Realst Targeting macOS](https://www.sentinelone.com/blog/apple-crimeware-massive-rust-infostealer-campaign-aiming-for-macos-sonoma-ahead-of-public-release/)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] macOS_PureLand_LauncherDMG_11MB_CrackedSite_5031aa79|[sample] macOS_PureLand_LauncherDMG_11MB_CrackedSite_5031aa79（PureLand假链游/破解启动器Pure Land Launcher.dmg：11.39MB经mac-cracked23[.]site投毒+pureland-55554944临时签名）]]（`sha256:5031aa79912f` · 本地实样已落盘）

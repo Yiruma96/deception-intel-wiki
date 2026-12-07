@@ -1,22 +1,27 @@
 ---
 title: "Android Cerberus 仿 YouTube Vanced（37 权限无障碍+设备管理+通知监听三件套实样）"
 type: sample_analysis
-track: "高危权限诱导"
-platform: "Android"
+track: 高危权限诱导
+platform: Android
 family: "Cerberus"
-sha256: "28cf23f76582b13705346e8fe77802785267e6b2ab2072bf9c2b9b918b2b588b"
+sha256: 28cf23f76582b13705346e8fe77802785267e6b2ab2072bf9c2b9b918b2b588b
 first_seen: "2023-11-13"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] Cerberus 无障碍覆盖与短信拦截Android银行木马.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Cerberus 无障碍覆盖与短信拦截Android银行木马.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\28cf23f76582b137\28cf23f76582b13705346e8fe77802785267e6b2ab2072bf9c2b9b918b2b588b.apk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\28cf23f76582b13705346e8fe77802785267e6b2ab2072bf9c2b9b918b2b588b.zip"
-attack_surface: ["Android-Accessibility-Abuse", "Android-DeviceAdmin-Persistence", "Android-Notification-Listener"]
-coercion_mechanisms: ["cracked-youtube-vanced-adfree-lure"]
-evasion_techniques: ["dynamic-dex-loader", "leaked-aosp-testkey", "37-permission-full-harvest"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\28cf23f76582b137\\28cf23f76582b13705346e8fe77802785267e6b2ab2072bf9c2b9b918b2b588b.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\28cf23f76582b13705346e8fe77802785267e6b2ab2072bf9c2b9b918b2b588b.zip"
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Cerberus 无障碍覆盖与短信拦截Android银行木马.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Android Cerberus 仿 YouTube Vanced（37 权限无障碍+设备管理+通知监听三件套实样）
 
 > **实测定位**：Wave 39 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -55,3 +60,22 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`cracked-youtube-vanced-adfree-lure`
 - **对抗逃逸特征**：`dynamic-dex-loader`, `leaked-aosp-testkey`, `37-permission-full-harvest`
 - **分层落地判定**：`SG` 针对影音娱乐诱饵（`Youtube Vanced`）却申报 `a11y + admin + notif` 三组件与 37 项权限的极端越界特征直接拦截；`HSDR` 与 `3B-Agent` 阻断无障碍链式自提权。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 1,174,660 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 28cf23f76582b13705346e8fe77802785267e6b2ab2072bf9c2b9b918b2b588b` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/28cf23f76582b137/28cf23f76582b13705346e8fe77802785267e6b2ab2072bf9c2b9b918b2b588b.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 1,174,660 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES, READ_CONTACTS，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 1,174,660 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES, READ_CONTACTS, READ_SMS, RECEIVE_SMS, REQUEST_INSTALL_PACKAGES。
+<!-- CLAUDE_AUDIT_END -->

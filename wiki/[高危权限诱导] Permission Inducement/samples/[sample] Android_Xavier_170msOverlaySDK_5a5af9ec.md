@@ -5,32 +5,28 @@ platform: Android
 family: Xavier
 sha256: 5a5af9ecc5e6e909387993dd3f095fd19040b99ea4cde582bb831e436d083afc
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Xavier__5a5af9ecc5.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Xavier__5a5af9ecc5.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\Xavier__5a5af9ecc5"
 source_pool: Pool02_UTG_NoA11y
 package_name: "com.coramobile.powerbattery.batterysaver"
 year: 2017
 target_sdk: 22
 permission_count: 27
-attack_surface:
-  - android_delayed_settings_overlay_guide
-  - android_hidden_spy_sdk
-coercion_mechanisms:
-  - battery_saver_force_stop_feature_lure
-  - 170ms_delayed_fullscreen_tips_overlay
-evasion_techniques:
-  - blank_label_hidden_xavier_lib_components
-  - inherited_app_name_a11y_label
-solvable_layers:
-  - page-tagger
-  - HSDR
-  - SG
-  - 3B-Agent
-parent_event: "[事件] ExobotCompact（Fast Cleaner 2021）清垃圾伪装Android银行木马.md"
+attack_surface: ["battery_saver_masquerade", "a11y_settings_guide_overlay"]
+coercion_mechanisms: ["fullscreen_tips_overlay_guide"]
+evasion_techniques: ["system_alert_window_masking", "accessibility_self_guide"]
+solvable_layers: ["SG", "page-tagger", "HSDR"]
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] ExobotCompact（Fast Cleaner 2021）清垃圾伪装Android银行木马.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-22
+track: 高危权限诱导
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] ExobotCompact（Fast Cleaner 2021）清垃圾伪装Android银行木马.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] Android_Xavier_170msOverlaySDK_5a5af9ec（Xavier隐蔽SDK样本Battery Saver：跳系统无障碍170ms后精准叠加全屏Tips遮罩教学并暗藏无标Xavier组件）
 
 > **一句话画像**：越南开发商签名（`O=Coramobile, L=Ha Noi, C=VN`）并暗藏恶意 `Xavier` SDK 的 `Battery Saver` 实样（27 权限）：以“清理后台省电”名义跳转系统无障碍设置，并在精准 **170ms 延迟**后压上全屏半透明 `Tips` 遮罩一步步指引打开开关，获权后紧盯 `com.android.settings` 窗口内容。
@@ -69,3 +65,27 @@ wave: overnight-wave-22
   - **SG（静态图谱）**：校验包名-品牌-签名证书三方一致性（识别伪 `Google Inc.` / 泄露 AOSP 测试密钥 / 白牌 ODM 证书 / 随机自签证书）、Unicode 同形字与空行/换行异常、`sharedUserId` / 多别名伪装与最小权限无障碍壳特征。
   - **HSDR（高敏行为识别）**：捕获冷启动秒禁桌面图标、短周期循环跳转 `ACCESSIBILITY_SETTINGS`、毫秒级延迟在设置页叠加透明引导窗、运行期 `BaseDexClassLoader` 动态解密 DEX 与获权后 `GLOBAL_ACTION_BACK/HOME` 反卸载拦截。
   - **page-tagger / 3B-Agent（语义研判）**：识别高仿系统无障碍列表 HTML、手势动画遮罩、“忽略系统隐私警告”/“Google 侵犯隐私”反安全教唆及“工具/疫情外壳 vs 银行/GPay 表单”语义背离，严守良性工具误报率 `< 1%`。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, page-tagger, HSDR` — 实测含 BIND_ACCESSIBILITY_SERVICE、SYSTEM_ALERT_WINDOW 与 WRITE_SETTINGS，具备无障碍设置引导与悬浮遮罩的 SG 可检特征。
+- **落盘二进制精确校验**：`SHA-256 = 5a5af9ecc5e6e909387993dd3f095fd19040b99ea4cde582bb831e436d083afc` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/Xavier__5a5af9ecc5.apk)
+
+**实证复核摘要**：以省电工具为马甲的样本静态声明无障碍服务与悬浮窗权限，具备跳转设置并叠加遮罩的完整权限基础，归入无障碍滥用子轨成立；遮罩时序、隐藏 SDK 属性等行为细节超出静态验证边界。
+
+**本地磁盘实测证据锚点**：
+- a11y_and_perm_hits 命中 BIND_ACCESSIBILITY_SERVICE、AccessibilityService、SYSTEM_ALERT_WINDOW、WRITE_SETTINGS
+- manifest 另含 INSTALL_PACKAGES、GET_TASKS、KILL_BACKGROUND_PROCESSES；单 dex 包体 8.8 MB，packer_hits 为空
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 称 170ms 精准延迟叠加全屏遮罩，属运行时时序，gt 静态字段无法验证
+- MD 称暗藏无标 Xavier 组件/库，gt 的 so_files 为空数组，未见对应原生库证据
+- ui_pwd_hits 为空，与'高权限诱导'界面策略一致但无凭据窃取 UI 特征
+<!-- CLAUDE_AUDIT_END -->

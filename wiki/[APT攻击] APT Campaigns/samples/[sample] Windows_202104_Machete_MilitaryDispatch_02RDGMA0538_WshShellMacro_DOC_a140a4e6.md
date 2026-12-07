@@ -1,22 +1,27 @@
 ---
 type: sample-analysis
 title: "Windows 2021-04 拉美军政间谍组织 Machete（APT-C-43）军事电文诱饵 02-RDGMA-0538.doc（611 KB OLE2 Word 宏调用 WScript.Shell 定向渗透拉美军方实样）"
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "Machete-MilitaryMacro-DOC"
-sha256: "a140a4e60c699dcf110678fca8cfd259660d21c428256898a65f9d3f196b8c13"
+sha256: a140a4e60c699dcf110678fca8cfd259660d21c428256898a65f9d3f196b8c13
 sample_date: "2021-04-16"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
 local_sample_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/a140a4e60c699dcf/a140a4e60c699dcf110678fca8cfd259660d21c428256898a65f9d3f196b8c13.doc"
 local_archive_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/raw/a140a4e60c699dcf110678fca8cfd259660d21c428256898a65f9d3f196b8c13.zip"
-parent_page: "[APT] Machete伪装拉美军政机密电报自解压包前台展示真实公文植入间谍套件案.md"
-attack_surface: ["Windows-OLE2-Word-Macro", "APT-Military-Intelligence-Espionage"]
-coercion_mechanisms: ["venezuelan-latam-military-radiogram-dispatch-lure"]
-evasion_techniques: ["legacy-ole2-doc-vba-wshshell-exec", "authentic-military-serial-naming-convention"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Machete伪装拉美军政机密电报自解压包前台展示真实公文植入间谍套件案.md"
+attack_surface: ["ole2-vba-macro", "document-exploit"]
+coercion_mechanisms: ["military-radiogram-lure"]
+evasion_techniques: ["autoopen-macro-trigger", "wshshell-shell-exec"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Machete伪装拉美军政机密电报自解压包前台展示真实公文植入间谍套件案.md"
+deception_subtype: office_macro_or_template
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Windows 2021-04 拉美军政间谍组织 Machete（APT-C-43）军事电文诱饵 02-RDGMA-0538.doc（611 KB OLE2 Word 宏调用 WScript.Shell 定向渗透拉美军方实样）
 
 > 归属主线：`APT攻击` | 平台：`Windows` | 家族：`Machete-MilitaryMacro-DOC` | 关联事件页：[[[APT] Machete伪装拉美军政机密电报自解压包前台展示真实公文植入间谍套件案]]
@@ -47,3 +52,26 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 
 - **可覆盖检测层**：`SG, HSDR, 3B-Agent`
 - **分层检出与防御落地**：`SG` 扫描 OLE2 `.doc` 命中 `WScript.Shell` 宏调用即静态阻断；`HSDR` 禁止 `WINWORD.EXE` 派生 `cmd`/`wscript`/`python` 子进程。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`office_macro_or_template`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 含 SG：仿军用电报编号的 OLE2 Word 文档配合 AutoOpen 宏，构成文档型社工程投递面。
+- **落盘二进制精确校验**：`SHA-256 = a140a4e60c699dcf110678fca8cfd259660d21c428256898a65f9d3f196b8c13` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/a140a4e60c699dcf/a140a4e60c699dcf110678fca8cfd259660d21c428256898a65f9d3f196b8c13.doc)
+
+**实证复核摘要**：该 611 KB OLE2 Word 文档在字节层确证 AutoOpen 宏与 WScript.Shell 调用，属南亚/拉美线文档诱饵投递的武器化载体。VBA 工程与最终载荷未在 GT 展开，宏落地行为需动态验证。
+
+**本地磁盘实测证据锚点**：
+- OLE2 魔数 d0cf11e0a1b11ae1，610,816 字节，实测提取到 AutoOpen 与 WScript.Shell 字符串，指向 VBA 宏自动执行并调用 Shell
+- urls 仅命中 OpenXML 命名空间 hxxp://schemas[.]openxmlformats[.]org/drawingml/2006/main（非 C2）；has_pwd_input=false 排除 UI 密码框
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ui_pwd_hits 命中 'cvv' 而 has_pwd_input=false，属二进制串误命中，不构成密码框证据
+- VBA 工程源码未被 GT 展开，宏的具体落地与回连行为仍处静态边界
+<!-- CLAUDE_AUDIT_END -->

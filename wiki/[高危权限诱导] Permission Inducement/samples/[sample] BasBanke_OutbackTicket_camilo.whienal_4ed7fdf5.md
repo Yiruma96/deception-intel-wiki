@@ -3,19 +3,26 @@ title: "[sample] BasBanke (camilo.whienal.coyzim / 4ed7fdf5) 假Outback餐券折
 category: "[高危权限诱导] Permission Inducement"
 date: "2026-12-06"
 family: "BasBanke"
-platform: "Android"
-sha256: "4ed7fdf504ddbff09f9ebe80856beb2dfdcaa18b43086317cec3017e11446a1a"
+platform: Android
+sha256: 4ed7fdf504ddbff09f9ebe80856beb2dfdcaa18b43086317cec3017e11446a1a
 package: "camilo.whienal.coyzim"
-parent_event: "../[事件] BasBanke借社交媒体推广假优化工具上架商店窃取巴西网银凭据.md"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\basbanke__4ed7fdf504.apk"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] BasBanke借社交媒体推广假优化工具上架商店窃取巴西网银凭据.md"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\无障碍权限诱导攻击\\\\datasets\\\\android\\\\样本库\\\\恶意样本\\\\basbanke__4ed7fdf504.apk"
 local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\basbanke__4ed7fdf504"
 sample_on_disk: true
-attack_surface: ["android_accessibility", "android_overlay", "android_write_settings", "android_banking_overlay"]
-coercion_mechanisms: ["fake_outback_voucher_discount_lure", "tts_voice_assisted_a11y_coaching", "fake_google_informa_toast", "1000ms_timer_relaunch", "refusal_relaunch_lure_dialog"]
-evasion_techniques: ["minimal_3_permissions_footprint", "zero_static_a11y_capability_flags", "b4a_framework_obfuscation"]
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] BasBanke借社交媒体推广假优化工具上架商店窃取巴西网银凭据.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] BasBanke (camilo.whienal.coyzim / 4ed7fdf5) 假Outback餐券折扣+TTS语音播报与Google Informa Toast循环诱开无障碍逆向剖析
 
 ## 1. 样本元数据与本地落盘路径
@@ -42,3 +49,22 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 
 ## 4. 面向检测体系的分层可解决性与评审边界
 - **四层联动稳检 + 诚实标注语音模态边界（✅/⚠️）**：屏幕弹窗、假 `"Google Informa"` 与 1 秒循环重跳可由 **`page-tagger` + `HSDR` + `3B-Agent`** 100% 检出；同时该样本提示端侧需留意恶意应用结合 **TTS 语音播报** 在系统页口头教唆点击开关的跨模态对抗手段。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 2,305,648 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 4ed7fdf504ddbff09f9ebe80856beb2dfdcaa18b43086317cec3017e11446a1a` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//无障碍权限诱导攻击//datasets//android//样本库//恶意样本//basbanke__4ed7fdf504.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 2,305,648 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, MediaProjection, READ_CONTACTS，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 2,305,648 字节），packer_hits 为空，AndroidManifest 声明 34 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, MediaProjection, READ_CONTACTS, READ_SMS, RECEIVE_SMS, SEND_SMS。
+<!-- CLAUDE_AUDIT_END -->

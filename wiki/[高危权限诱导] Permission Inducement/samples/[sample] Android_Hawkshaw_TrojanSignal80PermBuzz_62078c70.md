@@ -5,31 +5,28 @@ platform: Android
 family: Hawkshaw
 sha256: 62078c7099dd3485b45ac8bec8fcecbc2662f6c21d3b309dc7a865df6a822794
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\hawkshaw__62078c7099.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\hawkshaw__62078c7099.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\03_未跑通_仅静态审计\hawkshaw__62078c7099"
 source_pool: Pool03_StaticOnly
 package_name: "org.thoughtcrime.securesms"
 year: 2021
 target_sdk: 28
 permission_count: 80
-attack_surface:
-  - android_trojanized_signal_commercial_spyware
-  - android_keylogger_refusal_loop
-coercion_mechanisms:
-  - non_cancelable_buzz_a11y_popup_refusal_loop
-evasion_techniques:
-  - hijacked_org_thoughtcrime_securesms_80_perms
-  - android_debug_cert_me_hawkshaw_payload
-solvable_layers:
-  - SG
-  - HSDR
-  - page-tagger
-  - 3B-Agent
-parent_event: "[事件] BankBot潜伏Google Play手电筒应用抄袭谷歌服务条款诱开无障碍并用假加载屏掩护连环自授四大高危权限案.md"
+attack_surface: ["trojanized_signal_package", "a11y_keylogger"]
+coercion_mechanisms: ["non_cancelable_a11y_refusal_loop"]
+evasion_techniques: ["hijacked_official_package_name", "debug_cert_official_native_libs"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] BankBot潜伏Google Play手电筒应用抄袭谷歌服务条款诱开无障碍并用假加载屏掩护连环自授四大高危权限案.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-29
+track: 高危权限诱导
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] BankBot潜伏Google Play手电筒应用抄袭谷歌服务条款诱开无障碍并用假加载屏掩护连环自授四大高危权限案.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] Android_Hawkshaw_TrojanSignal80PermBuzz_62078c70（商业间谍软件Hawkshaw重打包Signal官方包名80权限Buzz：全链取消无效重弹+全系统击键入库）
 
 > **一句话画像**：80 权限商业间谍软件 `Hawkshaw` 变体（盗用 Signal 官方包名 `org.thoughtcrime.securesms`，显示名 `Buzz`，`Android Debug` 签名）：冷启动完成连环权限链后弹出不可取消原生框强迫开启 `Buzz` 无障碍，无论取消还是返回即刻重弹，获权即全系统点击与文本逐条写入 `keylogger` 数据节点。
@@ -68,3 +65,26 @@ wave: overnight-wave-29
   - **SG（静态图谱）**：核验极简 3–4 权限动态加载壳、四重零宽不可见字符（`U+200B/C/D/2060`）、`app_name` 伪装为其他头部包名（`com.whatsapp`）、`isAccessibilityTool=true` 伪造、Manifest 节点污染、商业加固壳（AppSealing/爱加密/DPT/Tinker）及团伙证书指纹。
   - **HSDR（高敏行为识别）**：拦截反射替换 `ContextImpl`、Tinker/DexClassLoader 内存解密注入、0.5–15 秒高频跳转循环、MIUI/系统设置页叠加假开关及 Google Play 自动点击 5 星刷榜行为。
   - **page-tagger / 3B-Agent（语义研判）**：识别 HTML 假权限弹窗预演、OEM 机型定制化教学模板、“杀软会误报”反安全抹黑话术、祈使动词伪服务名（`Aktif Ediniz`）与利益诱惑名（`Get more money`），严守良性工具误报率 `< 1%`。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 3 个 dex 可读、无壳，BIND_ACCESSIBILITY_SERVICE/AccessibilityService 声明明确，具备 SG 语义验证条件。
+- **落盘二进制精确校验**：`SHA-256 = 62078c7099dd3485b45ac8bec8fcecbc2662f6c21d3b309dc7a865df6a822794` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/hawkshaw__62078c7099.apk)
+
+**实证复核摘要**：重打包 Signal 官方包名的 Hawkshaw 变体，多 dex 可读、无壳，无障碍与短信阅读及设置写入链齐备；官方原生库混杂，与 MD 的官方包名劫持画像一致，凭据类词元提示击键采集方向。
+
+**本地磁盘实测证据锚点**：
+- a11y_and_perm_hits 含 BIND_ACCESSIBILITY_SERVICE、AccessibilityService、SYSTEM_ALERT_WINDOW、BIND_DEVICE_ADMIN、READ_SMS/RECEIVE_SMS/SEND_SMS/WRITE_SETTINGS
+- dex_count=3、apk_entries=3869、无壳、META-INF/CERT.RSA 存在；ui_pwd_hits 为 password/login/signin/credential/display dialog
+
+**自查纠偏记录（较旧版报告修正项）**：
+- manifest_permissions 数组被截断，MD 所称 80 项权限无法逐项复核
+- so_files 为 libringrtc/libsqlcipher/libargon2 等 Signal 官方原生组件而非加固壳，恶意改动点应聚焦 dex/权限/无障碍组件层
+<!-- CLAUDE_AUDIT_END -->

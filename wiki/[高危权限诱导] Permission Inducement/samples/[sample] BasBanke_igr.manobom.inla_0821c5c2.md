@@ -9,13 +9,24 @@ package: igr.manobom.inla
 app_name: "Quem te visitou"
 target_sdk: 26
 date_analyzed: 2026-12-06
-parent_event: "../[事件] BasBanke借社交媒体推广假优化工具上架商店窃取巴西网银凭据.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] BasBanke借社交媒体推广假优化工具上架商店窃取巴西网银凭据.md"
 tags: [sample-analysis, BasBanke, Android, A1无障碍诱导, 密码框诱导, 零读屏权限覆盖层, TTS语音诱导, 冒充GoogleInforma, 假省电32%遮罩, 1秒定时器重跳, 真机UTG实测]
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\basbanke__0821c5c27d.apk"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\无障碍权限诱导攻击\\\\datasets\\\\android\\\\样本库\\\\恶意样本\\\\basbanke__0821c5c27d.apk"
 local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\basbanke__0821c5c27d"
 sample_on_disk: true
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] BasBanke借社交媒体推广假优化工具上架商店窃取巴西网银凭据.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # 实测样本逆向剖析：BasBanke（`igr.manobom.inla` / `Quem te visitou` / `0821c5c2`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -69,3 +80,22 @@ sample_on_disk: true
    - **跨模态诱导指纹**：检测权限引导代码附近同时调用 `TextToSpeech`（TTS 语音引导）+ 冒充 `Google Informa` 字符串 + `1s` 定时重跳 `ACTION_ACCESSIBILITY_SETTINGS`。
 2. **HSDR 与 3B Agent 防线**：
    - 当无障碍刚开启瞬间应用立即弹出「电池省电 XX% / 系统优化完成」浮层、随后在用户打开网银时触发 `SYSTEM_ALERT_WINDOW` 密码输入框时，HSDR 立即联动 3B Agent 阻断覆盖层并提示风险。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 2,190,348 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 0821c5c27d1ada3dcd1f57ebfee52cfeccec2857ef1ed73a04da40c40ec3acfe` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//无障碍权限诱导攻击//datasets//android//样本库//恶意样本//basbanke__0821c5c27d.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 2,190,348 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, MediaProjection, READ_CONTACTS，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 2,190,348 字节），packer_hits 为空，AndroidManifest 声明 34 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, MediaProjection, READ_CONTACTS, READ_SMS, RECEIVE_SMS, SEND_SMS。
+<!-- CLAUDE_AUDIT_END -->

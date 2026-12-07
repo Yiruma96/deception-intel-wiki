@@ -31,4 +31,3 @@ Check Point与Intego披露首款大规模针对macOS全版本实施全局HTTPS�
 - [OSX.Dok Signed Bundle Gatekeeper Bypass, Root Certificate and Proxy Analysis](https://westoahu.hawaii.edu/cyber/forensics-weekly-executive-summmaries/weekly-executive-summary-for-week-july-21-2017/)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[[sample] OSX_Dok_SignedMITM_363d151d]] — 真实 Objective-See `Dok.zip` 实测二进制（`Dokument.app/Contents/MacOS/AppStore`），携有效苹果开发者证书 `Seven Muller (FUP9692NN6)` 与 `LSUIElement=True` 隐藏 Dock 图标，全屏锁死桌面弹出 `'password and click OK'` 假系统更新密码窗，骗取管理员口令后向 `System.keychain` 植入流氓根证书劫持全部 HTTPS 流量。

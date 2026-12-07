@@ -1,22 +1,27 @@
 ---
 title: "朝鲜 Kimsuky APT 2026-06 凯撒位移反虚拟机侦察脚本 5vyvx4z1.mhq.ps1（40KB 动态反沙箱与 ROT13 协议实样）"
 type: sample_analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "Kimsuky (Emerald Sleet)"
-sha256: "e54f95f0bc433c97026d8dcbabbf25181ac9199581f6f6365594243e2b182690"
+sha256: e54f95f0bc433c97026d8dcbabbf25181ac9199581f6f6365594243e2b182690
 first_seen: "2026-06-19"
-source_pool: "live_malwarebazaar"
-parent_event: "[APT] Kimsuky假冒Daily NK韩文媒体邮件诱开CHM触发Shortcut窃密.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Kimsuky假冒Daily NK韩文媒体邮件诱开CHM触发Shortcut窃密.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\e54f95f0bc433c97\e54f95f0bc433c97026d8dcbabbf25181ac9199581f6f6365594243e2b182690.ps1"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\e54f95f0bc433c97026d8dcbabbf25181ac9199581f6f6365594243e2b182690.zip"
-attack_surface: ["Windows-PowerShell-APT-Implant", "APT-AntiAnalysis-Recon"]
-coercion_mechanisms: ["post-lure-second-stage-implant"]
-evasion_techniques: ["caesar-shift-10-13-inline-decryption", "vm-and-reverse-tool-process-blacklist", "edge-141-useragent-spoofing", "format-and-concat-string-splitting"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\e54f95f0bc433c97\\e54f95f0bc433c97026d8dcbabbf25181ac9199581f6f6365594243e2b182690.ps1"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\e54f95f0bc433c97026d8dcbabbf25181ac9199581f6f6365594243e2b182690.zip"
+attack_surface: ["PowerShell implant", "anti-VM reconnaissance"]
+coercion_mechanisms: ["upstream spearphish lure"]
+evasion_techniques: ["anti-VM blacklist", "user-agent spoofing"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Kimsuky假冒Daily NK韩文媒体邮件诱开CHM触发Shortcut窃密.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # 朝鲜 Kimsuky APT 2026-06 凯撒位移反虚拟机侦察脚本 5vyvx4z1.mhq.ps1（40KB 动态反沙箱与 ROT13 协议实样）
 
 > **实测定位**：Wave 38 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -55,3 +60,22 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 - **诱导心理机制**：`post-lure-second-stage-implant`
 - **对抗逃逸特征**：`caesar-shift-10-13-inline-decryption`, `vm-and-reverse-tool-process-blacklist`, `edge-141-useragent-spoofing`, `format-and-concat-string-splitting`
 - **分层落地判定**：`SG` 针对 PowerShell 密集出现内联凯撒字符循环模板 `($c-ge65-and$c-le90)...%26` + 反沙箱进程切片组合直接标黑（彻底免疫每日密钥变更）；`HSDR` 通过 AMSI 解混淆后监控脚本采集系统敏感信息与非常规 HTTP 心跳；`3B-Agent` 关联 Kimsuky 二阶段驻留特征阻断。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 含明确 SG 信号：明文呈现反 VM/分析工具黑名单与伪装 UA 的 WebSession 外联代码。
+- **落盘二进制精确校验**：`SHA-256 = e54f95f0bc433c97026d8dcbabbf25181ac9199581f6f6365594243e2b182690` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/e54f95f0bc433c97/e54f95f0bc433c97026d8dcbabbf25181ac9199581f6f6365594243e2b182690.ps1)
+
+**实证复核摘要**：40KB 级明文 PowerShell 植入体/侦察脚本，静态可确认反 VM 黑名单与 UA 伪装的外联逻辑；未执行样本，C2 端点未在 ground_truth 中解析，结论限于文本字节层。
+
+**本地磁盘实测证据锚点**：
+- 头部以明文与混淆串混排呈现 vmwaretray、vmxnet、vmsrvc、vmtoolsd、vboxservice、vboxtray、idaq64、autoruns、dumpcap 等 VM 与逆向工具黑名单，用于反沙箱侦察。
+- 尾部伪造 Chrome/Edge 141 UA，经 WebSession 访问 logs/ 路径并以位移 13 还原 BEGIN 标记；40,404 字节全明文，SHA-256 与 MD 一致。
+<!-- CLAUDE_AUDIT_END -->

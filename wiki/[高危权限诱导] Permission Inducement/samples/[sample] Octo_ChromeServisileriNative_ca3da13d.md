@@ -5,19 +5,26 @@ platform: Android
 family: Octo
 sha256: ca3da13d69ce07ed9b31314f2404f9c6a2235067406b545d7b00517258cee9d6
 first_seen: 2024
-parent_event: "[[[事件] Octo2与Chameleon与Zombinder受限设置绕过及降级锁屏]]"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Octo2与Chameleon与Zombinder受限设置绕过及降级锁屏.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Octo__ca3da13d69.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Octo__ca3da13d69.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\Octo__ca3da13d69"
-attack_surface: ["android_accessibility", "android_stage1_dropper"]
-coercion_mechanisms: ["fake_google_chrome_impersonation", "encrypted_runtime_a11y_lure"]
-evasion_techniques: ["native_shell_dex_decryption", "turkish_misspelling_servisileri_shared_builder", "empty_label_activity", "2char_obfuscated_classes"]
+attack_surface: ["android_accessibility", "android_sms_interception"]
+coercion_mechanisms: ["accessibility_enablement_lure", "brand_impersonation"]
+evasion_techniques: ["native_so_stage2_loader", "minimal_static_dex"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
 tags: [实测在野样本, 反沙箱未触发池02, 个案逆向剖析, Android, 高危权限诱导, Octo]
 created: 2026-12-06
 updated: 2026-12-06
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Octo2与Chameleon与Zombinder受限设置绕过及降级锁屏.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] Octo_ChromeServisileriNative_ca3da13d（2024真机UTG池02：假Google Chrome Native解密+同源土耳其语拼写错误Servisileri）
 
 > **一句话核心结论**：2024 年 Pool-02 实测 Octo 样本（`com.atlotzowj`，`Google Chrome`），经 Native 壳解密二阶段 DEX 并混淆全部类名为两字符短名，与 2025 Coper `fd1b4b38` 共享完全相同的土耳其语拼错描述 `Servisileri`。
@@ -58,3 +65,26 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`fake_google_chrome_impersonation`, `encrypted_runtime_a11y_lure`
 - **对抗规避手法（`evasion_techniques`）**：`native_shell_dex_decryption`, `turkish_misspelling_servisileri_shared_builder`, `empty_label_activity`, `2char_obfuscated_classes`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 清单已证无障碍滥用，诱饵界面运行时渲染后具屏幕文本层可被 SG 捕获，但静态阶段无诱饵文案。
+- **落盘二进制精确校验**：`SHA-256 = ca3da13d69ce07ed9b31314f2404f9c6a2235067406b545d7b00517258cee9d6` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/Octo__ca3da13d69.apk)
+
+**实证复核摘要**：Octo 样本清单明确声明无障碍服务、设备管理与短信收发权限，符合无障碍滥用支线，保留原分类；诱饵文案与二阶段 DEX 经 native 壳解密，静态证据止于元数据层。
+
+**本地磁盘实测证据锚点**：
+- 实测清单声明 BIND_ACCESSIBILITY_SERVICE、AccessibilityService、BIND_DEVICE_ADMIN 及 READ/RECEIVE/SEND_SMS。
+- APK 仅 17 条目、1 个 dex 与四架构 libTCqnfQ.so（521,311 字节），符合 native 壳二阶段加载形态。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 宣称假 Google Chrome 品牌与土耳其语拼写错误 Servisileri，ground_truth 无应用标签/字符串证据可核验
+- 无障碍诱饵位于加密二阶段，静态仅能确认清单声明
+<!-- CLAUDE_AUDIT_END -->

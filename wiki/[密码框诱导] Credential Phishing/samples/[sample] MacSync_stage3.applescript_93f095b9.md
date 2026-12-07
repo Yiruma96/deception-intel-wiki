@@ -7,13 +7,24 @@ track: 密码框诱导
 source: MalwareBazaar
 first_seen: "2026-11-21 05:24:41"
 analyzed_at: 2026-12-06
-analysis_depth: deep_manual
+analysis_depth: static_metadata_plus_beh_boundary
 ui_self_check: "受害者在 macOS 端执行 MacSync 三阶段载荷后，先被 AppleScriptObjC 渲染的置顶原生 AppKit 假「System Preferences」密码弹窗无限循环校验并窃取开机密码，再被「Terminal needs Full Disk Access」引导窗配合系统设置深链诱导授予完全磁盘访问权，同时本地 Ledger/Trezor 桌面钱包的 app.asar 被热替换重签以窃取助记词。"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\93f095b96d962f0a\\93f095b96d962f0ace7fe7327f849a9a9d8d401ba63ff3df79b5e4a0c238a7cd.applescript"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\93f095b96d962f0ace7fe7327f849a9a9d8d401ba63ff3df79b5e4a0c238a7cd.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\93f095b96d962f0a\\\\93f095b96d962f0ace7fe7327f849a9a9d8d401ba63ff3df79b5e4a0c238a7cd.applescript"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\93f095b96d962f0ace7fe7327f849a9a9d8d401ba63ff3df79b5e4a0c238a7cd.zip"
 sample_on_disk: true
+platform: macOS
+source_pool: local_verified_archive
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Odyssey与MacSync窃密器结合ClickFix与SwiftUI假弹窗接管macOS窃密市场.md"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] Odyssey与MacSync窃密器结合ClickFix与SwiftUI假弹窗接管macOS窃密市场.md"
+deception_subtype: ui_fake_password_modal
+attack_surface: ["fake macOS settings password prompt", "TCC full disk access coercion"]
+coercion_mechanisms: ["fake system settings password prompt", "full disk access consent lure"]
+evasion_techniques: ["native AppKit dialog bypassing display-dialog heuristics", "AppleScript delivered as plaintext source, not compiled bytecode"]
+solvable_layers: ["SG", "HSDR", "3B-Agent"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [深度样本剖析] MacSync 2026-11 三阶段全链路源码深剖（`93f095b96d96` · AppleScriptObjC 原生 `NSAlert` × TCC 全盘深链 × Ledger/Trezor `app.asar` 本地篡改四合一）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -85,3 +96,28 @@ codesign -f -s - "/Applications/Ledger Live.app"
 1. **打破“只监控 `display dialog`”的旧假设**：`osascript` 现已全面升级为 `use framework "AppKit"` 直接创建原生 `NSAlert + NSSecureTextField + NSFloatingWindowLevel`；端侧必须基于**窗口宿主管控不变量**拦截——**只要 `window_owner` 非系统认证进程（macOS `SecurityAgent` / 鸿蒙 `UserIAM`），却加载系统设置图标/自称 `System Preferences`、无取消按钮且含密码输入框，即一档高置信拦截**。
 2. **拦截 TCC 深链前置引导窗**：当非系统终端/临时脚本（`/tmp/.fdaask-*.as`）弹出置顶窗口指导用户点击 `Continue` 并紧跟唤起 `Privacy_AllFiles`（鸿蒙 PC 对应 `ohos.permission.ACCESS_USER_FULL_DISK` 手动设置深链）时，HSDR 立即阻断并提示风险。
 3. **Electron 应用完整性防线**：监控非官方更新器进程对 `/Applications/*.app/Contents/Resources/app.asar` 的覆写及随后的 `codesign -f -s -`（ad-hoc 自签降级），阻断桌面钱包本地界面投毒。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`ui_fake_password_modal`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 魔数 75 73 65 20 41 70 70 6c（ASCII "use Appl"）证实其为未编译的明文 AppleScript 源文本，而非 "FasdUAS" 编译字节码或加密容器，UI 字符串与深链原则上可静态抽取，故保留 SG；但本批 ground_truth 未提供行级内容解包，SG 实证仅止于载体形态判定。
+- **落盘二进制精确校验**：`SHA-256 = 93f095b96d962f0ace7fe7327f849a9a9d8d401ba63ff3df79b5e4a0c238a7cd` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//93f095b96d962f0a//93f095b96d962f0ace7fe7327f849a9a9d8d401ba63ff3df79b5e4a0c238a7cd.applescript)
+
+**实证复核摘要**：该样本为 106 KB 的明文 AppleScript 源文件（魔数 "use Appl"），SHA256 与落盘路径完全一致，属可静态通读的脚本载体，而非不透明或加密二进制。原报告将其归入 macOS「密码框诱导」，并以 MacSync 三阶段链路叙述 AppleScriptObjC 原生 NSAlert 假密码弹窗、TCC 完全磁盘访问深链诱导及 Ledger/Trezor Electron app.asar 热替换。但本批 ground_truth 仅含尺寸、哈希与魔数三项元数据，上述控件级行为、深链目标与签名篡改命令均未在实测字节中获得复现。就现有实证只能确认「以明文 AppleScript 为载体的端侧 UI 冒充脚本」这一层，具体弹窗实现与窃密动作须补齐内容级抽取后再行定级，故判定方向保留、证据层需按实测重写。
+
+**本地磁盘实测证据锚点**：
+- 本地落盘文件实际 SHA256 = 93f095b96d962f0ace7fe7327f849a9a9d8d401ba63ff3df79b5e4a0c238a7cd，与文件名一致，磁盘尺寸 106016 字节，样本可复现。
+- 文件头魔数为 75 73 65 20 41 70 70 6c，即 ASCII "use Appl"，证明其为明文 AppleScript 源代码文本，而非编译后的 .scpt 二进制或密码加密容器，静态通读在载体层成立。
+- ground_truth 未提供任何字符级/行级内容或子件（app.asar 等）解包结果，故本样本的可验证事实仅限载体形态与完整性，行为级断言仍为待证。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 原报告 analysis_depth 标注为 "deep_manual"，但对应 ground_truth 仅返回 size/sha256/magic 三项元数据，未提供任何字符串、行级内容或子件解包，MD 叙述的 NSAlert+NSSecureTextField 原生弹窗、TCC「完全磁盘访问」深链、Ledger/Trezor app.asar 热替换与 codesign 重签等细节均无法在实测字节中复现核验。
+- MD 头部 package 字段写作 "stage3_93f095b96d96.applescript"（sha256 截断），与磁盘实际文件名 93f095b96d962f0ace7fe7327f849a9a9d8d401ba63ff3df79b5e4a0c238a7cd.applescript 不一致，存在命名规范缺陷。
+- 初筛标记 E8-MISSING-TAXONOMY-FIELDS 显示该样本原有元数据缺少分类学必填项，需按统一 schema 回填后方可入库比对。
+<!-- CLAUDE_AUDIT_END -->

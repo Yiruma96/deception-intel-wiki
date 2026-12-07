@@ -1,22 +1,27 @@
 ---
 type: sample-analysis
 title: "Windows 2026-12 FakeCaptcha ClickFix 剪贴板回执载荷 k7zq2m.ps1（双层 UTF-16LE+ASCII Base64 回传 idt/ids 至 swappshome[.]com 实样）"
-track: "ClickFix"
-platform: "Windows"
+track: ClickFix命令诱导
+platform: Windows
 family: "FakeCaptcha-ClickFix-PS1"
-sha256: "e0dba4d04d8737733a34c47d9fac2476b7d4f1c1896b7a760a3ad1adf1eed963"
+sha256: e0dba4d04d8737733a34c47d9fac2476b7d4f1c1896b7a760a3ad1adf1eed963
 sample_date: "2026-12-01"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
 local_sample_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/e0dba4d04d873773/e0dba4d04d8737733a34c47d9fac2476b7d4f1c1896b7a760a3ad1adf1eed963.ps1"
 local_archive_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/raw/e0dba4d04d8737733a34c47d9fac2476b7d4f1c1896b7a760a3ad1adf1eed963.zip"
-parent_page: "[事件] ClearFake仿Google reCAPTCHA人机校验弹窗分步图文诱开终端粘贴命令.md"
-attack_surface: ["Windows-ClickFix-PowerShell", "Fake-CAPTCHA-Verification-Callback"]
-coercion_mechanisms: ["fake-captcha-winr-paste-verification-lure"]
-evasion_techniques: ["nested-utf16le-ascii-base64-url-hiding", "cli-arg-session-tracking-json-post"]
-solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_page: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] ClearFake仿Google reCAPTCHA人机校验弹窗分步图文诱开终端粘贴命令.md"
+attack_surface: ["Windows-ClickFix-beacon", "base64-hidden-callback"]
+coercion_mechanisms: ["fake-captcha-verification-callback"]
+evasion_techniques: ["nested-utf16le-ascii-base64", "json-post-session-tracking"]
+solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_event: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] ClearFake仿Google reCAPTCHA人机校验弹窗分步图文诱开终端粘贴命令.md"
+deception_subtype: clickfix_clipboard_lure
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Windows 2026-12 FakeCaptcha ClickFix 剪贴板回执载荷 k7zq2m.ps1（双层 UTF-16LE+ASCII Base64 回传 idt/ids 至 swappshome[.]com 实样）
 
 > 归属主线：`ClickFix` | 平台：`Windows` | 家族：`FakeCaptcha-ClickFix-PS1` | 关联事件页：[[[事件] ClearFake仿Google reCAPTCHA人机校验弹窗分步图文诱开终端粘贴命令]]
@@ -48,3 +53,25 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 
 - **可覆盖检测层**：`SG, HSDR, page-tagger, 3B-Agent`
 - **分层检出与防御落地**：`page-tagger` 识别网页剪贴板写入 + Win+R 图文诱导；`SG` 静态解密嵌套 Base64 命中 `UploadString` + 参数化会话 POST；`HSDR` 阻断 `explorer.exe` 直接派生带编码参数的 PowerShell 发起外连。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`clickfix_clipboard_lure`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 含 SG：全明文 PS1 的双层 Base64 可静态解出回传逻辑与目标域名，SG 可研判；本件无页面结构。
+- **落盘二进制精确校验**：`SHA-256 = e0dba4d04d8737733a34c47d9fac2476b7d4f1c1896b7a760a3ad1adf1eed963` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/e0dba4d04d873773/e0dba4d04d8737733a34c47d9fac2476b7d4f1c1896b7a760a3ad1adf1eed963.ps1)
+
+**实证复核摘要**：1,129 字节明文 PS1 为 ClickFix 验证回执信标：双层 Base64 隐藏域名，JSON POST 回传 idt/ids；字节可完整复核，但页面打标不适用于本件。
+
+**本地磁盘实测证据锚点**：
+- 外层为 UTF-16LE Base64，解码后仍是 ASCII Base64；内层解码可见 hxxps://swappshome[.]com/ve… 回传地址。
+- 脚本把 `$args[0]/$args[1]` 组装为含 `idt`/`ids` 字段的 JSON，经 `Net.WebClient.UploadString(...,'POST',...)` 回传，异常由空 catch 吞掉。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 将 page-tagger 列入可解层，但本件为纯 PS1 回执信标、无页面结构，页面打标只能由父事件页承担
+<!-- CLAUDE_AUDIT_END -->

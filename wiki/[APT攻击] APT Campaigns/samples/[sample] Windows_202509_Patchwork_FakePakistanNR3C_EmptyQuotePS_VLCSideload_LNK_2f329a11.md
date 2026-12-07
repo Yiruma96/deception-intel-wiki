@@ -1,22 +1,27 @@
 ---
 type: sample-analysis
 title: "Windows 2025-09 南亚 Patchwork APT 冒充巴基斯坦国家网警 nr3cgovpk[.]org 恶意 .lnk（空引号切片 + 展示 9_2025.pdf + VLC 侧载 + 分钟级计划任务实样）"
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "Patchwork-NR3C-VLCSideload-LNK"
-sha256: "2f329a1171d2c6b1471604bf76157b6487c3e59d21bf4a0856e29dc4ba8753cb"
+sha256: 2f329a1171d2c6b1471604bf76157b6487c3e59d21bf4a0856e29dc4ba8753cb
 sample_date: "2025-09-13"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
 local_sample_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/2f329a1171d2c6b1/2f329a1171d2c6b1471604bf76157b6487c3e59d21bf4a0856e29dc4ba8753cb.lnk"
 local_archive_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/raw/2f329a1171d2c6b1471604bf76157b6487c3e59d21bf4a0856e29dc4ba8753cb.zip"
-parent_page: "[APT] Patchwork（Dropping Elephant）假无人机学术会议LNK与VLC侧载.md"
-attack_surface: ["Windows-LNK-PowerShell-Dropper", "Windows-DLL-Sideloading"]
-coercion_mechanisms: ["fake-pakistan-nr3c-cybercrime-agency-pdf-lure"]
-evasion_techniques: ["powershell-empty-quote-cmdlet-splitting", "edge-icon-pdf-decoy-cover", "vlc-libvlc-dll-sideloading-schtasks-minute"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Patchwork（Dropping Elephant）假无人机学术会议LNK与VLC侧载.md"
+attack_surface: ["Windows LNK dropper", "PowerShell execution"]
+coercion_mechanisms: ["fake law-enforcement PDF notice"]
+evasion_techniques: ["empty-quote cmdlet splitting", "DLL sideloading"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Patchwork（Dropping Elephant）假无人机学术会议LNK与VLC侧载.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # Windows 2025-09 南亚 Patchwork APT 冒充巴基斯坦国家网警 nr3cgovpk[.]org 恶意 .lnk（空引号切片 + 展示 9_2025.pdf + VLC 侧载 + 分钟级计划任务实样）
 
 > 归属主线：`APT攻击` | 平台：`Windows` | 家族：`Patchwork-NR3C-VLCSideload-LNK` | 关联事件页：[[[APT] Patchwork（Dropping Elephant）假无人机学术会议LNK与VLC侧载]]
@@ -47,3 +52,26 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 
 - **可覆盖检测层**：`SG, HSDR, 3B-Agent`
 - **分层检出与防御落地**：`SG` 针对 `.lnk` 命令行清洗空引号 `''` 后 100% 命中 `iwr` + `schtasks /create /sc minute` + 落地 `C:\Windows\Tasks\vlc.exe`；`HSDR` 阻断从 `C:\Windows\Tasks` 运行白程序加载同目录未签名 `libvlc.dll`。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — LNK 内可见 powershell[.]exe 与 WindowsPowerShell 路径串，静态门控具备命中脚本解释器调用的文本证据，故列 SG。
+- **落盘二进制精确校验**：`SHA-256 = 2f329a1171d2c6b1471604bf76157b6487c3e59d21bf4a0856e29dc4ba8753cb` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/2f329a1171d2c6b1/2f329a1171d2c6b1471604bf76157b6487c3e59d21bf4a0856e29dc4ba8753cb.lnk)
+
+**实证复核摘要**：该样本为调用 PowerShell 的 Windows LNK 投放器，与 Patchwork 假官方 PDF 诱饵的战役语境相符；但 GT 仅确认 LNK 结构与 PowerShell 路径串，VLC 侧载、计划任务及伪造域名均未在实测字节中得到复核，证据需按此边界重写。
+
+**本地磁盘实测证据锚点**：
+- SHA-256 与 MD 一致；LNK 魔数 4c000000，大小 3,292 字节，printable_ratio=0.437，可打印串仅 7 条
+- 实测串含 powershell[.]exe 及 WindowsPowerShell 绝对路径，urls 为空，未提取到任何域名
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 标题与正文涉及 nr3cgovpk[.]org、VLC 侧载与分钟级计划任务，但 GT 的 urls 为空、可打印串仅 7 条，相关链路未能由实测字节独立复核
+- GT 未见诱饵文件名 9_2025.pdf 的明文字符串，诱饵文案仅存在于 MD
+<!-- CLAUDE_AUDIT_END -->

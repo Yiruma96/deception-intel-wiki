@@ -6,19 +6,26 @@ family: ToDoSwift
 sha256: f1b3ce96462027644f9caa314d3da745dab139ee1cb14fe508234e76bd686f93
 archive_sha256: 4e54b17b73fba53ad6f220b0df9fda8b62a1aecf4110912cb28c1bb11663ce7d
 first_seen: 2024-07-16
-parent_event: "[[[APT] KandyKorn与TodoSwift朝鲜Lazarus滥用苹果公证PDF应用定向渗透macOS]]"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] KandyKorn与TodoSwift朝鲜Lazarus滥用苹果公证PDF应用定向渗透macOS.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\ToDoSwift.zip"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\ToDoSwift.zip"
-attack_surface: ["macos_signed_trojanized_pdf_app", "macos_apt_implant"]
-coercion_mechanisms: ["bitcoin_price_prediction_pdf_icon_lure", "decoy_google_drive_pdf_display"]
-evasion_techniques: ["valid_apple_developer_id_cert", "swiftui_universal_fat_bundle", "google_drive_decoy_pdf_masking"]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\f1b3ce9646202764\\inner_extracted\\f1b3ce96_TodoTasks"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\ToDoSwift.zip"
+attack_surface: ["signed_trojanized_macos_app", "swiftui_document_lure_bundle"]
+coercion_mechanisms: ["bitcoin_price_report_app_lure", "cloud_drive_decoy_download"]
+evasion_techniques: ["valid_apple_developer_id_signing", "universal_fat_swiftui_bundle"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
 tags: [实测在野样本, 个案逆向剖析, macOS, APT攻击, ToDoSwift]
 created: 2026-12-06
 updated: 2026-12-06
+track: APT攻击
+source_pool: live_malwarebazaar
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] KandyKorn与TodoSwift朝鲜Lazarus滥用苹果公证PDF应用定向渗透macOS.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] APT_ToDoSwift_BitcoinPDF_f1b3ce96（2024-07 朝鲜BlueNoroff有效香港开发者签名SwiftUI假比特币研报PDF应用）
 
 > **一句话核心结论**：真实 Objective-See `ToDoSwift.zip`（2024-07-16）实测样本，将 SwiftUI 应用伪装成比特币行情研报 `Predicting Bitcoin and Altcoins Prices (2024-07-16).app` 并由有效香港公司苹果开发者证书 `Leap World Hongkong Limited (TL684RWA2X)` 签名，双击后一边从 Google Drive 展示真实诱饵 PDF 一边静默从 `buy2x[.]com` 拉取后门。
@@ -35,7 +42,7 @@ updated: 2026-12-06
 | Mach-O 架构 / 签名链 | `Universal Fat` / `Developer ID Application: Leap World Hongkong Limited (TL684RWA2X)` (`id=MasaMatsu.TodoTasks`) |
 | Info.plist 关键属性 | `CFBundleIdentifier=None` / `LSUIElement=None` |
 | 静态命中行为特征 | `encrypted_or_minimal_static_strings` |
-| 本地实体归档路径（密码 `infect3d / infected`） | [ToDoSwift.zip](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/mac/malware/objective_see/ToDoSwift.zip) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\ToDoSwift.zip`) |
+| 本地实体归档路径（密码 `infect3d / infected`） | [ToDoSwift.zip](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/f1b3ce9646202764/inner_extracted/f1b3ce96_TodoTasks) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\f1b3ce9646202764\inner_extracted\f1b3ce96_TodoTasks`) |
 
 ## 2. 实测逆向证据与攻击手法剖析
 
@@ -56,3 +63,30 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`bitcoin_price_prediction_pdf_icon_lure`, `decoy_google_drive_pdf_display`
 - **对抗规避手法（`evasion_techniques`）**：`valid_apple_developer_id_cert`, `swiftui_universal_fat_bundle`, `google_drive_decoy_pdf_masking`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 载荷内嵌明文 buy2x[.]com 回连域名、Google Drive 云端下载链接与伪装 UA 等可静态提取字符串，SG 具备可判定面（需结合有效签名白名单控制误报）。
+- **落盘二进制精确校验**：`SHA-256 = f1b3ce96462027644f9caa314d3da745dab139ee1cb14fe508234e76bd686f93` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/f1b3ce9646202764/inner_extracted/f1b3ce96_TodoTasks)
+- **容器解包修正 (E1/E2)**：已从原归档解出精确内层载荷（`point_to_extracted_inner`），`local_sample_path` 现与 `sha256` 逐字节一致。
+
+**实证复核摘要**：该样本为带有效 Developer ID 签名的 SwiftUI 应用包，bundle 名伪饰为 2024-07-16 的比特币价格预测研报，主载荷为 442,528 字节 fat Mach-O。字节级证据确认其内嵌 hxxp://buy2x[.]com C2 地址、Google Drive 云盘下载链接及携带 ms-office 标识的伪装 UA，签名证书为 Leap World Hongkong Limited (TL684RWA2X)。然而'诱饵 PDF 展示''静默载荷后门'与朝鲜 APT 归属均超出 ground_truth 可证范围，报告中须降级为字符串级推断并写明行为边界。
+
+**本地磁盘实测证据锚点**：
+- 解包 zip 共 11 项，Contents/MacOS/TodoTasks（442,528 字节，magic cafebabe）sha256 与主载荷一致，外层 bundle 名为 'Predicting Bitcoin and Altcoins Prices (2024-07-16).app'
+- 二进制内嵌签名证书为 Developer ID Application: Leap World Hongkong Limited (TL684RWA2X)，与 MD 所述一致
+- 静态字符串含 hxxp://buy2x[.]com/... 远端回连地址与 hxxps://drive[.]usercontent[.]google[.]com/download?id=... 云盘下载链接，并内嵌 Mozilla/5.0 ... ms-office 伪装 User-Agent
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 称静态行为特征为 encrypted_or_minimal_static_strings，但 ground_truth 提取出大量明文 SwiftUI 符号、UA 与 hxxp://buy2x[.]com 等 URL，与'加密/极简字符串'描述不符
+- MD 的 local_sample_path 仍指向 ToDoSwift.zip 原始归档，而 E1 落盘修正要求指向解包内层 f1b3ce96_TodoTasks（其 sha256 与主载荷一致）
+- MD 的 archive_sha256、Info.plist 的 CFBundleIdentifier=None/LSUIElement=None 及'展示真实诱饵 PDF'的具体行为在 ground_truth 中无对应核验项
+- 朝鲜 BlueNoroff 归属与'静默从 buy2x[.]com 拉取后门'的结论仅由 URL 字符串推断，ground_truth 未提供代码级行为证据
+<!-- CLAUDE_AUDIT_END -->

@@ -7,13 +7,24 @@ track: APT攻击
 source: Objective-See / SentinelOne / MalwareBazaar
 first_seen: "2025-01 / 2026-07"
 analyzed_at: 2026-12-06
-analysis_depth: deep_manual
+analysis_depth: deep_byte_verified
 ui_self_check: "求职开发者在朝鲜 Contagious Interview 虚假视频面试网页遭遇「摄像头/会议组件故障」报错提示，被诱导下载运行伪装补丁（macOS MediaPatcher.app / versus.pkg 或 Windows windows.body），其中 macOS 端直接弹出原生 Swift 假系统密码框循环窃取开机口令并弹假 Gatekeeper 损坏弹窗掩护后台后门持久化。"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\f101fda6093f1275\\f101fda6093f12758efae630bc265d6bad71479249685b7503c05e707424a276.js"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\f101fda6093f12758efae630bc265d6bad71479249685b7503c05e707424a276.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\f101fda6093f1275\\\\f101fda6093f12758efae630bc265d6bad71479249685b7503c05e707424a276.js"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\f101fda6093f12758efae630bc265d6bad71479249685b7503c05e707424a276.zip"
 sample_on_disk: true
+platform: Windows
+source_pool: local_verified_archive
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密.md"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密.md"
+deception_subtype: silent_infostealer_dropper
+attack_surface: ["remote payload staging (Vercel)", "portable Node.js runtime abuse", "loader.js execution chain"]
+coercion_mechanisms: ["developer tooling disguise", "silent unattended execution"]
+evasion_techniques: ["hidden PowerShell window relaunch", "self-restart guard (_restarted)", "trusted-domain payload hosting"]
+solvable_layers: ["SG", "HSDR", "3B-Agent"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # [深度样本剖析] FlexibleFerret & BeaverTail（朝鲜 Contagious Interview · `MediaPatcher.app` 原生 Swift 假密码框 × `versus.pkg` 假损坏弹窗 × `windows.body` 双端实证）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -57,3 +68,29 @@ sample_on_disk: true
   1. 窗口宿主校验：非系统认证宿主（`bundle_id = Chrome.MediaPatcher`，ad-hoc 自签）弹出含 `NSSecureTextField` 且文案为 `"Enter your password to allow this."` 的认证窗，一档直接拦截；
   2. 假损坏弹窗异常识别：任何三方未公证或新落地 `/var/tmp/` 的进程，一边弹窗宣称 `"This file is damaged and cannot be opened"`、一边却在后台向 `~/Library/LaunchAgents/` 写入持久化 `.plist`（如 `com.zoom.plist` / `com.driver9990as7tpatch.plist`），属于极高置信 APT 掩护行为。
 - **Windows 便携 Node.js 落地监控**：HSDR 拦截“隐藏 PowerShell 批处理调用 `msiexec /a node-*.msi /qn` 解压便携 Node 并从 `*.vercel.app` 拉取脚本写入 `%APPDATA%\VSCODE\` 执行”的典型 `BeaverTail` 行为链。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`silent_infostealer_dropper`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 样本为 4037 字节全明文批处理脚本，含可直接提取的 hxxp URL、node[.]exe 解压路径与 loader[.]js 执行链，SG 静态字符串/行为规则可完全命中，故保留 SG 层。
+- **落盘二进制精确校验**：`SHA-256 = f101fda6093f12758efae630bc265d6bad71479249685b7503c05e707424a276` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//f101fda6093f1275//f101fda6093f12758efae630bc265d6bad71479249685b7503c05e707424a276.js)
+
+**实证复核摘要**：该样本实为一份 4037 字节的 Windows 批处理投递脚本：以隐藏 PowerShell 窗口自重入启动，动态拉取 nodejs[.]org 最新 Node.js MSI 解压为便携运行时，随后加载同目录 `VSCODE\loader[.]js`，并从 hxxp://cleverstack-ext30341[.]vercel[.]app 的 `/api/g` 与 `/api/package` 端点取回远程载荷，属典型的「借开发者工具链静默投递」模式，无任何面向用户的交互提示。ground_truth 中 `has_pwd_input: false`，且不含 macOS、Swift、osascript 或 pkg 相关字节，故原 MD 所述 MediaPatcher.app 原生假密码框、versus.pkg 与假 Gatekeeper 弹窗均无法在本地样本中验证，应视为叙述与实体错配。静态分析边界在于：本脚本仅为一级投递器，其最终载荷（loader[.]js 及 Vercel 下发内容）未包含在 ground_truth 中，因此「窃密木马」定位系基于投递链形态的合理推断，下游具体家族与持久化行为尚不可字节级确认。
+
+**本地磁盘实测证据锚点**：
+- 本地实测为 4037 字节批处理脚本（magic `0a 40 65 63 68 6f 20 6f` → `@echo off`），首行以 `powershell -WindowStyle Hidden` 隐藏窗口重启自身，并带 `%~1 neq "_restarted"` 自重入守卫。
+- 脚本经 PowerShell 读取 hxxps://nodejs[.]org/dist/index[.]json 获取最新版本，下载 `node-v*-x64[.]msi` 解压为便携运行时，最终执行 `%~dp0VSCODE\loader[.]js`，失败则静默 `timeout 1` 退出。
+- 内置远程载荷端点 hxxp://cleverstack-ext30341[.]vercel[.]app/api/g?st=WmFYWE5aNFBFbUNoaHFldkE5OXFzdz09... 与 hxxp://cleverstack-ext30341[.]vercel[.]app/api/package（已 defang），符合借助合法云托管做载荷分发的手法。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 通篇宣称 macOS 原生 Swift NSAlert+NSSecureTextField 假密码框循环、MediaPatcher.app、versus.pkg 与假 Gatekeeper 弹窗，但 ground_truth 中样本实为 4KB Windows 批处理脚本（magic `0a 40 65 63 68 6f 20 6f` 即 `@echo off`，调用 cmd[.]exe/PowerShell），不含任何 macOS/Swift/osascript 字节。
+- ground_truth 明确 `has_pwd_input: false`，MD 引用的「Enter your password to allow this.」等逐字原话在样本中无法验证，属原报告脑补或张冠李戴。
+- 文件名后缀为 `.js`，但实际字节为批处理脚本；MD 的 `analysis_depth: deep_manual` 与本地仅脚本层可核的实况不符。
+- MD 声称的后门持久化、双端 windows.body 落地等行为在 ground_truth 中无对应字节或解包事实支撑。
+<!-- CLAUDE_AUDIT_END -->

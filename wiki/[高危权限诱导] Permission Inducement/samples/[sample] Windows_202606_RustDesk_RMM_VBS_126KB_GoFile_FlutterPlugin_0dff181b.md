@@ -1,23 +1,28 @@
 ---
 title: "Windows 2026-06 RustDesk（第 8 类武器化 RMM）126 KB 垃圾注释填充 VBS（假谷歌网盘跳转 + GoFile 伪装 Flutter 插件实样）"
 type: sample-analysis
-track: "高危权限诱导"
-platform: "Windows"
+track: 高危权限诱导
+platform: Windows
 family: "RustDesk-RMM-Abuse"
-sha256: "0dff181b29d64aa245f8da5cebc1788e7f13e2600e03574c236508659b15c16c"
+sha256: 0dff181b29d64aa245f8da5cebc1788e7f13e2600e03574c236508659b15c16c
 first_seen: "2026-06-11"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\0dff181b29d64aa2\0dff181b29d64aa245f8da5cebc1788e7f13e2600e03574c236508659b15c16c.vbs"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\0dff181b29d64aa245f8da5cebc1788e7f13e2600e03574c236508659b15c16c.zip"
-parent_page: "[APT] MuddyWater借合法云盘投递伪装文件夹LNK诱导安装RMM远控.md"
-attack_surface: ["Windows-OpenSource-RMM-Abuse", "Windows-WScript-VBS-Dropper"]
-coercion_mechanisms: ["invoice-packing-list-pretext", "decoy-google-drive-browser-redirect"]
-evasion_techniques: ["126kb-repetitive-comment-bloat", "gofile-public-filehost-delivery", "flutter-plugin-directory-masquerade"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\0dff181b29d64aa2\\0dff181b29d64aa245f8da5cebc1788e7f13e2600e03574c236508659b15c16c.vbs"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\0dff181b29d64aa245f8da5cebc1788e7f13e2600e03574c236508659b15c16c.zip"
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[APT] MuddyWater借合法云盘投递伪装文件夹LNK诱导安装RMM远控.md"
+attack_surface: ["Windows-WScript-Dropper", "public-filehost-delivery"]
+coercion_mechanisms: ["fake-google-drive-redirect", "flutter-plugin-masquerade"]
+evasion_techniques: ["comment-bloat-126kb", "masqueraded-plugin-archive"]
+solvable_layers: ["HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[APT] MuddyWater借合法云盘投递伪装文件夹LNK诱导安装RMM远控.md"
+deception_subtype: commercial_rmm_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Windows 2026-06 RustDesk（第 8 类武器化 RMM）126 KB 垃圾注释填充 VBS（假谷歌网盘跳转 + GoFile 伪装 Flutter 插件实样）
 
 ## 1. 样本档案与本地落盘索引
@@ -53,3 +58,22 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 剥离注释后静态命中 `WinHttp` + `ADODB.Stream` + `gofile[.]io` 落地 `C:\Users\Public\` 解压执行链；`HSDR` 在 `wscript.exe` 向公共目录释放可执行远控时阻断。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`commercial_rmm_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 含 SG：明文 VBS 直接暴露两条公共网盘直链与 126KB 垃圾注释结构，静态规则与内容层均可命中。
+- **落盘二进制精确校验**：`SHA-256 = 0dff181b29d64aa245f8da5cebc1788e7f13e2600e03574c236508659b15c16c` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/0dff181b29d64aa2/0dff181b29d64aa245f8da5cebc1788e7f13e2600e03574c236508659b15c16c.vbs)
+
+**实证复核摘要**：126KB 可读 VBS 实测含 Google Drive 与 GoFile 两条直链及海量重复注释填充，公共文件托管直链投递与 MD 一致；RustDesk 安装与远控阶段不在实测证据内，静态仅能确认投递层，无密码输入 UI。
+
+**本地磁盘实测证据锚点**：
+- 实样 126,178 字节 VBS，printable_ratio=1.0，首尾均为 '363690…QWERTY…' 数字/字母垃圾注释重复填充，构成 126KB 膨胀。
+- 实测提取两条 URL：hxxps://drive[.]google[.]com/file/d/ 与 hxxps://store-eu-par-1[.]gofile[.]io/download/direct/9a864a35-…/flutter_custom_cursor_plugin[.]zip，与 MD 所述假谷歌网盘跳转和 Flutter 插件伪装一致。
+<!-- CLAUDE_AUDIT_END -->

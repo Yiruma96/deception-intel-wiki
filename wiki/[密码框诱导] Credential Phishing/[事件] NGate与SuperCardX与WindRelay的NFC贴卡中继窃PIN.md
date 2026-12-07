@@ -19,19 +19,13 @@
 
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] Android_202607_NGate_NFCRelay_DropstabBrana_8Perm_ZeroA11y_945d7a6e|Android 2026-07 NGate NFC 贴卡中继木马 Dropstab brana（仅 8 权限零无障碍却内置 IsoDep APDU + 斯洛伐克/波兰双语卡片窃密实样）]]（`945d7a6eb3ef` · `Android` · 本地实样已落盘）
 - [[samples/[sample] Android_SuperCard_CBRFCardProtect10Perm_f788b353|[sample] Android_SuperCard_CBRFCardProtect10Perm_f788b353（俄罗斯央行银行卡防护Защита Карт ЦБРФ 10权限零无障碍SuperCard X+ HCE中继木马）]]（`sha256:f788b3536222` · 本地实样已落盘）
 - [[samples/[sample] Android_SuperCard_Gosuslugi8Perm_e95e642a|[sample] Android_SuperCard_Gosuslugi8Perm_e95e642a（俄罗斯国家级政务门户Госуслуги 8权限零无障碍SuperCard X+ HCE卡中继木马）]]（`sha256:e95e642a99f9` · 本地实样已落盘）
 - [[samples/[sample] Android_SuperCard_RussianFNS_8Perm_0e2aee7b|[sample] Android_SuperCard_RussianFNS_8Perm_0e2aee7b（俄罗斯联邦税务局ФНС 8权限零无障碍SuperCard X+ HCE卡仿真中继木马）]]（`sha256:0e2aee7b6cf5` · 本地实样已落盘）
-- [[samples/[sample] Android_NFCGate_TWINT_ID_6Perm_f787559d|[sample] Android_NFCGate_TWINT_ID_6Perm_f787559d（2026-12-04 瑞士TWINT ID 6权限零无障碍NFC中继盗刷APK：SDK 34+nfc_isodep_apdu+锁屏PIN检测）]]（`sha256:f787559d5640` · 本地实样已落盘）
 
 | 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |
-| `NGate` / `com.ghostnfc.client.opop59405446` | `b17d030bee75c749...` | 零无障碍极简 3 权限 NFC 中继（`targetSdk=34`，Debug 签名）+ `IsoDep` 实时透传 EMV 芯片 APDU 与话术套取银行卡 PIN | [查看完整逆向](./samples/%5Bsample%5D%20NGate_com.ghostnfc.client.opop59405446_b17d030b.md) |
 | `SuperCardX` / `io.dxpay.remotenfc.supercard11` | `2c6b914f9e274821...` | 高危权限: `CAMERA`, `FOREGROUND_SERVICE`, `NFC`, `REQUEST_INSTALL_PACKAGES` | [查看完整逆向](./samples/%5Bsample%5D%20SuperCardX_io.dxpay.remotenfc.supercard11_2c6b914f.md) |
-| `com.nfc.relay.emitter` | `cccf8efb1cddbdf3...` | 高危权限: `FOREGROUND_SERVICE`, `NFC`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | [查看完整逆向](./samples/%5Bsample%5D%20UnknownFamily_com.nfc.relay.emitter_cccf8efb.md) |
-| `com.relay.emitter` | `a1d82d6d2c95286a...` | 高危权限: `FOREGROUND_SERVICE`, `NFC`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | [查看完整逆向](./samples/%5Bsample%5D%20UnknownFamily_com.relay.emitter_a1d82d6d.md) |
-| `com.relay.reader` | `896ceae836386104...` | 高危权限: `NFC` | [查看完整逆向](./samples/%5Bsample%5D%20UnknownFamily_com.relay.reader_896ceae8.md) |
 
 ### 汇聚信源与样本
 * [ESET: NGate Android Malware Relays NFC Traffic (2024-08-22)](https://www.welivesecurity.com/en/eset-research/ngate-android-malware-relays-nfc-traffic-to-steal-cash/)

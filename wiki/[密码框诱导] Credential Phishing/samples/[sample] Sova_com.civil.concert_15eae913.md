@@ -3,19 +3,26 @@ title: "[sample] Sova (com.civil.concert / 15eae913) 假Chrome更新三步图文
 category: "[密码框诱导] Credential Phishing"
 date: "2026-12-06"
 family: "Sova"
-platform: "Android"
-sha256: "15eae9134dac9268cbf005c23299c88dd5c5176a240201da751691a543375360"
+platform: Android
+sha256: 15eae9134dac9268cbf005c23299c88dd5c5176a240201da751691a543375360
 package: "com.civil.concert"
-parent_event: "../[事件] Sova_v5防卸载Cookie窃取与勒索加密Android银行木马.md"
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Sova__15eae9134d.apk"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] Sova_v5防卸载Cookie窃取与勒索加密Android银行木马.md"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Sova__15eae9134d.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\Sova__15eae9134d"
 sample_on_disk: true
-attack_surface: ["android_accessibility", "android_overlay", "android_cookie_theft", "android_banking_overlay", "android_package_install"]
-coercion_mechanisms: ["cold_start_webview_3step_visual_guide", "12_screenshot_ticker_walkthrough", "js_bridge_finish_inject_jump", "softened_scanner_a11y_description", "trapped_lure_loop_on_refusal"]
-evasion_techniques: ["apk_sig_block_42_encrypted_payload", "triple_identity_mismatch", "google_translate_multilang_html", "fullscreen_translucent_launcher"]
+attack_surface: ["android-overlay-phishing", "accessibility-credential-harvest"]
+coercion_mechanisms: ["fake-banking-login-overlay"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+track: 密码框诱导
+source_pool: local_android_pool
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Sova_v5防卸载Cookie窃取与勒索加密Android银行木马.md"
+deception_subtype: mobile_banking_overlay
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] Sova (`com.civil.concert` / `15eae913`) 假 Chrome 更新三步图文教学 + 12 张截图资产与 APK Sig Block 42 载荷隐藏逆向剖析
 
 ## 1. 样本元数据与本地落盘路径
@@ -50,3 +57,22 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 ## 4. 面向检测体系的分层可解决性与评审边界
 
 - **四层高置信全覆盖（✅）**：SG 精准检出 `com.civil.concert` 包内伪装 `Chrome`、离线 `assets/unique.html`/`chrome.html` + `Android.finishInject()` JS 桥与 APK Sig Block 42 载荷；`page-tagger` + `3B-Agent` 在真机首屏即可捕获“非 Chrome 签名包冒充浏览器更新完成并分步教学开启无障碍 + 拒权困死单页”的强欺诈特征。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（2 DEX, 2,309,276 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 15eae9134dac9268cbf005c23299c88dd5c5176a240201da751691a543375360` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/Sova__15eae9134d.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（2 个 DEX 共 2,309,276 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES，归类为 `mobile_banking_overlay`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 2 个未加壳 DEX（总计 2,309,276 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES, READ_CONTACTS, READ_SMS, RECEIVE_SMS；内嵌 HTML/JS 资产 4 份。
+<!-- CLAUDE_AUDIT_END -->

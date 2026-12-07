@@ -1,22 +1,27 @@
 ---
 type: sample-analysis
 title: "Windows 2026-09 KongTuke（首次入库 FileFix/ClickFix 顶流集群）企业代理穿透载荷（curl --proxy-negotiate 下载 Borland TRegSvr.exe + vclimg370.bpl 实施 Delphi BPL 侧载实样）"
-track: "ClickFix"
-platform: "Windows"
+track: ClickFix命令诱导
+platform: Windows
 family: "KongTuke-BPLSideload-Batch"
-sha256: "6bb845dfe223a23c4c891c0031fc1fb63812ba2bf560148a3a81e288710df389"
+sha256: 6bb845dfe223a23c4c891c0031fc1fb63812ba2bf560148a3a81e288710df389
 sample_date: "2026-09-23"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
 local_sample_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/6bb845dfe223a23c/6bb845dfe223a23c4c891c0031fc1fb63812ba2bf560148a3a81e288710df389.ps1"
 local_archive_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/raw/6bb845dfe223a23c4c891c0031fc1fb63812ba2bf560148a3a81e288710df389.zip"
-parent_page: "[事件] KongTuke与SocGholish跨端切流FileFix与CrashFix及篡改Figma投毒.md"
-attack_surface: ["Windows-ClickFix-KongTuke", "Windows-Delphi-BPL-Sideloading"]
-coercion_mechanisms: ["kongtuke-clickfix-filefix-compromised-site-lure"]
-evasion_techniques: ["curl-proxy-negotiate-anyauth-enterprise-proxy-bypass", "borland-tregsvr-vclimg370-bpl-sideloading", "writable-themes-dir-probe"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] KongTuke与SocGholish跨端切流FileFix与CrashFix及篡改Figma投毒.md"
+attack_surface: ["windows-batch-loader", "delphi-bpl-sideload"]
+coercion_mechanisms: ["trusted-themes-path-masquerade"]
+evasion_techniques: ["themes-dir-probe", "url-protocol-hijack"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_event: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] KongTuke与SocGholish跨端切流FileFix与CrashFix及篡改Figma投毒.md"
+deception_subtype: rat_loader_dropper
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Windows 2026-09 KongTuke（首次入库 FileFix/ClickFix 顶流集群）企业代理穿透载荷（curl --proxy-negotiate 下载 Borland TRegSvr.exe + vclimg370.bpl 实施 Delphi BPL 侧载实样）
 
 > 归属主线：`ClickFix` | 平台：`Windows` | 家族：`KongTuke-BPLSideload-Batch` | 关联事件页：[[[事件] KongTuke与SocGholish跨端切流FileFix与CrashFix及篡改Figma投毒]]
@@ -47,3 +52,26 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 
 - **可覆盖检测层**：`SG, HSDR, 3B-Agent`
 - **分层检出与防御落地**：`SG` 针对脚本结合 `--proxy-negotiate --proxy-anyauth -U :` 与落地 `%APPDATA%\...\Themes\*.bpl` 100% 静态判黑；`HSDR` 阻断系统 `Themes` 目录启动白程序加载同目录未签名 `.bpl` 模块。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`rat_loader_dropper`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 2.3KB 批处理为纯投递/侧载逻辑，无诱骗文案、假更新页面或密码框，不含 SG。
+- **落盘二进制精确校验**：`SHA-256 = 6bb845dfe223a23c4c891c0031fc1fb63812ba2bf560148a3a81e288710df389` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/6bb845dfe223a23c/6bb845dfe223a23c4c891c0031fc1fb63812ba2bf560148a3a81e288710df389.ps1)
+
+**实证复核摘要**：该 2.3KB 批处理是 KongTuke 式一阶段投递器：利用可写 Themes 目录与 HKCU vclimg URL 协议实现 Delphi BPL 侧载，字节级行为与 MD 主结论一致；curl 代理穿透细节未在节选中体现，扩展名与实际格式不符。
+
+**本地磁盘实测证据锚点**：
+- 脚本在 %APPDATA%\Microsoft\Windows\Themes 写入 ~$w 探测可写性后立即删除，将载荷落点伪装为系统主题目录。
+- 通过 reg add 将 HKCU\Software\Classes\vclimg 注册为 URL Protocol，open 命令指向 "%d%\TRegSvr.exe" -q "%d%\vclimg370.bpl"，并用 explorer.exe vclimg: 触发；同时写入 hxxps://webguard5639[.]com/ue?t=BRNoH0D0&f=b&n=3。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 样本扩展名为 .ps1，实测内容为 Windows 批处理（set/reg/explorer），扩展名与真实格式不符。
+- MD 所述 curl --proxy-negotiate 企业代理穿透命令未出现在 ground_truth 首尾节选中，未能字节级确认。
+<!-- CLAUDE_AUDIT_END -->

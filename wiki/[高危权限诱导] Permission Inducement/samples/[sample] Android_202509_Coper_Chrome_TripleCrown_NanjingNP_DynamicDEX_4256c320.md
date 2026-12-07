@@ -1,23 +1,28 @@
 ---
 title: "Android 2025-09 Coper 仿 Chrome 银行木马（30 权限三冠组件 + 南京 CN=np 壳签 + 动态 DEX 加载实样）"
 type: sample-analysis
-track: "高危权限诱导"
-platform: "Android"
+track: 高危权限诱导
+platform: Android
 family: "Coper-Banker"
-sha256: "4256c320578bdf2d3a60bf991313dd0156933560a1d5e79ae21ca3f37e4348ed"
+sha256: 4256c320578bdf2d3a60bf991313dd0156933560a1d5e79ae21ca3f37e4348ed
 first_seen: "2025-09-20"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\4256c320578bdf2d\4256c320578bdf2d3a60bf991313dd0156933560a1d5e79ae21ca3f37e4348ed.apk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\4256c320578bdf2d3a60bf991313dd0156933560a1d5e79ae21ca3f37e4348ed.zip"
-parent_page: "[事件] Coper银行木马仿冒应用弹出设置授权指引诱开无障碍窃密截码.md"
-attack_surface: ["Android-Accessibility-Abuse", "Android-DeviceAdmin-Lock", "Android-Notification-Listener", "Android-Dynamic-DEX-Loader"]
-coercion_mechanisms: ["fake-chrome-browser-update-disguise", "accessibility-setup-coaching"]
-evasion_techniques: ["nanjing-cn-np-packer-cert-reuse", "dynamic-dex-in-memory-payload-unpacking"]
-solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\4256c320578bdf2d\\4256c320578bdf2d3a60bf991313dd0156933560a1d5e79ae21ca3f37e4348ed.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\4256c320578bdf2d3a60bf991313dd0156933560a1d5e79ae21ca3f37e4348ed.zip"
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Coper银行木马仿冒应用弹出设置授权指引诱开无障碍窃密截码.md"
+attack_surface: ["native-payload-libs", "single-dex-apk"]
+coercion_mechanisms: ["fake-chrome-update-claim"]
+evasion_techniques: ["apk-parse-obstruction", "native-code-hiding"]
+solvable_layers: ["HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Coper银行木马仿冒应用弹出设置授权指引诱开无障碍窃密截码.md"
+deception_subtype: android_zero_a11y_dropper
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # Android 2025-09 Coper 仿 Chrome 银行木马（30 权限三冠组件 + 南京 CN=np 壳签 + 动态 DEX 加载实样）
 
 ## 1. 样本档案与本地落盘索引
@@ -54,3 +59,26 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + page-tagger + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 针对 `Chrome` 仿冒名 + 高危 `CN=np` 千年壳签 + 三冠组件 + `dynamic_dex_loader` 直接静态拦黑；`HSDR` 与 `page-tagger` 拦截无障碍引导。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`low`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 不成立：APK 解析中途失败，DEX 与资源字节未被实际读出，无任何可供 SG 命中的清单或行为串。
+- **落盘二进制精确校验**：`SHA-256 = 4256c320578bdf2d3a60bf991313dd0156933560a1d5e79ae21ca3f37e4348ed` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/4256c320578bdf2d/4256c320578bdf2d3a60bf991313dd0156933560a1d5e79ae21ca3f37e4348ed.apk)
+
+**实证复核摘要**：样本为 297 KB 精简 APK，含多 ABI 原生库与单一 DEX，但 APK 解析中途失败，仅能完成条目级静态取证；据此按无无障碍证据的投放器口径保守归类，MD 所述 30 权限、无障碍引导与壳签均未获实测支持（静态边界：仅条目元数据）。
+
+**本地磁盘实测证据锚点**：
+- APK 仅 16 个条目、单个 classes.dex，内含 lib/arm64-v8a、x86、x86_64、armeabi-v7a 四份 libvixt.so，无 html 资产，cert_files 为空。
+- 样本体积 297,299 字节，解析报错 “That compression method is not supported”，ground_truth 未给出 total_dex_bytes 与 packer_hits，无法印证壳签与权限面。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 声称 30 项权限、无障碍授权引导、CN=np 壳签与仿 Chrome，但 ground_truth 无 manifest_permissions / a11y_and_perm_hits / packer_hits 字段，且 cert_files 为空。
+- apk_parse_error 为 “That compression method is not supported”，examples.dex 与资源未真正解析，MD 的字节级结论不可复核。
+<!-- CLAUDE_AUDIT_END -->

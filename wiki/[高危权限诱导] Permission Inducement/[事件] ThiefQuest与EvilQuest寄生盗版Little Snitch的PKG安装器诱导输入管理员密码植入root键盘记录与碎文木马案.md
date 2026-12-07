@@ -31,4 +31,3 @@ Malwarebytes与Objective-See披露伪装成勒索软件的破坏性数据窃取�
 - [Ransom.OSX.EvilQuest Threat Analysis - Malwarebytes Labs](https://www.malwarebytes.com/blog/detections/ransom-osx-evilquest)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[[sample] OSX_EvilQuest_KeyloggerRansom_5a024ffa]] — 真实 Objective-See `EvilQuest.zip` 实测核心载荷 `patch`（`5a024ffabefa`，10.8 MB 归档），寄生于盗版 Little Snitch 防火墙 `.pkg` 安装包骗取管理员密码落地，利用 `CoreGraphics` 底层 `CGEventTapCreate` 捕获全局击键并同步实施文件加密与钱包窃取。

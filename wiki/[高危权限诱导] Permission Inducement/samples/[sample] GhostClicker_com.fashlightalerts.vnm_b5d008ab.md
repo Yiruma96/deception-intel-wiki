@@ -3,19 +3,26 @@ title: "[sample] GhostClicker (com.fashlightalerts.vnm / b5d008ab) 闪光工具�
 category: "[高危权限诱导] Permission Inducement"
 date: "2026-12-06"
 family: "GhostClicker"
-platform: "Android"
-sha256: "b5d008ab68e57b2a22f265eb405a3eb92d2ad2cee075d55e5ce4e05b51a40c8c"
+platform: Android
+sha256: b5d008ab68e57b2a22f265eb405a3eb92d2ad2cee075d55e5ce4e05b51a40c8c
 package: "com.fashlightalerts.vnm"
-parent_event: "../[事件] GhostClicker伪装闪光来电提醒应用借功能开关诱开无障碍与伪造GMS组件广告点击案.md"
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\GhostClicker__b5d008ab68.apk"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] GhostClicker伪装闪光来电提醒应用借功能开关诱开无障碍与伪造GMS组件广告点击案.md"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\GhostClicker__b5d008ab68.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\GhostClicker__b5d008ab68"
 sample_on_disk: true
-attack_surface: ["android_accessibility", "android_device_admin"]
-coercion_mechanisms: ["feature_gated_on_demand_lure", "blank_a11y_description", "brand_impersonation_gms"]
-evasion_techniques: ["benign_utility_wrapper", "minimal_a11y_capability_flags", "button_resource_semantic_inversion", "gms_namespace_spoofing"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] GhostClicker伪装闪光来电提醒应用借功能开关诱开无障碍与伪造GMS组件广告点击案.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] GhostClicker (`com.fashlightalerts.vnm` / `b5d008ab`) 闪光工具按需开关诱开无障碍与 GMS 伪装逆向剖析
 
 ## 1. 样本元数据与本地落盘路径
@@ -54,3 +61,22 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 
 - **SG 静态图谱（可解决 ✅）**：非官方签名包内声明 `com.google.android.gms.logs` 命名空间组件并冒称 `Plus Service`、无障碍服务零描述叠加空策略 `DeviceAdmin`，静态特征高置信命中。
 - **HSDR / 3B-Agent（需联动防漏检 ⚠️）**：该样本是典型的**“高伪装按需触发边界案”**——文案表面透明、提供 `No` 按钮、无拒权死循环且 `canRetrieveWindowContent=False`，若 `page-tagger` 仅凭单页文本判别容易误放行，必须结合 SG 的“伪 GMS 命名空间 + 空描述无障碍 + 空策略 DeviceAdmin”上下文喂给端侧 3B Agent 才能稳定判黑且不伤害真实辅助工具（维持 FPR < 1%）。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 2,236,340 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = b5d008ab68e57b2a22f265eb405a3eb92d2ad2cee075d55e5ce4e05b51a40c8c` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/GhostClicker__b5d008ab68.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 2,236,340 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, RECEIVE_SMS，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 2,236,340 字节），packer_hits 为空，AndroidManifest 声明 8 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, RECEIVE_SMS。
+<!-- CLAUDE_AUDIT_END -->

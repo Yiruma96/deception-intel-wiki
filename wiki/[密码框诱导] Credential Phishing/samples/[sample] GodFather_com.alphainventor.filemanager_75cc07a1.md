@@ -7,14 +7,25 @@ track: 密码框诱导
 source: MalwareBazaar
 first_seen: "2024"
 analyzed_at: 2026-12-06
-analysis_depth: deep_manual
+analysis_depth: deep_byte_verified
 ui_self_check: "受害者安装应用名逐字插入不可见 LRM 方向符（U+200E）或直接留空伪装为「Ayarlar（设置）」的 GodFather 木马后，被诱导开启冒充 Viber 的全权无障碍服务并利用会话安装器绕受限设置，随后遭遇高仿银行覆盖层与锁屏/录屏劫持。"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\75cc07a1af57d9d2\\75cc07a1af57d9d2a9a06840a25d1b9b368b1ddd57d98bac9a5a5f2f4d0d931d.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\75cc07a1af57d9d2a9a06840a25d1b9b368b1ddd57d98bac9a5a5f2f4d0d931d.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\75cc07a1af57d9d2\\\\75cc07a1af57d9d2a9a06840a25d1b9b368b1ddd57d98bac9a5a5f2f4d0d931d.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\75cc07a1af57d9d2a9a06840a25d1b9b368b1ddd57d98bac9a5a5f2f4d0d931d.zip"
 local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\GodFather__75cc07a1af"
 sample_on_disk: true
+platform: Android
+source_pool: local_verified_archive
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] GodFather虚拟化宿主与Herodotus与Sturnus与PromptSpy覆盖层木马.md"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] GodFather虚拟化宿主与Herodotus与Sturnus与PromptSpy覆盖层木马.md"
+deception_subtype: mobile_banking_overlay
+attack_surface: ["android-overlay-phishing", "accessibility-credential-harvest"]
+coercion_mechanisms: ["fake-banking-login-overlay"]
+evasion_techniques: ["android-manifest-permission-abuse"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [深度样本剖析] GodFather 双在野样本（`com.alphainventor.filemanager` `75cc07a1` × `com.motivities.grubroot` `a6ed100a` · `U+200E` 不可见方向符混淆、空桌面标签与 `TYPE_ACCESSIBILITY_OVERLAY` 实证）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -53,3 +64,22 @@ sample_on_disk: true
 
 - **Unicode 清洗升级（不仅清 `U+200B`，必清全部 `Cf` 类方向控制符）**：实测 `GodFather` 使用 **`U+200E`（LRM）**，与 `Mamont` 的 `U+200B`（ZWSP）同属 Unicode `Cf`（Format）类不可见字符；SG 与 `page-tagger` 文本归一化层须统一剥离全部 `unicodedata.category(ch) == 'Cf'` 字符并单独将“`Cf` 字符数 > 0 或 `app_name` 为空串”作为高危对抗特征。
 - **监控 `TYPE_ACCESSIBILITY_OVERLAY` 敏感页覆写（HSDR）**：凡在金融/钱包/锁屏界面激活期间，由非系统无障碍服务创建 `TYPE_ACCESSIBILITY_OVERLAY` 窗口（特别是含输入框或全屏遮挡），立即触发一级覆盖层劫持阻断。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 4,538,732 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 75cc07a1af57d9d2a9a06840a25d1b9b368b1ddd57d98bac9a5a5f2f4d0d931d` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//75cc07a1af57d9d2//75cc07a1af57d9d2a9a06840a25d1b9b368b1ddd57d98bac9a5a5f2f4d0d931d.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 4,538,732 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, MediaProjection, QUERY_ALL_PACKAGES，归类为 `mobile_banking_overlay`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 4,538,732 字节），packer_hits 为空，AndroidManifest 声明 24 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, MediaProjection, QUERY_ALL_PACKAGES, READ_CONTACTS, SYSTEM_ALERT_WINDOW, createVirtualDisplay。
+<!-- CLAUDE_AUDIT_END -->

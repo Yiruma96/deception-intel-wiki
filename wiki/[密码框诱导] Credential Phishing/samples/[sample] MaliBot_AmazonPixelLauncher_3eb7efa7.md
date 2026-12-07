@@ -5,19 +5,26 @@ platform: Android
 family: MaliBot
 sha256: 3eb7efa71648ae819f1bff89399717805129487081e8261dd65bf596f2467054
 first_seen: 2022
-parent_event: "[[[事件] MaliBot伪装加密货币挖矿工具诱开无障碍并弹银行覆盖层窃密]]"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] MaliBot伪装加密货币挖矿工具诱开无障碍并弹银行覆盖层窃密.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\MaliBot__3eb7efa716.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\MaliBot__3eb7efa716.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\MaliBot__3eb7efa716"
-attack_surface: ["android_accessibility", "android_home_launcher_hijack", "android_banking_overlay_phish"]
-coercion_mechanisms: ["fake_amazon_app_lure", "update_settings_transparent_a11y_request"]
-evasion_techniques: ["truck_game_application_stub_shell", "819kb_encrypted_payload", "plagiarized_accessibility_scan_desc", "pixel_launcher_home_category_declaration"]
+attack_surface: ["android-overlay-phishing", "accessibility-credential-harvest"]
+coercion_mechanisms: ["fake-banking-login-overlay"]
+evasion_techniques: ["android-manifest-permission-abuse"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 tags: [实测在野样本, 反沙箱未触发池02, 个案逆向剖析, Android, 密码框诱导, MaliBot]
 created: 2026-12-06
 updated: 2026-12-06
+track: 密码框诱导
+source_pool: local_android_pool
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] MaliBot伪装加密货币挖矿工具诱开无障碍并弹银行覆盖层窃密.md"
+deception_subtype: mobile_banking_overlay
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] MaliBot_AmazonPixelLauncher_3eb7efa7（真机UTG池02：假Amazon App借卡车游戏壳解密819KB载荷+声明PixelLauncher桌面权限）
 
 > **一句话核心结论**：Pool-02 实测 **MaliBot** 银行/MFA 窃密样本（`Amazon App`），外层沿用卡车停车游戏 Application 存根解密 819 KB 加密载荷，不仅盗用“Android 无障碍问题扫描服务”话术诱权，还罕见夹带 `Launcher3` 资源并将 `PixelLauncher` 声明为 `HOME` 桌面接管入口。
@@ -58,3 +65,22 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`fake_amazon_app_lure`, `update_settings_transparent_a11y_request`
 - **对抗规避手法（`evasion_techniques`）**：`truck_game_application_stub_shell`, `819kb_encrypted_payload`, `plagiarized_accessibility_scan_desc`, `pixel_launcher_home_category_declaration`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `page-tagger`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 6,634,476 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 3eb7efa71648ae819f1bff89399717805129487081e8261dd65bf596f2467054` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/MaliBot__3eb7efa716.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 6,634,476 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, QUERY_ALL_PACKAGES, RECEIVE_SMS，归类为 `mobile_banking_overlay`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 6,634,476 字节），packer_hits 为空，AndroidManifest 声明 25 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, QUERY_ALL_PACKAGES, RECEIVE_SMS, REQUEST_INSTALL_PACKAGES, SEND_SMS, SYSTEM_ALERT_WINDOW；内嵌 HTML/JS 资产 2 份。
+<!-- CLAUDE_AUDIT_END -->

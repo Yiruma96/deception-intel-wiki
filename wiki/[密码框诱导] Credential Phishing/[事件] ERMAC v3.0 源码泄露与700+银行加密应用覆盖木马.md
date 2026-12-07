@@ -51,11 +51,9 @@ Hunt.io 披露 ERMAC v3.0 源码包（`Ermac 3.0.zip`）泄露细节，该 MaaS 
 - [[samples/[sample] Android_TeaBot_PDFOCR_BiometricNotif_93880cd3|[sample] Android_TeaBot_PDFOCR_BiometricNotif_93880cd3（TeaBot/Anatsa假PDF文字识别插件：南京NP证书+生物识别+锁屏PIN+通知监听+无障碍五维窃密）]]（`sha256:93880cd38abf` · 本地实样已落盘）
 - [[samples/[sample] Android_Ermac_6MBEncryptedQRScanner_fd7e7e23|[sample] Android_Ermac_6MBEncryptedQRScanner_fd7e7e23（ERMAC 6.2MB加密资产二维码马甲QR CreatorScanner：AOSP测试密钥+DexClassLoader反射藏诱导链）]]（`sha256:fd7e7e23db5f` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_EventBot_ItalianPEC2003Overlay_64b9f199|[sample] Android_EventBot_ItalianPEC2003Overlay_64b9f199（EventBot意大利法定邮箱PEC马甲：TYPE_SYSTEM_ALERT 2003悬浮HTML教程+获权即半透明全屏覆盖）]]（`sha256:64b9f19911c2` · 本地APK与审计目录已落盘）
-- [[samples/[sample] Android_EventBot_FontTTFPayload12Perm_80854d5c|[sample] Android_EventBot_FontTTFPayload12Perm_80854d5c（EventBot 12权限金融窃密木马：RC4载荷伪装assets/fonts/default.ttf+15秒循环系统级弹窗）]]（`sha256:80854d5c3571` · 本地APK与审计目录已落盘）
 - [[samples/[sample] Android_Escobar_EmptyHTMLTrigger_a9d1561e|[sample] Android_Escobar_EmptyHTMLTrigger_a9d1561e（2022 Escobar/Aberebot伪装McAfee：字符串拼接绕静检+空HTML页面信号触发跳转无障碍）]]（`sha256:a9d1561ed0d2` · 本地APK与审计目录已落盘）
 
 - [`[sample] Ermac_nusku.ermacv2.apk_7a4238fc.md`](./samples/%5Bsample%5D%20Ermac_nusku.ermacv2.apk_7a4238fc.md) — 2024 实测样本 + 真机 UTG 双证（10 大巨头品牌休眠 `activity-alias` 动态图标顶替 + Base64 30 语种假系统无障碍列表 HTML 借 `TYPE_APPLICATION_OVERLAY=2038` 压栈 + 锁死 `onBackPressed` 与拒权 `+2.0s` 反拽 `RELAUNCHED_A11Y_SETTINGS`）
-- [`[sample] Ermac_com.tencent.mm_14b00535.md`](./samples/%5Bsample%5D%20Ermac_com.tencent.mm_14b00535.md) — 2024-11 全栈高危实测（盗用微信包名 + 10 大巨头品牌入口全部 `enabled="true"` + **16 项 DEX API** 全命中含 USSD 呼叫转移/MediaProjection/VirtualDisplay + 加密钱包与 Google 密码库靶点）
 - [Ermac (`com.gejalevubakupa.sugi` / `32e4dee5`) — 伪造isAccessibilityTool=true绕过受限设置与36语种高仿Chrome更新悬浮窗实测逆向](samples/[sample]%20Ermac_com.gejalevubakupa.sugi_32e4dee5.md)
 - [Ermac (`com.rekezapayojekubu.kebi` / `ae502f67`) — 2024-05 15项全栈DEX劫持API+伪造isAccessibilityTool与11入口HookAPP实测逆向](samples/[sample]%20Ermac_com.rekezapayojekubu.kebi_ae502f67.md)
 - [[[sample] EventBot_MSWordType2003Loop_b57d2cef]] — 原始构建包名直白保留 `com.example.eventbot` 的 **EventBot** 实测样本（冒充 `Microsoft Word`），冷启动立即 `finish()` 转由后台 `while(true)` 线程每 15 秒弹起 `setCancelable(false)` 且 `setType(2003)` 的系统悬浮 WebView 强逼开启无障碍。

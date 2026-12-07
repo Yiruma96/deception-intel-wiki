@@ -3,19 +3,26 @@ title: "[sample] Hook (com.weruzepufalo.mavimibe / 341c5b8d) BBVA银行伪装+10
 category: "[高危权限诱导] Permission Inducement"
 date: "2026-12-06"
 family: "Hook"
-platform: "Android"
-sha256: "341c5b8d7fda09706c39fdb959897e9a983f25bb06cfa9b1a96fbfe54854086a"
+platform: Android
+sha256: 341c5b8d7fda09706c39fdb959897e9a983f25bb06cfa9b1a96fbfe54854086a
 package: "com.weruzepufalo.mavimibe"
-parent_event: "../[事件] Hook v3安卓木马假冒Google Pay与NFC及勒索覆盖层诱导输PIN卡密.md"
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Hook__341c5b8d7f.apk"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Hook v3安卓木马假冒Google Pay与NFC及勒索覆盖层诱导输PIN卡密.md"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Hook__341c5b8d7f.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\Hook__341c5b8d7f"
 sample_on_disk: true
-attack_surface: ["android_accessibility", "android_overlay", "android_notification_listener", "android_device_admin", "android_banking_overlay"]
-coercion_mechanisms: ["cold_start_1s_overlay_webview_jump", "onresume_onbackpressed_refusal_loop", "settings_stack_bottom_overlay_webview", "turn_off_then_on_description_lure", "brand_impersonation_bbva"]
-evasion_techniques: ["ten_giant_brand_activity_aliases", "single_space_blank_screen_and_labels", "xiaomi_sdk29_clear_task_branch", "dynamic_base64_html_lazy_provider"]
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Hook v3安卓木马假冒Google Pay与NFC及勒索覆盖层诱导输PIN卡密.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] Hook (`com.weruzepufalo.mavimibe` / `341c5b8d`) BBVA 银行伪装 + 10 品牌别名矩阵与 `type=2006` 悬浮 WebView 拒权死循环逆向剖析
 
 ## 1. 样本元数据与本地落盘路径
@@ -47,3 +54,22 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 ## 4. 面向检测体系的分层可解决性与评审边界
 
 - **四层协同可稳检（✅）**：即使远端/懒加载 HTML 正文静态为空，**SG** 凭“10 个大厂 `activity-alias` + 非官方包冒充 BBVA 银行 + 单空格 `DeviceAdmin` + 9 项高危权限”即可在安装期直接标黑；**HSDR** 在运行期捕获“1 秒空白跳设置 + `type=2006` 悬浮窗压栈 + `onBackPressed` 拒权重跳 + 小米专属权限分支”高置信阻断。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 6,781,184 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 341c5b8d7fda09706c39fdb959897e9a983f25bb06cfa9b1a96fbfe54854086a` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/Hook__341c5b8d7f.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 6,781,184 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES, READ_CONTACTS，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 6,781,184 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES, READ_CONTACTS, READ_SMS, RECEIVE_SMS, SEND_SMS。
+<!-- CLAUDE_AUDIT_END -->

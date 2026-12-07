@@ -1,22 +1,27 @@
 ---
 title: "Android TeaBot 仿 DHL 快递（20 权限无障碍 + 与 Anubis 共用内存 DEX 壳实证对照实样）"
 type: sample_analysis
-track: "密码框诱导"
-platform: "Android"
+track: 密码框诱导
+platform: Android
 family: "TeaBot (Anatsa)"
-sha256: "a34c1e334e9d76e97b8e8ac6b88bbc45cbed7ab7fc3a62e2f348c940136778af"
+sha256: a34c1e334e9d76e97b8e8ac6b88bbc45cbed7ab7fc3a62e2f348c940136778af
 first_seen: "2021-05-23"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] CoGUI中文背景钓鱼套件仿冒DHL等66品牌万余域名套取卡密.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] CoGUI中文背景钓鱼套件仿冒DHL等66品牌万余域名套取卡密.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\a34c1e334e9d76e9\a34c1e334e9d76e97b8e8ac6b88bbc45cbed7ab7fc3a62e2f348c940136778af.apk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\a34c1e334e9d76e97b8e8ac6b88bbc45cbed7ab7fc3a62e2f348c940136778af.zip"
-attack_surface: ["Android-Accessibility-Abuse", "Android-Overlay-Credential-Phishing", "Android-InMemory-DEX-Loader"]
-coercion_mechanisms: ["dhl-parcel-tracking-smishing-lure"]
-evasion_techniques: ["inmemory-dex-classloader", "shared-crypter-as-a-service", "virtual-display-hidden-ops", "leaked-aosp-testkey"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\a34c1e334e9d76e9\\a34c1e334e9d76e97b8e8ac6b88bbc45cbed7ab7fc3a62e2f348c940136778af.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\a34c1e334e9d76e97b8e8ac6b88bbc45cbed7ab7fc3a62e2f348c940136778af.zip"
+attack_surface: ["android-overlay-phishing", "accessibility-credential-harvest"]
+coercion_mechanisms: ["fake-banking-login-overlay"]
+evasion_techniques: ["android-manifest-permission-abuse"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] CoGUI中文背景钓鱼套件仿冒DHL等66品牌万余域名套取卡密.md"
+deception_subtype: mobile_banking_overlay
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Android TeaBot 仿 DHL 快递（20 权限无障碍 + 与 Anubis 共用内存 DEX 壳实证对照实样）
 
 > **实测定位**：Wave 40 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,22 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`dhl-parcel-tracking-smishing-lure`
 - **对抗逃逸特征**：`inmemory-dex-classloader`, `shared-crypter-as-a-service`, `virtual-display-hidden-ops`, `leaked-aosp-testkey`
 - **分层落地判定**：`SG` 针对 `DHL` 品牌冒用 + 三词随机包名 + `inmemory_dex_loader` + `a11y=1` 通杀壳化银行木马；`HSDR` 与 `page-tagger` 在运行期拦截网银覆盖与 2FA 截屏。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 4,651,856 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = a34c1e334e9d76e97b8e8ac6b88bbc45cbed7ab7fc3a62e2f348c940136778af` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/a34c1e334e9d76e9/a34c1e334e9d76e97b8e8ac6b88bbc45cbed7ab7fc3a62e2f348c940136778af.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 4,651,856 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, MediaProjection, QUERY_ALL_PACKAGES, READ_SMS，归类为 `mobile_banking_overlay`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 4,651,856 字节），packer_hits 为空，AndroidManifest 声明 27 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, MediaProjection, QUERY_ALL_PACKAGES, READ_SMS, RECEIVE_SMS, SEND_SMS, SYSTEM_ALERT_WINDOW；内嵌 HTML/JS 资产 15 份。
+<!-- CLAUDE_AUDIT_END -->

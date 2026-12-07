@@ -5,32 +5,28 @@ platform: Android
 family: Hawkshaw
 sha256: 1f5850b3a38df372cc40987b376cbf093ed5dd5d9e99e3ead61b24aa8cc82976
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\hawkshaw__1f5850b3a3.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\hawkshaw__1f5850b3a3.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\03_未跑通_仅静态审计\hawkshaw__1f5850b3a3"
 source_pool: Pool03_StaticOnly
 package_name: "me.hawkshaw"
 year: 2021
 target_sdk: 21
 permission_count: 35
-attack_surface:
-  - android_deceptive_cancel_permission_wizard
-  - android_commercial_spyware_a11y
-coercion_mechanisms:
-  - fake_system_settings_multi_permission_wizard
-  - deceptive_cancel_button_advancing_next_grant
-evasion_techniques:
-  - dual_app_name_system_settings_and_hawkshaw_alias
-  - post_grant_launcher_icon_disable_debug_cert
-solvable_layers:
-  - page-tagger
-  - SG
-  - HSDR
-  - 3B-Agent
-parent_event: "[事件] BankBot潜伏Google Play手电筒应用抄袭谷歌服务条款诱开无障碍并用假加载屏掩护连环自授四大高危权限案.md"
+attack_surface: ["android_deceptive_permission_wizard", "commercial_spyware_a11y"]
+coercion_mechanisms: ["fake_system_settings_wizard", "cancel_button_advances_grant"]
+evasion_techniques: ["dual_app_name_alias", "post_grant_icon_hide"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] BankBot潜伏Google Play手电筒应用抄袭谷歌服务条款诱开无障碍并用假加载屏掩护连环自授四大高危权限案.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-27
+track: 高危权限诱导
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] BankBot潜伏Google Play手电筒应用抄袭谷歌服务条款诱开无障碍并用假加载屏掩护连环自授四大高危权限案.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] Android_Hawkshaw_CancelStillAdvances_1f5850b3（商业间谍软件Hawkshaw伪装System Settings：点击取消按钮仍强行推进下一项高危授权并最终隐藏图标）
 
 > **一句话画像**：商业间谍软件 `Hawkshaw` 原生包实样（`me.hawkshaw` / `System Settings`，35 权限，`Android Debug` 签名）：在连环索取短信、通讯录、录音、摄像头与同名 `System Settings` 无障碍权限的对话框向导中，**即使用户点击“取消”按钮仍继续强推下一项高危授权**，完成后立刻禁用桌面图标潜伏监控。
@@ -69,3 +65,27 @@ wave: overnight-wave-27
   - **SG（静态图谱）**：核验官方包名-真证书强绑定（识别冒充 `com.sec.android.app.sysupdate`/`org.thoughtcrime.securesms`/`googie.` 及伪 `Brian Acton`/`Microsoft Devoloper`/`Google Inc.` 证书）、`isAccessibilityTool=true` 伪造、Manifest 属性污染、`LEANBACK_LAUNCHER` 无图标入口、字面量 `null` / `U+FFF8` 别名与全链路同形字归一化。
   - **HSDR（高敏行为识别）**：拦截全屏黑屏遮罩 + `performAction(CLICK)` 自授权、5 秒自消/100ms 延迟设置页叠窗、3–35 秒循环跳转及爱加密/DPT/原生 SO 运行期解密加载。
   - **page-tagger / 3B-Agent（语义研判）**：覆盖假已开启 `Switch`、暗黑“假取消按钮”、中文委婉替代词（“开启辅助权限”）、从众劝诱（“80% 用户已开启”）与银行令牌动态换标页面，严守良性工具误报率 `< 1%`。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — classes.dex 可读、无壳，BIND_ACCESSIBILITY_SERVICE/AccessibilityService 与多权限声明明确，具备 SG 语义验证条件。
+- **落盘二进制精确校验**：`SHA-256 = 1f5850b3a38df372cc40987b376cbf093ed5dd5d9e99e3ead61b24aa8cc82976` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/hawkshaw__1f5850b3a3.apk)
+
+**实证复核摘要**：Hawkshaw 商业间谍软件样本，单 dex 可读、无壳，无障碍与设备管理及短信读取链在字节层齐备，与 MD 的伪 System Settings 连环索权画像方向一致；权限总数与包名因截断而不可完全复核。
+
+**本地磁盘实测证据锚点**：
+- a11y_and_perm_hits 同时命中 BIND_ACCESSIBILITY_SERVICE、AccessibilityService、BIND_DEVICE_ADMIN、REQUEST_INSTALL_PACKAGES、READ_SMS/SEND_SMS/READ_CONTACTS
+- dex_count=1、apk_entries=1031、so_files 为空、META-INF/CERT.RSA 存在，静态可读性支持字节级验证
+
+**自查纠偏记录（较旧版报告修正项）**：
+- manifest_permissions 数组被截断，MD 所称 35 项权限数量与完整清单无法在 ground_truth 内复核
+- ground_truth 未提供 package_name 字段，MD 的 me.hawkshaw 无法在本批实测数据内直接复核
+- ui_pwd_hits 仅 login/signin 词元，无独立密码框结构命中，不构成密码诱导证据
+<!-- CLAUDE_AUDIT_END -->

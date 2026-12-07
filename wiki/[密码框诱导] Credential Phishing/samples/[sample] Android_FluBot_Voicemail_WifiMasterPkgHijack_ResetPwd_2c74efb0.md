@@ -1,22 +1,27 @@
 ---
 title: "Android FluBot 语音信箱 Voicemail（劫持 WiFi 万能钥匙包名 com.snda.wifilocating + 重置锁屏密码实样）"
 type: sample_analysis
-track: "密码框诱导"
-platform: "Android"
+track: 密码框诱导
+platform: Android
 family: "FluBot"
-sha256: "2c74efb0e8304948e56f4ccb1ced6c05734842ecdc95628decacfa74d06baf6c"
+sha256: 2c74efb0e8304948e56f4ccb1ced6c05734842ecdc95628decacfa74d06baf6c
 first_seen: "2021-11-26"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] Riltok与Copybara欧洲分类广告与银行令牌覆盖木马：假Play服务崩溃恐吓与运行期动态换标HTML.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] Riltok与Copybara欧洲分类广告与银行令牌覆盖木马：假Play服务崩溃恐吓与运行期动态换标HTML.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\2c74efb0e8304948\2c74efb0e8304948e56f4ccb1ced6c05734842ecdc95628decacfa74d06baf6c.apk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\2c74efb0e8304948e56f4ccb1ced6c05734842ecdc95628decacfa74d06baf6c.zip"
-attack_surface: ["Android-Accessibility-Abuse", "Android-Overlay-Credential-Phishing", "Android-Package-Namespace-Hijack"]
-coercion_mechanisms: ["missed-voicemail-sms-smishing-lure", "minimal-voicemail-a11y-label"]
-evasion_techniques: ["legitimate-domestic-pkg-namespace-hijack", "device-admin-reset-password-api", "webview-js-interface-phishing", "leaked-aosp-testkey"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\2c74efb0e8304948\\2c74efb0e8304948e56f4ccb1ced6c05734842ecdc95628decacfa74d06baf6c.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\2c74efb0e8304948e56f4ccb1ced6c05734842ecdc95628decacfa74d06baf6c.zip"
+attack_surface: ["android_overlay_credential_phishing", "package_namespace_hijack"]
+coercion_mechanisms: ["fake_voicemail_sms_lure", "minimal_a11y_label"]
+evasion_techniques: ["domestic_pkg_name_hijack", "repack_signed_apkeasyt"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Riltok与Copybara欧洲分类广告与银行令牌覆盖木马：假Play服务崩溃恐吓与运行期动态换标HTML.md"
+deception_subtype: mobile_banking_overlay
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Android FluBot 语音信箱 Voicemail（劫持 WiFi 万能钥匙包名 com.snda.wifilocating + 重置锁屏密码实样）
 
 > **实测定位**：Wave 39 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,26 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`missed-voicemail-sms-smishing-lure`, `minimal-voicemail-a11y-label`
 - **对抗逃逸特征**：`legitimate-domestic-pkg-namespace-hijack`, `device-admin-reset-password-api`, `webview-js-interface-phishing`, `leaked-aosp-testkey`
 - **分层落地判定**：`SG` 严格执行“头部知名包名与官方签名证书强绑定校验”（凡 `com.snda.wifilocating` 非官方证书直接秒杀）；`HSDR` 与 `page-tagger` 拦截语音信箱类应用开启无障碍后触发网银覆盖层与批量发送外链短信。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — ui_pwd_hits 同时命中 password/credit_card/cvv/bank/webview，SG 可识别网银与银行卡假登录框文本。
+- **落盘二进制精确校验**：`SHA-256 = 2c74efb0e8304948e56f4ccb1ced6c05734842ecdc95628decacfa74d06baf6c` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/2c74efb0e8304948/2c74efb0e8304948e56f4ccb1ced6c05734842ecdc95628decacfa74d06baf6c.apk)
+
+**实证复核摘要**：FluBot 银行木马实样，静态串强烈指向网银/银行卡凭据 WebView 覆盖窃取，并叠加无障碍与短信能力。覆盖层具体实现依赖无障碍窗口，仅部分可由静态证实，故保留在原密码框诱导子轨。
+
+**本地磁盘实测证据锚点**：
+- ui_pwd_hits 命中 password/passwd/login/signin/credit_card/cvv/bank/webview，具备银行卡与网银凭据界面语义
+- manifest 含 BIND_ACCESSIBILITY_SERVICE 与 READ_SMS/RECEIVE_SMS/SEND_SMS、QUERY_ALL_PACKAGES；cert_files 为 META-INF/APKEASYT.RSA，属重打包签名
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 称实现 device-admin 重置锁屏密码，但实测 manifest_permissions 无 BIND_DEVICE_ADMIN
+- manifest 无 SYSTEM_ALERT_WINDOW，覆盖层应依赖无障碍 TYPE_ACCESSIBILITY_OVERLAY，静态未能直接证实
+<!-- CLAUDE_AUDIT_END -->

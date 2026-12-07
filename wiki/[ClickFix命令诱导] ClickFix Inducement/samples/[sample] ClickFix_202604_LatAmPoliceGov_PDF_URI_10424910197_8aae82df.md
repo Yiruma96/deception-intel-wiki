@@ -1,22 +1,27 @@
 ---
 title: "ClickFix 2026-04 拉美警方/政务 PDF 诱饵（关联 oficiospolicia / 巴西州政府域 -> 104[.]249[.]10[.]197 ClickFix 跳板实样）"
 type: sample_analysis
-track: "ClickFix"
-platform: "Windows"
+track: ClickFix命令诱导
+platform: Windows
 family: "LatAm-Gov-PDF-ClickFix"
-sha256: "8aae82dfe337761e498f8509c66b54f7ffb59896606869739f22f6b8a07ab64c"
+sha256: 8aae82dfe337761e498f8509c66b54f7ffb59896606869739f22f6b8a07ab64c
 first_seen: "2026-04-07"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] Recorded Future披露ClickFix五簇行动仿冒QuickBooks财会与房产法务跨端诱导运行命令.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] Recorded Future披露ClickFix五簇行动仿冒QuickBooks财会与房产法务跨端诱导运行命令.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\8aae82dfe337761e\8aae82dfe337761e498f8509c66b54f7ffb59896606869739f22f6b8a07ab64c.pdf"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\8aae82dfe337761e498f8509c66b54f7ffb59896606869739f22f6b8a07ab64c.zip"
-attack_surface: ["Windows-PDF-To-ClickFix-Chain", "Gov-Police-Authority-Impersonation"]
-coercion_mechanisms: ["latam-police-summons-official-pdf-lure"]
-evasion_techniques: ["584kb-official-styled-pdf-lure", "pdf-uri-raw-ip-clickfix-landing"]
-solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\8aae82dfe337761e\\8aae82dfe337761e498f8509c66b54f7ffb59896606869739f22f6b8a07ab64c.pdf"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\8aae82dfe337761e498f8509c66b54f7ffb59896606869739f22f6b8a07ab64c.zip"
+attack_surface: ["PDF-URI-Redirect-Chain", "Authority-Impersonation-PDF"]
+coercion_mechanisms: ["gov-police-themed-pdf-lure"]
+evasion_techniques: ["raw-ip-clickfix-landing", "compressed-content-stream"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_page: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] Recorded Future披露ClickFix五簇行动仿冒QuickBooks财会与房产法务跨端诱导运行命令.md"
+deception_subtype: clickfix_clipboard_lure
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # ClickFix 2026-04 拉美警方/政务 PDF 诱饵（关联 oficiospolicia / 巴西州政府域 -> 104[.]249[.]10[.]197 ClickFix 跳板实样）
 
 > **实测定位**：Wave 41 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,26 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`latam-police-summons-official-pdf-lure`
 - **对抗逃逸特征**：`584kb-official-styled-pdf-lure`, `pdf-uri-raw-ip-clickfix-landing`
 - **分层落地判定**：`SG` 针对政务/警务主题 PDF 内嵌指向公网裸 IP 的 `/URI` 直接预警；`page-tagger` 在浏览器打开 `104[.]249[.]10[.]197` 后实时捕捉 ClickFix 剪贴板写入与 `Win+R` 教学；`HSDR` 与 `3B-Agent` 在命令执行入口形成双保险拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`clickfix_clipboard_lure`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — ground_truth 未提取 PDF 文本正文，仅命中一条 URI 行为串，无法证实文档级权威诱导文本，故不标 SG。
+- **落盘二进制精确校验**：`SHA-256 = 8aae82dfe337761e498f8509c66b54f7ffb59896606869739f22f6b8a07ab64c` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/8aae82dfe337761e/8aae82dfe337761e498f8509c66b54f7ffb59896606869739f22f6b8a07ab64c.pdf)
+
+**实证复核摘要**：该 PDF 实为一次跳转型诱饵，字节级仅确证其嵌入裸 IP ClickFix 落地 URI；文档内权威机构伪装文案与关联政府域名未获实测支撑，证据需据 ground_truth 收敛重写。
+
+**本地磁盘实测证据锚点**：
+- 样本内唯一 URI 动作为 /URI (hxxps://104[.]249[.]10[.]197/index[.]php)，直指裸 IP ClickFix 跳板
+- 584,213 字节 PDF，printable_ratio=0.452、binary_string_count=797，正文高度压缩，静态仅能确认跳转行为
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ui_pwd_hits 命中 'cvv' 但 has_pwd_input=false，属关键词误报，样本不含任何真实密码输入 UI
+- MD 标题关联的 oficiospolicia/巴西州政府域名未在 ground_truth 出现，本地字节仅见单一裸 IP URI
+<!-- CLAUDE_AUDIT_END -->

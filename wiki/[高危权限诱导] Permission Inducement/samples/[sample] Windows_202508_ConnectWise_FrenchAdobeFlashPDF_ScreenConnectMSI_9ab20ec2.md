@@ -1,23 +1,28 @@
 ---
 title: "Windows 2025-08 ConnectWise 航旅主题法语假 Adobe Flash PDF（Accelya NDC SPRK 诱下 ScreenConnect 持久控制 MSI 实样）"
 type: sample-analysis
-track: "高危权限诱导"
-platform: "Windows"
+track: 高危权限诱导
+platform: Windows
 family: "ConnectWise-PDF-Lure"
-sha256: "9ab20ec2ce6e78ca129ebfd4e0d1e844de1b03c7fbac9ea9a681d0dd6383029d"
+sha256: 9ab20ec2ce6e78ca129ebfd4e0d1e844de1b03c7fbac9ea9a681d0dd6383029d
 first_seen: "2025-08-04"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\9ab20ec2ce6e78ca\9ab20ec2ce6e78ca129ebfd4e0d1e844de1b03c7fbac9ea9a681d0dd6383029d.pdf"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\9ab20ec2ce6e78ca129ebfd4e0d1e844de1b03c7fbac9ea9a681d0dd6383029d.zip"
-parent_page: "[APT] Scattered Spider (Octo Tempest UNC3944) IT服务台语音重置MFA与RMM勒索.md"
-attack_surface: ["PDF-FakePlugin-URI-Lure", "Windows-Commercial-RMM-Abuse"]
-coercion_mechanisms: ["airline-ticketing-accelya-ndc-b2b-pretext", "french-fake-adobe-flash-viewer-requirement"]
-evasion_techniques: ["pdf-split-kerning-text-obfuscation", "screenconnect-unattended-access-query-params"]
-solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\9ab20ec2ce6e78ca\\9ab20ec2ce6e78ca129ebfd4e0d1e844de1b03c7fbac9ea9a681d0dd6383029d.pdf"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\9ab20ec2ce6e78ca129ebfd4e0d1e844de1b03c7fbac9ea9a681d0dd6383029d.zip"
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[APT] Scattered Spider (Octo Tempest UNC3944) IT服务台语音重置MFA与RMM勒索.md"
+attack_surface: ["PDF-fake-plugin-lure", "commercial-RMM-download"]
+coercion_mechanisms: ["airline-b2b-pretext", "fake-flash-requirement"]
+evasion_techniques: ["PDF-text-kerning-obfuscation", "unattended-access-URL-params"]
+solvable_layers: ["HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[APT] Scattered Spider (Octo Tempest UNC3944) IT服务台语音重置MFA与RMM勒索.md"
+deception_subtype: commercial_rmm_abuse
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Windows 2025-08 ConnectWise 航旅主题法语假 Adobe Flash PDF（Accelya NDC SPRK 诱下 ScreenConnect 持久控制 MSI 实样）
 
 ## 1. 样本档案与本地落盘索引
@@ -53,3 +58,26 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + page-tagger + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 针对 PDF `/URI` 直指 `.msi` 且携带 `ScreenConnect` `?e=Access` 无人值守参数直接定黑；`page-tagger` 识别“文档需安装 Adobe 插件方能查看”的经典诱装视觉页面；`HSDR` 阻断浏览器落地陌生商业 RMM。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`commercial_rmm_abuse`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 不含可验证的 SG：ground_truth 仅还原 Link 注解 URI，PDF 分字距诱骗正文未提取，SG 依据不足。
+- **落盘二进制精确校验**：`SHA-256 = 9ab20ec2ce6e78ca129ebfd4e0d1e844de1b03c7fbac9ea9a681d0dd6383029d` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/9ab20ec2ce6e78ca/9ab20ec2ce6e78ca129ebfd4e0d1e844de1b03c7fbac9ea9a681d0dd6383029d.pdf)
+
+**实证复核摘要**：该 PDF 通过多处可点击 Link 注解把收件人引向仿冒域名 hxxps://wakilamakila[.]com 的 ScreenConnect 下载路径，字节级证据明确；但诱骗正文经分字距处理后未被本轮回读，社会工程语义层结论仍受静态边界限制。
+
+**本地磁盘实测证据锚点**：
+- PDF 字节内多处 Link 注解（Rectangle/URI Action）指向 hxxps://wakilamakila[.]com/Bin/Screen…（已 defang），与诱装 ScreenConnect 的描述吻合。
+- 实样 SHA-256 与 MD 一致（9ab2…029d），208,656 字节，printable_ratio=0.617、362 条二进制串，属可读链接对象而非不透明二进制。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ground_truth 仅给出 Link 注解指向的 URI，未还原分字距正文，MD 所述 Accelya NDC/法语假 Flash 文案超出本轮实测
+- 攻击链下游 ScreenConnect MSI 未在本地样本中随附，仅由 URL 路径与 MD 推断
+<!-- CLAUDE_AUDIT_END -->

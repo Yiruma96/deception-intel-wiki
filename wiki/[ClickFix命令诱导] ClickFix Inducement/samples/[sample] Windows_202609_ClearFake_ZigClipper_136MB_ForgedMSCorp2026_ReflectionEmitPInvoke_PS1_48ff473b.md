@@ -1,22 +1,27 @@
 ---
 type: sample-analysis
 title: "Windows 2026-09 ClearFake 投递 ZigClipper（首次入库剪贴板劫持家族）1.36 MB .ps1（伪造微软 2026 官方帮助文档 + Reflection.Emit 零盘 P/Invoke 实样）"
-track: "ClickFix"
-platform: "Windows"
+track: ClickFix命令诱导
+platform: Windows
 family: "ClearFake-ZigClipper-PS1"
-sha256: "48ff473b3f8ec097950aab70dd93d51c274591efd786005de73a4c24ac6545be"
+sha256: 48ff473b3f8ec097950aab70dd93d51c274591efd786005de73a4c24ac6545be
 sample_date: "2026-09-23"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
 local_sample_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/48ff473b3f8ec097/48ff473b3f8ec097950aab70dd93d51c274591efd786005de73a4c24ac6545be.ps1"
 local_archive_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/raw/48ff473b3f8ec097950aab70dd93d51c274591efd786005de73a4c24ac6545be.zip"
-parent_page: "[事件] ClearFake滥用BSC智能合约托管ClickFix假验证盗取24类加密钱包.md"
-attack_surface: ["Windows-ClickFix-ClearFake", "Crypto-Clipboard-Hijacker"]
-coercion_mechanisms: ["clearfake-fake-verification-clipboard-hijack"]
-evasion_techniques: ["forged-microsoft-wmf-2026-comment-help", "136mb-benign-telemetry-bloat", "reflection-emit-definepinvokemethod-diskless-api"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] ClearFake滥用BSC智能合约托管ClickFix假验证盗取24类加密钱包.md"
+attack_surface: ["powershell-dropper", "clipboard-hijack"]
+coercion_mechanisms: ["forged-vendor-docs-masquerade"]
+evasion_techniques: ["vendor-docs-masquerade", "benign-bloat-noise"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_event: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] ClearFake滥用BSC智能合约托管ClickFix假验证盗取24类加密钱包.md"
+deception_subtype: clickfix_clipboard_lure
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # Windows 2026-09 ClearFake 投递 ZigClipper（首次入库剪贴板劫持家族）1.36 MB .ps1（伪造微软 2026 官方帮助文档 + Reflection.Emit 零盘 P/Invoke 实样）
 
 > 归属主线：`ClickFix` | 平台：`Windows` | 家族：`ClearFake-ZigClipper-PS1` | 关联事件页：[[[事件] ClearFake滥用BSC智能合约托管ClickFix假验证盗取24类加密钱包]]
@@ -48,3 +53,26 @@ ClearFake 诱导受害者通过 Win+R 执行 ClickFix 命令 -> 拉取并运行 
 
 - **可覆盖检测层**：`SG, HSDR, 3B-Agent`
 - **分层检出与防御落地**：`SG` 针对伪微软版权声明 + >1 MB 超大脚本内嵌 `DefinePInvokeMethod` 直接高危判黑；`HSDR` 监控未签名 PowerShell 使用反射 Emit 动态解析底层内存注入 API 及非前台进程高频读写系统剪贴板。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`clickfix_clipboard_lure`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 节选未见诱骗 UI、假验证文案或密码框，仅有伪造厂商注释与噪声代码，不含 SG。
+- **落盘二进制精确校验**：`SHA-256 = 48ff473b3f8ec097950aab70dd93d51c274591efd786005de73a4c24ac6545be` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/48ff473b3f8ec097/48ff473b3f8ec097950aab70dd93d51c274591efd786005de73a4c24ac6545be.ps1)
+
+**实证复核摘要**：该 1.36MB PS1 以伪造微软文档头和大量无害服务查询/日志噪声包装，符合 ClearFake 投递载荷的伪装特征；但剪贴板劫持与零盘 P/Invoke 核心逻辑未被本次节选字节证实，结论受限于元数据与首尾明文节选。
+
+**本地磁盘实测证据锚点**：
+- 1,361,111 字节且 printable_ratio=1.0，SHA-256 与 MD 一致；头部为伪造 Microsoft 版权与 .SYNOPSIS/.PARAMETER 帮助注释块。
+- 尾部仅见 Get-Service 查询 Themes/RemoteRegistry/LanmanWorkstation、Write-Verbose 噪声与 exit 0，并出现 hxxps://telemetry[.]contosofinance[.]local/v1/endpointagent 字符串，未见剪贴板或 Reflection.Emit 代码。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 文件名与标题标注 136MB，实测 size=1,361,111 字节（约 1.36MB），量级表述不一致。
+- MD 宣称的 Reflection.Emit DefinePInvokeMethod 零盘 P/Invoke 与剪贴板劫持代码未出现在 ground_truth 首尾节选中，现有实测证据无法支撑该细节。
+<!-- CLAUDE_AUDIT_END -->

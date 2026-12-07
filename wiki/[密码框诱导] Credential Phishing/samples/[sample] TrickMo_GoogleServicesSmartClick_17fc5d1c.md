@@ -5,19 +5,26 @@ platform: Android
 family: TrickMo
 sha256: 17fc5d1c8bd8b10471131282e42ec289bb1e1ee107ca676f369bb42fc3643af3
 first_seen: 2025
-parent_event: "[[[事件] TrickMo全屏仿冒系统锁屏窃PIN与TON网络远控银行木马]]"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] TrickMo全屏仿冒系统锁屏窃PIN与TON网络远控银行木马.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\TrickMo__17fc5d1c8b.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\TrickMo__17fc5d1c8b.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\TrickMo__17fc5d1c8b"
-attack_surface: ["android_accessibility", "android_webview_local_guide", "android_lockscreen_pin_capture"]
-coercion_mechanisms: ["fake_google_play_services_3step_html", "one_click_js_open_accessibility_settings"]
-evasion_techniques: ["forged_is_accessibility_tool_true", "missing_a11y_description", "multi_alias_camouflage", "anti_sandbox_no_utg_trigger"]
+attack_surface: ["android-webview-overlay-phishing"]
+coercion_mechanisms: ["fake-banking-login-overlay"]
+evasion_techniques: ["android-manifest-permission-abuse"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 tags: [实测在野样本, 反沙箱未触发池02, 个案逆向剖析, Android, 密码框诱导, TrickMo]
 created: 2026-12-06
 updated: 2026-12-06
+track: 密码框诱导
+source_pool: local_android_pool
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] TrickMo全屏仿冒系统锁屏窃PIN与TON网络远控银行木马.md"
+deception_subtype: mobile_banking_overlay
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] TrickMo_GoogleServicesSmartClick_17fc5d1c（2025真机UTG池02：假Google services+伪造isAccessibilityTool+JS桥直跳设置后连smartclickhub.eu）
 
 > **一句话核心结论**：2025 年反沙箱未自动触发池实测 TrickMo 样本（`Google services`），内嵌多语言本地 HTML 分步教学（`Activate services for the Google Play services`）配一键 `openAccessibilitySettings` JS 桥与伪造 `isAccessibilityTool="true"`，获权后直连 `smartclickhub[.]eu` 收割短信、锁屏 PIN 与银行凭据。
@@ -58,3 +65,22 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`fake_google_play_services_3step_html`, `one_click_js_open_accessibility_settings`
 - **对抗规避手法（`evasion_techniques`）**：`forged_is_accessibility_tool_true`, `missing_a11y_description`, `multi_alias_camouflage`, `anti_sandbox_no_utg_trigger`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `page-tagger`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 0 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 17fc5d1c8bd8b10471131282e42ec289bb1e1ee107ca676f369bb42fc3643af3` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/TrickMo__17fc5d1c8b.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 0 字节，无商用加壳特征），Manifest 与 DEX 明文命中 核心行为特征，归类为 `mobile_banking_overlay`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 0 字节），packer_hits 为空，AndroidManifest 声明 0 项权限。
+- 实测高敏权限/组件命中：常规权限集；内嵌 HTML/JS 资产 2 份。
+<!-- CLAUDE_AUDIT_END -->

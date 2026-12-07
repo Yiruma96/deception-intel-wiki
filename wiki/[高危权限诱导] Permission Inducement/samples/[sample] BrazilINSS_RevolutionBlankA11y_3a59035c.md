@@ -5,19 +5,26 @@ platform: Android
 family: Unattributed
 sha256: 3a59035ce30ac0f26bf49d3a0175e530812968614d3870099742258fb336ce6b
 first_seen: 2026
-parent_event: "[[[事件] 巴西PixRevolution与PixBankBot与BrasDex即时支付劫持矩阵]]"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] 巴西PixRevolution与PixBankBot与BrasDex即时支付劫持矩阵.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Unattributed__3a59035ce3.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Unattributed__3a59035ce3.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\Unattributed__3a59035ce3"
-attack_surface: ["android_accessibility", "android_overlay", "android_media_projection", "android_anti_uninstall"]
-coercion_mechanisms: ["portuguese_html_revolution_a11y_guide", "post_grant_800ms_fullscreen_black_overlay_auto_screen_share"]
-evasion_techniques: ["empty_string_a11y_label_and_description", "noisy_app_name_2mainshhhh", "base64_runtime_c2_decode"]
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 tags: [实测在野样本, 反沙箱未触发池02, 个案逆向剖析, Android, 高危权限诱导, Unattributed]
 created: 2026-12-06
 updated: 2026-12-06
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] 巴西PixRevolution与PixBankBot与BrasDex即时支付劫持矩阵.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] BrazilINSS_RevolutionBlankA11y_3a59035c（2026真机UTG池02：巴西社保INSS残留+无障碍名与描述双置空+获权800ms全屏黑遮罩自点录屏）
 
 > **一句话核心结论**：2026 年巴西 `PixRevolution` 关联实样（`com.fenixeye.rvl`，资源残留 `meu.inss.gov.br` 社保仿冒），将无障碍名称与描述双双置为空串导致系统列表出现空白条目，教学页却指导开启 `Revolution`，获权 800ms 即弹全屏黑遮罩自动点确屏幕共享并阻断撤权。
@@ -58,3 +65,22 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`portuguese_html_revolution_a11y_guide`, `post_grant_800ms_fullscreen_black_overlay_auto_screen_share`
 - **对抗规避手法（`evasion_techniques`）**：`empty_string_a11y_label_and_description`, `noisy_app_name_2mainshhhh`, `base64_runtime_c2_decode`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `page-tagger`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 710,616 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 3a59035ce30ac0f26bf49d3a0175e530812968614d3870099742258fb336ce6b` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/Unattributed__3a59035ce3.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 710,616 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, MediaProjection, createVirtualDisplay，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 710,616 字节），packer_hits 为空，AndroidManifest 声明 11 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, MediaProjection, createVirtualDisplay, dispatchGesture；内嵌 HTML/JS 资产 1 份。
+<!-- CLAUDE_AUDIT_END -->

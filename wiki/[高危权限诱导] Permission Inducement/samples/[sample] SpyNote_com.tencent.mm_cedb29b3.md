@@ -9,13 +9,24 @@ package: com.tencent.mm
 app_name: ""
 target_sdk: 28
 date_analyzed: 2026-12-06
-parent_event: "../[事件] MedusaV3与BingoMod与CraxsRAT与SpyNote远控木马.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] MedusaV3与BingoMod与CraxsRAT与SpyNote远控木马.md"
 tags: [sample-analysis, SpyNote, CraxsRAT, Android, A1无障碍诱导, 盗用微信包名, 空白应用名隐身, 99项全量权限, 剪贴板后台读取, 2026样本]
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\cedb29b3dff81aa6\\cedb29b3dff81aa6652eebd774a501452b16547b627939405f5fb74da849bd09.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\cedb29b3dff81aa6652eebd774a501452b16547b627939405f5fb74da849bd09.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\cedb29b3dff81aa6\\\\cedb29b3dff81aa6652eebd774a501452b16547b627939405f5fb74da849bd09.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\cedb29b3dff81aa6652eebd774a501452b16547b627939405f5fb74da849bd09.zip"
 sample_on_disk: true
+track: 高危权限诱导
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] MedusaV3与BingoMod与CraxsRAT与SpyNote远控木马.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: static_metadata_plus_beh_boundary
+attack_surface: ["android_accessibility", "android_sms_interception"]
+coercion_mechanisms: ["wechat_package_impersonation", "blank_app_label"]
+evasion_techniques: ["zero_dex_static_boundary", "excessive_permission_set"]
+solvable_layers: ["HSDR", "3B-Agent"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # 实测样本逆向剖析：SpyNote 2026-11 变体（`com.tencent.mm` / 空白应用名 / `cedb29b3`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -73,3 +84,26 @@ sample_on_disk: true
    - 针对外层加壳导致明文 DEX 行为钩子归零的样本，必须在运行期监控 **「安装后无桌面图标/空标题进程 → 首次拉起无障碍设置 → 获权后 30 秒内高频自动点击权限弹窗」** 的级联行为链，一旦触发立即吊销无障碍绑定。
 3. **page-tagger 与 3B Agent 告警策略**：
    - 当系统无障碍服务列表或授权弹窗中出现 **服务名为空、纯空格或与头部知名应用包名冲突** 的条目时，3B Agent 应在系统确认弹窗上直接标红警示「该应用隐藏了真实名称且签名与微信官方不符，极可能为远控木马」。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — dex_count=0、dex_files 为空，SG 无字节码输入，仅能依赖 manifest 元数据，故不标注 SG。
+- **落盘二进制精确校验**：`SHA-256 = cedb29b3dff81aa6652eebd774a501452b16547b627939405f5fb74da849bd09` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//cedb29b3dff81aa6//cedb29b3dff81aa6652eebd774a501452b16547b627939405f5fb74da849bd09.apk)
+
+**实证复核摘要**：同族 com.tencent.mm 伪装的 Android RAT 变体，manifest 权限组合（无障碍+SMS+悬浮窗+安装包）足以支撑高危权限诱导判定；但 dex 为零，行为链条只能停留在元数据边界，MD 的权限计数与代码细节需按实测口径回写。
+
+**本地磁盘实测证据锚点**：
+- a11y_and_perm_hits 命中 BIND_ACCESSIBILITY_SERVICE、AccessibilityService、SYSTEM_ALERT_WINDOW、READ_SMS、RECEIVE_SMS、SEND_SMS、READ_CONTACTS、WRITE_SETTINGS
+- APK 714 条目、dex_count=0，仅存 META-INF/CERT.RSA 单证书，无 so 与 html 资源
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 称 99 项全量权限，但 ground_truth 中 manifest_permissions 列表被截断，权限总数无法核验
+- 零 dex 前提下 MD 的代码级逆向结论缺乏实测支撑
+<!-- CLAUDE_AUDIT_END -->

@@ -1,22 +1,27 @@
 ---
 title: "朝鲜 APT37（ScarCruft）ROKRAT 2026-03 Air-Gapped 759KB 四段拼接多态 LNK（精准切片 .bat+.ps1+756KB .exe+诱饵文档实样）"
 type: sample_analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "APT37 (ScarCruft / ROKRAT)"
-sha256: "c07e0f01e39ae74667d3014904706b50effd1f3cb75e8130eb57729d38589ad5"
+sha256: c07e0f01e39ae74667d3014904706b50effd1f3cb75e8130eb57729d38589ad5
 first_seen: "2026-03-01"
-source_pool: "live_malwarebazaar"
-parent_event: "[APT] ScarCruft APT37伪装安全报告LNK与游戏平台供应链投递RokRAT及BirdCall.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] ScarCruft APT37伪装安全报告LNK与游戏平台供应链投递RokRAT及BirdCall.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\c07e0f01e39ae746\c07e0f01e39ae74667d3014904706b50effd1f3cb75e8130eb57729d38589ad5.lnk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\c07e0f01e39ae74667d3014904706b50effd1f3cb75e8130eb57729d38589ad5.zip"
-attack_surface: ["Windows-LNK-4Segment-Polyglot", "APT-AirGapped-Infiltration"]
-coercion_mechanisms: ["instant-decoy-document-extraction-distraction"]
-evasion_techniques: ["wildcard-owershell-exclude-ise-cmd", "exact-size-778120-self-validation", "four-segment-tail-offset-slicing-bat-ps1-exe-decoy"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\c07e0f01e39ae746\\c07e0f01e39ae74667d3014904706b50effd1f3cb75e8130eb57729d38589ad5.lnk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\c07e0f01e39ae74667d3014904706b50effd1f3cb75e8130eb57729d38589ad5.zip"
+attack_surface: ["Windows-LNK-Polyglot", "AirGapped-Infiltration"]
+coercion_mechanisms: ["decoy-document-distraction"]
+evasion_techniques: ["powershell-pinvoke-wait", "embedded-pe-tail"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] ScarCruft APT37伪装安全报告LNK与游戏平台供应链投递RokRAT及BirdCall.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # 朝鲜 APT37（ScarCruft）ROKRAT 2026-03 Air-Gapped 759KB 四段拼接多态 LNK（精准切片 .bat+.ps1+756KB .exe+诱饵文档实样）
 
 > **实测定位**：Wave 42 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,26 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 - **诱导心理机制**：`instant-decoy-document-extraction-distraction`
 - **对抗逃逸特征**：`wildcard-owershell-exclude-ise-cmd`, `exact-size-778120-self-validation`, `four-segment-tail-offset-slicing-bat-ps1-exe-decoy`
 - **分层落地判定**：`SG` 针对 `>100 KB` 巨型 `.lnk` 且命令行含 `*owershell.exe` + `Where-Object { $_.Length -eq ... }` 字节切片模式设立 100% 精准 APT37 规则；`HSDR` 阻断快捷方式读取自身尾部写出 `.exe`/`.bat` 并拉起隐藏执行。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 不含 SG：样本为 LNK 装载器，未见可渲染的 UI 诱骗文案或密码框，UI 文本门控无作用面。
+- **落盘二进制精确校验**：`SHA-256 = c07e0f01e39ae74667d3014904706b50effd1f3cb75e8130eb57729d38589ad5` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/c07e0f01e39ae746/c07e0f01e39ae74667d3014904706b50effd1f3cb75e8130eb57729d38589ad5.lnk)
+
+**实证复核摘要**：778,120 字节 LNK 的多段拼接结构经 PowerShell 路径探测、TLS 1.2 设置与 Win32 P/Invoke 等待逻辑佐证，SHA-256 与体积均与 MD 吻合；内嵌 EXE 尾段未独立解析，分析止于装载逻辑与体积边界。
+
+**本地磁盘实测证据锚点**：
+- 778,120 字节 LNK 内含 PowerShell 引擎路径探测（`SysWOW64`/`System32` 双分支）与 `[Net[.]ServicePointManager]::SecurityProtocol` 3072（TLS 1.2）调用。
+- 样本含 `$fried3sd23::WaitForSingleObject($handle, 1000*500)` 类 P/Invoke 等待逻辑，SHA-256 与总体积均与 MD 声明一致。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 内嵌 756KB EXE 尾段未在 GT 中直接解析，四段结构仅由 PowerShell 装载逻辑与 778,120 字节总体积佐证
+- MD 声明 SG 可解，但 GT 无 UI 文本证据
+<!-- CLAUDE_AUDIT_END -->

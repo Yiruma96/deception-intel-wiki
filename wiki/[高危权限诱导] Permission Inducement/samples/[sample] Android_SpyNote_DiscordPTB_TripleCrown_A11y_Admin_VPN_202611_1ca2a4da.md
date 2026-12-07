@@ -1,22 +1,27 @@
 ---
 title: "Android 2026-11 SpyNote 仿 DiscordPTB（无障碍+设备管理+VPN 三冠王 + 14 项 DEX 原语实样）"
 type: sample_analysis
-track: "高危权限诱导"
-platform: "Android"
+track: 高危权限诱导
+platform: Android
 family: "SpyNote"
-sha256: "1ca2a4da6bc63a7172d6f64b0a46818345c84dd8f3cf97c02e57da39171ca735"
+sha256: 1ca2a4da6bc63a7172d6f64b0a46818345c84dd8f3cf97c02e57da39171ca735
 first_seen: "2026-11-16"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] MedusaV3与BingoMod与CraxsRAT与SpyNote远控木马.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] MedusaV3与BingoMod与CraxsRAT与SpyNote远控木马.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\1ca2a4da6bc63a71\1ca2a4da6bc63a7172d6f64b0a46818345c84dd8f3cf97c02e57da39171ca735.apk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\1ca2a4da6bc63a7172d6f64b0a46818345c84dd8f3cf97c02e57da39171ca735.zip"
-attack_surface: ["Android-Accessibility-Abuse", "Android-DeviceAdmin-LockWipe", "Android-VpnService-MITM", "Android-MediaProjection-ScreenSpy"]
-coercion_mechanisms: ["fake-discord-ptb-client-lure", "system-keyboard-service-masquerade", "bank-device-binding-failure-lure"]
-evasion_techniques: ["leaked-aosp-testkey", "dynamic-dex-loader", "yandex-maps-gps-exfil", "dual-name-app-vs-arsc-mismatch"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\1ca2a4da6bc63a71\\1ca2a4da6bc63a7172d6f64b0a46818345c84dd8f3cf97c02e57da39171ca735.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\1ca2a4da6bc63a7172d6f64b0a46818345c84dd8f3cf97c02e57da39171ca735.zip"
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] MedusaV3与BingoMod与CraxsRAT与SpyNote远控木马.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Android 2026-11 SpyNote 仿 DiscordPTB（无障碍+设备管理+VPN 三冠王 + 14 项 DEX 原语实样）
 
 > **实测定位**：Wave 38 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -55,3 +60,22 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`fake-discord-ptb-client-lure`, `system-keyboard-service-masquerade`, `bank-device-binding-failure-lure`
 - **对抗逃逸特征**：`leaked-aosp-testkey`, `dynamic-dex-loader`, `yandex-maps-gps-exfil`, `dual-name-app-vs-arsc-mismatch`
 - **分层落地判定**：`SG` 针对 `a11y + admin + vpn` 三组件同体 + 泄露 AOSP 证书直接判黑；`HSDR` 在任一高危授权链（无障碍连环自授设备管理/录屏）触发时立即熔断；`page-tagger` 识别仿 Discord 设备绑定失败话术；`3B-Agent` 结合应用名 `DiscordPTB` 与 `System Keyboard` 服务名错位零误报拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 4,199,388 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 1ca2a4da6bc63a7172d6f64b0a46818345c84dd8f3cf97c02e57da39171ca735` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/1ca2a4da6bc63a71/1ca2a4da6bc63a7172d6f64b0a46818345c84dd8f3cf97c02e57da39171ca735.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 4,199,388 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, MediaProjection，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 4,199,388 字节），packer_hits 为空，AndroidManifest 声明 32 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, MediaProjection, READ_CONTACTS, READ_SMS, REQUEST_INSTALL_PACKAGES。
+<!-- CLAUDE_AUDIT_END -->

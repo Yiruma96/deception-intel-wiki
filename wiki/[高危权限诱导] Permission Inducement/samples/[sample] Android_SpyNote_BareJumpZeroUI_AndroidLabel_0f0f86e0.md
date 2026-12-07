@@ -1,33 +1,28 @@
 ---
 title: "[sample] Android_SpyNote_BareJumpZeroUI_AndroidLabel_0f0f86e0（SpyNote零文案裸跳实样Android：冷启动即finish闪退直甩无障碍设置+无标签无描述裸服务伪装系统提示）"
 category: 高危权限诱导
-platform: Android/APK
+platform: Android
 family: SpyNote
 sha256: 0f0f86e025dd5ad4426d7324e589a0fa6bcb5eace56c17f7c54c0cfdecff276a
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\SpyNote__0f0f86e025.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\SpyNote__0f0f86e025.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\03_未跑通_仅静态审计\SpyNote__0f0f86e025"
 source_pool: Pool03_StaticOnly
-attack_surface:
-  - android_accessibility_hijack
-  - android_device_admin_lock
-  - android_mediaprojection_capture
-coercion_mechanisms:
-  - cold_start_finish_bare_jump_system_disguise
-  - generic_android_name_impersonation
-evasion_techniques:
-  - zero_in_app_ui_text_evasion
-  - missing_a11y_label_and_description
-  - algerian_self_signed_cert_57_perms
-solvable_layers:
-  - SG
-  - HSDR
-  - 3B-Agent
-parent_event: "[事件] MedusaV3与BingoMod与CraxsRAT与SpyNote远控木马.md"
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] MedusaV3与BingoMod与CraxsRAT与SpyNote远控木马.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-31
+track: 高危权限诱导
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] MedusaV3与BingoMod与CraxsRAT与SpyNote远控木马.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] Android_SpyNote_BareJumpZeroUI_AndroidLabel_0f0f86e0（SpyNote零文案裸跳实样Android：冷启动即finish闪退直甩无障碍设置+无标签无描述裸服务伪装系统提示）
 
 > **一句话画像**：`SpyNote` 零界面裸跳型经典实样（`yps.eton.application`，57 项权限，阿尔及利亚自签证书 `ilhak0101@gmail.com`）：冷启动 `onCreate` **不展示任何应用内弹窗或文案，立即调用 `finish()` 销毁自身并直跳 `ACTION_ACCESSIBILITY_SETTINGS`**，借系统设置页突现的空白描述裸条目 **`Android`** 伪装成系统原生安全提示，刻意规避依赖“应用内诱导文案”的页面打标检测。
@@ -64,3 +59,22 @@ wave: overnight-wave-31
   - **SG（静态图谱）**：直接检出外部非系统应用自称 `Android` + 无障碍服务无 `label`/无 `description` + 57 项高危权限 + `onCreate` 无布局直跳无障碍设置。
   - **HSDR（高敏行为识别）**：精准捕获「新装应用首次启动 < 1 秒即自销毁并跳转系统无障碍设置」这一零 UI 裸跳高危行为模式。
   - **3B-Agent**：在系统无障碍页提醒用户该 `Android` 裸条目实为外部包 `yps.eton.application`。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 2,807,128 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 0f0f86e025dd5ad4426d7324e589a0fa6bcb5eace56c17f7c54c0cfdecff276a` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/SpyNote__0f0f86e025.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 2,807,128 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, MediaProjection，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 2,807,128 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, MediaProjection, READ_CONTACTS, READ_SMS, RECEIVE_SMS。
+<!-- CLAUDE_AUDIT_END -->

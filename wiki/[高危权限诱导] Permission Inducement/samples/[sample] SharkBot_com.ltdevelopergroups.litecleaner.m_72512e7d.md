@@ -7,13 +7,24 @@ track: 高危权限诱导
 source: MalwareBazaar
 first_seen: "2022-09"
 analyzed_at: 2026-12-06
-analysis_depth: deep_manual
+analysis_depth: static_metadata_plus_beh_boundary
 ui_self_check: "受害者安装伪装为清理工具 LiteCleaner M 的 SharkBot 样本后，先被「一键清理垃圾通知」话术诱导开启通知使用权（NotificationListener），再在无障碍页被含拼写错误的假深度清理说明及「必须接受安卓系统警告」话术诱导开启无障碍服务。"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\72512e7de8099e66\\72512e7de8099e66beb9b4395b8c4a5c1dfd413c85977a31480ff8bd68b2ca6e.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\72512e7de8099e66beb9b4395b8c4a5c1dfd413c85977a31480ff8bd68b2ca6e.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\72512e7de8099e66\\\\72512e7de8099e66beb9b4395b8c4a5c1dfd413c85977a31480ff8bd68b2ca6e.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\72512e7de8099e66beb9b4395b8c4a5c1dfd413c85977a31480ff8bd68b2ca6e.zip"
 sample_on_disk: true
+platform: Android
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] SharkBot 假杀软上架Play商店与本机ATS自动填单转账木马.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] SharkBot 假杀软上架Play商店与本机ATS自动填单转账木马.md"
+deception_subtype: android_zero_a11y_dropper
+attack_surface: ["notification_listener", "install_packages"]
+coercion_mechanisms: ["fake_cleaner_lure", "system_warning_urgency"]
+evasion_techniques: ["staged_permission_requests", "fake_cleaner_disguise"]
+solvable_layers: ["SG", "page-tagger", "3B-Agent"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # [深度样本剖析] SharkBot / LiteCleaner M（`com.ltdevelopergroups.litecleaner.m` · `72512e7de809` · A4 通知监听 × A1 无障碍双诱导深度升级版）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -64,3 +75,26 @@ sample_on_disk: true
 
 - **预警消解话术强特征（`page-tagger` / 3B Agent）**：任何三方应用在引导无障碍或受限设置时出现**“要求用户忽略/接受系统安全警告”**（如 `accept Android system warnings`、`忽略系统风险提示`、`系统误报请放心点击允许`），均应直接列为**高危对抗话术原语**（合规应用极少教导用户无视系统安全警告）。
 - **品牌名一致性校验（SG + page-tagger）**：应用展示名（`LiteCleaner M`）与无障碍描述中自称品牌（`Super Cleaner` / `Clean master`）不一致，配合 `NotificationListenerService + PackageInstaller$Session + DexClassLoader` 构成极高置信恶意信号，同时避免误杀正规单功能清理工具。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, page-tagger, 3B-Agent` — MD 与 ui_pwd_hits 记录到「必须接受安卓系统警告」「一键清理垃圾通知」类社会工程诱导话术，含 SG 文本要素；但实测无真实密码弹窗与无障碍服务声明，SG 只能覆盖话术层而非凭证窃取层。
+- **落盘二进制精确校验**：`SHA-256 = 72512e7de8099e66beb9b4395b8c4a5c1dfd413c85977a31480ff8bd68b2ca6e` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//72512e7de8099e66//72512e7de8099e66beb9b4395b8c4a5c1dfd413c85977a31480ff8bd68b2ca6e.apk)
+
+**实证复核摘要**：SharkBot 家族伪装为 LiteCleaner M 的 Android 样本（15.6 MB、1040 个条目、单 dex、无加壳、无 SO），实测持有通知监听、安装包、悬浮窗与包查询等高危权限，但权限层面未见无障碍服务声明，与 MD 所述无障碍双诱导叙事存在冲突，按拆分口径应归为 android_zero_a11y_dropper。审计仅基于静态元数据与行为边界，未做 dex 字节级复核，结论置信度定为 medium。
+
+**本地磁盘实测证据锚点**：
+- 实测 a11y_and_perm_hits 仅含 SYSTEM_ALERT_WINDOW、REQUEST_INSTALL_PACKAGES、QUERY_ALL_PACKAGES、WRITE_SETTINGS、PACKAGE_USAGE_STATS，无任何无障碍服务相关命中
+- manifest 实测含 BIND_NOTIFICATION_LISTENER_SERVICE 与 BIND_JOB_SERVICE；ui_pwd_hits 仅命中字符串 password，无 UI 密码框证据
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 声称在无障碍页诱导开启无障碍服务，但实测 a11y_and_perm_hits 与 manifest_permissions 均不含 BIND_ACCESSIBILITY_SERVICE / AccessibilityService（样本 flags 亦标 PERM_NO_A11Y），与 SharkBot 无障碍滥用叙事不符
+- manifest_permissions 实测列表在 SET_WALLPAPER 处截断，无法排除其后的其余权限项；a11y_and_perm_hits 中出现的 SYSTEM_ALERT_WINDOW、WRITE_SETTINGS 未见于该截断列表
+<!-- CLAUDE_AUDIT_END -->

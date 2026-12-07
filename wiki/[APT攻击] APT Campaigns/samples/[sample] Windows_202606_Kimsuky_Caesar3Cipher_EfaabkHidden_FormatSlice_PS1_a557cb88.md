@@ -1,22 +1,27 @@
 ---
 type: sample-analysis
 title: "Windows 2026-06 朝鲜 Kimsuky 内联凯撒位移 +3 加密 PowerShell 载荷（运行时将 Efaabk 解密为 Hidden + 格式化切片拼装 -WindowStyle/-EncodedCommand 实样）"
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "Kimsuky-Caesar3-PS1"
-sha256: "a557cb887387188193688381e46f9abc27fc5d374b23aaa8f24dafca3934e590"
+sha256: a557cb887387188193688381e46f9abc27fc5d374b23aaa8f24dafca3934e590
 sample_date: "2026-06-16"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
 local_sample_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/a557cb8873871881/a557cb887387188193688381e46f9abc27fc5d374b23aaa8f24dafca3934e590.ps1"
 local_archive_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/raw/a557cb887387188193688381e46f9abc27fc5d374b23aaa8f24dafca3934e590.zip"
-parent_page: "[APT] Kimsuky（Emerald Sleet）假记者智库约稿与恶意HWP-LNK文档诱骗.md"
-attack_surface: ["Windows-PowerShell-APT-Loader", "APT-Script-Obfuscation"]
-coercion_mechanisms: ["kimsuky-spearphish-chm-or-lnk-stage2-ps1"]
-evasion_techniques: ["inline-caesar-shift-plus3-efaabk-to-hidden", "powershell-format-operator-flag-slicing", "random-8char-artifact-name-generator"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Kimsuky（Emerald Sleet）假记者智库约稿与恶意HWP-LNK文档诱骗.md"
+attack_surface: ["powershell_loader", "apt_stage2_script"]
+coercion_mechanisms: ["spearphish_stage2_delivery"]
+evasion_techniques: ["caesar_shift_inline_obfuscation", "format_operator_flag_slicing"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Kimsuky（Emerald Sleet）假记者智库约稿与恶意HWP-LNK文档诱骗.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Windows 2026-06 朝鲜 Kimsuky 内联凯撒位移 +3 加密 PowerShell 载荷（运行时将 Efaabk 解密为 Hidden + 格式化切片拼装 -WindowStyle/-EncodedCommand 实样）
 
 > 归属主线：`APT攻击` | 平台：`Windows` | 家族：`Kimsuky-Caesar3-PS1` | 关联事件页：[[[APT] Kimsuky（Emerald Sleet）假记者智库约稿与恶意HWP-LNK文档诱骗]]
@@ -47,3 +52,26 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 
 - **可覆盖检测层**：`SG, HSDR, 3B-Agent`
 - **分层检出与防御落地**：`SG` 针对 PowerShell 同时出现 `-f` 拼接 `-WindowStyle`/`-EncodedCommand` 与字符模 26 位移解码循环 100% 静态判黑；`HSDR` 在子进程实际创建阶段还原真实命令行拦截隐藏 `-EncodedCommand` 执行。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 脚本通篇为混淆逻辑与命令行参数拼装，无任何 UI 文本或密码框，SG 不构成独立可解层。
+- **落盘二进制精确校验**：`SHA-256 = a557cb887387188193688381e46f9abc27fc5d374b23aaa8f24dafca3934e590` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/a557cb8873871881/a557cb887387188193688381e46f9abc27fc5d374b23aaa8f24dafca3934e590.ps1)
+
+**实证复核摘要**：样本为约 4.3 KB 全明文可读的 Kimsuky 阶段二 PowerShell 加载器，以内联凯撒位移与 Format 分段拼装规避关键字匹配，已做字节级核验。脚本本身不含 UI 交互，端侧只能在脚本静态特征与行为链层面求解。
+
+**本地磁盘实测证据锚点**：
+- ground_truth 实测该 .ps1 为 4322 字节、printable_ratio=1.0、sha256 与 MD 一致；text_head 中下载地址由字符拼接还原为 hxxp://ryo[.]gamer[.]free/aes[.]js（原始串未 defang，已在此处理）。
+- text_tail 显示字符串 'Efaabk' 经 +3 凯撒位移还原为 'Hidden'，并以 [string]::Format 分段拼装 -NoProfile/-ExecutionPolicy Bypass/-WindowStyle/-EncodedCommand 参数后隐藏窗口执行。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ground_truth.urls 为空数组，MD 所述 C2 域名仅以字符切片形式存在于 text_head，URL 提取器未命中，需人工还原后才可作为证据
+- MD 的 solvable_layers 含 SG，但实测脚本无任何 UI 诱骗文本，SG 层支撑不足
+<!-- CLAUDE_AUDIT_END -->

@@ -4,19 +4,26 @@ category: "[APT攻击] APT Campaigns"
 date: "2026-12-06"
 family: "StealJob"
 apt_group: "DoNot Team (APT-C-35)"
-platform: "Android"
-sha256: "d86e540090342256986bfb56795f5d6ae3a3fb2814c2a3f3f85d8fb98929fcf9"
+platform: Android
+sha256: d86e540090342256986bfb56795f5d6ae3a3fb2814c2a3f3f85d8fb98929fcf9
 package: "com.update.gooqle"
-parent_event: "../[APT] StealJob（DoNot APT-C-35）仿冒Google Update Service拼写混淆包名借单按钮弹窗诱开无障碍窃密案.md"
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\StealJob__d86e540090.apk"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] StealJob（DoNot APT-C-35）仿冒Google Update Service拼写混淆包名借单按钮弹窗诱开无障碍窃密案.md"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\StealJob__d86e540090.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\StealJob__d86e540090"
 sample_on_disk: true
-attack_surface: ["android_accessibility", "android_sms_call_mic_location"]
-coercion_mechanisms: ["cold_start_non_cancelable_single_button_dialog", "fake_update_impersonation", "brand_impersonation_google", "trapped_blank_screen_on_refusal"]
-evasion_techniques: ["package_name_typosquatting", "self_hide_launcher_icon_on_exit", "uninstall_shortcut_broadcast"]
+attack_surface: ["android-apt-trojanized-app"]
+coercion_mechanisms: ["targeted-brand-impersonation"]
+evasion_techniques: ["android-manifest-permission-abuse"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+track: APT攻击
+source_pool: local_android_pool
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] StealJob（DoNot APT-C-35）仿冒Google Update Service拼写混淆包名借单按钮弹窗诱开无障碍窃密案.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] StealJob / DoNot APT-C-35 (`com.update.gooqle` / `d86e5400`) 包名形近字仿冒 Google 更新借单按钮弹窗诱开无障碍与拒权自隐身逆向剖析
 
 ## 1. 样本元数据与本地落盘路径
@@ -49,3 +56,22 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 ## 4. 面向检测体系的分层可解决性与评审边界
 
 - **SG + HSDR + page-tagger + 3B-Agent（四层全命中 ✅）**：SG 精准捕获包名形近字（`gooqle` / `jgoogle`）冒充 `Google Update Service` 与 8 项通信/录音高危权限共现；`page-tagger` 与 `3B-Agent` 在原生弹窗阶段即可基于“冒充系统更新 + 不可取消单按钮强导无障碍”零延迟拦截，无需等待桌面图标自毁。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 434,208 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = d86e540090342256986bfb56795f5d6ae3a3fb2814c2a3f3f85d8fb98929fcf9` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/StealJob__d86e540090.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 434,208 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, READ_CONTACTS, READ_SMS，归类为 `apt_spearphish_chain`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 434,208 字节），packer_hits 为空，AndroidManifest 声明 24 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, READ_CONTACTS, READ_SMS, RECEIVE_SMS, SEND_SMS, WRITE_SETTINGS。
+<!-- CLAUDE_AUDIT_END -->

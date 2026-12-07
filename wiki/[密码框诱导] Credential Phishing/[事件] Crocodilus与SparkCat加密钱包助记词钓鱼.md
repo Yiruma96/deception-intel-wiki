@@ -22,9 +22,7 @@
 
 | 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |
-| `Crocodilus` / `nuttiness.pamperer.cosmetics` | `6d55d90d021b0980...` | 高危权限: `CALL_PHONE`, `CAMERA`, `FOREGROUND_SERVICE`, `QUERY_ALL_PACKAGES`, `READ_CONTACTS` | [查看完整逆向](./samples/%5Bsample%5D%20Crocodilus_nuttiness.pamperer.cosmetics_6d55d90d.md) |
 
-| `Crocodilus` / `sizing.catsup.thriving` | `c59222cc8ef42f7f...` | 2026-12 最新二阶段包（`targetSdk=35` 仿 `Chrome`）+ 全事件无障碍 + 设备管理器 `<force-lock/>` + 假 JSON 噪声与 12 小时助记词倒计时收割 | [查看完整逆向](./samples/%5Bsample%5D%20Crocodilus_sizing.catsup.thriving_c59222cc.md) |
 ### 汇聚信源与样本
 * [ThreatFabric: Exposing Crocodilus (2025-03-28)](https://www.threatfabric.com/blogs/exposing-crocodilus-new-device-takeover-malware-targeting-android-devices)
 * [Kaspersky: SparkCat First OCR Stealer in App Store (2025-02-07)](https://www.kaspersky.com/blog/ios-android-ocr-stealer-sparkcat/52980/)

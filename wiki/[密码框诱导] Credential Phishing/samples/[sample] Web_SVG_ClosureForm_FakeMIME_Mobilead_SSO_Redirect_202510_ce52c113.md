@@ -1,22 +1,27 @@
 ---
 title: "Web 2025-10 closure form.svg（伪造随机 MIME 类型 + 双层 Base64 + 越南 SSO 开放重定向钓鱼实样）"
 type: sample_analysis
-track: "密码框诱导"
-platform: "Web"
+track: 密码框诱导
+platform: Web
 family: "SVG-FakeMIME-OpenRedirect-Phish"
-sha256: "ce52c1135d67b4c0a27835f54bebd2aa5ac42b6b0dc18271bd61535c84a10ae5"
+sha256: ce52c1135d67b4c0a27835f54bebd2aa5ac42b6b0dc18271bd61535c84a10ae5
 first_seen: "2025-10-20"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] Greatness 面向M365的API代理与模糊文档诱饵AiTM钓鱼套件.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] Greatness 面向M365的API代理与模糊文档诱饵AiTM钓鱼套件.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\ce52c1135d67b4c0\ce52c1135d67b4c0a27835f54bebd2aa5ac42b6b0dc18271bd61535c84a10ae5.svg"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\ce52c1135d67b4c0a27835f54bebd2aa5ac42b6b0dc18271bd61535c84a10ae5.zip"
-attack_surface: ["Web-SVG-Phishing-Smuggling", "Web-SSO-Open-Redirect"]
-coercion_mechanisms: ["closure-form-business-lure", "email-prefill-macro-personalization"]
-evasion_techniques: ["fake-random-mime-data-uri", "double-base64-script-payload", "transparent-vector-padding", "legitimate-sso-open-redirect"]
-solvable_layers: ["SG", "page-tagger", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\ce52c1135d67b4c0\\ce52c1135d67b4c0a27835f54bebd2aa5ac42b6b0dc18271bd61535c84a10ae5.svg"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\ce52c1135d67b4c0a27835f54bebd2aa5ac42b6b0dc18271bd61535c84a10ae5.zip"
+attack_surface: ["SVG-open-redirect", "SSO-abuse"]
+coercion_mechanisms: ["business-form-lure"]
+evasion_techniques: ["fake-MIME-data-URI", "double-base64"]
+solvable_layers: ["page-tagger", "3B-Agent"]
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Greatness 面向M365的API代理与模糊文档诱饵AiTM钓鱼套件.md"
+deception_subtype: web_credential_phishing
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Web 2025-10 closure form.svg（伪造随机 MIME 类型 + 双层 Base64 + 越南 SSO 开放重定向钓鱼实样）
 
 > **实测定位**：Wave 37 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -55,3 +60,25 @@ solvable_layers: ["SG", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`closure-form-business-lure`, `email-prefill-macro-personalization`
 - **对抗逃逸特征**：`fake-random-mime-data-uri`, `double-base64-script-payload`, `transparent-vector-padding`, `legitimate-sso-open-redirect`
 - **分层落地判定**：`SG` 针对 `.svg` 内 `<script xlink:href="data:*;base64,...">`（无论 MIME 字符串为何）与全透明几何噪声比（`opacity=0`/`transparent` 占比 100%）直接判黑；`page-tagger` 结合多跳 `sso?url=` 开放重定向与落地密码表单实时拦截；`3B-Agent` 关联邮件附件零渲染自动外跳特征阻断。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`web_credential_phishing`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`page-tagger, 3B-Agent` — SVG 无登录框且跳转地址双层编码，SG 无法直接命中，需解码并结合终局页面判定。
+- **落盘二进制精确校验**：`SHA-256 = ce52c1135d67b4c0a27835f54bebd2aa5ac42b6b0dc18271bd61535c84a10ae5` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/ce52c1135d67b4c0/ce52c1135d67b4c0a27835f54bebd2aa5ac42b6b0dc18271bd61535c84a10ae5.svg)
+
+**实证复核摘要**：1071 字节 SVG 以伪随机 MIME 的 data URI 承载双层 Base64 脚本，最终经越南 SSO 开放重定向进入钓鱼链；样本内无登录框，结论限于脚本解码与重定向行为。
+
+**本地磁盘实测证据锚点**：
+- SVG 使用 data:parasol9350/lawmaker5448 伪 MIME 承载 Base64 脚本，解码后外层为 window.location.href 赋值，内层指向 hxxps://mobilead[.]vn/sso/s?url=... 开放重定向链。
+- 文件 1071 字节、printable_ratio=1[.]0，含全透明渐变/矢量填充与 SHA-256 校验一致。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ground_truth.urls 为空，跳转 URL 藏于双层 Base64 与伪 MIME data URI 中，需解码获取。
+<!-- CLAUDE_AUDIT_END -->

@@ -1,22 +1,27 @@
 ---
 type: sample-analysis
 title: "Android 2021-09 BRATA 巴西运营商免费流量诱饵 Vivo Internet Gratis（仅 8 项极简权限却塞满 8/8 全栈 DEX 控屏/黑屏/虚拟显示能力实样）"
-track: "高危权限诱导"
-platform: "Android"
+track: 高危权限诱导
+platform: Android
 family: "BRATA-VivoFreeNet-APK"
-sha256: "4c57c5eae5a1bae1a50beed28affdff722c89416886e5eda8088a06771cc29c8"
+sha256: 4c57c5eae5a1bae1a50beed28affdff722c89416886e5eda8088a06771cc29c8
 sample_date: "2021-09-14"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
 local_sample_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/4c57c5eae5a1bae1/4c57c5eae5a1bae1a50beed28affdff722c89416886e5eda8088a06771cc29c8.apk"
 local_archive_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/raw/4c57c5eae5a1bae1a50beed28affdff722c89416886e5eda8088a06771cc29c8.zip"
-parent_page: "[事件] BRATA银行木马假安全警报诱开无障碍盗刷后强制出厂重置.md"
-attack_surface: ["Android-Accessibility-Abuse", "Android-Hidden-VNC-MediaProjection"]
-coercion_mechanisms: ["brazilian-vivo-carrier-free-internet-lure"]
-evasion_techniques: ["8-permission-minimalist-manifest", "virtual-display-zero-brightness-blackscreen-overlay", "forged-google-inc-selfsigned-cert"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] BRATA银行木马假安全警报诱开无障碍盗刷后强制出厂重置.md"
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] BRATA银行木马假安全警报诱开无障碍盗刷后强制出厂重置.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Android 2021-09 BRATA 巴西运营商免费流量诱饵 Vivo Internet Gratis（仅 8 项极简权限却塞满 8/8 全栈 DEX 控屏/黑屏/虚拟显示能力实样）
 
 > 归属主线：`高危权限诱导` | 平台：`Android` | 家族：`BRATA-VivoFreeNet-APK` | 关联事件页：[[[事件] BRATA银行木马假安全警报诱开无障碍盗刷后强制出厂重置]]
@@ -47,3 +52,22 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 
 - **可覆盖检测层**：`SG, HSDR, 3B-Agent`
 - **分层检出与防御落地**：`SG` 针对“极简清单权限 + 无障碍服务 + DEX 同时具备 `screen_brightness_zero`+`virtual_display`+`mediaprojection_capture`”100% 静态判黑；`HSDR` 阻断无障碍服务自动点击系统录屏授权框并拦截异常虚拟显示创建。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 1,086,928 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 4c57c5eae5a1bae1a50beed28affdff722c89416886e5eda8088a06771cc29c8` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/4c57c5eae5a1bae1/4c57c5eae5a1bae1a50beed28affdff722c89416886e5eda8088a06771cc29c8.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 1,086,928 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, MediaProjection, SYSTEM_ALERT_WINDOW，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 1,086,928 字节），packer_hits 为空，AndroidManifest 声明 11 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, MediaProjection, SYSTEM_ALERT_WINDOW, WRITE_SETTINGS, createVirtualDisplay。
+<!-- CLAUDE_AUDIT_END -->

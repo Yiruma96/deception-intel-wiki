@@ -1,22 +1,27 @@
 ---
 type: sample-analysis
 title: "Windows 2025-07 南亚 Patchwork 假伊斯坦布尔无人机大会诱饵 Unmanned_Vehicle_Systems_Conference_2025_In_Istanbul.pdf.lnk（滥用微软签名 Pester.bat + 去 p 还原 vlc.exe/libvlc.dll 侧载实样）"
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "Patchwork-PesterBat-UAV-LNK"
-sha256: "341f27419becc456b52d6fbe2d223e8598065ac596fa8dec23cc722726a28f62"
+sha256: 341f27419becc456b52d6fbe2d223e8598065ac596fa8dec23cc722726a28f62
 sample_date: "2025-07-10"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
 local_sample_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/341f27419becc456/341f27419becc456b52d6fbe2d223e8598065ac596fa8dec23cc722726a28f62.lnk"
 local_archive_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/raw/341f27419becc456b52d6fbe2d223e8598065ac596fa8dec23cc722726a28f62.zip"
-parent_page: "[APT] Patchwork（Dropping Elephant）假无人机学术会议LNK与VLC侧载.md"
-attack_surface: ["Windows-LNK-LOLBin-PesterBat", "Windows-DLL-Sideloading", "APT-Defense-Conference-Spearphishing"]
-coercion_mechanisms: ["istanbul-2025-unmanned-vehicle-systems-uav-conference-pdf-lure"]
-evasion_techniques: ["microsoft-signed-pester-bat-lolbin-proxy", "letter-p-strip-extension-obfuscation-pepxpe-pdplpl", "real-uav-conference-pdf-decoy-cover"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Patchwork（Dropping Elephant）假无人机学术会议LNK与VLC侧载.md"
+attack_surface: ["lnk_launcher", "pester_bat_lolbin"]
+coercion_mechanisms: ["unverified_file_masquerade"]
+evasion_techniques: ["abuse_signed_pester_bat", "powershell_launcher"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Patchwork（Dropping Elephant）假无人机学术会议LNK与VLC侧载.md"
+deception_subtype: rat_loader_dropper
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Windows 2025-07 南亚 Patchwork 假伊斯坦布尔无人机大会诱饵 Unmanned_Vehicle_Systems_Conference_2025_In_Istanbul.pdf.lnk（滥用微软签名 Pester.bat + 去 p 还原 vlc.exe/libvlc.dll 侧载实样）
 
 > 归属主线：`APT攻击` | 平台：`Windows` | 家族：`Patchwork-PesterBat-UAV-LNK` | 关联事件页：[[[APT] Patchwork（Dropping Elephant）假无人机学术会议LNK与VLC侧载]]
@@ -47,3 +52,26 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 
 - **可覆盖检测层**：`SG, HSDR, 3B-Agent`
 - **分层检出与防御落地**：`SG` 将 `Pester.bat`/`winrm.cmd`/`syncappvpublishingserver.vbs` 等全部原生脚本 LOLBin 列入 `.lnk` 高危目标清单，命中 `;powershell` 与 `-replace` 重命名直接 100% 静态判黑；`HSDR` 阻断 `Pester.bat` 派生下载与 `C:\Windows\Tasks\vlc.exe` 侧载。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`rat_loader_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — LNK 为二进制启动器，无可读诱饵文本，因此 SG 层不成立。
+- **落盘二进制精确校验**：`SHA-256 = 341f27419becc456b52d6fbe2d223e8598065ac596fa8dec23cc722726a28f62` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/341f27419becc456/341f27419becc456b52d6fbe2d223e8598065ac596fa8dec23cc722726a28f62.lnk)
+
+**实证复核摘要**：5,231 字节 LNK，字节串证实其指向微软签名 Pester.bat 并调用 PowerShell，构成 LOLBin 执行链。vlc 去 p 还原与 DLL 侧载细节不在本文件字符串内，静态边界限于 LNK 目标串。
+
+**本地磁盘实测证据锚点**：
+- LNK 字节串含 WindowsPowerShell 与 C:\Program Files\WindowsPowerShell\Modules\Pester\3[.]4[.]0\bin\Pester[.]bat，证实滥用微软签名 Pester.bat 的 LOLBin 链
+- 文件仅 5,231 字节、6 条可打印串（printable_ratio=0.469），无 vlc/libvlc 或侧载载荷字符串
+
+**自查纠偏记录（较旧版报告修正项）**：
+- LNK 串表仅见 Pester.bat 与 PowerShell，未出现 vlc.exe/libvlc.dll 或去 p 还原产物，因此 DLL 侧载细节未获字节验证
+- frontmatter 的无人机大会 PDF 诱饵与 SG 层缺乏可读文本支撑（ground_truth 无文件名字段），因此 SG 不成立
+<!-- CLAUDE_AUDIT_END -->

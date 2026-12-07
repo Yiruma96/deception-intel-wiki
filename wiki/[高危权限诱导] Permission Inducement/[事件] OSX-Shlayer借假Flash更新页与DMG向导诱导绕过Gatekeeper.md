@@ -41,4 +41,3 @@ tags:
 2. [Shlayer Trojan attacks one in ten macOS users - Securelist](https://securelist.com/shlayer-for-macos/95724/)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] macOS_Shlayer_ClassicGatekeeperBypass_DMG_70c6f9da|[sample] macOS_Shlayer_ClassicGatekeeperBypass_DMG_70c6f9da（OSX.Shlayer经典Gatekeeper绕过DMG实样：361KB假更新磁盘映像借自定义图示引导右键打开执行隐藏脚本）]]（`sha256:70c6f9da0504` · 本地实样已落盘）

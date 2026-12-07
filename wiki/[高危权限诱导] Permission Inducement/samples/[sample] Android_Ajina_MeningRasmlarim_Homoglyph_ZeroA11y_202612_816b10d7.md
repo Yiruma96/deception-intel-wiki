@@ -1,22 +1,27 @@
 ---
 title: "Android 2026-12 Ajina 乌兹别克相册诱饵 mеning rаsmlаrim（西里尔同形字 + 13 权限零无障碍实样）"
 type: sample_analysis
-track: "高危权限诱导"
-platform: "Android"
+track: 高危权限诱导
+platform: Android
 family: "Ajina"
-sha256: "816b10d7a92f614960eb5d2a9ffd78c9a2343a4b5af6fc44b4e59fb585cc13c1"
+sha256: 816b10d7a92f614960eb5d2a9ffd78c9a2343a4b5af6fc44b4e59fb585cc13c1
 first_seen: "2026-12-06"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] BankBot-YNRK仿冒数字身份核验覆盖层诱开无障碍并输入银行凭据.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] BankBot-YNRK仿冒数字身份核验覆盖层诱开无障碍并输入银行凭据.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\816b10d7a92f6149\816b10d7a92f614960eb5d2a9ffd78c9a2343a4b5af6fc44b4e59fb585cc13c1.apk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\816b10d7a92f614960eb5d2a9ffd78c9a2343a4b5af6fc44b4e59fb585cc13c1.zip"
-attack_surface: ["Android-SMS-Stealer", "Android-Homoglyph-Social-Engineering", "Android-Leaked-AOSP-Cert"]
-coercion_mechanisms: ["uzbek-private-photos-lure", "cyrillic-latin-homoglyph-app-name"]
-evasion_techniques: ["mixed-cyrillic-latin-label", "mt-manager-resource-obfuscation", "zero-manifest-a11y-declaration", "leaked-aosp-testkey"]
-solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\816b10d7a92f6149\\816b10d7a92f614960eb5d2a9ffd78c9a2343a4b5af6fc44b4e59fb585cc13c1.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\816b10d7a92f614960eb5d2a9ffd78c9a2343a4b5af6fc44b4e59fb585cc13c1.zip"
+attack_surface: ["Android-SMS-Stealer", "Android-MediaProjection"]
+coercion_mechanisms: ["uzbek-photo-gallery-lure", "cyrillic-latin-homoglyph-name"]
+evasion_techniques: ["cyrillic-homoglyph-label"]
+solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] BankBot-YNRK仿冒数字身份核验覆盖层诱开无障碍并输入银行凭据.md"
+deception_subtype: android_zero_a11y_dropper
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # Android 2026-12 Ajina 乌兹别克相册诱饵 mеning rаsmlаrim（西里尔同形字 + 13 权限零无障碍实样）
 
 > **实测定位**：Wave 38 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -55,3 +60,26 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`uzbek-private-photos-lure`, `cyrillic-latin-homoglyph-app-name`
 - **对抗逃逸特征**：`mixed-cyrillic-latin-label`, `mt-manager-resource-obfuscation`, `zero-manifest-a11y-declaration`, `leaked-aosp-testkey`
 - **分层落地判定**：`SG` 针对 `CN=Android` 泄露测试钥 + MT Manager `MT_Bin` 资源混淆 + 应用名西里尔/拉丁同形混排三联特征直接标黑；`HSDR` 在侧载应用后台静默读取短信并访问锁屏状态 API 时阻断；`page-tagger` 识别虚假相册加载弹窗；`3B-Agent` 结合粗口随机包名与相册诱饵语义冲突判定高危。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 含 SG：未加壳单 DEX 且 13 项高危权限与 SMS/MediaProjection 字符串齐全，静态规则可稳定命中，无需越过静态边界。
+- **落盘二进制精确校验**：`SHA-256 = 816b10d7a92f614960eb5d2a9ffd78c9a2343a4b5af6fc44b4e59fb585cc13c1` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/816b10d7a92f6149/816b10d7a92f614960eb5d2a9ffd78c9a2343a4b5af6fc44b4e59fb585cc13c1.apk)
+
+**实证复核摘要**：单 DEX 未加壳 APK，凭 13 项高危权限（短信三件套、联系人、CALL_PHONE、DUMP）与 MediaProjection 字符串即可静态判定为无任何无障碍服务的短信/信息窃取投递器，按严苛口径改判 android_zero_a11y_dropper。静态边界：仅清单与字符串级证据，MD 所称 AOSP 测试签名未获实测支持。
+
+**本地磁盘实测证据锚点**：
+- SHA-256 实测与 MD 一致（816b10d7…13c1）；APK 692 条目、单 classes.dex 共 2,557,300 字节，packer_hits 为空，非壳非零 DEX。
+- manifest 13 项权限含 READ_SMS/RECEIVE_SMS/SEND_SMS、READ_CONTACTS、CALL_PHONE、DUMP；dex 命中 AccessibilityNodeInfo 与 MediaProjection，但不含 AccessibilityService/BIND_ACCESSIBILITY_SERVICE。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 称样本使用 leaked AOSP 测试签名，但 ground_truth 的 cert_files 为空，未见任何证书文件，签名声明缺乏实测佐证。
+- MD 称 MT Manager 资源混淆，但 packer_hits 为空，混淆/加壳既未被证实也未被证伪。
+<!-- CLAUDE_AUDIT_END -->

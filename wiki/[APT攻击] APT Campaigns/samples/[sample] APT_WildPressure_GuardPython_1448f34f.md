@@ -6,25 +6,24 @@ family: WildPressure-APT
 sha256: 1448f34fcde1e6d7df000c38a61c3dd6d5fd304f9ad60cadfa3deb875b6b088f
 archive_sha256: 7864bb4e75790e34425b5273b9962985d2cac11458348d1da3962f5a44f6817b
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\1448f34fcde1e6d7\Guard.py"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\WildPressure.zip"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\1448f34fcde1e6d7\\Guard.py"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\WildPressure.zip"
 source_pool: ObjectiveSee_Local
-attack_surface:
-  - apt_cross_platform_python_implant
-  - macos_launchagent_persistence
-coercion_mechanisms:
-  - targeted_oil_gas_industrial_spear_phish
-evasion_techniques:
-  - 61kb_pure_python_milum_trojan_guard_py
-  - xml_etree_launchd_plist_generation
-solvable_layers:
-  - SG
-  - HSDR
-parent_event: "[APT] APT28 OSX.Komplex与定向监控CDDS及CallMe针对macOS外交与社会活动人士的间谍行动.md"
+attack_surface: ["plaintext_python_implant", "cross_platform_script_payload"]
+coercion_mechanisms: ["targeted_apt_delivery_no_ui_lure"]
+evasion_techniques: ["pure_python_payload_avoids_binary_artifacts"]
+solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] APT28 OSX.Komplex与定向监控CDDS及CallMe针对macOS外交与社会活动人士的间谍行动.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-24
+track: APT攻击
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT28 OSX.Komplex与定向监控CDDS及CallMe针对macOS外交与社会活动人士的间谍行动.md"
+deception_subtype: rat_loader_dropper
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] APT_WildPressure_GuardPython_1448f34f（卡巴斯基披露中东工业APT WildPressure跨平台Python植入体Guard.py：61KB源码与LaunchAgents驻留）
 
 > **一句话画像**：Kaspersky 披露面向中东油气工业的定向间谍组织 **WildPressure** macOS 植入体 `Guard.py`（61.2 KB 完整 Python 源码）：脱离平台编译依赖，使用面向对象模块化线程框架与 `xml.etree.ElementTree` 自动构造 `LaunchAgents` 持久化配置实现跨 Windows/macOS 统一远控。
@@ -60,3 +59,28 @@ wave: overnight-wave-24
   - **SG（静态图谱）**：校验有效个人/壳公司 Developer ID 证书与粗糙 `com.example.www` / 盗用大厂 Bundle ID（`com.adobe.acc.installer`、`RossetaInfra`）的语义冲突、Unicode RTLO (`U+202E`) 文件名欺骗、`LSUIElement=True` 隐身 Automator 应用包、UPX 壳及扩展名-魔数背离。
   - **HSDR（高敏行为识别）**：实时阻断非浏览器进程读取 `Chrome` Safe Storage 钥匙串、执行 `xattr -c` 剥离隔离标记、无签名二进制高频调用 Solana RPC / Google Drive API 及写入 `LaunchAgents/LaunchDaemons`。
   - **page-tagger / 3B-Agent（语义研判）**：结合假 Bitdefender/Flash/改密三连框/假杀毒绑卡弹窗与后台签名主体进行联合核验，在保持良性软件 `< 1%` 误报红线下实现高召回拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`rat_loader_dropper`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 样本为 magic 证实（696d706f7274206f＝import o）的 61,283 字节明文 Python 源码，无编译加密，SG 静态层有真实文本载体，应予保留。
+- **落盘二进制精确校验**：`SHA-256 = 1448f34fcde1e6d7df000c38a61c3dd6d5fd304f9ad60cadfa3deb875b6b088f` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/1448f34fcde1e6d7/Guard.py)
+
+**实证复核摘要**：本地落盘校验确认 Guard.py 为 61,283 字节明文 Python 源码，magic 前缀 import 排除了编译期加密或加壳可能，SHA-256 与报告完全一致，属可逐行审计的脚本型 APT 植入体。但 ground_truth 未附带行为字符串抽取，MD 关于 LaunchAgents 持久化与 xml.etree.ElementTree 生成 plist 的具体论断目前只有二手描述、缺乏可直接引用的源码行证据。重写时应将结论收敛到已验证的脚本形态，并以源码行号级证据补足持久化与多命令调度细节，同时补入 3B-Agent 端侧模型层。
+
+**本地磁盘实测证据锚点**：
+- 实测 Guard.py 为 61,283 字节纯文本 Python 源码（magic 696d706f7274206f 即 "import o"），SHA-256 与报告一致，无 Mach-O/PE 编译特征。
+- 文件以明文脚本形态落盘于 unpacked/1448f34fcde1e6d7/Guard.py，与 MD 所述 Script/Text、61.2 KB 相符。
+- ground_truth 未附带行为字符串抽取结果（无 bin_beh 字段），目前无法直接引用 launchd 相关逐字节证据。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ground_truth 未提供 bin_beh 或字符串抽取，MD 中 launchd/LaunchAgents 持久化与 xml.etree.ElementTree 生成 plist 等具体论断无法在取证 JSON 中复核，需补源码行号级证据。
+- MD 的 solvable_layers 仅列 SG/HSDR，缺 3B-Agent 端侧模型层，需在诚实分层中补足。
+- 哈希、体积（61,283 字节）、明文 Python 脚本形态与实测完全一致，元数据层面无矛盾。
+<!-- CLAUDE_AUDIT_END -->

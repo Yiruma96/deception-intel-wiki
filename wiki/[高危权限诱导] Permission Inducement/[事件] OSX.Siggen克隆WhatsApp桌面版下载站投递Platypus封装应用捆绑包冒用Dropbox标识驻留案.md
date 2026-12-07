@@ -30,4 +30,3 @@ SentinelOne披露OSX.Siggen钓鱼投毒活动：攻击者注册高仿域名搭�
 - [10 macOS Malware Outbreaks: OSX.Siggen Fake WhatsApp Trojan](https://www.sentinelone.com/blog/macos-malware-2019-first-six-months/)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[[sample] OSX_Siggen_FakeWhatsAppDropBox_6f551940]] — 真实 Objective-See `Siggen.zip` 实测套件（`WhatsAppService.app/Contents/MacOS/DropBox` `6f551940380e` + 守护脚本 `c.sh`），外壳冒充 WhatsApp 桌面版、内部 `Info.plist` 却伪造 `inc.dropbox.com` 且置 `LSUIElement=True`，集提权、清除隔离与 `launchctl` 远程开关控制于一体。

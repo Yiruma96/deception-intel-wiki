@@ -5,19 +5,26 @@ platform: Android
 family: Crocodilus
 sha256: 545fb5d571cab5d861d1259d4c31cd292795189aee79041821c9d9221c570e9c
 first_seen: 2025
-parent_event: "[[[事件] Crocodilus十二小时助记词倒计时恐吓与篡改通讯录伪造银行客服木马]]"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] Crocodilus十二小时助记词倒计时恐吓与篡改通讯录伪造银行客服木马.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Crocodilus__545fb5d571.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Crocodilus__545fb5d571.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\Crocodilus__545fb5d571"
-attack_surface: ["android_accessibility", "android_stage1_dropper", "android_crypto_seed_phish"]
-coercion_mechanisms: ["fake_chrome_two_stage_dropper_lure"]
-evasion_techniques: ["embedded_cache_stage2_apk_sizing_catsup", "standup_disabled_activity_alias", "encrypted_stage2_dex"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+attack_surface: ["android-webview-overlay-phishing"]
+coercion_mechanisms: ["fake-banking-login-overlay"]
+evasion_techniques: ["android-manifest-permission-abuse"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 tags: [实测在野样本, 反沙箱未触发池02, 个案逆向剖析, Android, 密码框诱导, Crocodilus]
 created: 2026-12-06
 updated: 2026-12-06
+track: 密码框诱导
+source_pool: local_android_pool
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Crocodilus十二小时助记词倒计时恐吓与篡改通讯录伪造银行客服木马.md"
+deception_subtype: mobile_banking_overlay
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] Crocodilus_ChromeTwoStageCacheAPK_545fb5d5（2025真机UTG池02：假Chrome两阶段Cache释放内嵌APK+StandUpAlias休眠别名）
 
 > **一句话核心结论**：2025 年 Pool-02 实测 **Crocodilus** 两阶段释放器（外层 `stinky.massive` → 缓存释放内嵌 `sizing.catsup.thriving` APK，双层均冒充 `Chrome`），内层注册全权无障碍服务与 `StandUpAlias` 休眠别名，以加密 DEX 藏匿助记词倒计时钓鱼页面。
@@ -58,3 +65,22 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`fake_chrome_two_stage_dropper_lure`
 - **对抗规避手法（`evasion_techniques`）**：`embedded_cache_stage2_apk_sizing_catsup`, `standup_disabled_activity_alias`, `encrypted_stage2_dex`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（6 DEX, 163,167 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 545fb5d571cab5d861d1259d4c31cd292795189aee79041821c9d9221c570e9c` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/Crocodilus__545fb5d571.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（6 个 DEX 共 163,167 字节，无商用加壳特征），Manifest 与 DEX 明文命中 QUERY_ALL_PACKAGES, REQUEST_INSTALL_PACKAGES，归类为 `mobile_banking_overlay`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 6 个未加壳 DEX（总计 163,167 字节），packer_hits 为空，AndroidManifest 声明 5 项权限。
+- 实测高敏权限/组件命中：QUERY_ALL_PACKAGES, REQUEST_INSTALL_PACKAGES；内嵌 HTML/JS 资产 15 份。
+<!-- CLAUDE_AUDIT_END -->

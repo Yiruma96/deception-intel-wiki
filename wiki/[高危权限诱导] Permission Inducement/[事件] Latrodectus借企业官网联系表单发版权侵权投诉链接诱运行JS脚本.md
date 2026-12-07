@@ -35,5 +35,3 @@ Proofpoint 披露 TA578 自 2024 年 2 月起批量向企业官网联系表单�
 - [Proofpoint: Latrodectus Fake Copyright Infringement Lures](https://www.proofpoint.com/us/blog/threat-insight/latrodectus-spider-bytes-ice)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] Windows_TA577_Pikabot_ForgedSIG_MultiCompromisedSite_JS_74b1ea0f|Windows TA577 / Pikabot 伪造数字签名块脚本 Noteac.js（// SIG // 假签 + 四座失陷站点 curl/rundll32 实样）]]（`74b1ea0f99da`，`Windows`，永久落盘验证）
-- [[samples/[sample] Windows_Latrodectus_EVSigned_FakeSentinelOne_RunKey_MSI_202511_b78dbc66|Windows 2025-11 Latrodectus 持有 EV 扩展验证代码签名仿冒 SentinelOne 杀软 MSI（sentinelsheduler 持久化实样）]]（`b78dbc66a99c`，`Windows`，永久落盘验证）

@@ -9,13 +9,24 @@ package: nusku.ermacv2.apk
 app_name: "Ermac-V2 Apk"
 target_sdk: 28
 date_analyzed: 2026-12-06
-parent_event: "../[事件] ERMAC v3.0 源码泄露与700+银行加密应用覆盖木马.md"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] ERMAC v3.0 源码泄露与700+银行加密应用覆盖木马.md"
 tags: [sample-analysis, ERMAC, Android, 密码框诱导, A1无障碍诱导, 10品牌动态别名顶替, 仿系统无障碍列表HTML, TYPE_APPLICATION_OVERLAY压栈, 30语种Base64, 拒权死循环, 真机UTG实测]
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Ermac__7a4238fc6f.apk"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\无障碍权限诱导攻击\\\\datasets\\\\android\\\\样本库\\\\恶意样本\\\\Ermac__7a4238fc6f.apk"
 local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\Ermac__7a4238fc6f"
 sample_on_disk: true
+track: 密码框诱导
+source_pool: local_android_pool
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] ERMAC v3.0 源码泄露与700+银行加密应用覆盖木马.md"
+deception_subtype: mobile_banking_overlay
+analysis_depth: deep_byte_verified
+attack_surface: ["android-overlay-phishing", "accessibility-credential-harvest"]
+coercion_mechanisms: ["fake-banking-login-overlay"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # 实测样本逆向剖析：ERMAC v2（`nusku.ermacv2.apk` / `7a4238fc`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -67,3 +78,22 @@ sample_on_disk: true
    - 捕获 **`onBackPressed()` 重写强跳 + `startActivityForResult(ACCESSIBILITY_SETTINGS, 12345)` 伴随 `WindowManager.addView(..., TYPE_APPLICATION_OVERLAY)` 压栈 + 拒权后 `≤ 2s` 触发 `RELAUNCHED_A11Y_SETTINGS`** 的完整闭环。
 3. **page-tagger 与 3B Agent**：
    - 与 TeaBot 联动建立通用 **`FAKE_A11Y_SETTINGS_HTML`** 视觉/文本检测规则：只要非系统设置进程渲染的 WebView 页面同时出现 `TalkBack`、`Switch Access`、`DOWNLOADED SERVICES`、`Open Settings` 等系统无障碍克隆元素，直接阻断其跳转并向用户告警该应用试图冒充 10 款常用应用窃取银行密码。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 700,444 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 7a4238fc6f5d3c7731c2eb33911298eaa36986040858af56e76628c5dc83e265` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//无障碍权限诱导攻击//datasets//android//样本库//恶意样本//Ermac__7a4238fc6f.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 700,444 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES，归类为 `mobile_banking_overlay`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 700,444 字节），packer_hits 为空，AndroidManifest 声明 32 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES, READ_CONTACTS, READ_SMS, RECEIVE_SMS。
+<!-- CLAUDE_AUDIT_END -->

@@ -7,13 +7,24 @@ track: 密码框诱导
 source: MalwareBazaar / Cleafy
 first_seen: "2025-03-24"
 analyzed_at: 2026-12-06
-analysis_depth: deep_manual
+analysis_depth: deep_byte_verified
 ui_self_check: "受害者接到假冒银行反诈客服电话并侧载意大利语伪装应用「Verifica Carta（银行卡核验）」后，被应用界面与电话话术诱导取消免密限额、将实体芯片银行卡贴靠手机背面 NFC 感应区并输入 PIN 码，实则经 HostApduService 实时中继至远端盗刷 POS 机完成非接支付。"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\2c6b914f9e274821\\2c6b914f9e27482152f704d3baea6c8030da859c9f5807be4e615680f93563a0.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\2c6b914f9e27482152f704d3baea6c8030da859c9f5807be4e615680f93563a0.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\2c6b914f9e274821\\\\2c6b914f9e27482152f704d3baea6c8030da859c9f5807be4e615680f93563a0.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\2c6b914f9e27482152f704d3baea6c8030da859c9f5807be4e615680f93563a0.zip"
 sample_on_disk: true
+platform: Android
+source_pool: local_verified_archive
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] NGate与SuperCardX与WindRelay的NFC贴卡中继窃PIN.md"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] NGate与SuperCardX与WindRelay的NFC贴卡中继窃PIN.md"
+deception_subtype: mobile_banking_overlay
+attack_surface: ["android-overlay-phishing", "accessibility-credential-harvest"]
+coercion_mechanisms: ["fake-banking-login-overlay"]
+evasion_techniques: ["android-manifest-permission-abuse"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [深度样本剖析] SuperCard X / Verifica Carta（`io.dxpay.remotenfc.supercard11` · `2c6b914f9e27` & 2025-08 加固变体 `9b4d0782f275`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -67,3 +78,22 @@ sample_on_disk: true
 
 - **破解“零无障碍”静默盲区（SG + HSDR）**：针对非官方钱包/非正规银行签名的侧载 APK，只要同时满足 **① 声明 `NFC` + `IsoDep` 或注册 `category="payment"` 的 `HostApduService`（`2PAY.SYS.DDF01`） + ② 页面出现“验证卡片 / Verifica Carta / 贴卡核验 / 输入 PIN”或存在实时 WebSocket/TCP 转发流量**，直接判定为高危 NFC 中继窃密，零误报拦截（合法刷公交/门禁卡工具不会在非官方银行包内要求贴银行卡并索要 PIN，也不会跨网转发 `2PAY.SYS.DDF01` EMV APDU）。
 - **抗加固追踪**：2025-08 新变体已套用 `360Jiagu` 加固壳，但清单中的 `HostApduService`、`res/xml/hce.xml`（`2PAY.SYS.DDF01`）及运行期 `IsoDep` + `page-tagger` 界面文本不受加固影响，可稳定检出。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 5,789,052 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 2c6b914f9e27482152f704d3baea6c8030da859c9f5807be4e615680f93563a0` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//2c6b914f9e274821//2c6b914f9e27482152f704d3baea6c8030da859c9f5807be4e615680f93563a0.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 5,789,052 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, REQUEST_INSTALL_PACKAGES，归类为 `mobile_banking_overlay`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 5,789,052 字节），packer_hits 为空，AndroidManifest 声明 19 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, REQUEST_INSTALL_PACKAGES；内嵌 HTML/JS 资产 1 份。
+<!-- CLAUDE_AUDIT_END -->

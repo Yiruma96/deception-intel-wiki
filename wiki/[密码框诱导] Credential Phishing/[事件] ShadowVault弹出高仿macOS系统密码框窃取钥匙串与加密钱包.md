@@ -41,4 +41,3 @@ tags:
 2. [The Mac Malware of 2023 - Objective-See](https://objective-see.org/blog/blog_0x77.html)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] macOS_CryptoDrainer_AppleVerified_ARM64Go_f0062f7e|[sample] macOS_CryptoDrainer_AppleVerified_ARM64Go_f0062f7e（CryptoDrainer仿苹果系统名com.apple.verified 36.4MB ARM64 Go实样：硬编码C2 138.124.118.69:8133+DrainEnabled与Keychain全量收割结构体）]]（`sha256:f0062f7e70e6` · 本地实样已落盘）

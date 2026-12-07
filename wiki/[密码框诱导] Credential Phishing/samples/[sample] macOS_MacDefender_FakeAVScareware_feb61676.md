@@ -6,28 +6,24 @@ family: OSX.MacDefender
 sha256: feb61676d645b4a419f0e80d5313911e58362332a2f787937b8ff80300053992
 archive_sha256: 44efe0a8da89ddd59653e40fec6694cbc3eb6e24489f470ef8121059879c22d6
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\feb61676d645b4a4\MacSecurity"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\MacDefender (MacProtector, MacSecurity).zip"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\feb61676d645b4a4\\MacSecurity"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\MacDefender (MacProtector, MacSecurity).zip"
 source_pool: ObjectiveSee_Local
-attack_surface:
-  - macos_fake_antivirus_credit_card_phish
-  - macos_scareware_browser_hijack
-coercion_mechanisms:
-  - auto_opened_adult_sites_virus_infection_scare
-  - fake_av_registration_credit_card_form
-evasion_techniques:
-  - lsuielement_true_hidden_app_bundle
-  - seo_poisoning_auto_download_pkg
-solvable_layers:
-  - page-tagger
-  - 3B-Agent
-  - SG
-  - HSDR
-parent_event: "[事件] MacStealer借DMG载体弹出假System Preferences密码框窃取钥匙串回传Telegram.md"
+attack_surface: ["macos_fake_av_scareware", "adult_site_browser_hijack"]
+coercion_mechanisms: ["porn_site_infection_scare", "fake_antivirus_infection_warning"]
+evasion_techniques: ["unsigned_universal_fat_binary"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] MacStealer借DMG载体弹出假System Preferences密码框窃取钥匙串回传Telegram.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-24
+track: 密码框诱导
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] MacStealer借DMG载体弹出假System Preferences密码框窃取钥匙串回传Telegram.md"
+deception_subtype: web_credential_phishing
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] macOS_MacDefender_FakeAVScareware_feb61676（OSX.MacDefender/MacSecurity经典假杀毒恐吓软体：LSUIElement隐身+弹色情页恐吓套取信用卡）
 
 > **一句话画像**：迫使苹果紧急更新 XProtect 的里程碑式 macOS 假杀毒恐吓样本 `MacDefender / MacSecurity.app`（`com.alppe.it`，`LSUIElement=True`，311 KB）：安装后故意在浏览器自动弹出色情网站制造“已中毒”恐慌，随即诱导用户在假杀毒注册页填入信用卡号与安全码。
@@ -64,3 +60,28 @@ wave: overnight-wave-24
   - **SG（静态图谱）**：校验有效个人/壳公司 Developer ID 证书与粗糙 `com.example.www` / 盗用大厂 Bundle ID（`com.adobe.acc.installer`、`RossetaInfra`）的语义冲突、Unicode RTLO (`U+202E`) 文件名欺骗、`LSUIElement=True` 隐身 Automator 应用包、UPX 壳及扩展名-魔数背离。
   - **HSDR（高敏行为识别）**：实时阻断非浏览器进程读取 `Chrome` Safe Storage 钥匙串、执行 `xattr -c` 剥离隔离标记、无签名二进制高频调用 Solana RPC / Google Drive API 及写入 `LaunchAgents/LaunchDaemons`。
   - **page-tagger / 3B-Agent（语义研判）**：结合假 Bitdefender/Flash/改密三连框/假杀毒绑卡弹窗与后台签名主体进行联合核验，在保持良性软件 `< 1%` 误报红线下实现高召回拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`web_credential_phishing`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 载荷为未加密的 Mach-O Universal Fat，二进制内保留成人站点、mac-defence[.]com 及模板化回连 URL 等明文特征，静态层可直接覆盖，故保留 SG。
+- **落盘二进制精确校验**：`SHA-256 = feb61676d645b4a419f0e80d5313911e58362332a2f787937b8ff80300053992` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/feb61676d645b4a4/MacSecurity)
+
+**实证复核摘要**：本地字节核验确认该样本为未签名的 Mach-O Universal Fat 恐吓程序，明文成人站点链接与 mac-defence[.]com 回连/推广 URL 支撑“弹色情页制造中毒恐慌”的行为画像。ground_truth 未提供 Info.plist 字段或信用卡表单证据，LSUIElement、Bundle ID、wallet_browser 命中及“信用卡号/安全码”细节均无法由现有字节事实闭环，须按实测证据重写并降低相关表述置信度。样本静态可解，不属于不透明二进制。
+
+**本地磁盘实测证据锚点**：
+- 磁盘实体 MacSecurity 实测 311,588 字节，SHA-256 与报告一致（feb61676…053992），magic 为 cafebabe（Mach-O Universal Fat），bin_certs 为空即无内嵌签名。
+- 二进制明文含 hxxp://gay[.]porn[.]com、hxxp://www[.]porn[.]com 等成人站点与 hxxp://mac-defence[.]com，印证以成人内容制造“中毒”恐慌并导流的恐吓逻辑。
+- 含 hxxp://%@/mac[.]php%@、hxxp://%@/i[.]php%@、hxxp://%@ 等模板化 URL，提示按活动/推广参数回连的服务端编排。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 报告中的 Bundle ID `com.alppe.it` 与 `LSUIElement=True` 在 ground_truth 中无 Info.plist 事实支撑，无法核验。
+- “假杀毒注册页收集信用卡号与安全码”及静态命中 `wallet_browser` 在 ground_truth 字符串中无直接对应，仅有 mac-defence[.]com 的购买/回连 URL。
+- “迫使苹果紧急更新 XProtect”属外部历史叙事，非本地字节事实。
+<!-- CLAUDE_AUDIT_END -->

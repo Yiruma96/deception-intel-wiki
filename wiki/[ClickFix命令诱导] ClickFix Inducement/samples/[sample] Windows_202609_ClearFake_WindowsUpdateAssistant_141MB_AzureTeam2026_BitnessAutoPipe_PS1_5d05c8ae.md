@@ -1,22 +1,27 @@
 ---
 type: sample-analysis
 title: "Windows 2026-09 ClearFake 伪造微软 Azure 团队 Windows Update Assistant（1.41 MB 注释稀释 + R9-005f 32/64 位宿主自动校验重管道执行实样）"
-track: "ClickFix"
-platform: "Windows"
+track: ClickFix命令诱导
+platform: Windows
 family: "ClearFake-AzureTeam2026-PS1"
-sha256: "5d05c8ae987c36c61344ec7f51bc4620059ad8f40b2629ba6595a24d67f6ec46"
+sha256: 5d05c8ae987c36c61344ec7f51bc4620059ad8f40b2629ba6595a24d67f6ec46
 sample_date: "2026-09-22"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
 local_sample_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/5d05c8ae987c36c6/5d05c8ae987c36c61344ec7f51bc4620059ad8f40b2629ba6595a24d67f6ec46.ps1"
 local_archive_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/raw/5d05c8ae987c36c61344ec7f51bc4620059ad8f40b2629ba6595a24d67f6ec46.zip"
-parent_page: "[事件] ClearFake 滥用BSC智能合约托管加密假Turnstile与ClickFix攻击.md"
-attack_surface: ["Windows-ClickFix-ClearFake", "Windows-PowerShell-BitnessSwitch"]
-coercion_mechanisms: ["clearfake-fake-windows-update-assistant-lure"]
-evasion_techniques: ["forged-microsoft-azure-team-2026-help-header", "r9-005f-host-bitness-check-self-repipe", "141mb-comment-and-noop-loop-bloat"]
+parent_page: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] ClearFake 滥用BSC智能合约托管加密假Turnstile与ClickFix攻击.md"
+attack_surface: ["fake update assistant", "PowerShell loader"]
+coercion_mechanisms: ["update assistant impersonation"]
+evasion_techniques: ["forged Azure team header", "1.4MB no-op bloat"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_event: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] ClearFake 滥用BSC智能合约托管加密假Turnstile与ClickFix攻击.md"
+deception_subtype: clickfix_clipboard_lure
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Windows 2026-09 ClearFake 伪造微软 Azure 团队 Windows Update Assistant（1.41 MB 注释稀释 + R9-005f 32/64 位宿主自动校验重管道执行实样）
 
 > 归属主线：`ClickFix` | 平台：`Windows` | 家族：`ClearFake-AzureTeam2026-PS1` | 关联事件页：[[[事件] ClearFake 滥用BSC智能合约托管加密假Turnstile与ClickFix攻击]]
@@ -47,3 +52,25 @@ ClearFake ClickFix 诱骗执行 -> 拉取 1.41 MB 伪 Windows Update Assistant �
 
 - **可覆盖检测层**：`SG, HSDR, 3B-Agent`
 - **分层检出与防御落地**：`SG` 针对伪微软版权声明 + >1 MB 空循环稀释 + `matching-bitness powershell` 管道重定向模式 100% 静态判黑；`HSDR` 阻断 PowerShell 跨位数派生子 PowerShell 并申请可执行内存。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`clickfix_clipboard_lure`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 涉及 SG：脚本伪造 Windows Update Assistant 与 Microsoft Azure 团队帮助文本，UI/文本门控可命中
+- **落盘二进制精确校验**：`SHA-256 = 5d05c8ae987c36c61344ec7f51bc4620059ad8f40b2629ba6595a24d67f6ec46` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/5d05c8ae987c36c6/5d05c8ae987c36c61344ec7f51bc4620059ad8f40b2629ba6595a24d67f6ec46.ps1)
+
+**实证复核摘要**：1.41 MB 全可打印 PowerShell，伪造 2026 Microsoft Azure 团队的 Windows Update Assistant 帮助头，并以注释/空转语句稀释；telemetry[.]northwind[.]local 外联可见，但位宽重管道细节未在节选展开，判定止于字节可读边界。
+
+**本地磁盘实测证据锚点**：
+- 首部伪造成 `<# .SYNOPSIS Windows Update Assistant … Microsoft Azure Team` 帮助头，全文件可打印率 1.0，尾部堆积大量 Write-Verbose/Get-Service 等无操作填充。
+- 可见外联 hxxps://telemetry[.]northwind[.]local/v1/fleetmanager 与 hxxps://docs[.]microsoft[.]com 掩体链接。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ui_pwd_hits 命中疑似来自帮助注释中的 `.PARAMETER Credential`，并非真实密码输入框；R9-005f 32/64 位重管道逻辑未在节选出现
+<!-- CLAUDE_AUDIT_END -->

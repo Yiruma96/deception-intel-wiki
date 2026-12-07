@@ -7,13 +7,24 @@ track: 高危权限诱导
 source: MalwareBazaar
 first_seen: "2025"
 analyzed_at: 2026-12-06
-analysis_depth: deep_manual
+analysis_depth: static_metadata_plus_beh_boundary
 ui_self_check: "受害者下载并安装伪装为「PDF Reader: Update」的 Anatsa 二阶段 APK 后，被假更新提示诱导开启伪装成正规辅助工具（isAccessibilityTool=true）的全权无障碍服务，随后在打开手机银行时遭遇伪造维护遮罩并被后台自动转账。"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\262e1c40fb33ac2c\\262e1c40fb33ac2cfb766cb277505f6ebdf0851252a33a83859a3bfb3e54af8c.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\262e1c40fb33ac2cfb766cb277505f6ebdf0851252a33a83859a3bfb3e54af8c.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\262e1c40fb33ac2c\\\\262e1c40fb33ac2cfb766cb277505f6ebdf0851252a33a83859a3bfb3e54af8c.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\262e1c40fb33ac2cfb766cb277505f6ebdf0851252a33a83859a3bfb3e54af8c.zip"
 sample_on_disk: true
+platform: Android
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Anatsa 2025北美波次假PDF阅读器Scheduled Maintenance维护遮罩自动转账.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Anatsa 2025北美波次假PDF阅读器Scheduled Maintenance维护遮罩自动转账.md"
+deception_subtype: android_zero_a11y_dropper
+attack_surface: ["android_stage2_apk", "html_template_assets"]
+coercion_mechanisms: ["unverified_lure_claim"]
+evasion_techniques: ["unsupported_compression_method"]
+solvable_layers: ["HSDR", "3B-Agent"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # [深度样本剖析] Anatsa / PDF Reader: Update（`com.clnvyokcv.bgvpowkic` · `262e1c40fb33`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -55,3 +66,26 @@ sample_on_disk: true
 
 - **SG 静态硬特征**：`isAccessibilityTool="true"` + 非无障碍辅助品类名称（`PDF Reader: Update` / `Android System`）+ `canPerformGestures="true"` + `DexClassLoader` + 无关第三方大厂资产碎片（`com.sina.news` 却在随机包名 `com.clnvyokcv.bgvpowkic` 内）构成极强异常信号。
 - **HSDR 运行期拦截**：阻断“已安装文档/工具类应用首次外部更新后立即触发无障碍授权跳转”的跨阶段行为链。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — HTML 模板资产未被证明为诱导 UI，且无 a11y 命中，SG 不成立。
+- **落盘二进制精确校验**：`SHA-256 = 262e1c40fb33ac2cfb766cb277505f6ebdf0851252a33a83859a3bfb3e54af8c` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//262e1c40fb33ac2c//262e1c40fb33ac2cfb766cb277505f6ebdf0851252a33a83859a3bfb3e54af8c.apk)
+
+**实证复核摘要**：实测确认 127 条目、单 dex 与 5 个 HTML/JS 模板资产，但解析失败使 manifest 与行为不可复核；无 a11y 命中，MD 的 isAccessibilityTool 主张未能成立，按零无障碍投递器重分类。
+
+**本地磁盘实测证据锚点**：
+- apk_entries=127，dex_count=1（classes.dex），so_files 为空；html_assets 含 fontsize_setting_template.html、performance.html、error_auth.html、timepollyfill.js、404.html。
+- 解析报 'That compression method is not supported'；无无障碍命中，PERM_NO_A11Y 标记成立，证书仅 META-INF/ANDROID.RSA。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 称 isAccessibilityTool=true 的全权无障碍服务，ground_truth 无任何无障碍命中且标记 PERM_NO_A11Y。
+- APK 解析报压缩方法不支持，MD 所述维护遮罩与自动转账行为不可字节复核。
+<!-- CLAUDE_AUDIT_END -->

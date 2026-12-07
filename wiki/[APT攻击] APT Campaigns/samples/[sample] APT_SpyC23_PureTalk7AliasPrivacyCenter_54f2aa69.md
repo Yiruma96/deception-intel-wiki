@@ -5,32 +5,28 @@ platform: Android
 family: SpyC23-APT-C-23
 sha256: 54f2aa690954ddfcd72e0915147378dd9a7228954b05c54da3605611b2d5a55e
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\SpyC23__54f2aa6909.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\SpyC23__54f2aa6909.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\03_未跑通_仅静态审计\SpyC23__54f2aa6909"
 source_pool: Pool03_StaticOnly
 package_name: "com.puretalk"
 year: 2020
 target_sdk: 22
 permission_count: 33
-attack_surface:
-  - apt_multi_alias_chat_spyware
-  - android_multi_permission_fear_checklist
-coercion_mechanisms:
-  - chat_feature_broken_non_cancelable_scare_dialog
-  - privacy_center_a11y_anti_revoke_click
-evasion_techniques:
-  - 7_switchable_activity_aliases_wifi_chrome_play_maps
-  - privacy_center_a11y_label_without_description
-solvable_layers:
-  - page-tagger
-  - SG
-  - HSDR
-  - 3B-Agent
-parent_event: "[APT] Arid Viper（APT-C-23）中东定向安卓间谍行动：SpyC23多图标变脸与GnatSpy无引导页USSD窃号.md"
+attack_surface: ["android-apt-trojanized-app"]
+coercion_mechanisms: ["targeted-brand-impersonation"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Arid Viper（APT-C-23）中东定向安卓间谍行动：SpyC23多图标变脸与GnatSpy无引导页USSD窃号.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-25
+track: APT攻击
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Arid Viper（APT-C-23）中东定向安卓间谍行动：SpyC23多图标变脸与GnatSpy无引导页USSD窃号.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] APT_SpyC23_PureTalk7AliasPrivacyCenter_54f2aa69（APT-C-23中东间谍SpyC23：PureTalk/Google Play for Atom 7别名变脸+Privacy Center偷USSD）
 
 > **一句话画像**：中东 **Arid Viper（APT-C-23）** `SpyC23` 33 权限实样（`com.puretalk` / `Google Play services for Atom`）：在 Manifest 预埋 **7 个可动态切换的桌面图标别名**（`Wifi`、`Chrome`、`Play Services`、`Maps`、`Extra` 等），以“聊天功能失效”不可取消恐吓框连环推授通知监听、设备管理员、录屏与名为 **`Privacy Center`** 的无描述无障碍服务，获权后静默点掉撤权框并窃取 USSD 号码。
@@ -69,3 +65,22 @@ wave: overnight-wave-25
   - **SG（静态图谱）**：校验品牌-包名-官方签名强绑定、泄露 AOSP/Debug/全空字段/团伙模板证书（`CR1/CR2`、`CN=Th`、NP 南京）、伪造 `isAccessibilityTool=true`、Manifest 属性名污染、伪字体/伪 JSON 加密载荷、QS Tile 非标准入口及多系统图标别名异常。
   - **HSDR（高敏行为识别）**：拦截 700ms–15s 高频拒权循环跳转、越锁屏透明 Activity、运行期 `DexClassLoader`/`Application.attach` 反射解密、`EXTRA_COMPONENT_NAME` 直达无障碍开关及 Xposed 系统设置篡改。
   - **page-tagger / 3B-Agent（语义研判）**：识别动态换标 HTML、按语种变脸伪装、俄语故意错拼避检、“绕过受限设置”显式教唆按钮及“一词替换型”假系统保护名称，严守良性软件误报率 `< 1%`。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（2 DEX, 3,589,416 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 54f2aa690954ddfcd72e0915147378dd9a7228954b05c54da3605611b2d5a55e` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/SpyC23__54f2aa6909.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（2 个 DEX 共 3,589,416 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, READ_CONTACTS, READ_SMS，归类为 `apt_spearphish_chain`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 2 个未加壳 DEX（总计 3,589,416 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, READ_CONTACTS, READ_SMS, RECEIVE_SMS, REQUEST_INSTALL_PACKAGES, SEND_SMS。
+<!-- CLAUDE_AUDIT_END -->

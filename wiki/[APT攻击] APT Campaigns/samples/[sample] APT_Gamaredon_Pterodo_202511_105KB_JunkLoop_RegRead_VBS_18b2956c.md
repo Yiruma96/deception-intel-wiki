@@ -1,22 +1,27 @@
 ---
 title: "俄 FSB 关联 Gamaredon / Pterodo APT 2025-11 105KB 垃圾循环与注册表读取 payload.vbs 实样"
 type: sample_analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "Gamaredon (Pterodo / Aqua Blizzard)"
-sha256: "18b2956ceea0e45e2183dc1590fb306f9431943ed612e110af508d819d2ffd67"
+sha256: 18b2956ceea0e45e2183dc1590fb306f9431943ed612e110af508d819d2ffd67
 first_seen: "2025-11-25"
-source_pool: "live_malwarebazaar"
-parent_event: "[APT] Gamaredon借伪装公文LNK快捷方式与远程模板Word诱饵攻击乌政军.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Gamaredon借伪装公文LNK快捷方式与远程模板Word诱饵攻击乌政军.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\18b2956ceea0e45e\18b2956ceea0e45e2183dc1590fb306f9431943ed612e110af508d819d2ffd67.vbs"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\18b2956ceea0e45e2183dc1590fb306f9431943ed612e110af508d819d2ffd67.zip"
-attack_surface: ["Windows-VBS-APT-Backdoor", "Windows-Registry-Recon"]
-coercion_mechanisms: ["ukrainian-official-doc-post-stage-vbs"]
-evasion_techniques: ["105kb-polymorphic-junk-vbs-loops", "english-word-plus-3char-var-factory", "dynamic-createobject-regread-curl"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\18b2956ceea0e45e\\18b2956ceea0e45e2183dc1590fb306f9431943ed612e110af508d819d2ffd67.vbs"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\18b2956ceea0e45e2183dc1590fb306f9431943ed612e110af508d819d2ffd67.zip"
+attack_surface: ["windows-vbs-backdoor", "registry-recon"]
+coercion_mechanisms: ["official-doc-decoy-post-stage"]
+evasion_techniques: ["105kb-junk-loop-vbs", "dynamic-createobject-http"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Gamaredon借伪装公文LNK快捷方式与远程模板Word诱饵攻击乌政军.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # 俄 FSB 关联 Gamaredon / Pterodo APT 2025-11 105KB 垃圾循环与注册表读取 payload.vbs 实样
 
 > **实测定位**：Wave 40 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,25 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 - **诱导心理机制**：`ukrainian-official-doc-post-stage-vbs`
 - **对抗逃逸特征**：`105kb-polymorphic-junk-vbs-loops`, `english-word-plus-3char-var-factory`, `dynamic-createobject-regread-curl`
 - **分层落地判定**：`SG` 针对 `>80 KB` `.vbs` 呈 `<英文词><3字符>` 垃圾循环结构 + 动态 `CreateObject(变量).RegRead` 组合直接识别 Gamaredon 多态框架；`HSDR` 在 `wscript.exe` 频繁读取系统标识注册表并调用 `curl`/HTTP 外联动态 DNS 时阻断；`3B-Agent` 关联俄乌鱼叉链条高危告警。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 样本本体为纯脚本后阶段载荷，不含任何 UI/页面级诱导面，SG 层只能覆盖其 RegRead 与远程 HTTP 拉取的静默行为语义，属链路末段而非诱导起点。
+- **落盘二进制精确校验**：`SHA-256 = 18b2956ceea0e45e2183dc1590fb306f9431943ed612e110af508d819d2ffd67` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/18b2956ceea0e45e/18b2956ceea0e45e2183dc1590fb306f9431943ed612e110af508d819d2ffd67.vbs)
+
+**实证复核摘要**：Gamaredon/Pterodo 投递链后阶段 VBS 载荷，字节级 SHA-256 与 MD 完全一致，可读文本中同时可见垃圾循环、动态 CreateObject/RegRead 注册表读取与向 workers.dev 及裸 IP 的 HTTP 回传，恶意属性与家族归属核验无误。静态边界为本文件仅为链路末段脚本，Ukraine 公文诱饵的胁迫面存在于父事件，故本样本自身不具备可独立标注的 UI 诱导层。
+
+**本地磁盘实测证据锚点**：
+- 全文 printable_ratio=1.0 的可读 VBS，`for ... to 174` / `Randomize` / `losskDn(Int((UBound(losskDn)+1)*Rnd()))` 构成 108103 字节的垃圾空转填充，印证 MD 所述 105KB 多态垃圾循环。
+- 尾部出现 `CreateObject(shortestWc9).RegRead(anyhowE4m)` 与 `examDf1.setRequestHeader`，硬编码 C2 为 hxxp://77[.]110[.]107[.]165 及 hxxps://broken-dust-20eb[.]bnxaz24270[.]workers[.]dev。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 的 coercion_mechanisms 仅一条且归属上游投递阶段，本 VBS 本体无表单/弹窗类胁迫元素，诱导面在父事件而非此文件
+<!-- CLAUDE_AUDIT_END -->

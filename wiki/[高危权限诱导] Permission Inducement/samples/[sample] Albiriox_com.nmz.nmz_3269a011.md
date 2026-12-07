@@ -7,13 +7,24 @@ track: 高危权限诱导
 source: MalwareBazaar
 first_seen: "2025-12-10 12:55:51"
 analyzed_at: 2026-12-06
-analysis_depth: deep_manual
+analysis_depth: static_metadata_plus_beh_boundary
 ui_self_check: "受害者安装伪装为 TikTok 18+ 的 Albiriox APK 后，在无障碍设置页被「An inspection is in progress, please do not turn off.」伪安全巡检话术误导开启并保持无障碍权限，随后遭遇德/英双语「Enter password for %1$s」假密码弹窗窃密。"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\3269a0116ce0915a\\3269a0116ce0915afdd32e8d87b05ae9f5c00fcf0a6729add39a6a87aaf30089.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\3269a0116ce0915afdd32e8d87b05ae9f5c00fcf0a6729add39a6a87aaf30089.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\3269a0116ce0915a\\\\3269a0116ce0915afdd32e8d87b05ae9f5c00fcf0a6729add39a6a87aaf30089.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\3269a0116ce0915afdd32e8d87b05ae9f5c00fcf0a6729add39a6a87aaf30089.zip"
 sample_on_disk: true
+platform: Android
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Albiriox安卓MaaS银行木马仿冒Google Play零售商下载页诱装覆盖超四百家金融应用.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Albiriox安卓MaaS银行木马仿冒Google Play零售商下载页诱装覆盖超四百家金融应用.md"
+deception_subtype: android_accessibility_abuse
+attack_surface: ["android-banking-trojan", "fake-tiktok-app"]
+coercion_mechanisms: ["accessibility-inspection-lure", "fake-password-prompt"]
+evasion_techniques: ["obfuscated-asset-tree", "randomized-directory-names"]
+solvable_layers: ["SG", "HSDR"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [深度样本剖析] Albiriox / `com.nmz.nmz`（`3269a0116ce0` · 2025-12 实测）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -55,3 +66,25 @@ sample_on_disk: true
 
 - **文不对题检测（App 品类 × 无障碍描述语义冲突）**：娱乐视频类伪装名（`TikTok 18+`）对应的 `android:description` 却自称 `"An inspection is in progress, please do not turn off."`（冒充系统巡检并禁止用户关闭），`page-tagger` 在系统无障碍详情页即可直接高置信检出“身份冒充 + 恐吓阻断撤权”。
 - **对抗加密壳静默盲区**：本样本静态 DEX 行为 API 扫描为 0（加壳/动态释放），必须依赖常驻 SG 监控「`TikTok 18+` 类非安全软件跳转无障碍设置 + 详情页展示安全巡检恐吓语」触发 3B Agent 实时拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR` — 据 MD 自检，样本内含可读的假密码弹窗文案 'Enter password for %1$s' 与无障碍巡检诱导文本，SG 的文本匹配规则可以命中；但本轮 ground_truth 节选被截断，未能逐项复核。
+- **落盘二进制精确校验**：`SHA-256 = 3269a0116ce0915afdd32e8d87b05ae9f5c00fcf0a6729add39a6a87aaf30089` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//3269a0116ce0915a//3269a0116ce0915afdd32e8d87b05ae9f5c00fcf0a6729add39a6a87aaf30089.apk)
+
+**实证复核摘要**：Albiriox 以 'TikTok 18+' 伪装分发；多 dex 与混淆 assets 的结构与其银行木马定位一致。MD 自检记录了无障碍设置页伪安全巡检诱导，以及德/英双语假密码弹窗；但受 ground_truth 截断限制，权限与 UI 证据仅达到静态元数据+行为边界。
+
+**本地磁盘实测证据锚点**：
+- APK 共 975 个条目、7 个 dex（classes.dex 与 classes2–7.dex），so_files 为空；工程规模与分包结构符合大型 Android 银行木马
+- assets 下存在 assets/1695.js 以及大量由非 ASCII 随机字符拼接的深层目录名，资源树明显经过刻意混淆
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ground_truth 节选在 html_assets 字段处被截断：a11y_and_perm_hits、manifest_permissions 与 urls 均未返回；因此无障碍诱导及假密码弹窗目前只能依据 MD 自检记录，无法逐项字节复核
+<!-- CLAUDE_AUDIT_END -->

@@ -18,5 +18,3 @@
 * [FortiGuard Labs: The TTF Trap — A Global Campaign of a Low-Detection Lua Loader (2026-03)](https://www.fortinet.com/blog/threat-research/the-ttf-trap-a-global-campaign-of-a-low-detection-lua-loader)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] WinVBS_XWorm_2026Dec_PurchaseOrderXlsVBS_384077a9|[sample] WinVBS_XWorm_2026Dec_PurchaseOrderXlsVBS_384077a9（2026-12-05 XWorm外贸采购单双扩展名Purchase order and company details_0303_xls.vbs：混淆VBScript与提权加载远控）]]（`sha256:384077a90363` · 本地实样已落盘）
-- [[samples/[sample] WinLNK_XWorm_2026Nov_ScancopyPOLNK_d4970278|[sample] WinLNK_XWorm_2026Nov_ScancopyPOLNK_d4970278（2026-11-11 XWorm假扫描件采购单OrderPO_LG7658.lnk：描述伪装Scancopy_pdf+最小化cmd/certutil）]]（`sha256:d497027812a5` · 本地实样已落盘）

@@ -3,19 +3,26 @@ title: "[sample] SpyAgent (yps.eton.application / 0277b538) 阿拉伯语来电�
 category: "[高危权限诱导] Permission Inducement"
 date: "2026-12-06"
 family: "SpyAgent"
-platform: "Android"
-sha256: "0277b5385bcc033e01966990d356dc643814828e23c4a51be3bc7d1629545c5c"
+platform: Android
+sha256: 0277b5385bcc033e01966990d356dc643814828e23c4a51be3bc7d1629545c5c
 package: "yps.eton.application"
-parent_event: "../[事件] SpyAgent伪装政务银行与流媒体应用诱授相册权限并用OCR窃助记词.md"
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\SpyAgent__0277b5385b.apk"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] SpyAgent伪装政务银行与流媒体应用诱授相册权限并用OCR窃助记词.md"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\SpyAgent__0277b5385b.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\SpyAgent__0277b5385b"
 sample_on_disk: true
-attack_surface: ["android_accessibility", "android_device_admin", "android_embedded_apk_dropper", "android_keylogger"]
-coercion_mechanisms: ["zero_text_cold_start_direct_jump", "unconditional_chain_device_admin_to_a11y", "refusal_relaunch_a11y_settings"]
-evasion_techniques: ["translucent_no_content_activity", "self_hide_launcher_icon", "empty_device_admin_explanation", "no_a11y_meta_xml", "embedded_legit_apk_decoy"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] SpyAgent伪装政务银行与流媒体应用诱授相册权限并用OCR窃助记词.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] SpyAgent (`yps.eton.application` / `0277b538`) 阿拉伯语来电识别零文案串联设备管理员与无障碍全量键盘记录逆向剖析
 
 ## 1. 样本元数据与本地落盘路径
@@ -47,3 +54,22 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 ## 4. 面向检测体系的分层可解决性与评审边界
 
 - **SG + HSDR + 3B-Agent（可稳检 ✅；纯单页文本检测易失效 ⚠️）**：因为应用内**没有任何一句话的引导文案（Zero-Text Jump）**，单纯对应用内界面做文本 NLP 分类无法触发；但 **HSDR** 在动作时序上可直接捕获“透明空 Activity 0 步链式拉起 `DeviceAdmin` → 拒绝后立即无条件跳 `ACCESSIBILITY_SETTINGS` + 自禁用桌面入口”，叠加 **SG** 的 10 项全量隐私权限与 `res/raw` 嵌包 APK 特征可 100% 检出。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 651,600 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 0277b5385bcc033e01966990d356dc643814828e23c4a51be3bc7d1629545c5c` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/SpyAgent__0277b5385b.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 651,600 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, READ_CONTACTS，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 651,600 字节），packer_hits 为空，AndroidManifest 声明 33 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, READ_CONTACTS, READ_SMS, RECEIVE_SMS, SEND_SMS。
+<!-- CLAUDE_AUDIT_END -->

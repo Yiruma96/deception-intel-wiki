@@ -1,23 +1,28 @@
 ---
 title: "macOS 2026-04 AmosStealer 35.6 KB AppleScript（无取消按钮 System Preferences 密码框 + 替换 Ledger Live 本地重签实样）"
 type: sample-analysis
-track: "密码框诱导"
-platform: "macOS"
+track: 密码框诱导
+platform: macOS
 family: "AmosStealer-AppleScript"
-sha256: "6f33360d3a3dc60454a64d74e1ac586f6a184b3886df46471b10e520c5fe0644"
+sha256: 6f33360d3a3dc60454a64d74e1ac586f6a184b3886df46471b10e520c5fe0644
 first_seen: "2026-04-15"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\6f33360d3a3dc604\6f33360d3a3dc60454a64d74e1ac586f6a184b3886df46471b10e520c5fe0644.vba"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\6f33360d3a3dc60454a64d74e1ac586f6a184b3886df46471b10e520c5fe0644.zip"
-parent_page: "[事件] macOS假CleanMyMac与钱包替换后弹出假Ledger Live三步恢复向导窃助记词.md"
-attack_surface: ["macOS-AppleScript-Password-Modal", "macOS-Crypto-Wallet-App-Trojanization", "macOS-Keychain-Credential-Theft"]
-coercion_mechanisms: ["single-button-no-cancel-system-preferences-modal", "fake-update-settings-to-launch-pretext", "trojanized-ledger-live-seed-harvesting"]
-evasion_techniques: ["local-adhoc-codesign-re-signing", "dscl-live-password-verification", "150s-timeout-giving-up-modal"]
-solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\6f33360d3a3dc604\\6f33360d3a3dc60454a64d74e1ac586f6a184b3886df46471b10e520c5fe0644.vba"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\6f33360d3a3dc60454a64d74e1ac586f6a184b3886df46471b10e520c5fe0644.zip"
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] macOS假CleanMyMac与钱包替换后弹出假Ledger Live三步恢复向导窃助记词.md"
+attack_surface: ["macos-applescript-dropper", "crypto-wallet-replacement"]
+coercion_mechanisms: ["no-cancel-password-dialog", "fake-update-settings-pretext"]
+evasion_techniques: ["adhoc-codesign-resign", "timeout-giveup-modal"]
+solvable_layers: ["SG", "HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] macOS假CleanMyMac与钱包替换后弹出假Ledger Live三步恢复向导窃助记词.md"
+deception_subtype: ui_fake_password_modal
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # macOS 2026-04 AmosStealer 35.6 KB AppleScript（无取消按钮 System Preferences 密码框 + 替换 Ledger Live 本地重签实样）
 
 ## 1. 样本档案与本地落盘索引
@@ -53,3 +58,26 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + page-tagger + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 静态命中 `display dialog ... with hidden answer` + `System Preferences` + `dscl` + `codesign -f -d -s -`；`HSDR` 阻断 `osascript` 弹窗后修改 `/Applications/*.app` 并调用 `codesign`；`page-tagger` 识别非系统进程弹出的无取消按钮密码模态框。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`ui_fake_password_modal`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 该脚本为 pure 明文 AppleScript（printable_ratio=1.0），其中的 shell 调用、C2 域名与重签逻辑都能被静态检出，因此含 SG，但脚本中段的密码模态部分仍需补充实测证据。
+- **落盘二进制精确校验**：`SHA-256 = 6f33360d3a3dc60454a64d74e1ac586f6a184b3886df46471b10e520c5fe0644` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/6f33360d3a3dc604/6f33360d3a3dc60454a64d74e1ac586f6a184b3886df46471b10e520c5fe0644.vba)
+
+**实证复核摘要**：这是一个纯文本 AppleScript 钱包替换器，实测确认会替换 Ledger Live 本体、进行 adhoc 重签以及回连 nvoaagent[.]com，恶意性证据确凿。假密码弹窗是该脚本的核心诱导叙事，但当前 ground_truth 节选未覆盖该段代码，因此需按实测证据重写，并补回密码模态的字节级佐证。
+
+**本地磁盘实测证据锚点**：
+- 实测 35,607 字节的明文 AppleScript，text_tail 含 rm -rf 与 mv 替换 Ledger Live 路径，并执行 codesign -f -d -s - 进行本地 adhoc 重签
+- 实测 C2 为 hxxps://nvoaagent[.]com/ledger/ 系列路径；text_head 含 mdls 文件尺寸枚举与 mkdir 辅助函数
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ground_truth 未提供 ui_pwd_hits、has_pwd_input 字段，无取消按钮的 System Preferences 密码框与 dscl 实时校验仅见于 MD 叙述，未在实测节选中确认
+- MD 的 150 秒超时放弃模态与三步恢复向导等细节需补充可用字节比对的证据
+<!-- CLAUDE_AUDIT_END -->

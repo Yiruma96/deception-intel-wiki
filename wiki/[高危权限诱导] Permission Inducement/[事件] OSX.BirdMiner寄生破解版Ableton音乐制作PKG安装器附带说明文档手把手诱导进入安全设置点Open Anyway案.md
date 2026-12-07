@@ -31,4 +31,3 @@ Malwarebytes（Thomas Reed）与Objective-See披露专门针对高性能Mac音�
 - [LoudMiner & BirdMiner: Cross-Platform QEMU Virtual Machine Mining in Cracked macOS VST Software - ESET](https://www.eset.com/blog/en/research/loudminer-mining-cracked-vst-software/)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[[sample] OSX_BirdMiner_AntiActivityMonitor_904ad9bc]] — 真实 Objective-See `BirdMiner.zip` 实测套件（`arachnoidal` `904ad9bc506a` + 守护脚本 `tonsillith`），借盗版音乐软件附带图文指导点击 `Open Anyway` 落地，内藏 QEMU 虚拟机挖矿并通过 `pgrep "Activity Monitor"` 在用户打开活动监视器瞬间自动 `launchctl unload` 隐身。

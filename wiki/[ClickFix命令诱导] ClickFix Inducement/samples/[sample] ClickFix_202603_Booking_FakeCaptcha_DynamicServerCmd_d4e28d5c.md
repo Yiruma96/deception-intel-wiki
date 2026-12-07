@@ -1,22 +1,27 @@
 ---
 title: "ClickFix 2026-03 Booking 假人机校验页（服务端动态下发剪贴板指令 + 全局 copy 事件劫持实样）"
 type: sample_analysis
-track: "ClickFix"
-platform: "Windows"
+track: ClickFix命令诱导
+platform: Windows
 family: "Booking-ClickFix-FakeCaptcha"
-sha256: "d4e28d5cfe20cb35af70f03deb0855247fdc388108163d1c733beb49cb849c53"
+sha256: d4e28d5cfe20cb35af70f03deb0855247fdc388108163d1c733beb49cb849c53
 first_seen: "2026-03-18"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] ClickFix 假Booking.com酒店客服订单异常与住客二次盗刷攻击.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] ClickFix 假Booking.com酒店客服订单异常与住客二次盗刷攻击.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\d4e28d5cfe20cb35\d4e28d5cfe20cb35af70f03deb0855247fdc388108163d1c733beb49cb849c53.html"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\d4e28d5cfe20cb35af70f03deb0855247fdc388108163d1c733beb49cb849c53.zip"
-attack_surface: ["Web-ClickFix-Clipboard", "Web-FakeCaptcha-Social-Engineering"]
-coercion_mechanisms: ["fake-human-verification-captcha", "hotel-booking-urgency-lure"]
-evasion_techniques: ["server-side-dynamic-command-fetch", "global-copy-event-hijack", "contextmenu-rightclick-blocking"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\d4e28d5cfe20cb35\\d4e28d5cfe20cb35af70f03deb0855247fdc388108163d1c733beb49cb849c53.html"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\d4e28d5cfe20cb35af70f03deb0855247fdc388108163d1c733beb49cb849c53.zip"
+attack_surface: ["web-fake-captcha-clipboard-lure", "clipboard-command-injection"]
+coercion_mechanisms: ["fake-human-verification-captcha", "clipboard-paste-instruction"]
+evasion_techniques: ["global-copy-event-hijack", "contextmenu-suppression"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_page: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] ClickFix 假Booking.com酒店客服订单异常与住客二次盗刷攻击.md"
+deception_subtype: clickfix_clipboard_lure
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # ClickFix 2026-03 Booking 假人机校验页（服务端动态下发剪贴板指令 + 全局 copy 事件劫持实样）
 
 > **实测定位**：Wave 38 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -55,3 +60,27 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`fake-human-verification-captcha`, `hotel-booking-urgency-lure`
 - **对抗逃逸特征**：`server-side-dynamic-command-fetch`, `global-copy-event-hijack`, `contextmenu-rightclick-blocking`
 - **分层落地判定**：`SG` 针对假 Captcha 页面同时含 `?command=1` 动态指令拉取 + 全局 `copy` 事件覆盖剪贴板 + `contextmenu` 禁用特征判黑（无需看到静态 PowerShell 原文）；`page-tagger` 识别“Checking if you are human + Win+R 键盘指引”；`HSDR` 与 `3B-Agent` 在端侧 `Win+R` 运行框拦截来源为浏览器剪贴板的命令执行。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`clickfix_clipboard_lure`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 假验证码 DOM 与剪贴板劫持脚本均为明文，SG 可识别诱饵壳层；最终执行命令未落盘，宿主侧 HSDR 可解性只能部分成立。
+- **落盘二进制精确校验**：`SHA-256 = d4e28d5cfe20cb35af70f03deb0855247fdc388108163d1c733beb49cb849c53` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/d4e28d5cfe20cb35/d4e28d5cfe20cb35af70f03deb0855247fdc388108163d1c733beb49cb849c53.html)
+
+**实证复核摘要**：该样本为 19,648 字节明文 HTML，SHA-256 与落盘一致，标题为「Checking if you are human」，含 .verify-main、.checkbox-window 等假人机校验样式且 has_pwd_input 为 false。脚本全局拦截 copy 事件并将 command 写入剪贴板（注释「Global copy intercepted (IE), command set to clipboard」），同时 preventDefault 屏蔽右键菜单，符合 ClickFix 剪贴板诱导范式。ground_truth 未捕获实际命令文本与任何绝对 URL，原 MD 的 Booking.com 酒店场景与服务端动态下发结论需重写证据，但 ClickFix 子赛道归类成立。
+
+**本地磁盘实测证据锚点**：
+- text_head 标题为 Checking if you are human，含 .verify-main、.checkbox-window 等假人机校验样式
+- text_tail 显示全局 copy 拦截：Global copy intercepted (IE), command set to clipboard；contextmenu 被 preventDefault 屏蔽（Context menu prevented）
+- 样本 19,648 字节、SHA-256 与文件名一致，urls 为空数组、has_pwd_input 为 false，未见 Booking 品牌字样
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 原 MD 的 Booking.com 酒店订单/住客紧急诱饵语汇未出现在 ground_truth 头部片段，仅见通用「Checking if you are human」假验证码标题
+- 「服务端动态下发剪贴板指令」缺乏字节支撑：ground_truth 的 urls 为空数组，未捕获任何命令下发端点或绝对 URL
+<!-- CLAUDE_AUDIT_END -->

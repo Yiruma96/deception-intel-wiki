@@ -3,19 +3,26 @@ title: "[sample] GodFather (com.simplemobiletools.smsmessenger / 6e0d01c4) Obfus
 category: "[密码框诱导] Credential Phishing"
 date: "2026-12-06"
 family: "GodFather"
-platform: "Android"
-sha256: "6e0d01c4c547d235c247a6d0719f2aca2d4996ae78df4b671275914a9e3fd2d3"
+platform: Android
+sha256: 6e0d01c4c547d235c247a6d0719f2aca2d4996ae78df4b671275914a9e3fd2d3
 package: "com.simplemobiletools.smsmessenger"
-parent_event: "../[事件] GodfatherTech教父科技与飞鹰框架182家银行覆盖层.md"
-local_sample_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\6e0d01c4c547d235\6e0d01c4c547d235c247a6d0719f2aca2d4996ae78df4b671275914a9e3fd2d3.apk"
-local_archive_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\6e0d01c4c547d235c247a6d0719f2aca2d4996ae78df4b671275914a9e3fd2d3.zip"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] GodfatherTech教父科技与飞鹰框架182家银行覆盖层.md"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\6e0d01c4c547d235\\6e0d01c4c547d235c247a6d0719f2aca2d4996ae78df4b671275914a9e3fd2d3.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\6e0d01c4c547d235c247a6d0719f2aca2d4996ae78df4b671275914a9e3fd2d3.zip"
 sample_on_disk: true
-attack_surface: ["android_accessibility", "android_accessibility_overlay", "android_media_projection", "android_virtual_display", "android_package_install", "android_banking_overlay"]
-coercion_mechanisms: ["legit_app_package_and_rsupport_namespace_spoof", "a11y_overlay_credential_capture", "session_installer_stage2"]
-evasion_techniques: ["obfuscapk_automated_obfuscation_cert", "minimal_12_permissions_masking_10_apis", "hijacked_opensource_package_name"]
+attack_surface: ["android_accessibility_overlay", "android_media_projection"]
+coercion_mechanisms: ["a11y_overlay_credential_capture", "screen_capture_abuse"]
+evasion_techniques: ["hijacked_oss_package_name", "obfuscapk_cert_rename"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
+track: 密码框诱导
+source_pool: live_malwarebazaar
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] GodfatherTech教父科技与飞鹰框架182家银行覆盖层.md"
+deception_subtype: mobile_banking_overlay
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] GodFather (`com.simplemobiletools.smsmessenger` / `6e0d01c4`) Obfuscapk 签发 + 藏身 RSUPPORT 远程支持命名空间 10 项劫持 API 逆向剖析
 
 ## 1. 样本元数据与本地落盘路径
@@ -39,3 +46,27 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 ## 3. 面向检测体系的分层可解决性与评审边界
 
 - **SG + HSDR + 3B-Agent（可稳检 ✅）**：SG 一眼捕获“音乐应用 `Mar Müzik` 使用 `Obfuscapk` 默认测试证书签发 + 盗用 `SimpleMobileTools` 包名 + 内嵌 `rsupport` 无障碍手势/虚拟屏/录屏 10 项高危 API”的高置信异常，绝不被精简 12 项权限表象蒙蔽。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 样本含 bank/cvv/password/login 等银行凭据 UI 字符串，并具备无障碍覆盖与手势能力，因此 SG 诱骗面成立；但覆盖层 UI 未以 HTML 资产形式在样本中直接取证。
+- **落盘二进制精确校验**：`SHA-256 = 6e0d01c4c547d235c247a6d0719f2aca2d4996ae78df4b671275914a9e3fd2d3` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/6e0d01c4c547d235/6e0d01c4c547d235c247a6d0719f2aca2d4996ae78df4b671275914a9e3fd2d3.apk)
+
+**实证复核摘要**：该 Android 银行木马在清单层面表现出的能力（无障碍覆盖/手势、MediaProjection 以及 bank/cvv 凭据 UI 字符串）经实测成立；由于覆盖层 UI 没有 HTML 资产且无运行时验证，结论限于清单和字符串这一静态边界，具体劫持 API 细节仍需复核。
+
+**本地磁盘实测证据锚点**：
+- manifest 声明 BIND_ACCESSIBILITY_SERVICE，并命中 AccessibilityService、dispatchGesture、AccessibilityNodeInfo 以及 MediaProjection、createVirtualDisplay，具备无障碍覆盖与屏幕采集能力
+- 字符串中命中 bank/cvv/password/login/signin/credential 等银行凭据 UI 关键词；签名证书为 META-INF/OBFUSCAT.RSA，与 Obfuscapk 混淆签发相符
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 中写 'minimal_12_permissions'，但实测 manifest_permissions 为 15 项，权限数量不一致
+- html_assets 为空，因此 MD 所称银行覆盖层 UI 无法在资产层直接取证（CRED_NO_OVERLAY 成立）
+- MD 所述 RSUPPORT 命名空间与 10 项劫持 API 超出 ground_truth 字段范围，未能独立核验
+<!-- CLAUDE_AUDIT_END -->

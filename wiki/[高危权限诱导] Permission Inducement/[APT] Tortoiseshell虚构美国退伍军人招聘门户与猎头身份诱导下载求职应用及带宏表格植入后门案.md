@@ -31,5 +31,3 @@ ui_self_check: "退伍军人与防务求职者在虚构的退伍军人招聘网�
 - [Taking Action Against Hackers in Iran (Tortoiseshell) - Meta Security](https://about.fb.com/news/2021/07/taking-action-against-hackers-in-iran/)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] Windows_202611_STRRAT_JavaRAT_ProductSpecs_OLE2Macro_XLS_801e412d|Windows 2026-11 STRRAT（首次入库 Java 远控）产品规格书 Product_specifications.xls（OLE2 ThisWorkbook + wscript.shell 实样）]]（`801e412d7dfe` · `Windows` · 本地实样已落盘）
-- [[samples/[sample] Windows_202611_SpanishWireTransfer_Transferencia_Xlsm_MacroDownloader_8a8aafcf|Windows 2026-11 西语银行转账诱饵 Transferencia.xlsm（Workbook_Open + WScript.Shell + xmlhttp + ADODB.Stream 实样）]]（`8a8aafcfe245` · `Windows` · 本地实样已落盘）

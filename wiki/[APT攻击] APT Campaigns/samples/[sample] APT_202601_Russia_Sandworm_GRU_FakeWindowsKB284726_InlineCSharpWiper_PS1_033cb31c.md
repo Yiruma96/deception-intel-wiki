@@ -1,23 +1,28 @@
 ---
 title: "APT 2026-01 俄 GRU Sandworm（首次入库组织）假微软补丁 KB284726.ps1（内联 C# RandomByteWriter 覆写擦除器 + 自删重启实样）"
 type: sample-analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "Sandworm-GRU-KBWiper-PS1"
-sha256: "033cb31c081ff4292f82e528f5cb78a503816462daba8cc18a6c4531009602c2"
+sha256: 033cb31c081ff4292f82e528f5cb78a503816462daba8cc18a6c4531009602c2
 first_seen: "2026-01-30"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\033cb31c081ff429\033cb31c081ff4292f82e528f5cb78a503816462daba8cc18a6c4531009602c2.ps1"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\033cb31c081ff4292f82e528f5cb78a503816462daba8cc18a6c4531009602c2.zip"
-parent_page: "[APT] APT28（Forest Blizzard）Operation RoundPress Webmail XSS静默窃密.md"
-attack_surface: ["Windows-PowerShell-InlineCSharp-Wiper", "Fake-WindowsUpdate-KB-Masquerade"]
-coercion_mechanisms: ["fake-microsoft-kb284726-security-patch-lure"]
-evasion_techniques: ["inline-csharp-addtype-in-memory-compilation", "random-32byte-file-overwrite-wiper", "self-delete-and-immediate-shutdown-r-t0"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\033cb31c081ff429\\033cb31c081ff4292f82e528f5cb78a503816462daba8cc18a6c4531009602c2.ps1"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\033cb31c081ff4292f82e528f5cb78a503816462daba8cc18a6c4531009602c2.zip"
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT28（Forest Blizzard）Operation RoundPress Webmail XSS静默窃密.md"
+attack_surface: ["Windows-PowerShell-inline-CSharp", "fake-KB-update-wiper"]
+coercion_mechanisms: ["fake-security-patch-lure"]
+evasion_techniques: ["in-memory-Add-Type-compilation", "random-overwrite-self-delete"]
+solvable_layers: ["HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] APT28（Forest Blizzard）Operation RoundPress Webmail XSS静默窃密.md"
+deception_subtype: other
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # APT 2026-01 俄 GRU Sandworm（首次入库组织）假微软补丁 KB284726.ps1（内联 C# RandomByteWriter 覆写擦除器 + 自删重启实样）
 
 ## 1. 样本档案与本地落盘索引
@@ -51,3 +56,25 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 针对 PowerShell 内联 C# 含 `FileMode.Open/FileAccess.Write` 随机覆写循环 + 自删除 + `shutdown /r /t 0` 100% 静态判黑；`HSDR` 对短时间高频覆写用户文件及 `shutdown /r /t 0` 强制熔断。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`other`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 脚本无任何可视 UI 或文案，仅以假补丁文件名伪装，SG 不适用。
+- **落盘二进制精确校验**：`SHA-256 = 033cb31c081ff4292f82e528f5cb78a503816462daba8cc18a6c4531009602c2` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/033cb31c081ff429/033cb31c081ff4292f82e528f5cb78a503816462daba8cc18a6c4531009602c2.ps1)
+
+**实证复核摘要**：2,746 字节纯文本 PS1 经头尾核验为假补丁伪装的覆写擦除器：内联 C# 随机覆写、随机改名、自删并立即重启；属无 UI 的后台破坏载荷而非密码框诱骗。
+
+**本地磁盘实测证据锚点**：
+- text_head 内联 C# RandomByteWriter，WriteRandomBytes 以 32 字节随机块从头覆写文件
+- text_tail 显示随机 4 字母改名后覆写、删除 KB284726.ps1 自清并执行 `shutdown /r /t 0` 立即重启
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD parent_page 指向 APT28 Operation RoundPress，与样本 Sandworm 家族归属不一致
+<!-- CLAUDE_AUDIT_END -->

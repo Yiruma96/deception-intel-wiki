@@ -1,34 +1,28 @@
 ---
 title: "[sample] Android_GhostClicker_AssistiveTouch_ZeroA11y_FakeGMSAdmin_4dd7e249（GhostClicker免无障碍实样Assistive Touch：冷启动悬浮窗无限逼权循环+双设备管理器寄生伪包com.google.android.gms.logs）"
 category: 高危权限诱导
-platform: Android/APK
+platform: Android
 family: GhostClicker
 sha256: 4dd7e249e5202c8fa6b53f3674547982adfaf773035d38beea45f39f9bdd4e77
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\GhostClicker__4dd7e249e5.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\GhostClicker__4dd7e249e5.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\GhostClicker__4dd7e249e5"
 source_pool: Pool02_UTG_NoA11y
-attack_surface:
-  - android_overlay_permission_refusal_loop
-  - android_fake_gms_device_admin
-  - android_dynamic_dex_loader
-coercion_mechanisms:
-  - cold_start_infinite_overlay_permission_loop
-  - fake_gms_plus_service_device_admin_camouflage
-evasion_techniques:
-  - zero_accessibility_manifest_declaration
-  - spoofed_com_google_android_gms_logs_component_pkg
-  - dual_device_admin_receivers_abc_string_reuse
-solvable_layers:
-  - SG
-  - HSDR
-  - page-tagger
-  - 3B-Agent
-parent_event: "[事件] GhostClicker伪装闪光来电提醒应用借功能开关诱开无障碍与伪造GMS组件广告点击案.md"
+attack_surface: ["android_overlay_window", "device_admin_abuse"]
+coercion_mechanisms: ["assistive_touch_disguise", "permission_loop"]
+evasion_techniques: ["zero_a11y_declaration", "fake_gms_component"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] GhostClicker伪装闪光来电提醒应用借功能开关诱开无障碍与伪造GMS组件广告点击案.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-31
+track: 高危权限诱导
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] GhostClicker伪装闪光来电提醒应用借功能开关诱开无障碍与伪造GMS组件广告点击案.md"
+deception_subtype: android_zero_a11y_dropper
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # [sample] Android_GhostClicker_AssistiveTouch_ZeroA11y_FakeGMSAdmin_4dd7e249（GhostClicker免无障碍实样Assistive Touch：冷启动悬浮窗无限逼权循环+双设备管理器寄生伪包com.google.android.gms.logs）
 
 > **一句话画像**：`GhostClicker` **零无障碍变体**实样 `Assistive Touch`（`dto.assistivetouch.touch`，21 项权限，`a11y=0`、`admin=2`）：Manifest **彻底不声明无障碍服务**，转而在冷启动对 `SYSTEM_ALERT_WINDOW` 悬浮窗权限实施**拒绝即无限重跳的死循环逼权**，并将 **2 枚恶意 `DeviceAdminReceiver` 寄生在仿冒 Google Play 服务的 `com.google.android.gms.logs` 命名空间下**（标签写作 `Plus Service` 并复用 AndroidX 资源键）配合加密 `DexClassLoader` 隐藏真实攻击链。
@@ -65,3 +59,27 @@ wave: overnight-wave-31
   - **SG（静态图谱）**：直接检出非 Google 签名 APK 内部声明 `com.google.android.gms.*` 设备管理器组件且同一应用注册 2 枚 `DeviceAdminReceiver` + `DexClassLoader`。
   - **HSDR（高敏行为识别）**：检测冷启动拒绝悬浮窗权限后的无限重跳死循环及随后触发伪 GMS `Plus Service` 设备管理激活。
   - **page-tagger / 3B-Agent**：在辅助触控工具引导授权与伪装 GMS 管理员弹窗处精准拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — password/cvv/credit_card 类字符串与 doubleclick MRAID 广告 SDK 资源混杂，实测无任何 UI 密码框，SG 不成立。
+- **落盘二进制精确校验**：`SHA-256 = 4dd7e249e5202c8fa6b53f3674547982adfaf773035d38beea45f39f9bdd4e77` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/GhostClicker__4dd7e249e5.apk)
+
+**实证复核摘要**：1.77MB 单 dex 样本以悬浮窗加设备管理器实现逼权与寄生，未声明无障碍服务，按零无障碍投放类重归类；UI 密码类字符串与广告 SDK 资源混杂，实际假弹窗/覆盖层证据不足，且“动态 dex”说法与单 dex 实测不符。
+
+**本地磁盘实测证据锚点**：
+- 1,774,896 字节、单 dex，22 项清单权限含 SYSTEM_ALERT_WINDOW、BIND_DEVICE_ADMIN、WRITE_SETTINGS、DISABLE_KEYGUARD；a11y_and_perm_hits 无 BIND_ACCESSIBILITY_SERVICE / AccessibilityService，仅见 AccessibilityNodeInfo 字符串
+- URL 实测包含 hxxps://googleads[.]g[.]doubleclick[.]net/mads/static/mad/sdk/native/mraid/v2/... 等 MRAID 广告资源，可解释部分密码/信用卡类字符串
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 称动态 dex 加载器，实测仅 1 个 classes.dex（dex_count=1），无法核验
+- ui_pwd_hits 含 password/bank/cvv 等，但 urls 含 doubleclick MRAID 广告资源，字符串很可能来自广告 SDK，需降级表述
+- taxonomy 字段缺失且 platform 标注 Android/APK 非规范值
+<!-- CLAUDE_AUDIT_END -->

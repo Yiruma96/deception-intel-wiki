@@ -1,22 +1,27 @@
 ---
 title: "Web 定向瑞士律所 Excel 加密表钓鱼 HTML（Firebase 图床 + ip-api + Telegram Bot 实时回传实样）"
 type: sample_analysis
-track: "密码框诱导"
-platform: "Web"
+track: 密码框诱导
+platform: Web
 family: "Excel-TelegramBot-Targeted-Phish"
-sha256: "92f42c59dadb796558920c6342f74b448e1deb257296cd1ae654a3165cfe689e"
+sha256: 92f42c59dadb796558920c6342f74b448e1deb257296cd1ae654a3165cfe689e
 first_seen: "2024-08-14"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] Sneaky 2FA Telegram机器人驱动M365 AiTM与BitB伪造弹窗钓鱼.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] Sneaky 2FA Telegram机器人驱动M365 AiTM与BitB伪造弹窗钓鱼.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\92f42c59dadb7965\92f42c59dadb796558920c6342f74b448e1deb257296cd1ae654a3165cfe689e.htm"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\92f42c59dadb796558920c6342f74b448e1deb257296cd1ae654a3165cfe689e.zip"
-attack_surface: ["Web-Credential-Phishing-Form", "Web-Telegram-Bot-Exfil", "Web-Firebase-Asset-Abuse"]
-coercion_mechanisms: ["targeted-swiss-lawfirm-prefill", "fake-protected-excel-invoice-lure", "double-password-error-verification"]
-evasion_techniques: ["firebase-storage-brand-hosting", "telegram-bot-api-direct-exfil", "ip-api-victim-enrichment", "double-extension-xlxs-htm-spoof"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\92f42c59dadb7965\\92f42c59dadb796558920c6342f74b448e1deb257296cd1ae654a3165cfe689e.htm"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\92f42c59dadb796558920c6342f74b448e1deb257296cd1ae654a3165cfe689e.zip"
+attack_surface: ["HTML-credential-form", "Telegram-bot-exfil"]
+coercion_mechanisms: ["targeted-prefilled-identity", "fake-protected-excel-lure"]
+evasion_techniques: ["firebase-storage-asset-hosting", "ip-api-victim-enrichment"]
 solvable_layers: ["SG", "page-tagger", "3B-Agent"]
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Sneaky 2FA Telegram机器人驱动M365 AiTM与BitB伪造弹窗钓鱼.md"
+deception_subtype: web_credential_phishing
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Web 定向瑞士律所 Excel 加密表钓鱼 HTML（Firebase 图床 + ip-api + Telegram Bot 实时回传实样）
 
 > **实测定位**：Wave 38 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -55,3 +60,22 @@ solvable_layers: ["SG", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`targeted-swiss-lawfirm-prefill`, `fake-protected-excel-invoice-lure`, `double-password-error-verification`
 - **对抗逃逸特征**：`firebase-storage-brand-hosting`, `telegram-bot-api-direct-exfil`, `ip-api-victim-enrichment`, `double-extension-xlxs-htm-spoof`
 - **分层落地判定**：`SG` 将本地/网页 `<input type="password">` 页面内嵌 `api.telegram.org/bot*/sendMessage` 设为最高级绝对黑规则（正常商业登录页绝不会向 Telegram Bot 发送用户密码）；`page-tagger` 识别模糊 Excel 采购单遮罩 + 预填企业邮箱 + 首次提交清空密码框的经典双验模式；`3B-Agent` 零误报拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`web_credential_phishing`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, page-tagger, 3B-Agent` — HTML 明文含预填账号、password 表单与 Telegram Bot 回传端点，静态层可完整提取，含 SG。
+- **落盘二进制精确校验**：`SHA-256 = 92f42c59dadb796558920c6342f74b448e1deb257296cd1ae654a3165cfe689e` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/92f42c59dadb7965/92f42c59dadb796558920c6342f74b448e1deb257296cd1ae654a3165cfe689e.htm)
+
+**实证复核摘要**：该页为定向瑞士律所的凭证钓鱼仿页，借 Firebase 图床托管背景素材、Telegram Bot 实时回传所窃凭据；7,931 字节全文可读，静态可完整解出。
+
+**本地磁盘实测证据锚点**：
+- 首段脚本硬编码预填 `urs.lustenberger@lgpartner.ch`，配合标题 `Protected File Sign In` 的加密 Excel 话术
+- 回传链为 hxxps://api[.]telegram[.]org/bot719794…/sendMessage，并以 hxxp://ip-api[.]com/json 补充受害者地理信息
+<!-- CLAUDE_AUDIT_END -->

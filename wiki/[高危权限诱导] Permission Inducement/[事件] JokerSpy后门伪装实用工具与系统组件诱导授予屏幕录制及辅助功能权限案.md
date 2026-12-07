@@ -32,4 +32,3 @@ JokerSpy借木马化二维码工具释放伪装苹果账户助手与安全检查
 
 ### 实测在野样本逆向剖析（直接挂载）
 - [[samples/[sample] macOS_MB_UnsignedTCCSpyMachO_f409b059|[sample] macOS_MB_UnsignedTCCSpyMachO_f409b059（98KB无签名x86_64 macOS TCC监控二进制：直接调用CGEventTap/AXIsProcessTrusted/TCC接口采集屏幕按键）]]（`sha256:f409b059205d` · 本地实样已落盘）
-- [[samples/[sample] macOS_JokerSpy_XProtectCheckTCC_d8950750|[sample] macOS_JokerSpy_XProtectCheckTCC_d8950750（JokerSpy定向后门xcc：伪装XProtectCheck探测AXIsProcessTrusted无障碍与TCC权限+sh.py远控）]]（`sha256:d895075057e4` · 本地实样已落盘）

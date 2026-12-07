@@ -3,19 +3,26 @@ title: "[sample] Octo (com.broughtbluea / 5ad51d42) 伪装土耳其电商Trendyo
 category: "[高危权限诱导] Permission Inducement"
 date: "2026-12-06"
 family: "Octo"
-platform: "Android"
-sha256: "5ad51d421227bc9976e9e9cdb9c37b6461a82e60efe0591a7a7014ec8e1f0379"
+platform: Android
+sha256: 5ad51d421227bc9976e9e9cdb9c37b6461a82e60efe0591a7a7014ec8e1f0379
 package: "com.broughtbluea"
-parent_event: "../[事件] Octo2与Chameleon与Zombinder受限设置绕过及降级锁屏.md"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Octo__5ad51d4212.apk"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Octo2与Chameleon与Zombinder受限设置绕过及降级锁屏.md"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\无障碍权限诱导攻击\\\\datasets\\\\android\\\\样本库\\\\恶意样本\\\\Octo__5ad51d4212.apk"
 local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\Octo__5ad51d4212"
 sample_on_disk: true
-attack_surface: ["android_accessibility", "android_sms_hijack", "android_write_settings", "android_banking_overlay"]
-coercion_mechanisms: ["brand_impersonation_trendyol_ecommerce", "persistent_turkish_notification", "refusal_relaunch_lure_dialog"]
-evasion_techniques: ["native_so_raw_entropy8_dex_loader", "typos_in_turkish_a11y_description", "full_gesture_event_mask_v22_xml"]
-solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+attack_surface: ["android_accessibility", "android_sms_hijack"]
+coercion_mechanisms: ["notification_listener_persistence", "battery_optimization_bypass_lure"]
+evasion_techniques: ["npmanager_packer", "native_so_dex_loader"]
+solvable_layers: ["HSDR", "3B-Agent"]
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Octo2与Chameleon与Zombinder受限设置绕过及降级锁屏.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] Octo (com.broughtbluea / 5ad51d42) 伪装土耳其电商Trendyol+原生壳解密460KB全熵DEX与拒权循环重弹引导逆向剖析
 
 ## 1. 样本元数据与本地落盘路径
@@ -42,3 +49,26 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 
 ## 4. 面向检测体系的分层可解决性与评审边界
 - **端侧运行时 UTG 穿透 8.0 熵原生壳（✅）**：SG 检出“假电商 Trendyol + 全熵 460 KB `res/raw` 密文 + 短信/通话权限 + `xml-v22` 全手势无障碍”；`page-tagger` 与 `HSDR` 在动态解密渲染弹窗及拒权重拉处 100% 截断。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — APK 命中 npmanager 壳且载荷由 libcssjZnypW.so 保护，静态文本/UI 层无任何可提取的 SG 证据，ui_pwd_hits 为空。
+- **落盘二进制精确校验**：`SHA-256 = 5ad51d421227bc9976e9e9cdb9c37b6461a82e60efe0591a7a7014ec8e1f0379` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//无障碍权限诱导攻击//datasets//android//样本库//恶意样本//Octo__5ad51d4212.apk)
+
+**实证复核摘要**：该 APK 在静态边界内可确证具备无障碍服务绑定、设备管理器、短信收发与写设置等高风险权限组合，并叠加 npmanager 壳与多 ABI 原生库，符合无障碍滥用类木马的权限画像。受壳保护限制，具体窃密/覆盖层行为无法字节验证，MD 中银行覆盖层结论应降级为待脱壳确认。
+
+**本地磁盘实测证据锚点**：
+- APK 仅含 1 个 classes.dex，同时打包 4 个 ABI 的 libcssjZnypW.so，packer_hits 命中 npmanager，DEX 层处于壳保护状态
+- a11y_and_perm_hits 同时命中 BIND_ACCESSIBILITY_SERVICE/AccessibilityService、BIND_DEVICE_ADMIN、READ_SMS/RECEIVE_SMS/SEND_SMS 与 WRITE_SETTINGS；ui_pwd_hits 为空数组
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 宣称 attack_surface 含 android_banking_overlay，但 ground_truth 的 ui_pwd_hits 为空，缺少任何 UI 密码框/银行覆盖层的实测支撑
+- MD 标题所述『460KB 全熵 DEX』在 ground_truth 中无 dex_size/熵值字段可核验
+<!-- CLAUDE_AUDIT_END -->

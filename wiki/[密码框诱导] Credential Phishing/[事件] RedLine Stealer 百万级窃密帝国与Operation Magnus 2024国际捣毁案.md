@@ -47,4 +47,3 @@ Europol IOCTA 2025 与 ESET 披露：2024 年 10 月 24 日荷兰警方联合 FB
 - [Days after takedown, ESET Research releases analysis of RedLine Stealer infostealer empire - ESET](https://www.eset.com/us/about/newsroom/press-releases/days-after-takedown-eset-research-releases-analysis-of-redline-stealer-infostealer-empire-4/)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] Windows_202610_RedLineStealer_OrderSamplesDrawing_10ScriptCommentSalad_JS_b3e93fda|Windows 2026-10 RedLineStealer 订单样品图纸 ORDER SAMPLES & DRAWING.js（格鲁吉亚/提非纳/韩/高棉/缅/泰米尔/阿姆哈拉/希伯来/西里尔 10 语系注释反分词实样）]]（`2026-10-26` | `Windows` | `b3e93fda43d7`）

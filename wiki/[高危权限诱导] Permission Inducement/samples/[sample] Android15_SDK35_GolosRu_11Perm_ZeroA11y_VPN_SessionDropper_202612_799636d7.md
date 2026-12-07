@@ -1,22 +1,27 @@
 ---
 title: "Android 15（SDK 35）2026-12 俄语 GolosRu 零无障碍 11 权限投放器（VpnService + Session 实样）"
 type: sample_analysis
-track: "高危权限诱导"
-platform: "Android"
+track: 高危权限诱导
+platform: Android
 family: "GolosRu-SessionDropper"
-sha256: "799636d72b0b0d09b41c971754d248b55045a4cdd14bf903737e95d1a959b52f"
+sha256: 799636d72b0b0d09b41c971754d248b55045a4cdd14bf903737e95d1a959b52f
 first_seen: "2026-12-06"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] 2026年Q2至Q3安卓Mamont与Creduz银行木马大规模转向Dropper壳化分发绕过受限设置统计实证.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] 2026年Q2至Q3安卓Mamont与Creduz银行木马大规模转向Dropper壳化分发绕过受限设置统计实证.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\799636d72b0b0d09\799636d72b0b0d09b41c971754d248b55045a4cdd14bf903737e95d1a959b52f.apk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\799636d72b0b0d09b41c971754d248b55045a4cdd14bf903737e95d1a959b52f.zip"
-attack_surface: ["Android-PackageInstaller-Session-Dropper", "Android-VpnService-Lure"]
-coercion_mechanisms: ["russian-media-voice-app-lure", "percentage-install-progress-coaching"]
-evasion_techniques: ["sdk35-zero-a11y-11perm-dropper", "package-installer-session-restricted-bypass", "obfuscated-r-prefix-arsc-keys"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\799636d72b0b0d09\\799636d72b0b0d09b41c971754d248b55045a4cdd14bf903737e95d1a959b52f.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\799636d72b0b0d09b41c971754d248b55045a4cdd14bf903737e95d1a959b52f.zip"
+attack_surface: ["android_package_installer_dropper", "android_vpn_service_lure"]
+coercion_mechanisms: ["fake_vpn_install_progress_lure"]
+evasion_techniques: ["restricted_settings_session_bypass", "minimal_dex_footprint"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] 2026年Q2至Q3安卓Mamont与Creduz银行木马大规模转向Dropper壳化分发绕过受限设置统计实证.md"
+deception_subtype: android_zero_a11y_dropper
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # Android 15（SDK 35）2026-12 俄语 GolosRu 零无障碍 11 权限投放器（VpnService + Session 实样）
 
 > **实测定位**：Wave 42 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -53,3 +58,27 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 - **诱导心理机制**：`russian-media-voice-app-lure`, `percentage-install-progress-coaching`
 - **对抗逃逸特征**：`sdk35-zero-a11y-11perm-dropper`, `package-installer-session-restricted-bypass`, `obfuscated-r-prefix-arsc-keys`
 - **分层落地判定**：`SG` 针对 `com.dataflow.*` + `r_<12字符>` 混淆 ARSC + `SDK 35` 极简 `package_installer_session` 投放器一网打尽整个同源产线；`HSDR` 阻断 `Session.commit()` 静默释包。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 含SG：俄语 VPN 安装诱导文案与 PackageInstaller 会话安装链可作静态规则信号，dex 体量小亦可作壳化特征。
+- **落盘二进制精确校验**：`SHA-256 = 799636d72b0b0d09b41c971754d248b55045a4cdd14bf903737e95d1a959b52f` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/799636d72b0b0d09/799636d72b0b0d09b41c971754d248b55045a4cdd14bf903737e95d1a959b52f.apk)
+
+**实证复核摘要**：俄语 GolosRu 一阶段会话投放器：dex 仅约 74.5KB、双 ABI 原生库、无 URL 与 packer 迹象；manifest 无无障碍绑定声明，零无障碍投放器定性在静态边界内成立，页面级诱导文案需另行字符串核验。
+
+**本地磁盘实测证据锚点**：
+- APK 实测 12 项权限、dex 74,504 字节、双 ABI libnativelib.so，无 packer_hits、无 URL
+- a11y_and_perm_hits 仅命中 AccessibilityService 类名引用而非绑定权限，符合零无障碍会话投放器静态画像
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 标题称 11 权限，manifest_permissions 实测为 12 项
+- a11y_and_perm_hits 含 AccessibilityService 字符串引用但无 BIND_ACCESSIBILITY_SERVICE 声明，零无障碍表述需注明类名引用
+- urls 为空，MD 所述安装进度诱导文案在 ground_truth 中无字符串佐证（静态边界）
+<!-- CLAUDE_AUDIT_END -->

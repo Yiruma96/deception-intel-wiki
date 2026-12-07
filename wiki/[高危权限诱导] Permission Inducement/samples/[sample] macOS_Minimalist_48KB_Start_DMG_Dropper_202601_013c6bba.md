@@ -1,23 +1,28 @@
 ---
 title: "macOS Start.dmg（2026-01 极限压缩 48KB 无签名微型 DMG 加载器实样）"
 type: sample_analysis
-track: "高危权限诱导"
-platform: "macOS"
+track: 高危权限诱导
+platform: macOS
 family: "macOS-DMG-Dropper"
-sha256: "013c6bba039935c1fdcd36c00109717d63d0933f54ccd39d4cc4ceec84c7f8a9"
+sha256: 013c6bba039935c1fdcd36c00109717d63d0933f54ccd39d4cc4ceec84c7f8a9
 archive_sha256: "93d66f835da2e8dbd755fcdd439361194bb14556a7d938dc5804b65906921206"
 first_seen: "2026-01-16"
-source_pool: "local_malwarebazaar_mac"
-parent_event: "[事件] Chropex无签名DMG内置动态GIF教程手把手诱导右键绕过Gatekeeper及开发者证书签名mobileconfig企业投递案.md"
+source_pool: local_malwarebazaar_mac
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Chropex无签名DMG内置动态GIF教程手把手诱导右键绕过Gatekeeper及开发者证书签名mobileconfig企业投递案.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\013c6bba039935c1\Start.dmg"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\malwarebazaar\013c6bba039935c1fdcd36c00109717d63d0933f54ccd39d4cc4ceec84c7f8a9.zip"
-attack_surface: ["macOS-DMG-Gatekeeper-Bypass", "macOS-Unsigned-Dropper"]
-coercion_mechanisms: ["generic-start-installer-lure", "gatekeeper-manual-override"]
-evasion_techniques: ["ultra-minimal-48kb-dmg", "zlib-level1-stream", "unsigned-dropper"]
-solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\013c6bba039935c1\\Start.dmg"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\malwarebazaar\\013c6bba039935c1fdcd36c00109717d63d0933f54ccd39d4cc4ceec84c7f8a9.zip"
+attack_surface: ["macOS DMG container", "unsigned installer bundle", "Gatekeeper trust bypass"]
+coercion_mechanisms: ["generic installer trust naming", "manual Gatekeeper override"]
+evasion_techniques: ["ultra-minimal 48KB container", "unsigned no-certificate bundle", "no embedded URLs or scripts"]
+solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Chropex无签名DMG内置动态GIF教程手把手诱导右键绕过Gatekeeper及开发者证书签名mobileconfig企业投递案.md"
+deception_subtype: other
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # macOS Start.dmg（2026-01 极限压缩 48KB 无签名微型 DMG 加载器实样）
 
 > **实测定位**：Wave 37 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -56,3 +61,28 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`generic-start-installer-lure`, `gatekeeper-manual-override`
 - **对抗逃逸特征**：`ultra-minimal-48kb-dmg`, `zlib-level1-stream`, `unsigned-dropper`
 - **分层落地判定**：`SG` 针对 `<150 KB` 无签名 DMG + `www.app` 模板特征赋予高先验风险；`HSDR` 阻断自挂载镜像启动且无公证票据的进程外联拉取脚本；`page-tagger` 捕获挂载窗口指引与系统安全弹窗；`3B-Agent` 综合体量异常、签名缺失与下载来源实施强拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`other`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — DMG 已成功解包，plist 与 3 个 Mach-O 的容器级元数据可静态观测，故保留 SG；但 Mach-O 内部行为字符串未在 ground_truth 中体现，SG 结论仅能到容器与元数据层。
+- **落盘二进制精确校验**：`SHA-256 = 013c6bba039935c1fdcd36c00109717d63d0933f54ccd39d4cc4ceec84c7f8a9` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/013c6bba039935c1/Start.dmg)
+
+**实证复核摘要**：本地实测确认 `Start.dmg` 为 49,172 字节、SHA-256 一致的 DMG，解包成功并释放约 1.28 MB 内容，内含 3 个 Mach-O 与一个标识为 `com.utils.installer` 的 installer 包，certs 为空提示未见代码签名。解包结果中 urls 与 scripts 均为空，唯一行为命中是 plist 的 Apple 官方 DTD 声明，因此原报告所称 www.app 外壳与 SEO/ClickFix 在线二阶段窃密链在当前字节证据中无法成立。该样本可诚实定级为无签名、极简体积的可疑 macOS 安装器/投递载体；静态层可覆盖容器与元数据，但 Mach-O 内部行为及真实投递目标仍属不可见边界，需补充二进制级验证后方可升级结论。
+
+**本地磁盘实测证据锚点**：
+- DMG 解包成功，解压后 1,284,096 字节，含 3 个 Mach-O；plist 记录 CFBundleIdentifier `com.utils.installer`、CFBundleExecutable `installer`、LSMinimumSystemVersion `10.15`，certs 为空。
+- 解包结果 urls 与 scripts 均为空，唯一 beh_hits 为 `hxxp://www[.]apple[.]com/DTDs/PropertyList-1[.]0[.]dtd`，系 plist 标准声明，不构成外联或二阶段证据。
+- 落盘 `Start.dmg` 实测 49,172 字节，SHA-256 `013c6bba039935c1fdcd36c00109717d63d0933f54ccd39d4cc4ceec84c7f8a9` 与报告一致，归档路径可核验。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 原 MD 称内部封装极小 www.app 外壳，实测 plist 为 CFBundleIdentifier `com.utils.installer`、CFBundleExecutable `installer`，无任何 www.app 证据。
+- 原 MD 所述 SEO 投毒与 ClickFix 后置引导、拉取在线二阶段窃密体，在实测 urls=[]、scripts=[]、beh_hits 仅含 Apple DTD 的情况下完全无字节支撑。
+- 自动化初筛 E2-UNEXTRACTED-DMG 与实测 DMG 已成功解包（status ok）相矛盾；E8 标记缺失 parent 字段，但 MD frontmatter 实际已存在 parent_event，两项初筛标记均需复核。
+<!-- CLAUDE_AUDIT_END -->

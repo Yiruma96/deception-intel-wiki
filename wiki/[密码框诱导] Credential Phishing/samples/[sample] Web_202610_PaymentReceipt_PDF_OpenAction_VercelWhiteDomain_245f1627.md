@@ -1,23 +1,28 @@
 ---
 title: "Web 2026-10 付款回执诱饵 payment-receipt.pdf（/OpenAction 自动跳转 Vercel 白域凭据钓鱼实样）"
 type: sample-analysis
-track: "密码框诱导"
-platform: "Web"
+track: 密码框诱导
+platform: Web
 family: "Vercel-OpenAction-PDFPhish"
-sha256: "245f16270bf0dfece1ac13f06e2554d059f82b6bc53b1f19b0d835f409b5d80f"
+sha256: 245f16270bf0dfece1ac13f06e2554d059f82b6bc53b1f19b0d835f409b5d80f
 first_seen: "2026-10-02"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\245f16270bf0dfec\245f16270bf0dfece1ac13f06e2554d059f82b6bc53b1f19b0d835f409b5d80f.pdf"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\245f16270bf0dfece1ac13f06e2554d059f82b6bc53b1f19b0d835f409b5d80f.zip"
-parent_page: "[事件] UAT-11764利用失陷企业邮箱发定制PDF内嵌二维码诱导员工手机跨屏扫码输M365密码.md"
-attack_surface: ["PDF-OpenAction-URI-Redirect", "Web-Credential-Phishing-PaaS"]
-coercion_mechanisms: ["payment-receipt-financial-urgency-lure"]
-evasion_techniques: ["vercel-app-trusted-paas-domain-hosting", "pdf-openaction-auto-trigger-uri"]
-solvable_layers: ["SG", "page-tagger", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\245f16270bf0dfec\\245f16270bf0dfece1ac13f06e2554d059f82b6bc53b1f19b0d835f409b5d80f.pdf"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\245f16270bf0dfece1ac13f06e2554d059f82b6bc53b1f19b0d835f409b5d80f.zip"
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] UAT-11764利用失陷企业邮箱发定制PDF内嵌二维码诱导员工手机跨屏扫码输M365密码.md"
+attack_surface: ["PDF-URI-link-annotation", "PaaS-hosted-credential-phish"]
+coercion_mechanisms: ["payment-receipt-urgency-lure"]
+evasion_techniques: ["trusted-vercel-domain-hosting", "flate-compressed-body"]
+solvable_layers: ["SG", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] UAT-11764利用失陷企业邮箱发定制PDF内嵌二维码诱导员工手机跨屏扫码输M365密码.md"
+deception_subtype: web_credential_phishing
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # Web 2026-10 付款回执诱饵 payment-receipt.pdf（/OpenAction 自动跳转 Vercel 白域凭据钓鱼实样）
 
 ## 1. 样本档案与本地落盘索引
@@ -53,3 +58,26 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + page-tagger + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 针对财务回执类 PDF 含 `/OpenAction` 指向随机三词子域 `*.vercel.app` 提高风险权重；`page-tagger` 与 `3B-Agent` 在落地 Vercel 页面渲染登录密码框时通过“托管域与仿冒品牌背离”零误报拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`web_credential_phishing`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, 3B-Agent` — PDF 明文含指向 Vercel 白域的 URI 动作注释，静态层可直接提取链接与文档结构特征，含 SG。
+- **落盘二进制精确校验**：`SHA-256 = 245f16270bf0dfece1ac13f06e2554d059f82b6bc53b1f19b0d835f409b5d80f` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/245f16270bf0dfec/245f16270bf0dfece1ac13f06e2554d059f82b6bc53b1f19b0d835f409b5d80f.pdf)
+
+**实证复核摘要**：该 PDF 以付款回执为诱饵，在页注释中嵌入指向 Vercel 白域的 URI 跳转链接；因正文流压缩未解码，仅完成结构与 URL 层静态核验，落地页本体不在样本范围。
+
+**本地磁盘实测证据锚点**：
+- 文件头为 `%PDF-1.3`，大小 182,397 字节，SHA-256 与 MD 声明一致
+- 页对象 /Annots 含 `/A <</S /URI /URI (hxxps://update-two-tau[.]vercel[.]app/payment-receipt)>>`
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 标题称「/OpenAction 自动跳转」，实测 text_head 仅见 /Annots 内 /Link /URI 注释，未出现 /OpenAction 键，需改写证据表述
+- 正文流为 FlateDecode 压缩，页面渲染文案未解码核验
+<!-- CLAUDE_AUDIT_END -->

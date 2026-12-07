@@ -1,23 +1,28 @@
 ---
 title: "APT 2026-11 朝鲜 Lazarus 组织 Node.js 定向渗透模块 botchk.js（49.8 KB 字符串数组移位混淆实样）"
 type: sample-analysis
-track: "APT攻击"
-platform: "Cross-Platform"
+track: APT攻击
+platform: Cross-Platform
 family: "Lazarus-ContagiousInterview-JS"
-sha256: "45c094b760d91635e58bd5e73baa9ca21ba081f97492dca1e066627fadde2590"
+sha256: 45c094b760d91635e58bd5e73baa9ca21ba081f97492dca1e066627fadde2590
 first_seen: "2026-11-17"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\45c094b760d91635\45c094b760d91635e58bd5e73baa9ca21ba081f97492dca1e066627fadde2590.js"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\45c094b760d91635e58bd5e73baa9ca21ba081f97492dca1e066627fadde2590.zip"
-parent_page: "[APT] Lazarus Operation Dream Job LinkedIn假猎头带毒编程测试攻击.md"
-attack_surface: ["CrossPlatform-NodeJS-SupplyChain-Backdoor", "Developer-Interview-Repo-Trojan"]
-coercion_mechanisms: ["fake-developer-coding-test-npm-execution"]
-evasion_techniques: ["javascript-obfuscator-array-rotation", "cross-platform-nodejs-process-runtime"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\45c094b760d91635\\45c094b760d91635e58bd5e73baa9ca21ba081f97492dca1e066627fadde2590.js"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\45c094b760d91635e58bd5e73baa9ca21ba081f97492dca1e066627fadde2590.zip"
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Lazarus Operation Dream Job LinkedIn假猎头带毒编程测试攻击.md"
+attack_surface: ["nodejs_backdoor", "developer_lure"]
+coercion_mechanisms: ["fake_coding_test_lure"]
+evasion_techniques: ["string_array_rotation", "cross_platform_runtime"]
+solvable_layers: ["HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Lazarus Operation Dream Job LinkedIn假猎头带毒编程测试攻击.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # APT 2026-11 朝鲜 Lazarus 组织 Node.js 定向渗透模块 botchk.js（49.8 KB 字符串数组移位混淆实样）
 
 ## 1. 样本档案与本地落盘索引
@@ -51,3 +56,26 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 针对项目仓库内异常出现超长单行混淆 `_0x` 移位数组 `.js` 文件触发供应链静态告警；`HSDR` 监控 `node.exe`/`node` 异常读取浏览器用户目录与加密钱包扩展存储。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 不含 SG：该样本是面向后台运行的 Node.js 模块，没有面向用户的 UI 或诱骗文案，SG 门控没有可作用的输入面。
+- **落盘二进制精确校验**：`SHA-256 = 45c094b760d91635e58bd5e73baa9ca21ba081f97492dca1e066627fadde2590` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/45c094b760d91635/45c094b760d91635e58bd5e73baa9ca21ba081f97492dca1e066627fadde2590.js)
+
+**实证复核摘要**：该样本是经过字符串数组移位混淆的 Node.js 后台模块，具备网络与文件系统能力；受混淆所限，静态分析的边界只到模块骨架，C2 与具体行为未能还原，MD 中的 Lazarus 归属无法由字节证实。
+
+**本地磁盘实测证据锚点**：
+- 实测大小为 49,855 字节，SHA-256 与 MD 记录一致；文件开头是 'use strict' 加上 _0x1515 字符串数组移位自校验循环，这是 javascript-obfuscator 的典型产物（printable_ratio=1.0）。
+- 静态分析只能看到 https、http、fs 模块的引入，以及 main() 失败时执行 process.exit(1) 的骨架；urls 与 ui_pwd_hits 均为空，C2 与具体窃密行为尚未还原。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- Lazarus 与 Dream Job 的归属属于情报侧信息，仅凭静态字节无法证实；提取到的 urls 为空，C2 与落地路径尚未还原
+- MD 将 SG 列为可解层，但该样本没有任何诱骗 UI，这与事实不符
+<!-- CLAUDE_AUDIT_END -->

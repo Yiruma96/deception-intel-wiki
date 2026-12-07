@@ -3,19 +3,26 @@ title: "[sample] BankBot 2026 (com.starryheaded.defrauds / decf0f2e) 零宽空�
 category: "[高危权限诱导] Permission Inducement"
 date: "2026-12-06"
 family: "BankBot"
-platform: "Android"
-sha256: "decf0f2e6d42f5da6ef5f77954115e5cbbb8d68edab7151cf34d28a6d49cb9f8"
+platform: Android
+sha256: decf0f2e6d42f5da6ef5f77954115e5cbbb8d68edab7151cf34d28a6d49cb9f8
 package: "com.starryheaded.defrauds"
-parent_event: "../[事件] BankBot-YNRK仿冒数字身份核验覆盖层诱开无障碍并输入银行凭据.md"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\BankBot__decf0f2e6d.apk"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] BankBot-YNRK仿冒数字身份核验覆盖层诱开无障碍并输入银行凭据.md"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\无障碍权限诱导攻击\\\\datasets\\\\android\\\\样本库\\\\恶意样本\\\\BankBot__decf0f2e6d.apk"
 local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\BankBot__decf0f2e6d"
 sample_on_disk: true
-attack_surface: ["android_accessibility", "android_post_notifications", "android_battery_whitelist"]
-coercion_mechanisms: ["forced_notification_perm_first", "samsung_private_a11y_deeplink_highlight", "turkish_gif_guide_single_button", "trapped_lure_loop_on_refusal"]
-evasion_techniques: ["per_char_u200b_zero_width_space_name", "minimal_2_permissions_footprint", "blank_a11y_description", "toast_and_exit_on_refusal"]
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] BankBot-YNRK仿冒数字身份核验覆盖层诱开无障碍并输入银行凭据.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] BankBot 2026 (com.starryheaded.defrauds / decf0f2e) 零宽空格Müzik+先强制通知权后三星私有无障碍深链高亮逆向剖析
 
 ## 1. 样本元数据与本地落盘路径
@@ -42,3 +49,22 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 
 ## 4. 面向检测体系的分层可解决性与评审边界
 - **四层协同高置信检出（✅）**：SG 检出 `U+200B` 异常应用名 + 全能力手势/读屏无障碍但零描述 + 三星私有无障碍深链调用；`page-tagger` 与 `3B-Agent` 对“音乐下载强索全局无障碍 + 拒权威慑无法使用”实现跨语言稳定拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 9,726,840 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = decf0f2e6d42f5da6ef5f77954115e5cbbb8d68edab7151cf34d28a6d49cb9f8` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//无障碍权限诱导攻击//datasets//android//样本库//恶意样本//BankBot__decf0f2e6d.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 9,726,840 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, QUERY_ALL_PACKAGES，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 9,726,840 字节），packer_hits 为空，AndroidManifest 声明 7 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, QUERY_ALL_PACKAGES。
+<!-- CLAUDE_AUDIT_END -->

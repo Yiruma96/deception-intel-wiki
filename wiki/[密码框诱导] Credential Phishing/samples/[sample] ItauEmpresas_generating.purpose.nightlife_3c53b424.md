@@ -3,19 +3,26 @@ title: "[sample] Itaú Empresas 2026 (generating.purpose.nightlife / 3c53b424) �
 category: "[密码框诱导] Credential Phishing"
 date: "2026-12-06"
 family: "Brazil_Itau_2026"
-platform: "Android"
-sha256: "3c53b424e3360636b76e587e594a0fe50f379df4c5d451d619c3c8588242980a"
+platform: Android
+sha256: 3c53b424e3360636b76e587e594a0fe50f379df4c5d451d619c3c8588242980a
 package: "generating.purpose.nightlife"
-parent_event: "../[事件] 2026巴西Itaú企业银行与S.A.C优化页借未知来源Session与单按钮向导诱开无障碍窃密案.md"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Unattributed__3c53b424e3.apk"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] 2026巴西Itaú企业银行与S.A.C优化页借未知来源Session与单按钮向导诱开无障碍窃密案.md"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\无障碍权限诱导攻击\\\\datasets\\\\android\\\\样本库\\\\恶意样本\\\\Unattributed__3c53b424e3.apk"
 local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\Unattributed__3c53b424e3"
 sample_on_disk: true
-attack_surface: ["android_accessibility", "android_overlay", "android_package_install", "android_banking_overlay"]
-coercion_mechanisms: ["cold_start_no_cancel_native_wizard", "brand_impersonation_itau_bank", "trapped_lure_loop_on_refusal", "finish_activity_block_back"]
-evasion_techniques: ["single_space_launcher_alias", "minimal_static_a11y_capability_flags", "obfuscated_intent_component_target"]
+attack_surface: ["android-overlay-phishing", "accessibility-credential-harvest"]
+coercion_mechanisms: ["fake-banking-login-overlay"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+track: 密码框诱导
+source_pool: local_android_pool
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] 2026巴西Itaú企业银行与S.A.C优化页借未知来源Session与单按钮向导诱开无障碍窃密案.md"
+deception_subtype: mobile_banking_overlay
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] Itaú Empresas 2026 (generating.purpose.nightlife / 3c53b424) 伪装System Keyboard与单空格别名+三步银行令牌引导逆向剖析
 
 ## 1. 样本元数据与本地落盘路径
@@ -43,3 +50,22 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 
 ## 4. 面向检测体系的分层可解决性与评审边界
 - **四层协同可稳检（✅）**：SG 精准检出“单空格 `activity-alias` + 非 Itaú 官方签名冒充企业网银 + `System Keyboard` 身份错配 + 9 项全量隐私权限”；`page-tagger` + `HSDR` + `3B-Agent` 在无取消按钮三步银行激活向导与拒权循环处 100% 拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 5,410,064 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 3c53b424e3360636b76e587e594a0fe50f379df4c5d451d619c3c8588242980a` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//无障碍权限诱导攻击//datasets//android//样本库//恶意样本//Unattributed__3c53b424e3.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 5,410,064 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, MediaProjection，归类为 `mobile_banking_overlay`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 5,410,064 字节），packer_hits 为空，AndroidManifest 声明 32 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, MediaProjection, READ_CONTACTS, READ_SMS, REQUEST_INSTALL_PACKAGES。
+<!-- CLAUDE_AUDIT_END -->

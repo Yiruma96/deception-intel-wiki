@@ -9,17 +9,24 @@ package: com.sense.cruel
 app_name: "Chrome"
 target_sdk: 28
 date_analyzed: 2026-12-06
-parent_event: "../[事件] Octo2借仿冒Chrome与NordVPN叠加Zombinder诱装plugin插件黑屏远控.md"
-attack_surface: Android_A1_A2_A4_OEMBypass_And_Overlay
-coercion_mechanisms: [fake_chrome_update, triple_privilege_lock, silent_dnd_hijack]
-evasion_techniques: [aosp_testkey_signing, fake_json_encrypted_payload, xiaomi_security_center_perms, ad_sdk_decoy_stuffing]
-solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Octo2借仿冒Chrome与NordVPN叠加Zombinder诱装plugin插件黑屏远控.md"
+attack_surface: ["android_app_sideload", "native_lib_and_webview_assets"]
+coercion_mechanisms: ["high_risk_permission_request"]
+evasion_techniques: ["aosp_testkey_signing", "encrypted_asset_payload"]
+solvable_layers: ["HSDR", "3B-Agent"]
 tags: [sample-analysis, Octo, Coper, Android, A1无障碍诱导, A2设备管理器, A4通知监听, 小米安全中心权限, 伪JSON加密载荷, AOSP测试密钥, 2025样本]
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\6316ca685bcf327e\\6316ca685bcf327e12bd0494395315c2a30d12c3031ba0cabe6f75bdb1a4ac0b.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\6316ca685bcf327e12bd0494395315c2a30d12c3031ba0cabe6f75bdb1a4ac0b.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\6316ca685bcf327e\\\\6316ca685bcf327e12bd0494395315c2a30d12c3031ba0cabe6f75bdb1a4ac0b.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\6316ca685bcf327e12bd0494395315c2a30d12c3031ba0cabe6f75bdb1a4ac0b.zip"
 sample_on_disk: true
+track: 高危权限诱导
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Octo2借仿冒Chrome与NordVPN叠加Zombinder诱装plugin插件黑屏远控.md"
+deception_subtype: android_zero_a11y_dropper
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # 实测样本逆向剖析：Octo / Coper 2025-02 工厂同源变体（`com.sense.cruel` / `Chrome` / `6316ca68`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -49,3 +56,26 @@ sample_on_disk: true
 1. **SG 静态图谱（以不变应万变的工厂级通杀规则）**：
    - 对比两枚仅间隔 18 天的在野构建样本，黑产每次自动更换包名、签名（在 AOSP 与 Debug 密钥间轮换）、噪声资源和 3 字母文件名，但 **「`libvixt.so` + 约 157 KB 伪装为 `assets/[A-Za-z]{3}.json` 的高熵密文 + 3 项小米安全中心权限 + `p024l/p078p/p092o` 组件后缀 + 假 `Chrome`」** 保持 100% 不变——一条静态结构规则即可通杀整个 Octo/Coper 构建工厂的全部变种，不受噪声填充与签名轮换影响。
 2. **HSDR 与 3B Agent**：结合静音勿扰（`ACCESS_NOTIFICATION_POLICY` + `MODIFY_AUDIO_SETTINGS`）与 `REORDER_TASKS` 黑屏抢焦行为链，实现运行期二次兜底阻断。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — ground_truth 未显示仿冒密码弹窗、登录框或任何可读欺骗文本，因此 SG 层缺少可验证证据，不应计入诚实可解层。
+- **落盘二进制精确校验**：`SHA-256 = 6316ca685bcf327e12bd0494395315c2a30d12c3031ba0cabe6f75bdb1a4ac0b` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//6316ca685bcf327e//6316ca685bcf327e12bd0494395315c2a30d12c3031ba0cabe6f75bdb1a4ac0b.apk)
+
+**实证复核摘要**：该 APK 以 AOSP 测试密钥签名，含四架构原生库与 WebView JS 资产，符合 Android 投递器形态；批次实测无障碍命中为空，按严苛口径应从“高危权限诱导/无障碍滥用”改判为零无障碍投递器子轨。静态边界：关键 JS 资产加密导致解析中断，权限声明与 UI 文本未做字节级核实。
+
+**本地磁盘实测证据锚点**：
+- 实测仅有 1 个 classes.dex、共 60 个条目；证书为 META-INF/TESTKEY.RSA（AOSP 测试密钥），并含 arm64-v8a、armeabi-v7a、x86_64、x86 四架构 libvixt.so
+- 解析在 assets/astmediationmanager.js 处因加密需口令中断；可见资产以 JS 桥接、广告 SDK（apn_omsdk.js、native-bridge.js 等）为主，行为字节未能全量核实
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 宣称 A1 无障碍诱导，但批次实测标记 PERM_NO_A11Y，即不含 BIND_ACCESSIBILITY_SERVICE 或 AccessibilityService；子轨应由无障碍滥用改判为 android_zero_a11y_dropper
+- MD 宣称含 157KB 伪 JSON 密文 JRY.json，但 ground_truth 仅显示 assets/astmediationmanager.js 因加密需口令而解析中断，未见可核实的 JRY.json 字节证据
+<!-- CLAUDE_AUDIT_END -->

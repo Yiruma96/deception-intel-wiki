@@ -5,19 +5,26 @@ platform: Android
 family: TeaBot
 sha256: c3c7df127552aa2594ad335d7cc955cb1274cc322455a89b1856a2adf9f83ded
 first_seen: 2022
-parent_event: "[[[事件] TeaBot与Anatsa官方商店多阶段Dropper绕过受限设置木马]]"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] TeaBot与Anatsa官方商店多阶段Dropper绕过受限设置木马.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\TeaBot__c3c7df1275.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\TeaBot__c3c7df1275.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\TeaBot__c3c7df1275"
-attack_surface: ["android_accessibility", "android_overlay", "android_stage1_dropper"]
-coercion_mechanisms: ["fake_qr_scanner_utility_lure", "cold_start_block"]
-evasion_techniques: ["repackaged_tiktok_codebase", "five_empty_label_activities", "encrypted_json_asset_dexclassloader", "missing_a11y_label_and_description"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 tags: [实测在野样本, 真机UTG复现, 个案逆向剖析, Android, 高危权限诱导, TeaBot]
 created: 2026-12-06
 updated: 2026-12-06
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] TeaBot与Anatsa官方商店多阶段Dropper绕过受限设置木马.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] TeaBot_TikTokQRScanner_c3c7df12（真机UTG：改包TikTok伪装二维码扫描器+5空白Activity标签+加密mitggS.json反射注入）
 
 > **一句话核心结论**：真机 UTG 实测 TeaBot/Anatsa 样本，基于 TikTok 代码库改头换面伪装成 `QR-Code Scanner: Add-On`（包名 `com.bracket.original`），刻意把 5 个 Activity 与无障碍服务标签置空以挤出提示，运行期解密 `mitggS.json` 借 `DexClassLoader` 注入真实远控。
@@ -58,3 +65,22 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`fake_qr_scanner_utility_lure`, `cold_start_block`
 - **对抗规避手法（`evasion_techniques`）**：`repackaged_tiktok_codebase`, `five_empty_label_activities`, `encrypted_json_asset_dexclassloader`, `missing_a11y_label_and_description`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 1,948,404 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = c3c7df127552aa2594ad335d7cc955cb1274cc322455a89b1856a2adf9f83ded` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/TeaBot__c3c7df1275.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 1,948,404 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, QUERY_ALL_PACKAGES, READ_SMS，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 1,948,404 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, QUERY_ALL_PACKAGES, READ_SMS, RECEIVE_SMS, REQUEST_INSTALL_PACKAGES, SEND_SMS；内嵌 HTML/JS 资产 4 份。
+<!-- CLAUDE_AUDIT_END -->

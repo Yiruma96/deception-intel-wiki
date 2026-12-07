@@ -30,4 +30,3 @@ Doctor Web等机构披露感染全球逾1.7万台Mac电脑的Mac.BackDoor.iWorm�
 - [Apple and Reddit Shut Down the iWorm Mac Botnet Spread via Pirated Software Installers](https://www.businessinsider.com/apple-and-reddit-shut-down-the-iworm-virus-2014-10)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] macOS_iWorm_TrojanAdobeInstaller_6ed282e6|[sample] macOS_iWorm_TrojanAdobeInstaller_6ed282e6（OSX.iWorm木马化Adobe安装器核心载荷：UPX加壳+AuthorizationExecuteWithPrivileges提权+LaunchDaemons）]]（`sha256:6ed282e6e54c` · 本地实样已落盘）

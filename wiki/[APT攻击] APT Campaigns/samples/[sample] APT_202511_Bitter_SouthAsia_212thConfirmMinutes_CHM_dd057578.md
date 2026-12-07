@@ -1,23 +1,28 @@
 ---
 title: "APT 2025-11 南亚 Bitter（T-APT-17）组织会议纪要武器化 CHM 212th_Confirm_Minutes.chm 实样"
 type: sample-analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "Bitter-CHM-Spearphish"
-sha256: "dd057578e314f94674eeb319b2b16cfab56ab6103b1332dc5459694d74226045"
+sha256: dd057578e314f94674eeb319b2b16cfab56ab6103b1332dc5459694d74226045
 first_seen: "2025-11-13"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\dd057578e314f946\dd057578e314f94674eeb319b2b16cfab56ab6103b1332dc5459694d74226045.chm"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\dd057578e314f94674eeb319b2b16cfab56ab6103b1332dc5459694d74226045.zip"
-parent_page: "[APT] Bitter（T-APT-17）假驻华使馆邀请RAR内嵌CHM与Excel漏洞诱饵.md"
-attack_surface: ["Windows-CHM-CompiledHelp-Execution", "Diplomatic-Meeting-Minutes-Spearphishing"]
-coercion_mechanisms: ["committee-212th-meeting-minutes-authority-lure"]
-evasion_techniques: ["itsf-chm-lzx-compressed-payload-container", "hh-exe-trusted-windows-viewer-abuse"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\dd057578e314f946\\dd057578e314f94674eeb319b2b16cfab56ab6103b1332dc5459694d74226045.chm"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\dd057578e314f94674eeb319b2b16cfab56ab6103b1332dc5459694d74226045.zip"
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Bitter（T-APT-17）假驻华使馆邀请RAR内嵌CHM与Excel漏洞诱饵.md"
+attack_surface: ["Windows-CHM-ITSF", "spearphish-attachment"]
+coercion_mechanisms: ["committee-meeting-minutes-lure"]
+evasion_techniques: ["LZX-compressed-payload", "trusted-hh-viewer-abuse"]
+solvable_layers: ["HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Bitter（T-APT-17）假驻华使馆邀请RAR内嵌CHM与Excel漏洞诱饵.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: opaque_binary_behavior_only
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # APT 2025-11 南亚 Bitter（T-APT-17）组织会议纪要武器化 CHM 212th_Confirm_Minutes.chm 实样
 
 ## 1. 样本档案与本地落盘索引
@@ -51,3 +56,25 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 解压 CHM `ITSF` 流检查 `/output.html` 内嵌 `Shortcut`/`hhctrl`/`mshta`/外链命令；`HSDR` 对 `hh.exe` 产生任何子进程（`cmd.exe`/`powershell.exe`/`msiexec.exe`）实施零容忍拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`opaque_binary_behavior_only`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — CHM 为 ITSF/LZX 压缩容器（printable_ratio=0.155），无可读诱饵文案或 UI 文本，禁止盲标 SG。
+- **落盘二进制精确校验**：`SHA-256 = dd057578e314f94674eeb319b2b16cfab56ab6103b1332dc5459694d74226045` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/dd057578e314f946/dd057578e314f94674eeb319b2b16cfab56ab6103b1332dc5459694d74226045.chm)
+
+**实证复核摘要**：该 CHM 附件（SHA-256 一致）受 ITSF/LZX 压缩边界限制，静态仅能确认容器格式与体积；会议纪要诱饵与 hh.exe 滥用需行为侧佐证，不宣称 SG 可解。
+
+**本地磁盘实测证据锚点**：
+- magic_hex 以 49545346 开头，确认为 ITSF/CHM 容器；大小 412,628 字节，SHA-256 与 MD 一致
+- printable_ratio=0.155、binary_string_count=230，压缩内容不可静态读取，无任何 URL 或凭据串
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 声称会议纪要诱饵与 hh.exe 滥用，但实测 interesting_strings/urls 均为空，诱饵内容与载荷无法在字节层验证
+<!-- CLAUDE_AUDIT_END -->

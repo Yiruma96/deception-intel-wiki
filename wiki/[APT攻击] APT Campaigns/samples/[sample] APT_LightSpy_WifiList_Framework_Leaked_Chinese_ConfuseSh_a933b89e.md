@@ -1,23 +1,28 @@
 ---
 title: "LightSpy APT WifiList.framework（泄露中文注释混淆脚本 confuse.sh 与 Wi-Fi 钥匙串窃取插件实样）"
 type: sample_analysis
-track: "APT攻击"
-platform: "iOS/macOS"
+track: APT攻击
+platform: iOS
 family: "LightSpy"
-sha256: "a933b89ec88f0fea6fa2d6f137a7393fe270ef4a294b8fdb3fe73e307614247f"
+sha256: a933b89ec88f0fea6fa2d6f137a7393fe270ef4a294b8fdb3fe73e307614247f
 archive_sha256: "65061258e65d68d42835180845767763868cb3e6b2fd8262c0148a015d0b4ad5"
 first_seen: "2025-02-18"
-source_pool: "local_malwarebazaar_mac"
-parent_event: "[APT] LightSpy iOS WebKit漏洞模块化插件监控与破坏行动.md"
+source_pool: local_malwarebazaar_mac
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] LightSpy iOS WebKit漏洞模块化插件监控与破坏行动.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\a933b89ec88f0fea\WifiList.framework.zip"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\malwarebazaar\a933b89ec88f0fea6fa2d6f137a7393fe270ef4a294b8fdb3fe73e307614247f.zip"
-attack_surface: ["iOS-macOS-Modular-Spyware-Framework", "WiFi-Keychain-Location-Recon"]
-coercion_mechanisms: ["watering-hole-webkit-delivery", "silent-wifi-location-harvest"]
-evasion_techniques: ["automated-objc-symbol-obfuscation", "sqlite-symbol-dedup-pipeline", "modular-plugin-architecture"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\a933b89ec88f0fea\\WifiList.framework.zip"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\malwarebazaar\\a933b89ec88f0fea6fa2d6f137a7393fe270ef4a294b8fdb3fe73e307614247f.zip"
+attack_surface: ["ios_framework_plugin", "objc_symbol_obfuscation_pipeline", "wifi_reconnaissance_surface"]
+coercion_mechanisms: ["no_user_facing_coercion_verified", "post_compromise_reconnaissance"]
+evasion_techniques: ["bash_symbol_obfuscation_confuse_sh", "sqlite_symbol_dedup", "modular_framework_plugin_architecture"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] LightSpy iOS WebKit漏洞模块化插件监控与破坏行动.md"
+deception_subtype: other
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # LightSpy APT WifiList.framework（泄露中文注释混淆脚本 confuse.sh 与 Wi-Fi 钥匙串窃取插件实样）
 
 > **实测定位**：Wave 37 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -57,3 +62,28 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 - **诱导心理机制**：`watering-hole-webkit-delivery`, `silent-wifi-location-harvest`
 - **对抗逃逸特征**：`automated-objc-symbol-obfuscation`, `sqlite-symbol-dedup-pipeline`, `modular-plugin-architecture`
 - **分层落地判定**：`SG` 针对 Apple Framework 出现占位 `CFBundleIdentifier`（`xxxxxx.*`）、随机 16 字节 ObjC 类名分布或残留 `confuse.sh`/`func.list` 直接判定为 APT 间谍模块；`HSDR` 在非系统网络偏好进程读取 Wi-Fi 钥匙串凭证与高频扫描 BSSID 时实时阻断；`3B-Agent` 关联 LightSpy 插件接口规范（`execCmd:Argv:`、`getCmdTypeWithCmd:`、`GetPluginDescribe`）实现家族全模块通杀识别。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`other`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 除构建期混淆脚本与 Info.plist 外，WifiList 主二进制无可核验窃密字符串，SG 静态层不成立。
+- **落盘二进制精确校验**：`SHA-256 = a933b89ec88f0fea6fa2d6f137a7393fe270ef4a294b8fdb3fe73e307614247f` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/a933b89ec88f0fea/WifiList.framework.zip)
+
+**实证复核摘要**：本地字节核验为 95,614 字节、32 成员的 iOS Framework 归档，confuse.sh 实测为调用 sqlite3/openssl 的 Objective-C 符号混淆脚本并含中文注释『维护数据库方便日后作排重』，与原报告『泄露中文注释混淆脚本』的描述吻合。但 WifiList 主二进制无 Wi-Fi、钥匙串或位置窃取的明文证据，原报告 39 成员计数、archive_sha256 亦与实测不符。静态层仅能确认工程遗留物与模块化框架形态，无法确认窃密行为细节。
+
+**本地磁盘实测证据锚点**：
+- 归档实测 95,614 字节，解包 32 个成员，含 WifiList 主二进制、confuse.sh、func.list 与 CocoaLumberjack 头文件。
+- confuse.sh（1,022 字节）实测为 bash 符号混淆脚本，内嵌中文注释『维护数据库方便日后作排重』，调用 sqlite3 建表并与 openssl rand 生成随机符号。
+- Info.plist 实测 CFBundleIdentifier=xxxxxx[.]WifiList、MinimumOSVersion 11.0、Xcode 12.3（DTXcode 1230）及 arm64 平台字段。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 原 MD 称 39 个成员，实测 total_members=32。
+- 原 MD 的 archive_sha256 6506… 与磁盘实测 a933… 不一致。
+- Wi-Fi 钥匙串/位置窃取行为无 ground_truth 二进制字符串支撑，主二进制 WifiList 未出现在可核验载荷明细中。
+<!-- CLAUDE_AUDIT_END -->

@@ -6,19 +6,26 @@ family: MacStealer-AppleApp
 sha256: c802c94d0836039aa986e66200233bdf84a9f68512e7ba6d22e93ab679309d4a
 archive_sha256: 65f19df7270ca159e45e3a23ac713a07f716e7d1ad27b3778efc90243289765d
 first_seen: 2025-2026
-parent_event: "[[[事件] Atomic macOS Stealer AMOS 2025演进新增持久化后门与ClickFix分发]]"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] Atomic macOS Stealer AMOS 2025演进新增持久化后门与ClickFix分发.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\malwarebazaar\c802c94d0836039aa986e66200233bdf84a9f68512e7ba6d22e93ab679309d4a.zip"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\malwarebazaar\c802c94d0836039aa986e66200233bdf84a9f68512e7ba6d22e93ab679309d4a.zip"
-attack_surface: ["macos_native_stealer_binary", "macos_fake_password_dialog_chain"]
-coercion_mechanisms: ["generic_appleapp_system_name_impersonation"]
-evasion_techniques: ["universal_fat_adhoc_appleapp_id", "compile_time_string_encryption"]
-solvable_layers: ["SG", "HSDR"]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\c802c94d0836039a\\inner_extracted\\c802c94d_c802c94d0836039aa986e66200233bdf84a9f68512e7ba6d22e93ab679309d4a.macho"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\malwarebazaar\\c802c94d0836039aa986e66200233bdf84a9f68512e7ba6d22e93ab679309d4a.zip"
+attack_surface: ["macos_native_payload", "osascript_script_execution"]
+coercion_mechanisms: ["osascript_native_dialog_execution"]
+evasion_techniques: ["compile_time_string_encryption", "minimal_static_string_footprint"]
+solvable_layers: ["HSDR", "3B-Agent"]
 tags: [实测在野样本, 个案逆向剖析, macOS, 密码框诱导, MacStealer-AppleApp]
 created: 2026-12-07
 updated: 2026-12-07
+track: 密码框诱导
+source_pool: live_malwarebazaar
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Atomic macOS Stealer AMOS 2025演进新增持久化后门与ClickFix分发.md"
+deception_subtype: ui_fake_password_modal
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] MacStealer_AppleAppOsascript_c802c94d（785KB Universal Fat伪造AppleApp临时签名调用osascript假密码框链）
 
 > **一句话核心结论**：785 KB Universal Fat macOS 窃密载荷，Ad-Hoc 标识伪装为 `AppleApp-5555...`（零苹果证书），加密大部分字符串仅残留 `osascript` 调用入口用于在运行期唤起系统假密码弹窗。
@@ -33,7 +40,7 @@ updated: 2026-12-07
 | 原始文件名 / 体积 | `c802c94d0836039aa986e66200233bdf84a9f68512e7ba6d22e93ab679309d4a.macho` / `785,424` 字节 |
 | 载荷形态 / 签名链 | `Mach-O Universal Fat` / `Ad-Hoc 临时签名` (`id=AppleApp-55554944e1c39825c0b73c5eb392cc62f56da7c9`) |
 | 静态行为命中 | `osascript` |
-| 本地样本实体路径 | [c802c94d0836039aa986e66200233bdf84a9f68512e7ba6d22e93ab679309d4a.zip](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/mac/malware/malwarebazaar/c802c94d0836039aa986e66200233bdf84a9f68512e7ba6d22e93ab679309d4a.zip) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\malwarebazaar\c802c94d0836039aa986e66200233bdf84a9f68512e7ba6d22e93ab679309d4a.zip`) |
+| 本地样本实体路径 | [c802c94d0836039aa986e66200233bdf84a9f68512e7ba6d22e93ab679309d4a.zip](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/c802c94d0836039a/inner_extracted/c802c94d_c802c94d0836039aa986e66200233bdf84a9f68512e7ba6d22e93ab679309d4a.macho) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\c802c94d0836039a\inner_extracted\c802c94d_c802c94d0836039aa986e66200233bdf84a9f68512e7ba6d22e93ab679309d4a.macho`) |
 
 ## 2. 实测逆向证据与攻击手法剖析
 
@@ -53,3 +60,29 @@ updated: 2026-12-07
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`generic_appleapp_system_name_impersonation`
 - **对抗规避手法（`evasion_techniques`）**：`universal_fat_adhoc_appleapp_id`, `compile_time_string_encryption`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`ui_fake_password_modal`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 该二进制主体字符串在编译期被加密，仅残留 `osascript -e '` 一条行为字符串，无法从静态字节还原弹窗文案、C2 或窃密逻辑；因此按照零信任口径剔除 SG，仅保留行为与 Agent 层。
+- **落盘二进制精确校验**：`SHA-256 = c802c94d0836039aa986e66200233bdf84a9f68512e7ba6d22e93ab679309d4a` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/c802c94d0836039a/inner_extracted/c802c94d_c802c94d0836039aa986e66200233bdf84a9f68512e7ba6d22e93ab679309d4a.macho)
+- **容器解包修正 (E1/E2)**：已从原归档解出精确内层载荷（`point_to_extracted_inner`），`local_sample_path` 现与 `sha256` 逐字节一致。
+
+**实证复核摘要**：该样本为 785,424 字节的 Universal Fat Mach-O，证书链与 URL 列表均为空，仅残留一条 `osascript -e '` 行为字符串；从字节层面只能确认其具备调用系统 AppleScript 执行入口的能力，弹窗文案、远端地址与具体窃密动作均因编译期字符串加密而不可见。原报告所述 Ad-Hoc 标识 `AppleApp-55554944...` 在 ground_truth 中没有任何来源，属于不可验证的元数据；“假密码框链”同样无法由现有字节证实。因此保留密码框诱导主轨的判断，但证据表述必须降级为 osascript 原生对话框执行入口，不能断言弹窗文案或钥匙串窃取细节。
+
+**本地磁盘实测证据锚点**：
+- 实测载荷为 cafebabe Universal Fat Mach-O，体积 785,424 字节，与 MD 记录一致。
+- ground_truth 的 certs 与 bin_certs 均为空，未检出任何 Apple 证书或 Developer ID 链，因此只能确认该样本没有可验证的苹果签名身份。
+- 静态行为字符串仅命中 `osascript -e '`，URL 与域名列表为空，说明弹窗文案、C2 及窃密逻辑在编译期被加密或剥离，静态边界明确。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 声称存在 Ad-Hoc 标识 `AppleApp-55554944e1c39825c0b73c5eb392cc62f56da7c9`，但 ground_truth 的 certs 与 bin_certs 均为空，该标识没有字节来源，无法核实。
+- MD 将其定性为“osascript 假密码框链”，但静态仅命中 `osascript -e '`，没有任何弹窗文案或 System Preferences 字符串，因此诱导 UI 的具体内容无法证实。
+- MD 的 archive_sha256 与 local_sample_path 指向归档层，而 E1 已将其修正为解包后的内层 .macho，因此归档层哈希无法核对。
+<!-- CLAUDE_AUDIT_END -->

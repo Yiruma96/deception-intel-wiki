@@ -5,19 +5,26 @@ platform: Android
 family: Coper
 sha256: b8e8b584f5de2f13818e7068fb5e2063c18c644667a9909d79bb7ddec76a0468
 first_seen: 2025
-parent_event: "[[[事件] Coper银行木马仿冒应用弹出设置授权指引诱开无障碍窃密截码]]"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Coper银行木马仿冒应用弹出设置授权指引诱开无障碍窃密截码.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Coper__b8e8b584f5.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Coper__b8e8b584f5.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\Coper__b8e8b584f5"
-attack_surface: ["android_accessibility", "android_stage1_dropper"]
-coercion_mechanisms: ["cold_start_dynamic_lure_block", "chrome_brand_impersonation"]
-evasion_techniques: ["exclude_from_recents_task_hiding", "missing_a11y_description", "packed_dynamic_payload_shell"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+attack_surface: ["android_dropper", "encrypted_payload"]
+coercion_mechanisms: ["brand_impersonation_lure", "runtime_pushed_lure"]
+evasion_techniques: ["encrypted_asset_payload", "multi_abi_native_lib"]
+solvable_layers: ["HSDR", "3B-Agent"]
 tags: [实测在野样本, 真机UTG复现, 个案逆向剖析, Android, 高危权限诱导, Coper]
 created: 2026-12-06
 updated: 2026-12-06
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Coper银行木马仿冒应用弹出设置授权指引诱开无障碍窃密截码.md"
+deception_subtype: android_zero_a11y_dropper
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # [sample] Coper_ChromeExcludeRecents_b8e8b584（2025真机UTG：假Chrome设置excludeFromRecents隐身+无描述动态加载无障碍壳）
 
 > **一句话核心结论**：2025 年真机 UTG 实测 Coper 样本（`com.upon.front`），桌面与无障碍服务共用 `@7F030001` 冒充 `Chrome` 且刻意缺失 `android:description`，启动入口设 `excludeFromRecents=true` 隐藏最近任务痕迹，真实引导界面全由动态解密载荷运行期推送。
@@ -58,3 +65,25 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`cold_start_dynamic_lure_block`, `chrome_brand_impersonation`
 - **对抗规避手法（`evasion_techniques`）**：`exclude_from_recents_task_hiding`, `missing_a11y_description`, `packed_dynamic_payload_shell`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 静态清单与权限扫描未见无障碍服务/权限命中（PERM_NO_A11Y），且核心 JS 资产加密不可提取，诱导界面由运行期解密载荷推送，不满足 SG 静态可判定条件。
+- **落盘二进制精确校验**：`SHA-256 = b8e8b584f5de2f13818e7068fb5e2063c18c644667a9909d79bb7ddec76a0468` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/Coper__b8e8b584f5.apk)
+
+**实证复核摘要**：该样本为单 dex 加四 ABI 原生库与加密 JS 资产的 Android 投递壳，SHA-256 与文档一致；静态层面无任何无障碍命中，按口径应作为无 a11y 静默投递器处理。MD 的无障碍诱导宣称位于加密载荷边界之后，需完成解密或真机运行期观测方可复核。
+
+**本地磁盘实测证据锚点**：
+- APK 含 63 个条目，仅 classes.dex 单 dex，并携带 4 个 ABI 的 libvixt.so 原生库；assets/BhF39pvP.js 解析时报加密需要口令，真实行为位于加密边界之后。
+- SHA-256 实算 b8e8b584f5de2f13818e7068fb5e2063c18c644667a9909d79bb7ddec76a0468 与 MD 记录一致，签名证书为 META-INF/TESTKEY.RSA，静态未见无障碍权限命中（PERM_NO_A11Y）。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 以 android_accessibility 为攻击面并声称存在无描述动态加载无障碍壳，但批次 flags 标记 PERM_NO_A11Y，ground_truth 中无 BIND_ACCESSIBILITY_SERVICE/AccessibilityService 命中，按严苛口径应降级为 android_zero_a11y_dropper。
+<!-- CLAUDE_AUDIT_END -->

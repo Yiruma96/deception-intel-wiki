@@ -30,5 +30,4 @@ ui_self_check: "Mac用户挂载未签名的Chropex磁盘映像后，窗口背景
 - [Jumping Over the Gate: Detecting Chropex Animated-GIF Gatekeeper User Override & Signed .mobileconfig Social Engineering - Medium](https://antman1p-30185.medium.com/jumping-over-the-gate-da555c075208)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] macOS_PyStealer_68MB_LZFSE_Bloated_DMG_a7cdc156|macOS PyStealer（Objective-See 68.2MB bvxn LZFSE 压缩膨胀型 Python 窃密 DMG 实样）]]（`a7cdc1565197`，`macOS`，永久落盘验证）
 - [[samples/[sample] macOS_Minimalist_48KB_Start_DMG_Dropper_202601_013c6bba|macOS Start.dmg（2026-01 极限压缩 48KB 无签名微型 DMG 加载器实样）]]（`013c6bba0399`，`macOS`，永久落盘验证）

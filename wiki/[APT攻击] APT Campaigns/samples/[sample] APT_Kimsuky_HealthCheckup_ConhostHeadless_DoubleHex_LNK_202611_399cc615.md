@@ -1,22 +1,27 @@
 ---
 title: "朝鲜 Kimsuky APT 2026-11 韩文体检报告诱饵 건강검진.lnk（conhost --headless + 双层十六进制 PowerShell 实样）"
 type: sample_analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "Kimsuky (Emerald Sleet)"
-sha256: "399cc61557f427e3e2712b5a2207dd4aadba90914f56563edc6dec61248cb15b"
+sha256: 399cc61557f427e3e2712b5a2207dd4aadba90914f56563edc6dec61248cb15b
 first_seen: "2026-11-09"
-source_pool: "live_malwarebazaar"
-parent_event: "[APT] Kimsuky（Emerald Sleet）假记者智库约稿与恶意HWP-LNK文档诱骗.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Kimsuky（Emerald Sleet）假记者智库约稿与恶意HWP-LNK文档诱骗.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\399cc61557f427e3\399cc61557f427e3e2712b5a2207dd4aadba90914f56563edc6dec61248cb15b.lnk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\399cc61557f427e3e2712b5a2207dd4aadba90914f56563edc6dec61248cb15b.zip"
-attack_surface: ["Windows-LNK-Conhost-Headless", "APT-SpearPhishing-Lure"]
-coercion_mechanisms: ["korean-medical-health-checkup-lure", "notepad-icon-masquerade"]
-evasion_techniques: ["conhost-headless-window-suppression", "double-layer-hex-powershell-encoding", "free-hosting-getenjoyment-c2"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\399cc61557f427e3\\399cc61557f427e3e2712b5a2207dd4aadba90914f56563edc6dec61248cb15b.lnk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\399cc61557f427e3e2712b5a2207dd4aadba90914f56563edc6dec61248cb15b.zip"
+attack_surface: ["LNK document", "opaque payload"]
+coercion_mechanisms: ["document lure"]
+evasion_techniques: ["string-scarce LNK packing"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Kimsuky（Emerald Sleet）假记者智库约稿与恶意HWP-LNK文档诱骗.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: opaque_binary_behavior_only
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # 朝鲜 Kimsuky APT 2026-11 韩文体检报告诱饵 건강검진.lnk（conhost --headless + 双层十六进制 PowerShell 实样）
 
 > **实测定位**：Wave 38 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -55,3 +60,25 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 - **诱导心理机制**：`korean-medical-health-checkup-lure`, `notepad-icon-masquerade`
 - **对抗逃逸特征**：`conhost-headless-window-suppression`, `double-layer-hex-powershell-encoding`, `free-hosting-getenjoyment-c2`
 - **分层落地判定**：`SG` 针对 `.lnk` 参数调用 `conhost.exe --headless` 且包含 >200 字符连续十六进制常量设立 APT 级高危规则；`HSDR` 在 `conhost.exe --headless` 派生 `powershell` 并向 `%APPDATA%\Microsoft\*.ps1` 落盘再拉起新 PowerShell 进程时立即熔断；`3B-Agent` 关联韩文体检诱饵与 `getenjoyment.net` Kimsuky 基础设施指纹直接拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`opaque_binary_behavior_only`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 不含可靠 SG 信号：仅 7 条字符串且无任何行为串/URL，LNK 近乎不透明，按铁律禁止盲标 SG。
+- **落盘二进制精确校验**：`SHA-256 = 399cc61557f427e3e2712b5a2207dd4aadba90914f56563edc6dec61248cb15b` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/399cc61557f427e3/399cc61557f427e3e2712b5a2207dd4aadba90914f56563edc6dec61248cb15b.lnk)
+
+**实证复核摘要**：韩文体检报告 LNK 的样本存在性与哈希核验通过，但二进制字符串稀缺、无行为串，处于不透明边界；MD 所述 headless conhost 与双层十六进制执行链无法由 GT 复核，证据口径需按静态边界重写，检测只能依赖运行时行为层。
+
+**本地磁盘实测证据锚点**：
+- 样本存在且 7,541 字节，magic 为 LNK 头 4c000000011402…，SHA-256 与 MD 一致。
+- printable_ratio=0.481、binary_string_count=7、interesting_strings 与 urls 均为空，静态可观测行为面几乎为零。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- printable_ratio=0.481、二进制字符串仅 7 条且 interesting_strings 为空，MD 所述 conhost --headless、双层十六进制 PowerShell 与 free-hosting C2 均无法由 ground_truth 核实
+<!-- CLAUDE_AUDIT_END -->

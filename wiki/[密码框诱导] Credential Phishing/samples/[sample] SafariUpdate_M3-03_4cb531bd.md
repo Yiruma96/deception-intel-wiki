@@ -8,17 +8,24 @@ sha256: 4cb531bd83a1ebf4061c98f799cdc2922059aff1a49939d427054a556e89f464
 package: SafariUpdate.dmg
 app_name: "SafariUpdate"
 date_analyzed: 2026-12-06
-parent_event: "../[事件] macOS假浏览器更新DMG借LockedIcon与CSIdentity本地口令校验API绕过dscl监控窃取钥匙串与钱包.md"
-attack_surface: macOS_FakePasswordBox
-coercion_mechanisms: [system_icon_spoof, refusal_loop, invalid_password_reprompt, fake_crash_decoy]
-evasion_techniques: [dscl_authonly_oracle, dmg_background_guide, native_cpp_osascript_wrapper]
-solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] macOS假浏览器更新DMG借LockedIcon与CSIdentity本地口令校验API绕过dscl监控窃取钥匙串与钱包.md"
+attack_surface: ["osascript_fake_password_modal", "keychain_wallet_harvesting", "dscl_credential_oracle"]
+coercion_mechanisms: ["system_icon_spoof", "error_dialog_decoy"]
+evasion_techniques: ["dscl_authonly_oracle", "osascript_native_dialog", "wallet_string_fragmentation"]
+solvable_layers: ["SG", "HSDR", "3B-Agent"]
 tags: [sample-analysis, macOS, 密码框诱导, 假密码框, SafariUpdate, ToolbarAdvanced图标, 加密钱包窃取, 假崩溃善后, dscl校验]
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\4cb531bd83a1ebf4\\4cb531bd83a1ebf4061c98f799cdc2922059aff1a49939d427054a556e89f464.dmg"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\4cb531bd83a1ebf4061c98f799cdc2922059aff1a49939d427054a556e89f464.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\4cb531bd83a1ebf4\\\\4cb531bd83a1ebf4061c98f799cdc2922059aff1a49939d427054a556e89f464.dmg"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\4cb531bd83a1ebf4061c98f799cdc2922059aff1a49939d427054a556e89f464.zip"
 sample_on_disk: true
+track: 密码框诱导
+source_pool: local_verified_archive
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] macOS假浏览器更新DMG借LockedIcon与CSIdentity本地口令校验API绕过dscl监控窃取钥匙串与钱包.md"
+deception_subtype: ui_fake_password_modal
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # 实测样本逆向剖析：SafariUpdate 假浏览器更新窃密器（`SafariUpdate.dmg` / `4cb531bd`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -69,3 +76,29 @@ sample_on_disk: true
 2. **HSDR 与 3B Agent**：
    - 在密码框弹出前/提交瞬间拦截「未公证宿主进程调用 `osascript` 借用 `CoreTypes.bundle` 系统图标请求 `with hidden answer` 密码」的越权模仿行为；
    - 将 **「冒充系统名（`macOS needs to...` / `System Preferences`）+ 真实进程归属为临时挂载卷 `/Volumes/SafariUpdate*` 下的未签名进程」** 作为跨桌面平台（macOS / HarmonyOS PC / Windows）通用零误报判据。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`ui_fake_password_modal`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — DMG 已成功解包并提取出明文 osascript 假密码框脚本、外传 URL 与钥匙串/钱包字符串，SG 静态层具备真实可解内容，予以保留。
+- **落盘二进制精确校验**：`SHA-256 = 4cb531bd83a1ebf4061c98f799cdc2922059aff1a49939d427054a556e89f464` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//4cb531bd83a1ebf4//4cb531bd83a1ebf4061c98f799cdc2922059aff1a49939d427054a556e89f464.dmg)
+
+**实证复核摘要**：本地 DMG 解包成功，静态证据已确认一条完整的 macOS 假密码框窃密链：osascript 以 System Preferences 为标题、ToolbarAdvanced 齿轮图标为伪装弹出 hidden answer 密码输入框，并配有伪装应用报错的善后弹窗；二进制行为命中覆盖 dscl -authonly 口令校验、login.keychain-db 读取与 MetaMask/Exodus 等钱包字符串，C2 指向 hxxp://194[.]169[.]175[.]117/sendlog。『六大钱包』精确计数、3 张背景图与重输死循环机制无法在本地证据中逐项验证，需按实测口径修订。整体判定成立，但证据需重写与收敛。
+
+**本地磁盘实测证据锚点**：
+- DMG 解包成功：解压后 2,953,728 字节，macho_count=3；提取到 osascript display dialog 脚本，以 System Preferences 为标题、ToolbarAdvanced[.]icns 为图标并要求 hidden answer 密码输入。
+- 行为命中包含 dscl /Local/Default -authonly、/Library/Keychains/login[.]keychain-db、libcurl[.]4[.]dylib，以及 MetaMask、Exodus 与多个 * Wallet 字符串片段、TelegramH9。
+- 提取到外传端点 hxxp://194[.]169[.]175[.]117/sendlog 与第二条伪装应用报错的 display dialog 脚本。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 自动化初筛标记 E2-UNEXTRACTED-DMG 与本地 ground_truth 中 unpacked_dmg.status=ok 相矛盾：该 DMG 已解包成功并提取出脚本与行为命中，说明初筛阶段未消费解包结果。
+- 原 MD 标题『六大加密钱包』的精确计数无法从 beh_hits 片段逐一枚举验证，仅可确认 MetaMask、Exodus 及多个 * Wallet 字符串痕迹。
+- 原 MD 称内嵌 3 张 DMG 引导背景图，ground_truth 仅证实 macho_count=3 与两条脚本，背景图清单不可验证；『错误重输死循环/refusal_loop』亦仅有两条独立 display dialog 脚本，循环逻辑未在证据中呈现。
+- 原 MD 标注 page-tagger 可解层，但解包产物无 HTML 页面内容；另 parent_event 标题提及 CSIdentity 校验与绕过 dscl 监控，而本地行为命中为直接调用 dscl -authonly，父子事件行为链口径需统一。
+<!-- CLAUDE_AUDIT_END -->

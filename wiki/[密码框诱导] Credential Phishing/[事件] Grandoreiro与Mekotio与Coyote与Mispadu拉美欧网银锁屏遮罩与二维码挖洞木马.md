@@ -24,4 +24,3 @@
 * [Trend Micro: Water Saci Self-Propagating WhatsApp Banking Campaign Analysis (2025-12)](https://www.trendmicro.com/en/research/25/l/water-saci.html)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] WinLNK_Guildma_2026MixedCaseLnk_112d8708|[sample] WinLNK_Guildma_2026MixedCaseLnk_112d8708（2026-11-05 拉美银行木马Guildma混排大小写后缀.lNk快捷方式：最小化cmd触发网银覆盖载荷）]]（`sha256:112d870878ff` · 本地实样已落盘）

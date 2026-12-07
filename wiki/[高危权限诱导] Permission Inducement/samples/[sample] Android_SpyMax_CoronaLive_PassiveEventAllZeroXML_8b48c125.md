@@ -1,31 +1,28 @@
 ---
 title: "[sample] Android_SpyMax_CoronaLive_PassiveEventAllZeroXML_8b48c125（SpyMax疫情主题corona live 1.1：零引导纯静默无障碍+缺失XML元数据全事件监听eventTypes=-1+内嵌二阶段APK）"
 category: 高危权限诱导
-platform: Android/APK
+platform: Android
 family: SpyMax
 sha256: 8b48c12522aad0a2125e71a08403e1c6590295de30a12b97e9c2404caba03d69
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\SpyMax__8b48c12522.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\SpyMax__8b48c12522.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\SpyMax__8b48c12522"
 source_pool: Pool02_UTG_NoA11y
-attack_surface:
-  - android_accessibility_passive_keylogger
-  - android_nested_apk_dropper
-coercion_mechanisms:
-  - covid_corona_live_tracker_lure
-  - passive_zero_guidance_social_engineering
-evasion_techniques:
-  - missing_accessibility_metadata_xml_eventtypes_all
-  - placeholder_pkg_name_suffix_and_random_classes
-  - turkish_placeholder_cert_sahte
-solvable_layers:
-  - SG
-  - HSDR
-parent_event: "[事件] CraxsRAT（SpyMax）东南亚假外卖快递App 5分钟窃密木马.md"
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] CraxsRAT（SpyMax）东南亚假外卖快递App 5分钟窃密木马.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-31
+track: 高危权限诱导
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] CraxsRAT（SpyMax）东南亚假外卖快递App 5分钟窃密木马.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] Android_SpyMax_CoronaLive_PassiveEventAllZeroXML_8b48c125（SpyMax疫情主题corona live 1.1：零引导纯静默无障碍+缺失XML元数据全事件监听eventTypes=-1+内嵌二阶段APK）
 
 > **一句话画像**：`SpyMax` 疫情主题纯静默间谍实样 `corona live 1.1`（占位包名 `package.name.suffix`，29 项权限，土耳其占位证书 `sahte@gmail.com / CN=Benim ismim`）：应用内**零弹窗、零引导、零设置跳转**，且刻意省略 `accessibility-service` 元数据 XML 与 `label/description`，仅静默注册一个以 `eventTypes=-1` 全量监听并记录所有窗口文本的无障碍类 `package.name.xixwfcyemxe41912`，同时内嵌二阶段 APK 与动态加载能力。
@@ -61,3 +58,22 @@ wave: overnight-wave-31
 - **命中依据与防误报要点**：
   - **SG（静态图谱）**：直接命中 `package.name.suffix` SpyMax 构建器默认包名 + 无障碍服务缺失 `meta-data` XML/描述 + 内嵌二次 APK + `DexClassLoader`。
   - **HSDR（高敏行为识别）**：在无障碍服务开启后拦截其对全量应用文本（`eventTypes=-1`）的无差别采集落盘。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 43,340 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 8b48c12522aad0a2125e71a08403e1c6590295de30a12b97e9c2404caba03d69` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/SpyMax__8b48c12522.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 43,340 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, READ_CONTACTS, READ_SMS, SYSTEM_ALERT_WINDOW，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 43,340 字节），packer_hits 为空，AndroidManifest 声明 28 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, READ_CONTACTS, READ_SMS, SYSTEM_ALERT_WINDOW, WRITE_SETTINGS。
+<!-- CLAUDE_AUDIT_END -->

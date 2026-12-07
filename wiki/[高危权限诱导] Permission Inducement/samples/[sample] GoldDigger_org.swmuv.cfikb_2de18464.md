@@ -7,13 +7,24 @@ track: 高危权限诱导
 source: MalwareBazaar
 first_seen: "2024"
 analyzed_at: 2026-12-06
-analysis_depth: deep_manual
+analysis_depth: static_metadata_plus_beh_boundary
 ui_self_check: "受害者被高仿哥伦比亚 Avianca 航空应用诱导侧载安装后，在无障碍设置页被极简伪装标签「Avianca」与伪声明辅助工具（isAccessibilityTool=true）误导授权，随后遭全屏窗口读取、增强网页无障碍劫持与远程自动点击盗刷。"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\2de18464e34be525\\2de18464e34be5254a6f298e7968d9a867854321750d5e8ab2543865c2082406.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\2de18464e34be5254a6f298e7968d9a867854321750d5e8ab2543865c2082406.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\2de18464e34be525\\\\2de18464e34be5254a6f298e7968d9a867854321750d5e8ab2543865c2082406.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\2de18464e34be5254a6f298e7968d9a867854321750d5e8ab2543865c2082406.zip"
 sample_on_disk: true
+platform: Android
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] GoldDigger仿冒越南政务门户应用诱开无障碍与假客服弹窗盗刷.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] GoldDigger仿冒越南政务门户应用诱开无障碍与假客服弹窗盗刷.md"
+deception_subtype: android_accessibility_abuse
+attack_surface: ["android_accessibility", "banking_overlay"]
+coercion_mechanisms: ["airline_app_impersonation", "accessibility_authorization_lure"]
+evasion_techniques: ["libdpt_native_packer", "multi_so_obfuscation"]
+solvable_layers: ["SG", "HSDR", "3B-Agent"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [深度样本剖析] GoldDigger / Avianca（`org.swmuv.cfikb` · `2de18464e34b` · 路径穿越 XML 混淆与跨区华语黑产痕迹实证）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -51,3 +62,26 @@ sample_on_disk: true
 
 - **畸形资源路径 + 极短无障碍描述（SG 强特征）**：检测到 APK 含 `res/xml/..xml` 或连续斜杠路径、且 `isAccessibilityTool="true"` 但 `android:description` 仅重复应用名（7 字符，远低于良性应用 797 字符中位数）并叠加 `[.w2V]` 类密文字符串特征时，静态即应标记极高风险。
 - **跨语言错位信号**：目标品牌为拉美航空（`Avianca`）却在资源中残留简体中文账号校验串，结合 `FocusService` 跳转系统无障碍页行为，3B Agent 可直接识别假冒航空应用骗权。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 含 AccessibilityService 声明与 login、cvv 字符串，具备 SG 可检的登录/卡密诱导语义，但 dex 被 libdpt 加壳、运行时覆盖层不可见。
+- **落盘二进制精确校验**：`SHA-256 = 2de18464e34be5254a6f298e7968d9a867854321750d5e8ab2543865c2082406` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//2de18464e34be525//2de18464e34be5254a6f298e7968d9a867854321750d5e8ab2543865c2082406.apk)
+
+**实证复核摘要**：实测权限与字符串（无障碍绑定、悬浮窗、短信、login/cvv）支持其为无障碍滥用的银行覆盖层类木马；但单 dex 且命中 libdpt 加壳，仅能给出静态元数据加行为边界层结论，运行时盗刷链路未经字节级验证。
+
+**本地磁盘实测证据锚点**：
+- 实测含 BIND_ACCESSIBILITY_SERVICE、AccessibilityService、SYSTEM_ALERT_WINDOW、READ_SMS、READ_CONTACTS、QUERY_ALL_PACKAGES 等权限命中
+- ui_pwd_hits 含 login、cvv，配合 CAMERA 与定位权限，与银行/卡密覆盖层型无障碍木马特征一致
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 宣称全屏窗口读取、增强网页无障碍劫持与远程自动点击盗刷等运行时行为，ground_truth 仅有静态权限/字符串命中，无法验证
+- MD 所称 Avianca 应用名未出现在 ground_truth 字段中，仅由 MD 元数据自述
+<!-- CLAUDE_AUDIT_END -->

@@ -30,4 +30,3 @@ ui_self_check: "高危用户即便开启了macOS Ventura锁定模式（Lockdown 
 - [Gatekeeper's Achilles Heel: Unearthing a macOS Quarantine Bypass Vulnerability](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] macOS_Inqtana_Bluetooth_OBEX_RFCOMM_Worm_83e4e135|macOS Inqtana / Niqtana（660KB 蓝牙 OBEX/RFCOMM 近场蠕虫与 Launchd 驻留实样）]]（`83e4e13561e9`，`macOS`，永久落盘验证）

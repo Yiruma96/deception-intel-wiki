@@ -43,4 +43,3 @@ tags:
 
 ### 实测在野样本逆向剖析（直接挂载）
 - [[samples/[sample] Windows_202606_RustDesk_RMM_VBS_126KB_GoFile_FlutterPlugin_0dff181b|Windows 2026-06 RustDesk（第 8 类武器化 RMM）126 KB 垃圾注释填充 VBS（假谷歌网盘跳转 + GoFile 伪装 Flutter 插件实样）]]（`0dff181b29d6` · `Windows` · 本地实样已落盘）
-- [[samples/[sample] Windows_MuddyWater_Tsundere_217MB_JunkBloat_ResetPS1_202603_7ab597ff|伊朗 MuddyWater APT 2026-03 Tsundere 2.17MB 垃圾代码膨胀脚本 reset.ps1（GUID/Ticks 死代码稀释 + 157[.]20[.]182[.]49 实样）]]（`7ab597ff0b1a`，`Windows`，永久落盘验证）

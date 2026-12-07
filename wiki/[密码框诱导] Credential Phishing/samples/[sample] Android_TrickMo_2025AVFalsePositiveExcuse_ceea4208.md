@@ -5,33 +5,28 @@ platform: Android
 family: TrickMo
 sha256: ceea4208d55b4de89279633183dae164e57aa03d729ade7d39a75c7d1e583078
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\TrickMo__ceea4208d5.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\TrickMo__ceea4208d5.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\TrickMo__ceea4208d5"
 source_pool: Pool02_UTG_NoA11y
 package_name: "nilheart.ptur744.lens"
 year: 2025
 target_sdk: 31
 permission_count: 44
-attack_surface:
-  - android_fake_isaccessibilitytool_flag
-  - android_anti_av_social_engineering
-coercion_mechanisms:
-  - preemptive_antivirus_false_positive_excuse
-  - must_enable_google_services_coercion
-evasion_techniques:
-  - forged_isaccessibilitytool_true_for_android14
-  - reflection_contextimpl_moutercontext_hijack
-  - all_empty_subject_cert_44_perms
-solvable_layers:
-  - page-tagger
-  - SG
-  - HSDR
-  - 3B-Agent
-parent_event: "[事件] TrickMo全屏仿冒系统锁屏窃PIN与TON网络远控银行木马.md"
+attack_surface: ["webview_overlay_injection", "anti_av_social_engineering"]
+coercion_mechanisms: ["must_enable_google_services", "preemptive_av_false_positive_excuse"]
+evasion_techniques: ["encrypted_web_payload", "forged_isaccessibilitytool_flag"]
+solvable_layers: ["SG", "page-tagger", "3B-Agent"]
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] TrickMo全屏仿冒系统锁屏窃PIN与TON网络远控银行木马.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-29
+track: 密码框诱导
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] TrickMo全屏仿冒系统锁屏窃PIN与TON网络远控银行木马.md"
+deception_subtype: mobile_banking_overlay
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] Android_TrickMo_2025AVFalsePositiveExcuse_ceea4208（2025 TrickMo先发制人抹黑杀软误报+伪造isAccessibilityTool=true+反射替换ContextImpl）
 
 > **一句话画像**：2025 年 44 权限 `TrickMo` 高对抗实样（`nilheart.ptur744.lens` / `Google services`，全空字段证书）：冷启动主动打出**“必须启用否则无法运行 + 杀毒软件会误报”**反安全话术消解用户戒心，显式伪造 `isAccessibilityTool="true"` 规避 Android 14+ 风险警告，并通过反射替换 `ContextImpl.mOuterContext` 加载加密二阶段。
@@ -70,3 +65,26 @@ wave: overnight-wave-29
   - **SG（静态图谱）**：核验极简 3–4 权限动态加载壳、四重零宽不可见字符（`U+200B/C/D/2060`）、`app_name` 伪装为其他头部包名（`com.whatsapp`）、`isAccessibilityTool=true` 伪造、Manifest 节点污染、商业加固壳（AppSealing/爱加密/DPT/Tinker）及团伙证书指纹。
   - **HSDR（高敏行为识别）**：拦截反射替换 `ContextImpl`、Tinker/DexClassLoader 内存解密注入、0.5–15 秒高频跳转循环、MIUI/系统设置页叠加假开关及 Google Play 自动点击 5 星刷榜行为。
   - **page-tagger / 3B-Agent（语义研判）**：识别 HTML 假权限弹窗预演、OEM 机型定制化教学模板、“杀软会误报”反安全抹黑话术、祈使动词伪服务名（`Aktif Ediniz`）与利益诱惑名（`Get more money`），严守良性工具误报率 `< 1%`。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, page-tagger, 3B-Agent` — APK 含可读单 dex 与明文诱导弹窗/反杀软文案，SG 可在清单与 dex 字符串层取证，但 assets/www/inject.js 加密使网页注入行为超出 SG 边界。
+- **落盘二进制精确校验**：`SHA-256 = ceea4208d55b4de89279633183dae164e57aa03d729ade7d39a75c7d1e583078` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/TrickMo__ceea4208d5.apk)
+
+**实证复核摘要**：该样本为 2025 年 TrickMo 家族 Android 银行木马，具备 WebView 网页注入资产与反杀软话术的静态征候，宜归入移动银行覆盖层子轨；但核心 inject.js 已加密、无障碍与 dex 细节未在实测 JSON 中呈现，结论须以 static_metadata_plus_beh_boundary 为限。
+
+**本地磁盘实测证据锚点**：
+- APK 内实测存在 assets/www/index.html 与 assets/www/inject.js 两个网页注入资产，且解析时 inject.js 被加密需口令方可提取，构成 TrickMo 式 WebView 覆盖层载荷的静态结构证据。
+- 实测为单 classes.dex、四个 ABI 的 libtool-checker.so、共 517 条目、证书 META-INF/ANDROID.RSA，sha256 与 MD 完全一致（ceea4208…83078，10,414,176 字节）。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ground_truth 未提供 a11y_and_perm_hits 与 total_dex_bytes，MD 所述伪造 isAccessibilityTool=true 及是否为零无障碍投递器均无法从实测 JSON 复核
+- apk_parse_error 显示 assets/www/inject.js 需口令解密，MD 关于反射替换 ContextImpl 等 dex 级结论缺少可复核的字节证据
+<!-- CLAUDE_AUDIT_END -->

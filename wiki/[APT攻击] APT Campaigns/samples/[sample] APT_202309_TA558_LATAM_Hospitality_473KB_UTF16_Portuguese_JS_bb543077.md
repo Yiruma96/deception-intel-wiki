@@ -1,23 +1,28 @@
 ---
 title: "APT 2023-09 拉美 TA558（首次入库组织）473 KB UTF-16LE 葡语变量混淆加载器 ta558.js（投放 QuasarRAT 实样）"
 type: sample-analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "TA558-LATAM-JS"
-sha256: "bb543077d79873ae0ebad6d2f140699b6ce3f6e8a7000f08a5748ff5bde0d630"
+sha256: bb543077d79873ae0ebad6d2f140699b6ce3f6e8a7000f08a5748ff5bde0d630
 first_seen: "2023-09-25"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\bb543077d79873ae\bb543077d79873ae0ebad6d2f140699b6ce3f6e8a7000f08a5748ff5bde0d630.js"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\bb543077d79873ae0ebad6d2f140699b6ce3f6e8a7000f08a5748ff5bde0d630.zip"
-parent_page: "[APT] Machete伪装拉美军政机密电报自解压包前台展示真实公文植入间谍套件案.md"
-attack_surface: ["Windows-WSH-JScript-APT-Loader", "Hospitality-Travel-Targeted-Espionage"]
-coercion_mechanisms: ["latam-hotel-booking-inquiry-attachment-pretext"]
-evasion_techniques: ["utf16le-wide-char-script-encoding", "brazilian-portuguese-slang-variable-obfuscation", "473kb-tolocalestring-string-table"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\bb543077d79873ae\\bb543077d79873ae0ebad6d2f140699b6ce3f6e8a7000f08a5748ff5bde0d630.js"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\bb543077d79873ae0ebad6d2f140699b6ce3f6e8a7000f08a5748ff5bde0d630.zip"
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Machete伪装拉美军政机密电报自解压包前台展示真实公文植入间谍套件案.md"
+attack_surface: ["Windows WSH/JScript loader", "hospitality-targeted espionage"]
+coercion_mechanisms: ["attachment double-click execution"]
+evasion_techniques: ["UTF-16LE wide-char script encoding", "large 473KB string-table obfuscation"]
+solvable_layers: ["HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Machete伪装拉美军政机密电报自解压包前台展示真实公文植入间谍套件案.md"
+deception_subtype: rat_loader_dropper
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # APT 2023-09 拉美 TA558（首次入库组织）473 KB UTF-16LE 葡语变量混淆加载器 ta558.js（投放 QuasarRAT 实样）
 
 ## 1. 样本档案与本地落盘索引
@@ -51,3 +56,25 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 对脚本预处理强制统一 UTF-8/UTF-16 编码归一化后静态命中超大单行混淆载荷；`HSDR` 阻断 `wscript.exe` 注入或落地远控二进制。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`rat_loader_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 脚本以 UTF-16LE 存储且静态未提取到任何明文诱导串，SG 文本门控缺乏可判定输入。
+- **落盘二进制精确校验**：`SHA-256 = bb543077d79873ae0ebad6d2f140699b6ce3f6e8a7000f08a5748ff5bde0d630` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/bb543077d79873ae/bb543077d79873ae0ebad6d2f140699b6ce3f6e8a7000f08a5748ff5bde0d630.js)
+
+**实证复核摘要**：473 KB 级 UTF-16LE JScript 加载器形态样本，编码特征与宽字符混淆一致，但静态提取未取得 URL 或家族标识，只能按元数据+行为边界定性，MD 的 QuasarRAT 投放链需在解码/动态层补充佐证。
+
+**本地磁盘实测证据锚点**：
+- magic_hex=FFFE… 证实 UTF-16LE（BOM）宽字符脚本，size=473,646 字节
+- printable_ratio=0.487 与全 ASCII 宽字符编码倍率吻合，urls 与 interesting_strings 均为空，未获明文载荷证据
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 称该脚本投放 QuasarRAT 并含葡语变量混淆，但 ground_truth 的 urls=[]、interesting_strings=[]，投放链无字节级 C2/家族线索
+<!-- CLAUDE_AUDIT_END -->

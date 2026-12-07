@@ -31,5 +31,3 @@ OSX DarthMiner冒充热门设计软件破解补丁诱导双击提权运行，前
 - [The Mac Malware of 2018: A Comprehensive Analysis - Jamf](https://www.jamf.com/blog/the-mac-malware-of-2018/)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] macOS_CoinMiner_FakeAdobeACC_fabe0b41|[sample] macOS_CoinMiner_FakeAdobeACC_fabe0b41（macOS挖矿窃权样本CoinMiner：ad-hoc签名冒用com.adobe.acc.installer欺骗安全审计）]]（`sha256:fabe0b41fb5b` · 本地实样已落盘）
-- [[samples/[sample] macOS_DarthMiner_SignedAdobeZii_51678e33|[sample] macOS_DarthMiner_SignedAdobeZii_51678e33（OSX.DarthMiner有效签名Fatih Eroglu伪装盗版激活器Adobe Zii.app：LSUIElement隐身+osascript拉载荷）]]（`sha256:51678e33f687` · 本地实样已落盘）

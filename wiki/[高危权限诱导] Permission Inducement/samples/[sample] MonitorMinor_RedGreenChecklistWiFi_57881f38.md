@@ -5,19 +5,26 @@ platform: Android
 family: MonitorMinor
 sha256: 57881f388f12f7f07e2f42dec5d1c965a83045b16d2ea418a6316ee30888ec19
 first_seen: 2020
-parent_event: "[[[事件] MonitorMinor与CallerSpy及LeifAccess伪系统安全服务：红绿清单索权、OPPO深链与CSS伪装二阶段DEX]]"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] MonitorMinor与CallerSpy及LeifAccess伪系统安全服务：红绿清单索权、OPPO深链与CSS伪装二阶段DEX.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\MonitorMinor__57881f388f.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\MonitorMinor__57881f388f.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\MonitorMinor__57881f388f"
-attack_surface: ["android_accessibility", "android_overlay", "android_stalkerware"]
-coercion_mechanisms: ["red_green_9_permission_checklist_coercion", "fake_settings_checkbox_a11y_jump", "thread_relaunch_on_refusal"]
-evasion_techniques: ["wifi_activity_alias_camouflage", "single_word_receiver_a11y_description", "google_service_impersonation"]
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 tags: [实测在野样本, 反沙箱未触发池02, 个案逆向剖析, Android, 高危权限诱导, MonitorMinor]
 created: 2026-12-06
 updated: 2026-12-06
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] MonitorMinor与CallerSpy及LeifAccess伪系统安全服务：红绿清单索权、OPPO深链与CSS伪装二阶段DEX.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] MonitorMinor_RedGreenChecklistWiFi_57881f38（真机UTG池02：监控软件假Google Service红绿9权限清单+WiFi隐藏别名+Receiver空洞描述）
 
 > **一句话核心结论**：知名商业跟踪软件 **MonitorMinor** 实测样本（`Google Service`），先以红绿清单页一次性强索 9 项高危权限与悬浮窗，再在伪 `Settings` 页诱导开启描述仅为一词 `Receiver` 的无障碍服务，并暗置伪装为 `WiFi` 的隐藏入口别名。
@@ -58,3 +65,22 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`red_green_9_permission_checklist_coercion`, `fake_settings_checkbox_a11y_jump`, `thread_relaunch_on_refusal`
 - **对抗规避手法（`evasion_techniques`）**：`wifi_activity_alias_camouflage`, `single_word_receiver_a11y_description`, `google_service_impersonation`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `page-tagger`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 2,328,868 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 57881f388f12f7f07e2f42dec5d1c965a83045b16d2ea418a6316ee30888ec19` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/MonitorMinor__57881f388f.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 2,328,868 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, MediaProjection，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 2,328,868 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, MediaProjection, PACKAGE_USAGE_STATS, READ_CONTACTS, READ_SMS。
+<!-- CLAUDE_AUDIT_END -->

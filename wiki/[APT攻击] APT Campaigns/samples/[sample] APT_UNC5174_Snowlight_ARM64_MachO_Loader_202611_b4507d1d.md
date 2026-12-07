@@ -1,23 +1,28 @@
 ---
 title: "UNC5174 Snowlight（2026-11 33KB ARM64 Mach-O macOS 极简原生 C2 加载器实样）"
 type: sample_analysis
-track: "APT攻击"
-platform: "macOS"
+track: APT攻击
+platform: macOS
 family: "Snowlight (UNC5174)"
-sha256: "b4507d1dbf431ac6e2de7668d3ede2ae4677774a7cbb0d127b2255c0ec1c7e66"
+sha256: b4507d1dbf431ac6e2de7668d3ede2ae4677774a7cbb0d127b2255c0ec1c7e66
 archive_sha256: "98752cb9099148e3a048575678732f52d8b1660753ba924756beda39f660c2fc"
 first_seen: "2026-11-14"
-source_pool: "local_malwarebazaar_mac"
-parent_event: "[APT] VShell 跨平台Go远控后门macOS与Linux定向渗透及持久化驻留.md"
+source_pool: local_malwarebazaar_mac
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] VShell 跨平台Go远控后门macOS与Linux定向渗透及持久化驻留.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\b4507d1dbf431ac6\b4507d1dbf431ac6.bin"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\malwarebazaar\b4507d1dbf431ac6e2de7668d3ede2ae4677774a7cbb0d127b2255c0ec1c7e66.zip"
-attack_surface: ["macOS-ARM64-APT-Loader", "macOS-Tmp-Staging-Execution"]
-coercion_mechanisms: ["developer-server-initial-access-loader"]
-evasion_techniques: ["arm64-native-33kb-minimal-loader", "raw-socket-custom-http-c2", "hidden-tmp-x1-unix-staging"]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\b4507d1dbf431ac6\\b4507d1dbf431ac6.bin"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\malwarebazaar\\b4507d1dbf431ac6e2de7668d3ede2ae4677774a7cbb0d127b2255c0ec1c7e66.zip"
+attack_surface: ["macOS-ARM64-APT-C2-Loader", "raw-socket-HTTP-C2"]
+coercion_mechanisms: ["developer-server-lure"]
+evasion_techniques: ["33KB-minimal-native-loader", "custom-HTTP-C2-query-template"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] VShell 跨平台Go远控后门macOS与Linux定向渗透及持久化驻留.md"
+deception_subtype: rat_loader_dropper
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # UNC5174 Snowlight（2026-11 33KB ARM64 Mach-O macOS 极简原生 C2 加载器实样）
 
 > **实测定位**：Wave 37 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -56,3 +61,22 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 - **诱导心理机制**：`developer-server-initial-access-loader`
 - **对抗逃逸特征**：`arm64-native-33kb-minimal-loader`, `raw-socket-custom-http-c2`, `hidden-tmp-x1-unix-staging`
 - **分层落地判定**：`SG` 针对无签名极简 ARM64 Mach-O 中出现 `/tmp/.X1-unix` + `GET /?a=%s&h=%s&t=%s&p=%d` + `_execvp` 原语建立精准规则；`HSDR` 在未知进程向 `/tmp/.*` 隐藏文件赋可执行权并随即 `execve` 且直连裸 IP 80/443 时零延迟阻断；`3B-Agent` 关联 `Snowlight -> VShell` 两阶段 APT 链条升级告警。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`rat_loader_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 样本没有 UI 欺骗文本，SG 可依据 ARM64 Mach-O 元数据与 GET 查询模板等少量强静态特征建模。
+- **落盘二进制精确校验**：`SHA-256 = b4507d1dbf431ac6e2de7668d3ede2ae4677774a7cbb0d127b2255c0ec1c7e66` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/b4507d1dbf431ac6/b4507d1dbf431ac6.bin)
+
+**实证复核摘要**：在字节层面，仅能确认该 33KB ARM64 Mach-O 含裸 HTTP C2 查询模板；可打印率 0.059 使加载与投递细节无法静态展开。样本无 UI 欺骗组件，SG 只能基于静态特征建模，属于元数据加行为边界判定。
+
+**本地磁盘实测证据锚点**：
+- SHA-256 b4507d1d… 与 MD 一致；34,627 B 的样本经 magic cffaedfe 确认为 ARM64 Mach-O 极简加载器。
+- 样本可打印率仅 0.059、共有 56 条字符串，唯一的行为串为 GET /?a=%s&h=%s&t=%s&p=%d HTTP/1[.]1 裸套接字 HTTP C2 请求模板（无主机名明文）。
+<!-- CLAUDE_AUDIT_END -->

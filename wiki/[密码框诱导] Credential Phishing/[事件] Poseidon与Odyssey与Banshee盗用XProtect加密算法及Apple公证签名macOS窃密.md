@@ -19,7 +19,3 @@
 * [CloudSEK: Threat Actors Impersonate Microsoft Teams to Deliver Odyssey via ClickFix](https://www.cloudsek.com/blog/threat-actors-impersonate-microsoft-teams-to-deliver-odyssey-macos-stealer-via-clickfix)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] macOS_202612_PoseidonStealer_DayNote_ValidAppleDevID_OsmanAstur_SignedMachO_f4cc6504|macOS 2026-12-06 Poseidon Stealer 携带有效苹果开发者签名（Developer ID Application: OSMAN ASTUR (8T6UCTT38A)）伪装笔记应用 studio.daynote.app 实样]]（`2026-12-06` | `macOS` | `f4cc6504711e`）
-- [[samples/[sample] macOS_202408_PoseidonStealer_Setup_332KB_CppFatMachO_ZeroPlaintext_6427baa1|macOS 2024-08 PoseidonStealer（首次入库家族）setup 332 KB 全加密无明文 C++ 通用胖二进制窃密器实样]]（`6427baa1ce5b` · `macOS` · 本地实样已落盘）
-- [[samples/[sample] macOS_AMOS_Odyssey_2025May_FileDMG_PairedBinary_15b17ef3|[sample] macOS_AMOS_Odyssey_2025May_FileDMG_PairedBinary_15b17ef3（2025-05-12 AMOS/Odyssey同日配对File.dmg实样：402KB外层DMG与Wave 30同日169KB Odyssey File内核形成镜像-载荷完整配对）]]（`sha256:15b17ef342a4` · 本地实样已落盘）
-- [[samples/[sample] macOS_Odyssey_2025May_FileLinkerSignedFat_59c00aab|[sample] macOS_Odyssey_2025May_FileLinkerSignedFat_59c00aab（2025-05-12 Odyssey窃密器File实样：169KB极简C++双架构Mach-O与File-55554944临时签名）]]（`sha256:59c00aab2126` · 本地实样已落盘）

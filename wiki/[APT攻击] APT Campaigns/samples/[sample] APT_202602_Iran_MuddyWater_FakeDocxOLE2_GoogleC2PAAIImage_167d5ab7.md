@@ -1,23 +1,28 @@
 ---
 title: "APT 2026-02 伊朗 MuddyWater 伪 .docx 1.97 MB OLE2 诱饵（内嵌带 Google C2PA AI 生成溯源证书的伪装图片铁证）"
 type: sample-analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "MuddyWater-AIGeneratedDecoy-Doc"
-sha256: "167d5ab70f55c100e51833fbfea44048095889c162e1330df0631423fc547409"
+sha256: 167d5ab70f55c100e51833fbfea44048095889c162e1330df0631423fc547409
 first_seen: "2026-02-25"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\167d5ab70f55c100\167d5ab70f55c100e51833fbfea44048095889c162e1330df0631423fc547409.docx"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\167d5ab70f55c100e51833fbfea44048095889c162e1330df0631423fc547409.zip"
-parent_page: "[APT] OilRig（APT34）LinkedIn假招聘恶意宏文档与反沙箱DNS隧道后门.md"
-attack_surface: ["Windows-OLE2-DisguisedDocx", "AI-Generated-C2PA-Decoy-Asset"]
-coercion_mechanisms: ["ai-generated-visual-decoy-spearphishing-document"]
-evasion_techniques: ["ole2-doc-masqueraded-as-docx", "google-c2pa-ai-media-provenance-embedded-decoy"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\167d5ab70f55c100\\167d5ab70f55c100e51833fbfea44048095889c162e1330df0631423fc547409.docx"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\167d5ab70f55c100e51833fbfea44048095889c162e1330df0631423fc547409.zip"
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] OilRig（APT34）LinkedIn假招聘恶意宏文档与反沙箱DNS隧道后门.md"
+attack_surface: ["Windows-OLE2-disguised-docx", "AI-generated-decoy-image"]
+coercion_mechanisms: ["ai-generated-visual-decoy"]
+evasion_techniques: ["extension-format-mismatch", "C2PA-provenance-noise"]
+solvable_layers: ["HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] OilRig（APT34）LinkedIn假招聘恶意宏文档与反沙箱DNS隧道后门.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # APT 2026-02 伊朗 MuddyWater 伪 .docx 1.97 MB OLE2 诱饵（内嵌带 Google C2PA AI 生成溯源证书的伪装图片铁证）
 
 ## 1. 样本档案与本地落盘索引
@@ -53,3 +58,26 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 针对 `.docx` 扩展名与 OLE2 魔数错配静态告警，并可结合 C2PA 元数据作为 AI 生成钓鱼诱饵的新型溯源情报信号；`HSDR` 阻断 Office 文档派生任何脚本或远控进程。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — OLE2 容器 printable_ratio=0.068，仅见 C2PA 溯源元数据，无可读诱饵文案，SG 不可静态确认。
+- **落盘二进制精确校验**：`SHA-256 = 167d5ab70f55c100e51833fbfea44048095889c162e1330df0631423fc547409` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/167d5ab70f55c100/167d5ab70f55c100e51833fbfea44048095889c162e1330df0631423fc547409.docx)
+
+**实证复核摘要**：1.97 MB OLE2 文件伪装 .docx（SHA-256 一致），字符串层确证内嵌 C2PA 溯源与 Google AI 生成标记；未实测宏或 C2，恶意角色依赖活动归属，属静态元数据+行为边界深度。
+
+**本地磁盘实测证据锚点**：
+- magic_hex 为 d0cf11e0a1b11ae1（OLE2 复合文档）而扩展名为 .docx，格式伪装成立，SHA-256 与 MD 一致
+- 字符串含 `hxxp://c2pa-ocsp[.]pki[.]goog/` 与 `Created by Google Generative AI` 等 C2PA 标记，确证诱饵图为 AI 生成
+
+**自查纠偏记录（较旧版报告修正项）**：
+- interesting_strings 中的 pki[.]goog 与 c2pa 链接属证书/内容溯源端点，非 C2 通信，避免误标为外连
+- MD parent_page 指向 OilRig 假招聘页面，与样本 MuddyWater 归属不一致
+<!-- CLAUDE_AUDIT_END -->

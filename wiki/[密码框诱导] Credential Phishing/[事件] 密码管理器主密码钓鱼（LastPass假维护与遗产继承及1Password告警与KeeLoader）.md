@@ -23,4 +23,3 @@
 * [LastPass Official Blog: Security Alert on July 2026 Lookalike Compliance Phishing Campaign (2026-07)](https://blog.lastpass.com/posts/july-2026-phishing-campaign-compliance)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] CrossPlatform_202612_NodeStealer_Woff2FontDisguise_ClaudeCredentials_Crontab_81079ba0|Cross-Platform 2026-12 AI 时代开发者窃密器 NodeStealer fa-solid-400.woff2（伪装字体直偷 .claude/.credentials.json + AWS/NPM/Git + 5 分钟 crontab 实样）]]（`81079ba0fd19` · `Cross-Platform` · 本地实样已落盘）

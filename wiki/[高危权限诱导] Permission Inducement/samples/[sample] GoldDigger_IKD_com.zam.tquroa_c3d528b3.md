@@ -9,18 +9,25 @@ package: com.zam.tquroa
 app_name: "Identitas Kependudukan Digital"
 target_sdk: 32
 date_analyzed: 2026-12-06
-parent_event: "../[事件] GoldDigger仿冒越南政务门户应用诱开无障碍与假客服弹窗盗刷.md"
-attack_surface: Android_Biometric_FaceScan_And_PIN_Phishing
-coercion_mechanisms: [gov_digital_id_impersonation, 3d_face_liveness_phishing, pin_catch_overlay, u2064_invisible_alias]
-evasion_techniques: [yk3_aes_string_encryption, six_stealth_launcher_aliases, multi_native_so_packer, matrix_sdk_camouflage]
-solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] GoldDigger仿冒越南政务门户应用诱开无障碍与假客服弹窗盗刷.md"
+attack_surface: ["android_accessibility", "sms_and_contact_harvest"]
+coercion_mechanisms: ["gov_digital_id_impersonation", "accessibility_authorization_lure"]
+evasion_techniques: ["libdpt_native_packer", "multi_so_obfuscation"]
+solvable_layers: ["SG", "HSDR", "3B-Agent"]
 tags: [sample-analysis, GoldDigger, GoldPickaxe, Android, 密码框诱导, 高危权限诱导, 印尼数字身份证IKD, 人脸活体视频钓鱼, U+2064不可见字符, 中文泄露串, 2025样本]
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\c3d528b3cf8def72\\c3d528b3cf8def7285977649e228dcf01847ce4f1432140cfa9a8067fd302ddb.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\c3d528b3cf8def7285977649e228dcf01847ce4f1432140cfa9a8067fd302ddb.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\c3d528b3cf8def72\\\\c3d528b3cf8def7285977649e228dcf01847ce4f1432140cfa9a8067fd302ddb.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\c3d528b3cf8def7285977649e228dcf01847ce4f1432140cfa9a8067fd302ddb.zip"
 local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\02_跑通有UTG但未触发无障碍\\GoldDigger__c3d528b3cf"
 sample_on_disk: true
+track: 高危权限诱导
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] GoldDigger仿冒越南政务门户应用诱开无障碍与假客服弹窗盗刷.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # 实测样本逆向剖析：GoldDigger / GoldPickaxe 2025-04 印尼政务变体（`com.zam.tquroa` / `Identitas Kependudukan Digital` / `c3d528b3`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -62,3 +69,26 @@ sample_on_disk: true
    - **`[.yk3]` 密文后缀 + 跨语种中文泄露 + 3D 人脸校验键名**：资源字符串值统一以 `[.yk3]` 结尾且包含 `detect_face_left/right/bottom_error`、`*_pin_catch_window`、`NoIconActivty` 或非中文政务 App 内残留简体中文密码校验串，100% 零误报判黑；
    - **Unicode 不可见别名检测**：将 **`U+2064`（Invisible Plus）** 加入不可见标签黑名单（与 `U+200B`、`U+200E`、空白串并列），凡 `activity-alias` 标签仅含 Unicode 不可见格式/数学符号即标高危。
 2. **HSDR 与 3B Agent**：针对侧载「政务/税务/身份证」App 同时请求 `CAMERA`（人脸录制）+ `AccessibilityService` + `SYSTEM_ALERT_WINDOW` + `READ_SMS` 的四联高危组合，在进入「刷脸活体认证」或密码框页之前强制阻断。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 存在 BIND_ACCESSIBILITY_SERVICE 无障碍诱导入口与 login 字符串，具备 SG 可检的诱导 UI 语义，但 dex 被 libdpt 加壳，SG 可见面受限。
+- **落盘二进制精确校验**：`SHA-256 = c3d528b3cf8def7285977649e228dcf01847ce4f1432140cfa9a8067fd302ddb` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//c3d528b3cf8def72//c3d528b3cf8def7285977649e228dcf01847ce4f1432140cfa9a8067fd302ddb.apk)
+
+**实证复核摘要**：该 APK 实测含无障碍绑定服务声明与短信/联系人/全包查询等高危权限，符合无障碍滥用的高危权限诱导子轨；但 dex 单文件且被 libdpt 加壳，MD 所述 PIN 覆盖层与活体钓鱼细节超出静态可见边界，需按实测证据重写。
+
+**本地磁盘实测证据锚点**：
+- 实测权限与命中含 BIND_ACCESSIBILITY_SERVICE、AccessibilityService、SYSTEM_ALERT_WINDOW、READ_SMS、QUERY_ALL_PACKAGES、READ_CONTACTS
+- APK 仅 1 个 classes.dex，packer_hits=["libdpt"] 且含多组随机命名的 native so，属加壳后静态可见性受限样本
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 宣称 PIN 覆盖层、3D 人脸活体钓鱼、U+2064 隐身别名与中文校验串，ground_truth 仅见 ui_pwd_hits=["login"]，且 dex_count=1 并命中 packer_hits=["libdpt"]，无法静态验证这些字符串/UI 事实
+- MD 分类为密码框诱导，批次归类为高危权限诱导，二者口径不一致
+<!-- CLAUDE_AUDIT_END -->

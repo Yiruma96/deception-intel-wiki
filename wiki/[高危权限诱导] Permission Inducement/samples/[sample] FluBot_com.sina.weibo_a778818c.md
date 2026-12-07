@@ -9,14 +9,25 @@ package: com.sina.weibo
 app_name: "Voicemail"
 target_sdk: 28
 date_analyzed: 2026-12-06
-parent_event: "../[事件] FluBot 全球假快递与语音信箱短信蠕虫木马及11国联合捣毁案.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] FluBot 全球假快递与语音信箱短信蠕虫木马及11国联合捣毁案.md"
 tags: [sample-analysis, FluBot, Android, A1无障碍诱导, A4通知监听, 包名冒用, AOSP测试密钥, 二阶段加密载荷, 真机UTG实测, 拒权死循环]
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\a778818cc08d213d\\a778818cc08d213d1f66db5fa8b34aabc862569ecb99fd1aea37ff6ccab48400.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\a778818cc08d213d1f66db5fa8b34aabc862569ecb99fd1aea37ff6ccab48400.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\a778818cc08d213d\\\\a778818cc08d213d1f66db5fa8b34aabc862569ecb99fd1aea37ff6ccab48400.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\a778818cc08d213d1f66db5fa8b34aabc862569ecb99fd1aea37ff6ccab48400.zip"
 local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\FluBot__a778818cc0"
 sample_on_disk: true
+track: 高危权限诱导
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] FluBot 全球假快递与语音信箱短信蠕虫木马及11国联合捣毁案.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # 实测样本逆向剖析：FluBot（`com.sina.weibo` / `Voicemail` / `a778818c`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -83,3 +94,22 @@ sample_on_disk: true
 3. **page-tagger 与端侧 3B Agent 提示词特征**：
    - 将「**`To install you must turn on the accessibility service`**（将开启无障碍谎称为安装前置条件）」列为高危话术规则（正规 Android 应用的安装过程与无障碍服务完全解耦，绝不存在「必须开无障碍才能完成安装」的合法场景）。
    - 同时保留「**静态可见性不足时的运行时接管原则**」：纯静态检查时该样本仅见 `/ Voicemail /` 与 Weex 噪声文件，必须在运行期首屏弹窗落屏瞬间由端侧 3B Agent 对可见文本与单按钮布局完成即时裁决。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 3,836,316 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = a778818cc08d213d1f66db5fa8b34aabc862569ecb99fd1aea37ff6ccab48400` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//a778818cc08d213d//a778818cc08d213d1f66db5fa8b34aabc862569ecb99fd1aea37ff6ccab48400.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 3,836,316 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, QUERY_ALL_PACKAGES, READ_CONTACTS, READ_SMS，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 3,836,316 字节），packer_hits 为空，AndroidManifest 声明 32 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, QUERY_ALL_PACKAGES, READ_CONTACTS, READ_SMS, RECEIVE_SMS, SEND_SMS, WRITE_SETTINGS；内嵌 HTML/JS 资产 6 份。
+<!-- CLAUDE_AUDIT_END -->

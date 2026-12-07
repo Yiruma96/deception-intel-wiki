@@ -32,6 +32,4 @@ MacSync窃密家族伪装常用桌面与加密工具分发大体量诱饵磁盘�
 
 ### 实测在野样本逆向剖析（直接挂载）
 - [[samples/[sample] macOS_MacSync_162KB_Unsigned_WWWApp_DMG_202604_47a5467c|macOS 2026-04 MacSync 162KB 标准化无签名 DMG 模板实样（47a5467c）]]（`47a5467c35b3`，`macOS`，永久落盘验证）
-- [[samples/[sample] macOS_MeshSorterIO_2025Sep_11MB_FakeToolDMG_6bb0b99e|[sample] macOS_MeshSorterIO_2025Sep_11MB_FakeToolDMG_6bb0b99e（2025-09-06 仿专业软件meshsorterio[.]com 11.5MB无公证DMG实样：大体积虚构SaaS/3D工具磁盘映像绕过轻体积筛选）]]（`sha256:6bb0b99e9d17` · 本地实样已落盘）
-- [[samples/[sample] macOS_FakeTheUnarchiver_2024Jul_UtilityDMG_1162e11d|[sample] macOS_FakeTheUnarchiver_2024Jul_UtilityDMG_1162e11d（2024-07-29 仿Mac装机解压神器TheUnarchiver.dmg：906KB无公证DMG借刚需工具搜索投毒窃密）]]（`sha256:1162e11df810` · 本地实样已落盘）
 - [[samples/[sample] macOS_MacSync_2026Sep_WavelDMG_PairedJXA_8c5586bd|[sample] macOS_MacSync_2026Sep_WavelDMG_PairedJXA_8c5586bd（2026-09-22 MacSync仿冒Wavel.dmg实样：862KB无公证DMG与Wave 32编译态JXA Wavel安装器形成完整投放闭环）]]（`sha256:8c5586bda2bb` · 本地实样已落盘）

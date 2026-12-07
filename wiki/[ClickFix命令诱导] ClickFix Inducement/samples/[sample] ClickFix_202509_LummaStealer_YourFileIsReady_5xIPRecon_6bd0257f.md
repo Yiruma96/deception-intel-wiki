@@ -1,22 +1,27 @@
 ---
 title: "ClickFix 2025-09 LummaStealer 假下载准备页（五路公网 IP 指纹探针 + 伪造只读下载链接复制陷阱实样）"
 type: sample_analysis
-track: "ClickFix"
-platform: "Windows"
+track: ClickFix命令诱导
+platform: Web
 family: "LummaStealer-ClickFix"
-sha256: "6bd0257f45b4ed35455ccbb648bc727ac6bb0dbe5ca043ef85924e4ee466a12a"
+sha256: 6bd0257f45b4ed35455ccbb648bc727ac6bb0dbe5ca043ef85924e4ee466a12a
 first_seen: "2025-09-08"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] ClickFix 仿冒浏览器验证与报错弹窗滥用 mshta 加载远控木马.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] ClickFix 仿冒浏览器验证与报错弹窗滥用 mshta 加载远控木马.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\6bd0257f45b4ed35\6bd0257f45b4ed35455ccbb648bc727ac6bb0dbe5ca043ef85924e4ee466a12a.htm"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\6bd0257f45b4ed35455ccbb648bc727ac6bb0dbe5ca043ef85924e4ee466a12a.zip"
-attack_surface: ["Web-ClickFix-Clipboard", "Web-Fake-Download-Lure"]
-coercion_mechanisms: ["fake-file-download-progress-bar", "readonly-setup-link-copy-trap"]
-evasion_techniques: ["five-redundant-ip-recon-endpoints", "noindex-crawler-evasion", "dynamic-gotourl-clipboard-overwrite"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\6bd0257f45b4ed35\\6bd0257f45b4ed35455ccbb648bc727ac6bb0dbe5ca043ef85924e4ee466a12a.htm"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\6bd0257f45b4ed35455ccbb648bc727ac6bb0dbe5ca043ef85924e4ee466a12a.zip"
+attack_surface: ["Web-Fake-Download-Page", "Clipboard-Copy-Lure"]
+coercion_mechanisms: ["fake-download-progress-bar", "readonly-link-copy-trap"]
+evasion_techniques: ["multi-endpoint-ip-recon", "service-worker-registration"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_page: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] ClickFix 仿冒浏览器验证与报错弹窗滥用 mshta 加载远控木马.md"
+deception_subtype: clickfix_clipboard_lure
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # ClickFix 2025-09 LummaStealer 假下载准备页（五路公网 IP 指纹探针 + 伪造只读下载链接复制陷阱实样）
 
 > **实测定位**：Wave 38 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -55,3 +60,22 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`fake-file-download-progress-bar`, `readonly-setup-link-copy-trap`
 - **对抗逃逸特征**：`five-redundant-ip-recon-endpoints`, `noindex-crawler-evasion`, `dynamic-gotourl-clipboard-overwrite`
 - **分层落地判定**：`SG` 针对单 HTML 页面密集调用 3 个以上公网 IP 查询 API + 伪进度条 + `writeText` 覆写剪贴板组合快速预警；`page-tagger` 识别“假文件下载就绪 + 诱导终端粘贴”；`HSDR` 与 `3B-Agent` 联合在终端执行入口阻断 `LummaStealer` 落地。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`clickfix_clipboard_lure`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 页面标题与正文为“Your File is Getting Ready...”伪造下载准备界面并配合进度条动画，构成完整可读的社工诱导 UI 文本。
+- **落盘二进制精确校验**：`SHA-256 = 6bd0257f45b4ed35455ccbb648bc727ac6bb0dbe5ca043ef85924e4ee466a12a` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/6bd0257f45b4ed35/6bd0257f45b4ed35455ccbb648bc727ac6bb0dbe5ca043ef85924e4ee466a12a.htm)
+
+**实证复核摘要**：纯明文 ClickFix 落地页，字节级可完整判读：以伪造下载进度条施压、借只读链接复制与多处公网 IP 指纹探针完成受害者画像，四层防御均可覆盖，无需改写证据。
+
+**本地磁盘实测证据锚点**：
+- HTML 全文 printable_ratio=1.0，标题为 'Your File is Getting Ready...'，脚本以 setTimeout(300+random*400) 伪造进度百分比增长
+- 页面预连接 hxxps://ipv4[.]icanhazip[.]com、hxxps://ipv6[.]icanhazip[.]com 等多路出口 IP 探针，并加载 /service-worker.js 与 code[.]jquery[.]com 脚本
+<!-- CLAUDE_AUDIT_END -->

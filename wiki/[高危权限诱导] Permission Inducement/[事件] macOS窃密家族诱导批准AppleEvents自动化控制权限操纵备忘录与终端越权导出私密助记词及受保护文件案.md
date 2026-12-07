@@ -31,5 +31,4 @@ macOS安全加固与Nebulock威胁狩猎研究揭示窃密家族围绕kTCCServic
 - [macOS TCC Bypasses and kTCCServiceAppleEvents Automation Abuse - HackTricks](https://hacktricks.wiki/en/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-tcc/macos-tcc-bypasses/index.html)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] macOS_LamePyre_AutomatorDiscordSpy_3952499a|[sample] macOS_LamePyre_AutomatorDiscordSpy_3952499a（OSX.LamePyre伪装DiscordApp：Automator隐身LSUIElement+osascript+截屏监控回传）]]（`sha256:3952499a96ee` · 本地实样已落盘）
 - [[samples/[sample] macOS_NightPaw_SystemEventsRename_d64e2688|[sample] macOS_NightPaw_SystemEventsRename_d64e2688（2025 NightPaw后门：借osascript操控System Events篡改进程名并实施截屏键录）]]（`sha256:d64e2688344c` · 本地实样已落盘）

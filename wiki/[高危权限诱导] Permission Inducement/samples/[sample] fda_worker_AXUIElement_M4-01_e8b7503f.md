@@ -8,17 +8,24 @@ sha256: e8b7503f40fbcc41ed6769584b410da29827e505160290335454214074b7a511
 package: fda_worker.sample
 app_name: "fda_worker"
 date_analyzed: 2026-12-06
-parent_event: "../[事件] macOS恶意应用借AXUIElement自动化填密多米诺自授权与绕过安全Picker逼开永久全盘录屏权限.md"
-attack_surface: macOS_TCC_AccessibilityDomino
-coercion_mechanisms: [soft_initial_a11y_lure, axuielement_auto_grant_domino, antirevoke_focus_hijack]
-evasion_techniques: [universal_arm64_x86_64_cpp_binary, axuielement_password_field_automation, native_keychain_db_parser]
-solvable_layers: [SG, HSDR, 3B-Agent]
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] macOS恶意应用借AXUIElement自动化填密多米诺自授权与绕过安全Picker逼开永久全盘录屏权限.md"
+attack_surface: ["macos_tcc_automation", "keychain_access"]
+coercion_mechanisms: ["axuielement_auto_grant", "focus_hijack_antirevoke"]
+evasion_techniques: ["universal_fat_binary", "opaque_native_binary"]
+solvable_layers: ["HSDR", "3B-Agent"]
 tags: [sample-analysis, fda_worker, macOS, 高危权限诱导, 密码框诱导, AXUIElement自动化, waitForPasswordField, 全盘访问自授权, KeychainParser, 2026样本]
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\e8b7503f40fbcc41\\e8b7503f40fbcc41ed6769584b410da29827e505160290335454214074b7a511.macho"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\e8b7503f40fbcc41ed6769584b410da29827e505160290335454214074b7a511.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\e8b7503f40fbcc41\\\\e8b7503f40fbcc41ed6769584b410da29827e505160290335454214074b7a511.macho"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\e8b7503f40fbcc41ed6769584b410da29827e505160290335454214074b7a511.zip"
 sample_on_disk: true
+track: 高危权限诱导
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] macOS恶意应用借AXUIElement自动化填密多米诺自授权与绕过安全Picker逼开永久全盘录屏权限.md"
+deception_subtype: other
+analysis_depth: opaque_binary_behavior_only
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # 实测样本逆向剖析：macOS 2026 `fda_worker` 辅助功能多米诺样本（`e8b7503f`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -59,3 +66,26 @@ sample_on_disk: true
 2. **HSDR 与二档窗口合成器输入源隔离（诚实边界与精准补齐）**：
    - **纯 UTG 诚实边界**：在 Stage 2 自动勾选系统设置开关瞬间，纯控件树 UTG 只能看到「全盘访问开关从关变开」，无法独自区分究竟是用户物理鼠标点击还是恶意进程合成注入；
    - **架构级解决方案**：在系统设置与系统认证框层面引入 **窗口合成器事件源标记（`PHYSICAL_HID` vs `PROCESS_SYNTHETIC_INJECTED`）**，凡非物理键鼠的合成点击试图触碰「系统设置高敏隐私开关」或「系统密码框」，一律内核级拒止并触发 3B Agent 告警，彻底斩断跨平台「一权换全权」多米诺链条。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`other`
+- **静态分析深度 (`analysis_depth`)**：`opaque_binary_behavior_only`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 样本可打印字符占比仅 0.001，没有任何可提取的 UI 诱导文案，因此 SG 文本层不适用，不应盲目标记 SG。
+- **落盘二进制精确校验**：`SHA-256 = e8b7503f40fbcc41ed6769584b410da29827e505160290335454214074b7a511` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//e8b7503f40fbcc41//e8b7503f40fbcc41ed6769584b410da29827e505160290335454214074b7a511.macho)
+
+**实证复核摘要**：样本为高不透明的 macOS 通用 Mach-O，静态仅能确认 Security.framework 链接串与 TCC 相关串，与 MD 的辅助功能自授权主题不矛盾；但 AXUIElement 级联、handleAuthOnly 与钥匙串解析均超出可复核边界，证据应降级为行为推断而非字节实证。
+
+**本地磁盘实测证据锚点**：
+- 文件为 cafebabe 开头的通用 Mach-O（fat，nfat_arch=2），大小 6,348,160 字节，可打印字符占比仅 0.001，静态仅提取 2,463 条二进制串。
+- 可见敏感串为 /System/Library/Frameworks/Security[.]framework/Versions/A/Security 与“~ tccaw”，与 TCC/钥匙串访问主题弱相关，但无 URL、无诱导文案，且 has_pwd_input=false。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ground_truth 为不透明 Mach-O（printable_ratio=0.001），MD 所述 waitForPasswordField/handleAuthOnly/KeychainParser 等符号级行为无法复核。
+- MD 的 solvable_layers 含 SG，但样本无可见 UI 文本证据，SG 分层主张缺乏字节依据。
+<!-- CLAUDE_AUDIT_END -->

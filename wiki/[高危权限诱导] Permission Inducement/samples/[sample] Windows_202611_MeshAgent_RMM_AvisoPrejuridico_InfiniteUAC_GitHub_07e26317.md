@@ -1,23 +1,28 @@
 ---
 title: "Windows 2026-11 MeshAgent（第 7 类武器化 RMM）西语司法传票 Aviso_Prejuridico.bat（死循环 UAC 强逼提权 + GitHub 直拉实样）"
 type: sample-analysis
-track: "高危权限诱导"
-platform: "Windows"
+track: 高危权限诱导
+platform: Windows
 family: "MeshAgent-RMM-Abuse"
-sha256: "07e26317533211e85f78739b643423dd65f4b589e701c4b855378c743fa82558"
+sha256: 07e26317533211e85f78739b643423dd65f4b589e701c4b855378c743fa82558
 first_seen: "2026-11-04"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\07e26317533211e8\07e26317533211e85f78739b643423dd65f4b589e701c4b855378c743fa82558.bat"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\07e26317533211e85f78739b643423dd65f4b589e701c4b855378c743fa82558.zip"
-parent_page: "[APT] MuddyWater 劫持机构邮箱诱装Atera-SimpleHelp合法RMM远控.md"
-attack_surface: ["Windows-OpenSource-RMM-Abuse", "Windows-UAC-Prompt-Fatigue", "Windows-Batch-PowerShell-Dropper"]
-coercion_mechanisms: ["spanish-prejudicial-legal-summons-fear", "infinite-uac-elevation-fatigue-loop"]
-evasion_techniques: ["github-raw-white-domain-hosting", "infinite-runas-uac-retry-loop", "hidden-powershell-temp-script-staging", "legitimate-meshagent-fullinstall-flag"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\07e26317533211e8\\07e26317533211e85f78739b643423dd65f4b589e701c4b855378c743fa82558.bat"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\07e26317533211e85f78739b643423dd65f4b589e701c4b855378c743fa82558.zip"
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[APT] MuddyWater 劫持机构邮箱诱装Atera-SimpleHelp合法RMM远控.md"
+attack_surface: ["windows-batch-dropper", "rmm-client-install"]
+coercion_mechanisms: ["fake-legal-summons", "uac-prompt-fatigue"]
+evasion_techniques: ["github-raw-hosting", "hidden-powershell-staging"]
+solvable_layers: ["HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[APT] MuddyWater 劫持机构邮箱诱装Atera-SimpleHelp合法RMM远控.md"
+deception_subtype: commercial_rmm_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Windows 2026-11 MeshAgent（第 7 类武器化 RMM）西语司法传票 Aviso_Prejuridico.bat（死循环 UAC 强逼提权 + GitHub 直拉实样）
 
 ## 1. 样本档案与本地落盘索引
@@ -53,3 +58,22 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 对 `.bat` 内“死循环 `-Verb RunAs` + 下载外部可执行文件 + `-fullinstall`”模式直接定黑；`HSDR` 在同一脚本连续触发 UAC 提权重试及拉取开源 RMM 时强制熔断。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`commercial_rmm_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 脚本为纯明文批处理，内部无任何用户可见诱骗文案，司法传票诱饵只承载于文件名与投递邮件层，SG 语义层无输入。
+- **落盘二进制精确校验**：`SHA-256 = 07e26317533211e85f78739b643423dd65f4b589e701c4b855378c743fa82558` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/07e26317533211e8/07e26317533211e85f78739b643423dd65f4b589e701c4b855378c743fa82558.bat)
+
+**实证复核摘要**：批处理全文可读，行为链完整：GitHub raw 直拉 MeshAgent 客户端并 -fullinstall 部署，外层以西班牙语司法传票命名，内层以 UAC 拒绝重试死循环施压提权。静态深度为全文级，但脚本内无诱骗文案，社交工程仅存于文件名—内容二分。
+
+**本地磁盘实测证据锚点**：
+- 脚本将 PowerShell 逻辑写入 %TEMP%\mesh_work.ps1，用 Invoke-WebRequest 从 hxxps://github[.]com/roxanachacon1980/archibaldos/raw/refs/heads/main/meshagent64-Clients[.]exe 直拉实样，并以 -fullinstall 参数启动静默安装。
+- 以 net session 探测管理员权限，失败即以 -Verb RunAs 隐藏窗口重试并 `goto :try_elevate` 回跳，构成 UAC 拒绝—重试疲劳循环，成功后直接隐藏执行临时脚本。
+<!-- CLAUDE_AUDIT_END -->

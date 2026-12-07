@@ -34,4 +34,3 @@ date_updated: 2026-12-06
 - [`[sample] InspectorCleaner_FullDisk_M2B-01_f2d2f7d1.md`](./samples/%5Bsample%5D%20InspectorCleaner_FullDisk_M2B-01_f2d2f7d1.md) — **纯编译 Swift 实测样本**（`InspectorCleaner.app` + `STPrivilegedTask`，逐字以清理 iMessage 附件绕过文件 Picker 索要永久全盘访问）
 - [`[sample] PasivRobber_ErrorGate_M3-01.md`](./samples/%5Bsample%5D%20PasivRobber_ErrorGate_M3-01.md) — **77 MB 原生冷启动报错轮询样本**（持续探测 `kTCCServiceSystemPolicyAllFiles` 与 `kTCCServiceScreenCapture`，未授权即报错阻断）
 - [`[sample] AoboKeylogger_Baoba_M2A-01_7ee8801e.md`](./samples/%5Bsample%5D%20AoboKeylogger_Baoba_M2A-01_7ee8801e.md) — **中英双语间谍软件实测样本**（`AbkPro.app` 含 `zh_CN.lproj/Passphrase.nib`，融合 `screencapture -xC` + `AXUIElementCreateApplication` + 引导 `System Preferences > Universal Access`）
-- [`[sample] BackTrack_UniversalAccess_M4-02_a4992455.md`](./samples/%5Bsample%5D%20BackTrack_UniversalAccess_M4-02_a4992455.md) — **原生 `NSAlert` 实测样本**（逐字引导在 `Universal Access System Preferences panel` 放行击键记录）

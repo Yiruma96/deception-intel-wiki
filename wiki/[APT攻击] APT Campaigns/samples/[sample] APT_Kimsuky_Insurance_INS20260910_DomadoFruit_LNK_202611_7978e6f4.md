@@ -1,22 +1,27 @@
 ---
 title: "朝鲜 Kimsuky APT 2026-11 保单诱饵 INS_20260910_No84729103.lnk（conhost --headless + domado=fruit 同源双层 Hex 实样）"
 type: sample_analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "Kimsuky (Emerald Sleet)"
-sha256: "7978e6f49f87148fe9627b7978675989df978f86ae352d07dd8e4bef6d00cf5a"
+sha256: 7978e6f49f87148fe9627b7978675989df978f86ae352d07dd8e4bef6d00cf5a
 first_seen: "2026-11-06"
-source_pool: "live_malwarebazaar"
-parent_event: "[APT] Kimsuky（Emerald Sleet）假记者智库约稿与恶意HWP-LNK文档诱骗.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Kimsuky（Emerald Sleet）假记者智库约稿与恶意HWP-LNK文档诱骗.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\7978e6f49f87148f\7978e6f49f87148fe9627b7978675989df978f86ae352d07dd8e4bef6d00cf5a.lnk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\7978e6f49f87148fe9627b7978675989df978f86ae352d07dd8e4bef6d00cf5a.zip"
-attack_surface: ["Windows-LNK-Conhost-Headless", "APT-SpearPhishing-Lure"]
-coercion_mechanisms: ["fake-insurance-policy-number-lure", "notepad-icon-masquerade"]
-evasion_techniques: ["conhost-headless-window-suppression", "double-layer-hex-powershell-encoding", "free-hosting-getenjoyment-c2"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\7978e6f49f87148f\\7978e6f49f87148fe9627b7978675989df978f86ae352d07dd8e4bef6d00cf5a.lnk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\7978e6f49f87148fe9627b7978675989df978f86ae352d07dd8e4bef6d00cf5a.zip"
+attack_surface: ["windows_lnk_spearphish", "apt_attachment_delivery"]
+coercion_mechanisms: ["insurance_policy_document_lure"]
+evasion_techniques: ["opaque_lnk_container", "no_plaintext_iocs_in_layer"]
+solvable_layers: ["HSDR"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Kimsuky（Emerald Sleet）假记者智库约稿与恶意HWP-LNK文档诱骗.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: opaque_binary_behavior_only
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # 朝鲜 Kimsuky APT 2026-11 保单诱饵 INS_20260910_No84729103.lnk（conhost --headless + domado=fruit 同源双层 Hex 实样）
 
 > **实测定位**：Wave 38 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -55,3 +60,26 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 - **诱导心理机制**：`fake-insurance-policy-number-lure`, `notepad-icon-masquerade`
 - **对抗逃逸特征**：`conhost-headless-window-suppression`, `double-layer-hex-powershell-encoding`, `free-hosting-getenjoyment-c2`
 - **分层落地判定**：`SG` 与 `HSDR` 通过与 `399cc615` 相同的 `conhost --headless` + 双层 Hex + `%APPDATA%\Microsoft\*.ps1` 行为基线即可覆盖整个 Kimsuky 2026 Q4 LNK 投递波次，不受 C2 子域与参数名轮换影响；`3B-Agent` 关联同源结构秒级告警。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`opaque_binary_behavior_only`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR` — 不含 SG：这是一个不透明的 LNK，没有可读的 UI 文本可供门控
+- **落盘二进制精确校验**：`SHA-256 = 7978e6f49f87148fe9627b7978675989df978f86ae352d07dd8e4bef6d00cf5a` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/7978e6f49f87148f/7978e6f49f87148fe9627b7978675989df978f86ae352d07dd8e4bef6d00cf5a.lnk)
+
+**实证复核摘要**：该样本是真实存在的 Kimsuky 保单诱饵 LNK（文件名 INS_20260910_No84729103），但可验证内容仅达不透明二进制层：除 LNK 容器魔数与哈希之外没有可复核明文。MD 所述命令行与 C2 细节只能另行在合规沙箱中做行为取证，本层不能作为字节证据沿用。
+
+**本地磁盘实测证据锚点**：
+- 文件长 7,155 字节，LNK 魔数为 4c000000011402…，SHA-256 7978e6f4… 与 MD 记录一致
+- printable_ratio 为 0.48，binary_string_count 为 7，interesting_strings 与 urls 均为空，未检出任何密码输入字段或网络 IOC
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 所述的 conhost --headless、双层 Hex PowerShell 与 getenjoyment C2 在 ground_truth 中没有任何明文字符串或 URL 支撑（可能受 UTF-16LE 编码影响，但本层无法验证）
+- MD 将 SG 列入可解层，但这个不透明的 LNK 没有 UI 文本可供门控，因此该结论不成立
+<!-- CLAUDE_AUDIT_END -->

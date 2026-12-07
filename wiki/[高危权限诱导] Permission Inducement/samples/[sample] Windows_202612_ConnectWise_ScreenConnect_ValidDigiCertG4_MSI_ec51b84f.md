@@ -1,23 +1,28 @@
 ---
 title: "Windows 2026-12 ConnectWise ScreenConnect 合法 DigiCert G4 签名商业 RMM 武器化 MSI（硬编码攻击者中继实样）"
 type: sample-analysis
-track: "高危权限诱导"
-platform: "Windows"
+track: 高危权限诱导
+platform: Windows
 family: "ConnectWise-ScreenConnect-Abuse"
-sha256: "ec51b84f7c426e3635252f3b936274eebd5e21914f0cea6a81800e9a5bc4c3a9"
+sha256: ec51b84f7c426e3635252f3b936274eebd5e21914f0cea6a81800e9a5bc4c3a9
 first_seen: "2026-12-03"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\ec51b84f7c426e36\ec51b84f7c426e3635252f3b936274eebd5e21914f0cea6a81800e9a5bc4c3a9.msi"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\ec51b84f7c426e3635252f3b936274eebd5e21914f0cea6a81800e9a5bc4c3a9.zip"
-parent_page: "[APT] Scattered Spider (Octo Tempest UNC3944) IT服务台语音重置MFA与RMM勒索.md"
-attack_surface: ["Windows-Commercial-RMM-Abuse", "Windows-Valid-Vendor-Signed-MSI"]
-coercion_mechanisms: ["it-helpdesk-remote-support-pretext", "legitimate-signed-installer-trust-exploitation"]
-evasion_techniques: ["authentic-connectwise-digicert-g4-signature", "cloud-hosted-attacker-screenconnect-relay", "living-off-trusted-rmm-binary"]
-solvable_layers: ["HSDR", "page-tagger", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\ec51b84f7c426e36\\ec51b84f7c426e3635252f3b936274eebd5e21914f0cea6a81800e9a5bc4c3a9.msi"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\ec51b84f7c426e3635252f3b936274eebd5e21914f0cea6a81800e9a5bc4c3a9.zip"
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[APT] Scattered Spider (Octo Tempest UNC3944) IT服务台语音重置MFA与RMM勒索.md"
+attack_surface: ["Commercial-RMM-Abuse", "Vendor-Signed-MSI"]
+coercion_mechanisms: ["helpdesk-remote-support-pretext", "signed-installer-trust"]
+evasion_techniques: ["authentic-DigiCert-signature", "opaque-OLE-container"]
+solvable_layers: ["HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[APT] Scattered Spider (Octo Tempest UNC3944) IT服务台语音重置MFA与RMM勒索.md"
+deception_subtype: commercial_rmm_abuse
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # Windows 2026-12 ConnectWise ScreenConnect 合法 DigiCert G4 签名商业 RMM 武器化 MSI（硬编码攻击者中继实样）
 
 ## 1. 样本档案与本地落盘索引
@@ -51,3 +56,27 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`HSDR + page-tagger + 3B-Agent`
 - **分层拦截落点与评审支撑**：此样本强力向评审委员会证明仅靠签名白名单必然失效：必须在 `HSDR` 与 `3B-Agent` 层核验“当前安装 RMM 的来源上下文（邮件/浏览器陌生下载 vs 企业 MDM）+ 目标 `relay` 实例域名是否属于企业白名单 + 是否启用 `?e=Access` 无人值守模式”，在双击安装瞬间高危告警拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`commercial_rmm_abuse`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 不含 SG：这是经正版 DigiCert G4 签名认证的商业 RMM MSI，printable_ratio=0.0，且实测未发现 UI 欺骗文本或攻击者中继地址；按照规则不得盲目标记 SG。
+- **落盘二进制精确校验**：`SHA-256 = ec51b84f7c426e3635252f3b936274eebd5e21914f0cea6a81800e9a5bc4c3a9` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/ec51b84f7c426e36/ec51b84f7c426e3635252f3b936274eebd5e21914f0cea6a81800e9a5bc4c3a9.msi)
+
+**实证复核摘要**：该 MSI 是带有完整 DigiCert G4 代码签名链的 ConnectWise ScreenConnect 商业 RMM 安装包；实测未发现攻击者中继地址或密码框 UI，其恶意性只能根据投递语境归因，在静态证据边界内无法判定。受正版签名和 OLE 不透明容器的限制，按照规则不标记 SG，检测需要依赖 HSDR/3B-Agent 侧的行为与语境线索。
+
+**本地磁盘实测证据锚点**：
+- MSI 为 10,260,480 字节的 OLE 复合文档（d0cf11e0…），SHA-256 ec51b84f… 与 MD 一致；二进制串中仅含 DigiCert 信任链校验地址（hxxp://ocsp[.]digicert[.]com、hxxp://crl3[.]digicert[.]com/DigiCertTrustedRootG4[.]crl）
+- printable_ratio=0.0、urls 为空、has_pwd_input=false：未见攻击者中继地址、明文行为字符串或任何密码输入 UI
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 标题声称此样本是“硬编码攻击者中继实样”，但 ground_truth 中的 urls 为空，仅见 DigiCert OCSP/CRL 证书校验地址，未实测到任何攻击者中继地址
+- 样本被归入 [高危权限诱导] track，但实际是 Windows 商业 RMM 安装包，没有权限诱导或 UI 欺骗机制，应归入 commercial RMM abuse 子轨
+- ui_pwd_hits 命中了 signin/cvv，但 has_pwd_input=false，不能构成密码框或网页钓鱼证据
+<!-- CLAUDE_AUDIT_END -->

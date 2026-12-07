@@ -21,5 +21,3 @@
 * [Krebs on Security: Discord Admins Hacked by Malicious Bookmarks (Bookmarklet Phishing)](https://krebsonsecurity.com/2023/05/discord-admins-hacked-by-malicious-bookmarks/)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] Web_202611_ClipBanker_TrojanizedJQuery1102_MutationObserver_BTCBech32ClipboardHijack_JS_7fdb1968|Web 2026-11 ClipBanker（首次入库网页剪贴板劫持家族）木马化 jQuery v1.10.2（尾部植入 MutationObserver + clipboardData.setData 实时篡改 BTC 地址至 bc1qnm90... 实样）]]（`2026-11-13` | `Web` | `7fdb1968e225`）
-- [[[sample] MacStealer_SafeguardLoader_6e4b8438]] — 12.2 MB Universal Fat macOS 窃密器，Ad-Hoc 临时签名直接命名为 **`Safeguard.loader`**，精准呼应 2025–2026 年席卷 Web3 社群的“假 Telegram Safeguard 入群人机验证”跨端窃密链，专攻浏览器凭据与加密钱包。

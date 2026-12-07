@@ -1,23 +1,28 @@
 ---
 title: "APT 2026-05 伊朗 MuddyWater 901 KB 高强度多函数偏移混淆加载器 VfZUSQi6oerKau.js 实样"
 type: sample-analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "MuddyWater-HeavyObf-JS"
-sha256: "c8589ca999526f247db4d3902ade8a85619f8f82338c6230d1b935f413ddcb3d"
+sha256: c8589ca999526f247db4d3902ade8a85619f8f82338c6230d1b935f413ddcb3d
 first_seen: "2026-05-10"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\c8589ca999526f24\c8589ca999526f247db4d3902ade8a85619f8f82338c6230d1b935f413ddcb3d.js"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\c8589ca999526f247db4d3902ade8a85619f8f82338c6230d1b935f413ddcb3d.zip"
-parent_page: "[APT] OilRig（APT34）LinkedIn假招聘恶意宏文档与反沙箱DNS隧道后门.md"
-attack_surface: ["Windows-WSH-JScript-APT-Loader", "Targeted-MiddleEast-Spearphishing"]
-coercion_mechanisms: ["spearphishing-archive-script-execution"]
-evasion_techniques: ["utf8-bom-901kb-multi-offset-js-obfuscator", "hex-escaped-string-table-rotation"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\c8589ca999526f24\\c8589ca999526f247db4d3902ade8a85619f8f82338c6230d1b935f413ddcb3d.js"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\c8589ca999526f247db4d3902ade8a85619f8f82338c6230d1b935f413ddcb3d.zip"
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] OilRig（APT34）LinkedIn假招聘恶意宏文档与反沙箱DNS隧道后门.md"
+attack_surface: ["script_host_loader_execution", "multi_stage_apt_delivery"]
+coercion_mechanisms: ["spearphishing_attachment_delivery"]
+evasion_techniques: ["multi_function_offset_obfuscation", "hex_escaped_string_table"]
+solvable_layers: ["HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] OilRig（APT34）LinkedIn假招聘恶意宏文档与反沙箱DNS隧道后门.md"
+deception_subtype: rat_loader_dropper
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # APT 2026-05 伊朗 MuddyWater 901 KB 高强度多函数偏移混淆加载器 VfZUSQi6oerKau.js 实样
 
 ## 1. 样本档案与本地落盘索引
@@ -52,3 +57,26 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 针对单行超长近 1 MB UTF-8 BOM `.js` 含多层 `while(!![])` 十六进制移位解码环静态定黑；`HSDR` 阻断 `wscript.exe` 落地或启动未授权 RMM/脚本载荷。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`rat_loader_dropper`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 不含社工文本：纯混淆脚本加载器，hex 转义字符串表使文本门控难以直读，SG 不适用。
+- **落盘二进制精确校验**：`SHA-256 = c8589ca999526f247db4d3902ade8a85619f8f82338c6230d1b935f413ddcb3d` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/c8589ca999526f24/c8589ca999526f247db4d3902ade8a85619f8f82338c6230d1b935f413ddcb3d.js)
+
+**实证复核摘要**：901 KB 文本 JS 的 BOM、函数偏移混淆与 hex 字符串表均获字节确认，与 MuddyWater 混淆加载器定位一致；但因字符串表转义，文本门控与语义层可解性受限，C2 地址静态未见。
+
+**本地磁盘实测证据锚点**：
+- 文件以 UTF-8 BOM（efbbbf）起首、printable_ratio 0.999，确认为文本 JS；头尾均呈多函数偏移混淆与 \x 转义字符串表
+- 901,738 B 与 MD 记录一致，SHA-256 匹配，非普通脚本特征
+
+**自查纠偏记录（较旧版报告修正项）**：
+- urls 为空：901 KB 混淆未解出下载或 C2 地址
+- MD 声称 SG 层可解，但多函数偏移混淆与 hex 转义字符串表削弱文本门控的可解性
+<!-- CLAUDE_AUDIT_END -->

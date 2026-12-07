@@ -9,13 +9,24 @@ package: sops.system.android.updater
 app_name: "Google Play Service"
 target_sdk: 22
 date_analyzed: 2026-12-06
-parent_event: "../[APT] DoNot Team伪装南亚安全聊天应用弹窗诱导开启安卓无障碍权限窃密.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[APT] DoNot Team伪装南亚安全聊天应用弹窗诱导开启安卓无障碍权限窃密.md"
 tags: [sample-analysis, APT, DoNotTeam, APT-C-35, SpyAgent, Android, A1无障碍诱导, 假卸载不兼容障眼法, 不可取消弹窗, 自隐藏桌面图标, 键盘记录, 真机UTG实测]
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\SpyAgent__f9a6a5e807.apk"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\无障碍权限诱导攻击\\\\datasets\\\\android\\\\样本库\\\\恶意样本\\\\SpyAgent__f9a6a5e807.apk"
 local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\SpyAgent__f9a6a5e807"
 sample_on_disk: true
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[APT] DoNot Team伪装南亚安全聊天应用弹窗诱导开启安卓无障碍权限窃密.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+attack_surface: ["android_accessibility", "sms_calllog_harvest"]
+coercion_mechanisms: ["fake_uninstall_incompatibility", "non_cancellable_popup"]
+evasion_techniques: ["icon_self_hide", "fake_system_updater_disguise"]
+solvable_layers: ["SG", "HSDR"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # 实测样本逆向剖析：DoNot Team / APT-C-35 主动弹窗分支（`sops.system.android.updater` / `Google Play Service` / `f9a6a5e8`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -71,3 +82,25 @@ sample_on_disk: true
    - 监控应用界面展示「正在卸载/不支持」文案后随即禁用自身 `LAUNCHER` 图标却保留后台常驻服务或无障碍绑定的「伪卸载潜伏」行为，立即告警并向用户展示真实已安装包名与一键彻底卸载入口。
 3. **page-tagger 与 3B Agent 提示语**：
    - 遇到以 `Google Play Service` 名义弹出 `"Please enable 'Accessibility' ... to get this working"` 单按钮弹窗时，3B Agent 直接核验包名（`sops.system.android.updater != com.google.android.gms`）并阻断；若事后捕获 `"Application is now Uninstalling"` 提示，主动向用户拆穿「应用并未卸载，仅在隐藏桌面图标」。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR` — 界面文案字符串命中 password/login，叠加无障碍授权诱导场景，SG 的文本层具备覆盖条件。
+- **落盘二进制精确校验**：`SHA-256 = f9a6a5e807c2567395f2f892058b80f2e47f022c80ee1a3608b7168f30187616` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//无障碍权限诱导攻击//datasets//android//样本库//恶意样本//SpyAgent__f9a6a5e807.apk)
+
+**实证复核摘要**：该 APK 为单 dex 未加壳样本，实测无障碍服务组件与短信/通话日志权限的组合，支持“诱开无障碍后监听窃密”的定性，与 MD 的主动弹窗分支方向一致。静态边界：假卸载障眼法、不可取消弹窗等 UI 细节只见于 MD，ground_truth 未提供对应文案或应用名证据。
+
+**本地磁盘实测证据锚点**：
+- 单 dex（classes.dex，合计 2,194,440 字节）未命中加壳特征，a11y_and_perm_hits 同时含 BIND_ACCESSIBILITY_SERVICE、AccessibilityService、AccessibilityNodeInfo 与 READ_SMS/RECEIVE_SMS/SEND_SMS、READ_CONTACTS、READ_CALL_LOG，构成无障碍监听与短信/通讯录窃取的组合。
+- 硬编码上传端点 hxxp://192[.]168[.]1[.]23:46/hello/upload，另声明 WRITE_SETTINGS、PROCESS_OUTGOING_CALLS、RECORD_AUDIO、READ_PHONE_STATE 等敏感权限。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ground_truth 未提供弹窗文案、应用名与 targetSdk，MD 的“假卸载不兼容/不可取消弹窗”与“伪装 Google Play Service”只能用 MD 自身说明，无法从字节级复核。
+<!-- CLAUDE_AUDIT_END -->

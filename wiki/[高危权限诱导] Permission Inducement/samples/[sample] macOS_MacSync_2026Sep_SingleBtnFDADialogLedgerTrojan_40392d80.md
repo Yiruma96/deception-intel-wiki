@@ -1,35 +1,29 @@
 ---
 title: "[sample] macOS_MacSync_2026Sep_SingleBtnFDADialogLedgerTrojan_40392d80（2026-09-25 MacSync AppleScript实样：单按钮无取消Full Disk Access弹窗强迫+18类浏览器钱包窃密+Ledger/Trezor客户端投毒替换）"
 category: 高危权限诱导
-platform: macOS/AppleScript
+platform: macOS
 family: MacSync
 sha256: 40392d8068a37fad28506ee4509f74ef9a469eb881636db68ee5de868ac48edd
 archive_sha256: c818d4c2e22473b7d7003ee755505bdcfe0e55fa40596a4dd5ac742250aa4c0e
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\40392d8068a37fad\40392d8068a37fad28506ee4509f74ef9a469eb881636db68ee5de868ac48edd.applescript"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\40392d8068a37fad28506ee4509f74ef9a469eb881636db68ee5de868ac48edd.zip"
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\40392d8068a37fad\\40392d8068a37fad28506ee4509f74ef9a469eb881636db68ee5de868ac48edd.applescript"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\40392d8068a37fad28506ee4509f74ef9a469eb881636db68ee5de868ac48edd.zip"
 source_pool: MalwareBazaar_Live_2026
-attack_surface:
-  - macos_tcc_full_disk_access_coercion
-  - macos_osascript_fake_system_dialog
-  - macos_crypto_wallet_binary_replacement
-coercion_mechanisms:
-  - single_button_continue_only_fda_dialog
-  - system_settings_icon_impersonation
-evasion_techniques:
-  - quarantine_xattr_removal
-  - launchagents_persistence
-  - trojanized_ledger_trezor_app_swap
-solvable_layers:
-  - SG
-  - HSDR
-  - page-tagger
-  - 3B-Agent
-parent_event: "[事件] GhostClaw与MacSync滥用系统设置深链配合指引弹窗诱导开启完全磁盘访问案.md"
+attack_surface: ["macos_tcc_permission_inducement", "osascript_fake_system_dialog", "credential_wallet_exfiltration"]
+coercion_mechanisms: ["single_button_continue_only_dialog", "system_settings_icon_impersonation"]
+evasion_techniques: ["quarantine_xattr_stripping", "launchagent_persistence", "trojanized_wallet_client_swap"]
+solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] GhostClaw与MacSync滥用系统设置深链配合指引弹窗诱导开启完全磁盘访问案.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-30
+track: 高危权限诱导
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] GhostClaw与MacSync滥用系统设置深链配合指引弹窗诱导开启完全磁盘访问案.md"
+deception_subtype: other
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] macOS_MacSync_2026Sep_SingleBtnFDADialogLedgerTrojan_40392d80（2026-09-25 MacSync AppleScript实样：单按钮无取消Full Disk Access弹窗强迫+18类浏览器钱包窃密+Ledger/Trezor客户端投毒替换）
 
 > **一句话画像**：**2026-09-25** 在野捕获的 `MacSync` 第三阶段明文 AppleScript 实样（`stage3_40392d8068a3.applescript`，62.8 KB）：以 `System Settings.app` 图标弹出**仅含唯一 `Continue` 按钮（无取消键）**的强迫式弹窗 **`"Full Disk Access required!" — "Please allow access and reopen the Terminal"`** 诱导用户开启完全磁盘访问权限，随即批量收割 Keychain 与 18 类浏览器/加密钱包目录，并从 `capricecapitalpartners[.]com` 拉取木马化 `Ledger Live` 与 `Trezor Suite` 实施本地替换。
@@ -65,3 +59,29 @@ wave: overnight-wave-30
   - **SG（静态图谱）**：直接命中 AppleScript 中 `buttons {"Continue"}` 无取消弹窗 + `Full Disk Access` 话术 + `System Settings.app` 图标引用 + 批量钱包/Keychain 路径枚举组合。
   - **HSDR（高敏行为识别）**：在 `osascript` 进程触发 `xattr` 剥离隔离属性、密集遍历浏览器/钱包配置目录或覆写 `/Applications/Ledger Live.app` 时实时拦截。
   - **page-tagger / 3B-Agent**：识别 Terminal 进程借系统设置图标弹出的单按钮强迫授权对话框，精准区分正常应用引导与恶意 TCC 诱导。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`other`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 魔数 757365204170706c（use Appl…）证实样本为明文 AppleScript 源码，脚本文本可直接静态解析，不存在加密/加壳盲区，SG 层成立；但本次 ground_truth 未附内容串，需重新抽取 osascript 命令、文件路径与 URL 才能支撑报告的具体断言。
+- **落盘二进制精确校验**：`SHA-256 = 40392d8068a37fad28506ee4509f74ef9a469eb881636db68ee5de868ac48edd` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/40392d8068a37fad/40392d8068a37fad28506ee4509f74ef9a469eb881636db68ee5de868ac48edd.applescript)
+
+**实证复核摘要**：本地取证确认样本为 62,768 字节的明文 AppleScript 源码，实际 SHA-256 与报告一致，文件格式层面不存在加密、加壳或编译封装造成的静态盲区，SG 静态层原则上可完整解析。但本次 ground_truth 仅含元数据，报告所述单按钮 Full Disk Access 强迫弹窗、18 类浏览器/钱包数据收割、Ledger/Trezor 客户端替换与 LaunchAgent 持久化均无字节级证据，只能视为待复核线索。样本与“高危权限诱导”的目录定位初步自洽，但证据链必须按重新抽取结果改写，弹窗文案与窃密范围在补证前不得作为既证事实引用。
+
+**本地磁盘实测证据锚点**：
+- 本地磁盘实样存在：40392d8068a37fad28506ee4509f74ef9a469eb881636db68ee5de868ac48edd.applescript，实际 SHA-256 与文件名及报告主哈希完全一致。
+- 实测体积为 62,768 字节（ground_truth.size=62768），与报告所述 62,768 字节/62.8 KB 吻合。
+- 文件头魔数 757365204170706c 解码为 ASCII “use Appl…”，与 AppleScript 源码首行 use AppleScript 声明一致，证实为明文源码而非编译 .scpt 或加壳/加密容器。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ground_truth 仅含文件名、体积、SHA-256 与魔数四项元数据，未提供任何内容字符串或扫描命中；报告所载单按钮 Full Disk Access 弹窗文案、18 类浏览器/钱包收割、Ledger/Trezor 客户端替换、LaunchAgent 持久化及远端 URL（hxxps://capricecapitalpartners[.]com）均无法在本次 ground_truth 中复核，应降级为待证线索。
+- 报告 archive_sha256（c818d4c2…aa4c0e）在 ground_truth 中无对应归档哈希实体，压缩包层级完整性校验缺位。
+- 实测魔数为明文 AppleScript 源码前缀，报告以“二进制架构”口径描述该样本不准确，应改称源码文本。
+- 报告将 page-tagger 列入可解层，但样本为本地 osascript 系统弹窗而非网页页面内容，页面标签层对该样本的适用性缺乏依据。
+<!-- CLAUDE_AUDIT_END -->

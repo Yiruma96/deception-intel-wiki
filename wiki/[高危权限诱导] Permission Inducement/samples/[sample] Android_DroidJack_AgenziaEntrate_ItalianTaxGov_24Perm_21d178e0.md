@@ -1,22 +1,27 @@
 ---
 title: "Android DroidJack 仿意大利税务局 AgenziaEntrate（net.droidjack.server + 24 权限 SDK 17 实样）"
 type: sample_analysis
-track: "高危权限诱导"
-platform: "Android"
+track: 高危权限诱导
+platform: Android
 family: "DroidJack (SandroRAT)"
-sha256: "21d178e0688af591964ae00b71263d2e086706017ebc98d7488d57771144d337"
+sha256: 21d178e0688af591964ae00b71263d2e086706017ebc98d7488d57771144d337
 first_seen: "2023-03-27"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] DroidJack远控木马捆绑首发期Pokémon GO侧载安装包借跨区抢先体验诱导授予全权控制案.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] DroidJack远控木马捆绑首发期Pokémon GO侧载安装包借跨区抢先体验诱导授予全权控制案.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\21d178e0688af591\21d178e0688af591964ae00b71263d2e086706017ebc98d7488d57771144d337.apk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\21d178e0688af591964ae00b71263d2e086706017ebc98d7488d57771144d337.zip"
-attack_surface: ["Android-Commercial-RAT-Abuse", "Android-TaxGov-Impersonation"]
-coercion_mechanisms: ["italian-tax-revenue-agency-impersonation"]
-evasion_techniques: ["legacy-targetsdk-17-static-permissions", "zero-manifest-a11y-declaration", "reused-thirdparty-dev-cert"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\21d178e0688af591\\21d178e0688af591964ae00b71263d2e086706017ebc98d7488d57771144d337.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\21d178e0688af591964ae00b71263d2e086706017ebc98d7488d57771144d337.zip"
+attack_surface: ["sms_interception", "remote_access_trojan"]
+coercion_mechanisms: ["italian_tax_agency_impersonation"]
+evasion_techniques: ["no_a11y_manifest", "legacy_sdk_permissions"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] DroidJack远控木马捆绑首发期Pokémon GO侧载安装包借跨区抢先体验诱导授予全权控制案.md"
+deception_subtype: android_zero_a11y_dropper
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # Android DroidJack 仿意大利税务局 AgenziaEntrate（net.droidjack.server + 24 权限 SDK 17 实样）
 
 > **实测定位**：Wave 41 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,27 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 - **诱导心理机制**：`italian-tax-revenue-agency-impersonation`
 - **对抗逃逸特征**：`legacy-targetsdk-17-static-permissions`, `zero-manifest-a11y-declaration`, `reused-thirdparty-dev-cert`
 - **分层落地判定**：`SG` 针对 `net.droidjack.*` 已知商业 RAT 命名空间 + 冒充政府税务名 `AgenziaEntrate` + `targetSdk<=19` 零误报秒级判黑；`HSDR` 阻断后台隐蔽录音与短信外传。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 无 UI 文案与 URL 实测，且无无障碍服务声明，SG 缺乏可判输入，不能认定可解。
+- **落盘二进制精确校验**：`SHA-256 = 21d178e0688af591964ae00b71263d2e086706017ebc98d7488d57771144d337` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/21d178e0688af591/21d178e0688af591964ae00b71263d2e086706017ebc98d7488d57771144d337.apk)
+
+**实证复核摘要**：DroidJack 仿意大利税务局样本实测 23 项短信/通讯录/录音等高危权限且无任何 URL 字符串，零无障碍服务声明；静态画像更接近商业 RAT 的静默窃密，应归入 android_zero_a11y_dropper 并在字节静态边界内审视。
+
+**本地磁盘实测证据锚点**：
+- 实测 23 项权限覆盖 READ_SMS/RECEIVE_SMS/SEND_SMS、READ_CONTACTS/WRITE_CONTACTS、CAMERA/RECORD_AUDIO、READ_CALL_LOG/WRITE_CALL_LOG 等，classes.dex 合计 545,008 字节
+- a11y 仅见 AccessibilityNodeInfo 字符串、无 BIND_ACCESSIBILITY_SERVICE，包内 12 条目、证书为 META-INF/CERT.RSA
+
+**自查纠偏记录（较旧版报告修正项）**：
+- a11y_and_perm_hits 仅含 AccessibilityNodeInfo 字符串而无 AccessibilityService/BIND_ACCESSIBILITY_SERVICE，与“高危权限诱导”主口径不符（MD 自身亦承认 zero-manifest-a11y-declaration）
+- 实测权限 23 项与 MD “24 权限”差 1 项；targetSdk 17 与第三方复用证书说法无 ground_truth 字段复核
+- urls 为空，RAT 回连基础设施静态不可见，行为结论受静态边界限制
+<!-- CLAUDE_AUDIT_END -->

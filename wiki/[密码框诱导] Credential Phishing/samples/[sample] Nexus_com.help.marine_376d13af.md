@@ -9,14 +9,25 @@ package: com.help.marine
 app_name: "Chrome"
 target_sdk: 32
 date_analyzed: 2026-12-06
-parent_event: "../[事件] Nexus_MaaS仿冒YouTube_Vanced与450家金融覆盖层及助记词木马.md"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] Nexus_MaaS仿冒YouTube_Vanced与450家金融覆盖层及助记词木马.md"
 tags: [sample-analysis, Nexus, SOVA同源演进, Android, 密码框诱导, AndroidDebug签名, 动态DEX加壳, GBWhatsApp投递, 四语种HTML教学]
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\376d13affcbfc5d5\\376d13affcbfc5d5358d39aba16b814f711f2e81632059a4bce5af060e038ea4.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\376d13affcbfc5d5358d39aba16b814f711f2e81632059a4bce5af060e038ea4.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\376d13affcbfc5d5\\\\376d13affcbfc5d5358d39aba16b814f711f2e81632059a4bce5af060e038ea4.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\376d13affcbfc5d5358d39aba16b814f711f2e81632059a4bce5af060e038ea4.zip"
 local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\Sova__376d13affc"
 sample_on_disk: true
+track: 密码框诱导
+source_pool: local_verified_archive
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Nexus_MaaS仿冒YouTube_Vanced与450家金融覆盖层及助记词木马.md"
+deception_subtype: mobile_banking_overlay
+analysis_depth: deep_byte_verified
+attack_surface: ["android-overlay-phishing", "accessibility-credential-harvest"]
+coercion_mechanisms: ["fake-banking-login-overlay"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # 实测样本逆向剖析：Nexus MaaS（`com.help.marine` / `Chrome` / `376d13af`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -70,3 +81,22 @@ sample_on_disk: true
    - `Android Debug` 证书（SHA-256 `FA:C6:17:45:DC:09:03:78...`）签发的任何应用若自称 `Chrome`（或任何知名浏览器/银行/系统组件）并声明 `AccessibilityService` + `DeviceAdminReceiver`，静态层直接 100% 判黑。
 3. **page-tagger 与 3B Agent 跨家族泛化**：
    - 将 SOVA/Nexus 共用资产指纹（`unique.html` 内的 `AC_NAME_HERE` + `View training` + `chrome.html` 四步法）沉淀为跨家族模板签名，能够一次性覆盖同一地下源码分支衍生出的多个 MaaS 变种。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（2 DEX, 1,793,412 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 376d13affcbfc5d5358d39aba16b814f711f2e81632059a4bce5af060e038ea4` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//376d13affcbfc5d5//376d13affcbfc5d5358d39aba16b814f711f2e81632059a4bce5af060e038ea4.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（2 个 DEX 共 1,793,412 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES, READ_CONTACTS，归类为 `mobile_banking_overlay`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 2 个未加壳 DEX（总计 1,793,412 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES, READ_CONTACTS, READ_SMS, RECEIVE_SMS, REQUEST_INSTALL_PACKAGES；内嵌 HTML/JS 资产 4 份。
+<!-- CLAUDE_AUDIT_END -->

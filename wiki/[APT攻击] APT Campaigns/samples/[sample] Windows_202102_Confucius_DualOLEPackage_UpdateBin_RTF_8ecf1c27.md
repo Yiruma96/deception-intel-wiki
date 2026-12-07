@@ -1,22 +1,27 @@
 ---
 type: sample-analysis
 title: "Windows 2021-02 南亚 Confucius APT 双 OLE Package 嵌套武器化 RTF（update.bin 234 KB 内嵌双 \objemb \objclass Package 漏洞载荷实样）"
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "Confucius-DualPackage-RTF"
-sha256: "8ecf1c276e10e3f3e9f7bc9e728fde9abea23348a2af6ce70269008d632a412d"
+sha256: 8ecf1c276e10e3f3e9f7bc9e728fde9abea23348a2af6ce70269008d632a412d
 sample_date: "2021-02-07"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
 local_sample_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/8ecf1c276e10e3f3/8ecf1c276e10e3f3e9f7bc9e728fde9abea23348a2af6ce70269008d632a412d.rtf"
 local_archive_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/raw/8ecf1c276e10e3f3e9f7bc9e728fde9abea23348a2af6ce70269008d632a412d.zip"
-parent_page: "[APT] Confucius APT 仿冒军警安全警报Word宏与后门切换行动.md"
-attack_surface: ["Windows-RTF-OLE-Package-Exploit", "APT-SouthAsia-Espionage"]
-coercion_mechanisms: ["south-asian-update-or-official-rtf-exploit-lure"]
-evasion_techniques: ["dual-ole-package-objemb-embedding", "bin-extension-staged-rtf-delivery"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Confucius APT 仿冒军警安全警报Word宏与后门切换行动.md"
+attack_surface: ["rtf-ole-embedding", "document-exploit"]
+coercion_mechanisms: ["official-update-lure"]
+evasion_techniques: ["dual-ole-package-embedding", "binary-extension-disguise"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Confucius APT 仿冒军警安全警报Word宏与后门切换行动.md"
+deception_subtype: office_macro_or_template
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Windows 2021-02 南亚 Confucius APT 双 OLE Package 嵌套武器化 RTF（update.bin 234 KB 内嵌双 \objemb \objclass Package 漏洞载荷实样）
 
 > 归属主线：`APT攻击` | 平台：`Windows` | 家族：`Confucius-DualPackage-RTF` | 关联事件页：[[[APT] Confucius APT 仿冒军警安全警报Word宏与后门切换行动]]
@@ -47,3 +52,26 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 
 - **可覆盖检测层**：`SG, HSDR, 3B-Agent`
 - **分层检出与防御落地**：`SG` 针对含多个 `\objemb` + `\objclass Package` + `\objdata` 的 RTF 直接 100% 静态判黑；`HSDR` 阻断 `WINWORD.EXE` 从 `%TEMP%` 释放并执行内嵌 OLE Package 载荷。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`office_macro_or_template`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 含 SG：以官方更新公文为名的武器化 RTF 附件属典型文档诱饵，但明文诱饵文案未出现在 GT 节选中。
+- **落盘二进制精确校验**：`SHA-256 = 8ecf1c276e10e3f3e9f7bc9e728fde9abea23348a2af6ce70269008d632a412d` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/8ecf1c276e10e3f3/8ecf1c276e10e3f3e9f7bc9e728fde9abea23348a2af6ce70269008d632a412d.rtf)
+
+**实证复核摘要**：字节层确认其为 234 KB 标准 RTF 文档且哈希一致，符合南亚 Confucius APT 文档诱饵的载体形态。因 GT 仅展示头尾节选，双 OLE Package 嵌套与执行链处于静态元数据加行为边界，需完整字节解析或沙箱佐证。
+
+**本地磁盘实测证据锚点**：
+- 文件为 234,473 字节 RTF（魔数 7b5c72746631…），SHA-256 与 MD 记录一致，头部为 Word 标准字体与主题表
+- 尾部为大段 00/ff 填充后接嵌入数据块，可读区未见明文 URL 或脚本串，与“文档正文前置、二进制载荷内嵌”的结构相符
+
+**自查纠偏记录（较旧版报告修正项）**：
+- GT 仅提供头/尾节选，未见 \objemb / \objclass Package 明文字串，双 OLE 嵌套结论依赖 MD 的完整字节分析
+- urls 与 ui_pwd_hits 均为空，网络回连与密码框要素无静态证据
+<!-- CLAUDE_AUDIT_END -->

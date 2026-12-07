@@ -1,23 +1,28 @@
 ---
 title: "APT 2024-06 南亚 DoNot（APT-C-35，首次入库组织）孟加拉空军卫星通信诱饵 PRE-PCM DMD VSAT 2024-25 OF BAF Sta SNR.doc 实样"
 type: sample-analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "DoNot-APTC35-MilitaryDoc"
-sha256: "a70af59cce280f3b58f4c3cd24b1a2c75a4ea857e0a52c6576a6fc9ab6b3a5c0"
+sha256: a70af59cce280f3b58f4c3cd24b1a2c75a4ea857e0a52c6576a6fc9ab6b3a5c0
 first_seen: "2024-06-24"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\a70af59cce280f3b\a70af59cce280f3b58f4c3cd24b1a2c75a4ea857e0a52c6576a6fc9ab6b3a5c0.doc"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\a70af59cce280f3b58f4c3cd24b1a2c75a4ea857e0a52c6576a6fc9ab6b3a5c0.zip"
-parent_page: "[APT] DoNot Team APT-C-35 地理围栏RTF远程模板注入定向窃密.md"
-attack_surface: ["Windows-Office-OLE2-VBA-Macro", "Military-Defense-Targeted-Spearphishing"]
-coercion_mechanisms: ["bangladesh-air-force-vsat-procurement-meeting-lure"]
-evasion_techniques: ["186mb-ole2-mixed-workbook-autoopen-vba7-macro"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\a70af59cce280f3b\\a70af59cce280f3b58f4c3cd24b1a2c75a4ea857e0a52c6576a6fc9ab6b3a5c0.doc"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\a70af59cce280f3b58f4c3cd24b1a2c75a4ea857e0a52c6576a6fc9ab6b3a5c0.zip"
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] DoNot Team APT-C-35 地理围栏RTF远程模板注入定向窃密.md"
+attack_surface: ["Windows-Office-OLE2-Macro", "Military-Defense-Spearphish"]
+coercion_mechanisms: ["defense-procurement-meeting-lure"]
+evasion_techniques: ["autoopen-macro-autoexec", "large-ole2-container"]
+solvable_layers: ["HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] DoNot Team APT-C-35 地理围栏RTF远程模板注入定向窃密.md"
+deception_subtype: office_macro_or_template
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # APT 2024-06 南亚 DoNot（APT-C-35，首次入库组织）孟加拉空军卫星通信诱饵 PRE-PCM DMD VSAT 2024-25 OF BAF Sta SNR.doc 实样
 
 ## 1. 样本档案与本地落盘索引
@@ -51,3 +56,25 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 针对外来防务主题 OLE2 `.doc` 含 `AutoOpen`/`VBE7.DLL` 静态高危预警；`HSDR` 阻断 `WINWORD.EXE` 落地未知 DLL/EXE 或建立定时任务。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`office_macro_or_template`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 不含 SG：诱饵是军事采购会议主题的文档内容，无界面型密码/登录诱导，SG 层不适用。
+- **落盘二进制精确校验**：`SHA-256 = a70af59cce280f3b58f4c3cd24b1a2c75a4ea857e0a52c6576a6fc9ab6b3a5c0` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/a70af59cce280f3b/a70af59cce280f3b58f4c3cd24b1a2c75a4ea857e0a52c6576a6fc9ab6b3a5c0.doc)
+
+**实证复核摘要**：DoNot（APT-C-35）孟加拉空军 VSAT 采购会议诱饵 Word 文档，OLE2 结构与自动执行宏入口经字节核验确认。VBA 载荷未解出，宏行为结论受静态边界约束。
+
+**本地磁盘实测证据锚点**：
+- OLE2 复合文档（D0CF11E0 头）实测 1,866,752 字节，含 AutoOpen 与 Document_Open 宏自动执行入口串
+- SHA-256 与 MD 记录一致（a70af59c…b3a5c0），实测 URL 仅为 hxxp://schemas[.]openxmlformats[.]org/drawingml/2006/main 等 OOXML 命名空间，无 C2
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 的 evasion 字段自称 186mb，与实测文件 1,866,752 字节（约 1.8MB）明显不符
+<!-- CLAUDE_AUDIT_END -->

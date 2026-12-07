@@ -5,19 +5,26 @@ platform: Android
 family: Coper
 sha256: faa774978f43368357f553a1e45a2f9465fcfa50c6c09dbf6004304db03bc641
 first_seen: 2026-02-03
-parent_event: "[[[事件] Coper银行木马仿冒应用弹出设置授权指引诱开无障碍窃密截码]]"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Coper银行木马仿冒应用弹出设置授权指引诱开无障碍窃密截码.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\faa774978f433683\faa774978f43368357f553a1e45a2f9465fcfa50c6c09dbf6004304db03bc641.apk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\faa774978f43368357f553a1e45a2f9465fcfa50c6c09dbf6004304db03bc641.zip"
-attack_surface: ["android_accessibility", "android_device_admin", "android_notification_listener", "android_media_projection"]
-coercion_mechanisms: ["fake_chrome_browser_impersonation", "permission_stacking_triple_components"]
-evasion_techniques: ["packed_dex_zero_cleartext_api", "android_debug_cert", "obfuscated_short_component_names", "target_sdk_33_adaptation"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\faa774978f433683\\faa774978f43368357f553a1e45a2f9465fcfa50c6c09dbf6004304db03bc641.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\faa774978f43368357f553a1e45a2f9465fcfa50c6c09dbf6004304db03bc641.zip"
+attack_surface: ["native_loader_payload", "multi_abi_packed_apk"]
+coercion_mechanisms: ["claimed_permission_lure"]
+evasion_techniques: ["native_packer_obfuscation", "manifest_parse_resistance"]
+solvable_layers: ["3B-Agent"]
 tags: [实测在野样本, 个案逆向剖析, 高危权限诱导, Coper]
 created: 2026-12-06
 updated: 2026-12-06
+track: 高危权限诱导
+source_pool: live_malwarebazaar
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Coper银行木马仿冒应用弹出设置授权指引诱开无障碍窃密截码.md"
+deception_subtype: android_zero_a11y_dropper
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # [sample] Coper_GoogleChrome_faa77497（2026-02-03 SDK33 仿Chrome加壳全权限银行木马）
 
 > **一句话核心结论**：2026-02-03 捕获的 Coper 银行木马（SDK 33，1.18 MB），以 `Android Debug` 证书签发并冒充 `Google Chrome`，申请 41 项高危权限并同时注册无障碍、设备管理器与通知监听组件，DEX 深度加壳致静态行为串归零。
@@ -56,3 +63,25 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`fake_chrome_browser_impersonation`, `permission_stacking_triple_components`
 - **对抗规避手法（`evasion_techniques`）**：`packed_dex_zero_cleartext_api`, `android_debug_cert`, `obfuscated_short_component_names`, `target_sdk_33_adaptation`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`3B-Agent` — 无可验证 SG：APK 清单解析失败、单 dex 与四架构原生库呈加壳/加载器特征且 html_assets 为空，静态文本与 UI 门控缺少可验证输入。
+- **落盘二进制精确校验**：`SHA-256 = faa774978f43368357f553a1e45a2f9465fcfa50c6c09dbf6004304db03bc641` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/faa774978f433683/faa774978f43368357f553a1e45a2f9465fcfa50c6c09dbf6004304db03bc641.apk)
+
+**实证复核摘要**：字节层可确认的是打包结构（单 dex、四架构 libWCNnsN.so、19 条目）与哈希一致性，但清单解析失败使无障碍与权限声明无法验证。依 PERM_NO_A11Y 按严苛口径降级为 android_zero_a11y_dropper，行为定性受 static_metadata_plus_beh_boundary 限制。
+
+**本地磁盘实测证据锚点**：
+- SHA-256 实测 faa774978f43368357f553a1e45a2f9465fcfa50c6c09dbf6004304db03bc641 与 MD 一致；APK 共 19 个条目，仅 1 个 classes.dex，含 libWCNnsN.so 的 armeabi-v7a、x86、x86_64、arm64-v8a 四架构原生库，无 HTML 资产。
+- APK 解析因不支持的压缩方法失败，权限清单不可读；自动化权限标记 PERM_NO_A11Y，ground_truth 无法证实 MD 所述无障碍组件或密码框诱导。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 声称注册无障碍、设备管理器与通知监听组件并申请 41 项高危权限，但 ground_truth 的 PERM_NO_A11Y 标记显示权限扫描未命中无障碍；同时 APK 解析报 'That compression method is not supported'，清单无法字节级验证，a11y 缺失本身也可能是解析失败所致。
+<!-- CLAUDE_AUDIT_END -->

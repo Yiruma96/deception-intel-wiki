@@ -9,13 +9,24 @@ package: com.system.android.updater
 app_name: "Google Play Service"
 target_sdk: 22
 date_analyzed: 2026-12-06
-parent_event: "../[APT] DoNot Team伪装南亚安全聊天应用弹窗诱导开启安卓无障碍权限窃密.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[APT] DoNot Team伪装南亚安全聊天应用弹窗诱导开启安卓无障碍权限窃密.md"
 tags: [sample-analysis, APT, DoNotTeam, APT-C-35, Android, A1无障碍诱导, 零应用内引导, 自隐藏桌面图标, 仿冒GooglePlayService, 真机UTG实测, 键盘记录]
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\donot__cf59012780.apk"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\无障碍权限诱导攻击\\\\datasets\\\\android\\\\样本库\\\\恶意样本\\\\donot__cf59012780.apk"
 local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\donot__cf59012780"
 sample_on_disk: true
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[APT] DoNot Team伪装南亚安全聊天应用弹窗诱导开启安卓无障碍权限窃密.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+attack_surface: ["android-accessibility", "sms-and-contacts"]
+coercion_mechanisms: ["fake-system-app-branding", "a11y-service-prompt"]
+evasion_techniques: ["icon-self-hiding", "legacy-target-sdk"]
+solvable_layers: ["HSDR", "3B-Agent"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # 实测样本逆向剖析：DoNot Team / APT-C-35（`com.system.android.updater` / `Google Play Service` / `cf590127`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -75,3 +86,26 @@ sample_on_disk: true
 3. **HSDR 与 3B Agent 联动防线**：
    - 端侧 HSDR 应对「**启动后未向用户提供任何 UI 即自禁用桌面图标并拉起后台常驻 `IntentService`**」的静默持久化行为打标高危；
    - 当受害者日后自行打开系统无障碍列表并点击该仿冒 `Google Play Service` 条目时，3B Agent 结合包名签名校验（`com.system.android.updater` 非 Google 签发且已隐藏桌面图标）在系统开关前强制阻断并提示：「此条目并非官方 Google Play 服务，且该应用已自行隐藏桌面图标，开启后将记录您的全部输入内容」。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 应用内无引导页，password/login 仅为字符串命中而非密码框 UI 实证，SG（语义守卫）层无可核实的 UI 面。
+- **落盘二进制精确校验**：`SHA-256 = cf59012780efc61b5b43f871b930f641aefe5f8ec87290c20ab643fb60d86fc3` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//无障碍权限诱导攻击//datasets//android//样本库//恶意样本//donot__cf59012780.apk)
+
+**实证复核摘要**：DoNot Team 样本的 manifest 实测含无障碍服务与短信/联系人/设置写入等高危权限，并内置局域网 HTTP C2 与云盘载荷地址，静态证据链完整；MD 所述的自隐藏图标与键盘记录 UI 行为尚需动态复核，结论止于静态权限与元数据面。
+
+**本地磁盘实测证据锚点**：
+- manifest 实测含 BIND_ACCESSIBILITY_SERVICE、AccessibilityService、AccessibilityNodeInfo、READ_SMS/RECEIVE_SMS/SEND_SMS、READ_CONTACTS、WRITE_SETTINGS 等 21 项权限
+- 内置 C2 与载荷地址：hxxp://192[.]168[.]1[.]23:46/hello/upload、hxxps://docs[.]google[.]com/uc?id=0B7XnkW5Cp2z4YTVRTnR2M3lIQ2M
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 称样本零应用内引导、自隐藏桌面图标并进行无障碍键盘记录，但 ground_truth 仅证实权限与 C2，UI 自隐藏与键盘记录行为尚未固化
+- ui_pwd_hits 仅命中 password/login 字符串，不构成假密码弹窗 UI 实证，与[密码框诱导]口径无涉
+<!-- CLAUDE_AUDIT_END -->

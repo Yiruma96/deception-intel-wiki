@@ -5,19 +5,26 @@ platform: Android
 family: Lucy
 sha256: 4c8f0810c0071d199af5b1ab1a332a239a536ab96152abf5445bdee11e77e87d
 first_seen: 2020
-parent_event: "[[[事件] Lucy移动端DaaS勒索投递器借35重换行挤出警告与伪视频优化诱导无障碍自授权]]"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Lucy移动端DaaS勒索投递器借35重换行挤出警告与伪视频优化诱导无障碍自授权.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Lucy__4c8f0810c0.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Lucy__4c8f0810c0.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\Lucy__4c8f0810c0"
-attack_surface: ["android_accessibility", "android_overlay", "android_ransomware_dropper"]
-coercion_mechanisms: ["fake_video_optimization_lure", "non_cancelable_alertdialog_refusal_loop", "35_newline_warning_push_offscreen"]
-evasion_techniques: ["35_newlines_in_a11y_label", "leetspeak_android_package_name", "self_hiding_launcher_icon", "irrelevant_open_source_license_description"]
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 tags: [实测在野样本, 真机UTG复现, 个案逆向剖析, Android, 高危权限诱导, Lucy]
 created: 2026-12-06
 updated: 2026-12-06
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Lucy移动端DaaS勒索投递器借35重换行挤出警告与伪视频优化诱导无障碍自授权.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] Lucy_35NewlinesPushOffscreen_4c8f0810（真机UTG：无障碍标签注入35个换行符把系统安全警告物理挤出屏幕+自藏图标）
 
 > **一句话核心结论**：真机 UTG 实测 Lucy 投递器（数字混写包名 `co1m.andr53oid.gohpat`，桌面 `Video Player`），在无障碍标签 `Android Video Optimization` 后暴力填充约 **35 个连续换行符加句点**，在系统授权界面将 Android 安全警告文本物理挤出可视屏幕，并配合不可取消弹窗死循环与自藏图标完成强控。
@@ -58,3 +65,22 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`fake_video_optimization_lure`, `non_cancelable_alertdialog_refusal_loop`, `35_newline_warning_push_offscreen`
 - **对抗规避手法（`evasion_techniques`）**：`35_newlines_in_a11y_label`, `leetspeak_android_package_name`, `self_hiding_launcher_icon`, `irrelevant_open_source_license_description`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `page-tagger`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 163,848 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 4c8f0810c0071d199af5b1ab1a332a239a536ab96152abf5445bdee11e77e87d` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/Lucy__4c8f0810c0.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 163,848 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, SYSTEM_ALERT_WINDOW, dispatchGesture，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 163,848 字节），packer_hits 为空，AndroidManifest 声明 13 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, SYSTEM_ALERT_WINDOW, dispatchGesture。
+<!-- CLAUDE_AUDIT_END -->

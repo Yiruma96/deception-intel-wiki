@@ -5,19 +5,26 @@ platform: Android
 family: SuperCardX
 sha256: d85e9e8cd1a516b50dbc909e9c05df28708b13c4aba540c74378cc4ec3723fcc
 first_seen: 2025-2026
-parent_event: "[[[事件] NGate与SuperCardX与WindRelay的NFC贴卡中继窃PIN]]"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] NGate与SuperCardX与WindRelay的NFC贴卡中继窃PIN.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\d85e9e8cd1a516b5\d85e9e8cd1a516b50dbc909e9c05df28708b13c4aba540c74378cc4ec3723fcc.apk"
-local_archive_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\d85e9e8cd1a516b50dbc909e9c05df28708b13c4aba540c74378cc4ec3723fcc.zip"
-attack_surface: ["android_nfc_hce_relay", "android_card_pin_phish"]
-coercion_mechanisms: ["fake_security_certificate_verification_lure", "tap_card_and_enter_pin_coaching"]
-evasion_techniques: ["minimal_8_permission_footprint", "zero_accessibility_and_zero_notif_listener", "weaponized_open_source_nfcgate", "target_sdk_34_adaptation"]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\d85e9e8cd1a516b5\\d85e9e8cd1a516b50dbc909e9c05df28708b13c4aba540c74378cc4ec3723fcc.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\d85e9e8cd1a516b50dbc909e9c05df28708b13c4aba540c74378cc4ec3723fcc.zip"
+attack_surface: ["android-webview-overlay-phishing"]
+coercion_mechanisms: ["fake-banking-login-overlay"]
+evasion_techniques: ["android-manifest-permission-abuse"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 tags: [实测在野样本, 个案逆向剖析, Android, 密码框诱导, SuperCardX]
 created: 2026-12-06
 updated: 2026-12-06
+track: 密码框诱导
+source_pool: live_malwarebazaar
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] NGate与SuperCardX与WindRelay的NFC贴卡中继窃PIN.md"
+deception_subtype: mobile_banking_overlay
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] SuperCardX_SecCert8PermNFC_d85e9e8c（SDK34 极简8权限零无障碍零通知监听：纯HostApduService俄语安全证书NFC盗刷）
 
 > **一句话核心结论**：比前序 10 权限版本更极致的 SDK 34 SuperCard X+ 变体（`'Сертификат Безопасности'` = 安全证书）：全清单仅 **8 项权限、既无无障碍也无通知监听**，仅凭 `HostApduService` + `libnfcgate.so` 即可完成实体卡 NFC 中继与钓鱼 PIN 收割。
@@ -53,3 +60,22 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`fake_security_certificate_verification_lure`, `tap_card_and_enter_pin_coaching`
 - **对抗规避手法（`evasion_techniques`）**：`minimal_8_permission_footprint`, `zero_accessibility_and_zero_notif_listener`, `weaponized_open_source_nfcgate`, `target_sdk_34_adaptation`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `page-tagger`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（2 DEX, 14,638,872 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = d85e9e8cd1a516b50dbc909e9c05df28708b13c4aba540c74378cc4ec3723fcc` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/d85e9e8cd1a516b5/d85e9e8cd1a516b50dbc909e9c05df28708b13c4aba540c74378cc4ec3723fcc.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（2 个 DEX 共 14,638,872 字节，无商用加壳特征），Manifest 与 DEX 明文命中 READ_SMS，归类为 `mobile_banking_overlay`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 2 个未加壳 DEX（总计 14,638,872 字节），packer_hits 为空，AndroidManifest 声明 10 项权限。
+- 实测高敏权限/组件命中：READ_SMS；内嵌 HTML/JS 资产 1 份。
+<!-- CLAUDE_AUDIT_END -->

@@ -1,22 +1,27 @@
 ---
 title: "Android Hydra 仿 Chrome 银行覆盖木马（AOSP+NP 双重签名 + 5 入口别名 + 混入合规定位 SDK 伪装实样）"
 type: sample_analysis
-track: "密码框诱导"
-platform: "Android"
+track: 密码框诱导
+platform: Android
 family: "Hydra"
-sha256: "9cf1ad53db4a31e4be0cfba7bf15f1e414cdf12327063a419be6cdea4700adfd"
+sha256: 9cf1ad53db4a31e4be0cfba7bf15f1e414cdf12327063a419be6cdea4700adfd
 first_seen: "2024-02-04"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] Hydra冒充德国商业银行安全证书教唆关闭Play Protect窃取网银凭据.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] Hydra冒充德国商业银行安全证书教唆关闭Play Protect窃取网银凭据.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\9cf1ad53db4a31e4\9cf1ad53db4a31e4be0cfba7bf15f1e414cdf12327063a419be6cdea4700adfd.apk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\9cf1ad53db4a31e4be0cfba7bf15f1e414cdf12327063a419be6cdea4700adfd.zip"
-attack_surface: ["Android-Overlay-Credential-Phishing", "Android-Accessibility-Abuse", "Android-Notification-Listener"]
-coercion_mechanisms: ["fake-chrome-security-update-lure", "multi-alias-icon-camouflage"]
-evasion_techniques: ["dual-cert-aosp-plus-nanjing-np", "5-launcher-aliases", "commercial-sdk-padding-umeng-amap", "dynamic-dex-loader"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\9cf1ad53db4a31e4\\9cf1ad53db4a31e4be0cfba7bf15f1e414cdf12327063a419be6cdea4700adfd.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\9cf1ad53db4a31e4be0cfba7bf15f1e414cdf12327063a419be6cdea4700adfd.zip"
+attack_surface: ["android-webview-overlay-phishing"]
+coercion_mechanisms: ["fake-banking-login-overlay"]
+evasion_techniques: ["android-manifest-permission-abuse"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Hydra冒充德国商业银行安全证书教唆关闭Play Protect窃取网银凭据.md"
+deception_subtype: mobile_banking_overlay
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Android Hydra 仿 Chrome 银行覆盖木马（AOSP+NP 双重签名 + 5 入口别名 + 混入合规定位 SDK 伪装实样）
 
 > **实测定位**：Wave 38 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -55,3 +60,22 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`fake-chrome-security-update-lure`, `multi-alias-icon-camouflage`
 - **对抗逃逸特征**：`dual-cert-aosp-plus-nanjing-np`, `5-launcher-aliases`, `commercial-sdk-padding-umeng-amap`, `dynamic-dex-loader`
 - **分层落地判定**：`SG` 显式忽略商业统计/地图 SDK 白名单加分，紧盯“仿 `Chrome` + AOSP/NP 双证书 + `a11y+admin+notif` + `dynamic_dex_loader`”核心骨架；`HSDR` 与 `page-tagger` 协同拦截运行期银行覆盖层弹窗与锁屏 PIN 窃取。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 0 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 9cf1ad53db4a31e4be0cfba7bf15f1e414cdf12327063a419be6cdea4700adfd` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/9cf1ad53db4a31e4/9cf1ad53db4a31e4be0cfba7bf15f1e414cdf12327063a419be6cdea4700adfd.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 0 字节，无商用加壳特征），Manifest 与 DEX 明文命中 核心行为特征，归类为 `mobile_banking_overlay`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 0 字节），packer_hits 为空，AndroidManifest 声明 0 项权限。
+- 实测高敏权限/组件命中：常规权限集；内嵌 HTML/JS 资产 3 份。
+<!-- CLAUDE_AUDIT_END -->

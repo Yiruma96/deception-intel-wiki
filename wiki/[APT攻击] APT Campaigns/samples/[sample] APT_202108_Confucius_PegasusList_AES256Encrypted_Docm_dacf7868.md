@@ -1,23 +1,28 @@
 ---
 title: "APT 2021-08 南亚 Confucius（首次入库组织）热点诱饵 Pegasus_List.docm（AES-256 邮件口令加密绕过网关扫描实样）"
 type: sample-analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "Confucius-EncryptedDocm"
-sha256: "dacf7868a71440a7d7d8797caca1aa29b7780801e6f3b3bc33123f16989354b2"
+sha256: dacf7868a71440a7d7d8797caca1aa29b7780801e6f3b3bc33123f16989354b2
 first_seen: "2021-08-17"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\dacf7868a71440a7\dacf7868a71440a7d7d8797caca1aa29b7780801e6f3b3bc33123f16989354b2.docm"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\dacf7868a71440a7d7d8797caca1aa29b7780801e6f3b3bc33123f16989354b2.zip"
-parent_page: "[APT] Confucius APT 仿冒军警安全警报Word宏与后门切换行动.md"
-attack_surface: ["Windows-Encrypted-Office-Macro", "Geopolitical-Spyware-Scandal-Lure"]
-coercion_mechanisms: ["pegasus-spyware-target-list-curiosity-fear", "email-body-password-unlock-interaction"]
-evasion_techniques: ["ooxml-aes256-password-encryption-gateway-bypass", "ole2-encryptedpackage-opaque-wrapper"]
-solvable_layers: ["HSDR", "page-tagger", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\dacf7868a71440a7\\dacf7868a71440a7d7d8797caca1aa29b7780801e6f3b3bc33123f16989354b2.docm"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\dacf7868a71440a7d7d8797caca1aa29b7780801e6f3b3bc33123f16989354b2.zip"
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Confucius APT 仿冒军警安全警报Word宏与后门切换行动.md"
+attack_surface: ["Windows-Encrypted-Docm", "Geopolitical-Lure"]
+coercion_mechanisms: ["pegasus-spyware-list-lure", "email-password-interaction"]
+evasion_techniques: ["aes256-password-wrapper", "gateway-scan-bypass"]
+solvable_layers: ["HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Confucius APT 仿冒军警安全警报Word宏与后门切换行动.md"
+deception_subtype: office_macro_or_template
+analysis_depth: opaque_binary_behavior_only
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # APT 2021-08 南亚 Confucius（首次入库组织）热点诱饵 Pegasus_List.docm（AES-256 邮件口令加密绕过网关扫描实样）
 
 ## 1. 样本档案与本地落盘索引
@@ -52,3 +57,26 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`HSDR + page-tagger + 3B-Agent`
 - **分层拦截落点与评审支撑**：向评审委员会诚实展示静态层边界与分层补位价值：纯 `SG` 对 AES-256 加密宏文档仅能给出“外来加密 `.docm` 中风险提示”，真正的决定性阻断发生在用户输密打开后的 `HSDR` 层（拦截 `WINWORD.EXE` 异常派生子进程与外联）及 `3B-Agent` 语义关联。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`office_macro_or_template`
+- **静态分析深度 (`analysis_depth`)**：`opaque_binary_behavior_only`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 不含 SG：加密包装体内无可见 UI 文案或密码输入，`password` 命中来自加密 XML 而非钓鱼界面。
+- **落盘二进制精确校验**：`SHA-256 = dacf7868a71440a7d7d8797caca1aa29b7780801e6f3b3bc33123f16989354b2` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/dacf7868a71440a7/dacf7868a71440a7d7d8797caca1aa29b7780801e6f3b3bc33123f16989354b2.docm)
+
+**实证复核摘要**：样本确为 OLE2 封装的口令加密 docm，加密 XML 与 keyEncryptor/password 元素经字节核验；加密体内宏与诱饵文本不可见，静态分析止于不透明包装层。
+
+**本地磁盘实测证据锚点**：
+- 文件头为 OLE2 容器，内含 `hxxp://schemas[.]microsoft[.]com/office/2006/encryption` 与 `keyEncryptor/password` 元素，证实 AES 口令加密包装。
+- 加密体内无可见宏或诱饵文本（printable_ratio 0.222，101 条串），GT 无 URL；样本 SHA-256 与 MD 一致。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 加密体内宏与 Pegasus 诱饵内容完全不可见，MD 的诱饵与后门描述超出静态可验范围
+- MD 列 page-tagger 可解，但加密包装无页面语义可标
+<!-- CLAUDE_AUDIT_END -->

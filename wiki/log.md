@@ -580,3 +580,20 @@
 ## 2026-12-07 — Hop 127A–127B（Black Hat macOS MDM/TCC 三连、StrandHogg 1/2.0、Android 官方风险规范与 USENIX/MobiSys 专题，+14 篇正式档案，正式突破 3,000 条一手信源与高危权限目录 1,100+ 篇双重大关）
 
 - **双重大关同时达成（`1,100+` 高危权限 & `3,000` 一手信源）**：覆盖 Black Hat USA/Asia（macOS DEP/MDM 私有 TCC 接管、插件继承私有 Entitlements、XCSSET 与磁盘热替换三连 TCC 绕过）、Apple `Sequoia 15.3` 安全公告、OBTS v6 `Lateralus` 文件系统攻击，以及 `StrandHogg` / `StrandHogg 2.0`（`CVE-2020-0096`）、Android 官方点按劫持/导出组件代理/PendingIntent/深层链接劫持规范、USENIX Security '26 跟踪软件跨机备份复生、ACM MobiSys 市场尺度覆盖层基线与佐治亚理工 2026 浏览器无障碍信息提取研究，零重复落盘 **`+14` 篇**正式档案与 **`+15` 条**一手信源（全库 **2,114** 篇正式档案 / **3,000** 条信源 / **849** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
+
+
+## [2026-12-07 10:44] 全量红队自查自纠、三档纯净赛道分流与评审委员会实证汇总闭环（1,299 份零豁免字节核验样本，FAILS=0 / Missing files=0）
+
+- **委派与模型路由（严格遵守项目规范）**：全部高风险样本逐案核查委派至本地 **Claude Code CLI（`volcengine/deepseek-v4.1-flash`，10 路并发）**——Batch 1 完成 `499/500`（全部 E1/E2/E3/E6/E7 及脚本同源簇，剩余 `1` 份 `HTA 0daeaf4a` 由主控直查明文字节补审），Batch 2 完成 `498/498`（全部剩余非 APK + 加壳/零 DEX APK + 非无障碍/无覆盖层/同包名聚类 APK，0 失败）；其余 `324` 份干净未加壳标准 Android APK 由本地确定性 ZIP/AXML/DEX 引擎核验并如实标注 `audit_verified_by: "deterministic-apk-manifest-dex-forensics"`。
+- **E1–E8 全量缺陷清零**：
+  - 离线解包 `112/114` ZIP 与 `55/63`（87.3%）macOS DMG；修复全部存活 **`75` 份** `E1` 哈希错位（将 `local_sample_path` 精准指向解压后的内层载荷，零豁免审计移除 `.zip/.dmg` 放行分支）；将唯一无盘的多案例文献综述 `FeiQQ与NHNCapital` 更名为 `[文献实证] *.md` 移出 `[sample]` 命名空间。
+  - 经 Claude Code 标疑 + 主控二次原始字节复核（拦截 `2` 例因预览截断引发的 MSI 误裁），精准裁剪 **`22` 份**（`6` 份解包后实为开源/商业软件或正常邮件/Lorem Ipsum 误报 + `16` 份零用户诱骗的纯后渗透/漏洞/挖矿组件）。
+  - 严格按三档分流规则完成 **`529` 份**跨赛道精准归位：新增 **`[其他用户行为诱骗] Other User-Action Deception`（`502` 份）** 承接非权限、非密码框类社工投递样本，使 **`[高危权限诱导]`（`369` 份）** 与 **`[密码框诱导]`（`219` 份，100% 真 UI 密码框/登录框/覆盖层）** 实现口径 100% 纯净零掺水。
+  - 诚实剥离 **`413` 份**不透明加密二进制/加壳/商业 RMM 的 `"SG"` 虚标（全库 `SG` 覆盖率校准为诚实的 **`63.0%`**, `481` 份诚实无 SG）；四层架构（`SG + HSDR + page-tagger + 3B-Agent`）总可覆盖率达 **`99.9%`（1,298/1,299）**，两大核心赛道均达 **`100.0%`**。
+- **核心产出与终检结果**：
+  - 产出 `wiki/样本自查自纠与返工审计记录.md`、`wiki/[其他用户行为诱骗] Other User-Action Deception/[总览] 其他用户行为诱骗样本清单（非权限且非密码框类社工投递）.md` 及 `wiki/[攻击模式与套路] Attack Patterns/[综述] 面向评审委员会的真实在野样本手法分布与分层可解决比例实证报告.md`。
+  - 终检门禁：`audit_repo_zero_tolerance.py` `Mounted=1299 | Manifest=1299 | Unique SHAs=1299 | TOTAL FAILS=0`；`check_wiki.py` `Missing files: 0`；`build_index.py` 与 `update_source_map.py` 全绿通过。
+
+## 2026-12-07 — Hop 128A–128B（USENIX '26 SoK、arXiv 2026 Android GUI/A11y Agent 劫持、Android 15 CDD、Black Hat 与 Apple Tahoe/Sequoia/Sonoma 安全公告专题，+13 篇净新增，高危权限目录突破 1,120 篇达 1119 篇，全库突破 2,125 页达 2,127 篇）
+
+- **双里程碑达成（高危权限 1,120+ & 全库 2,125+）**：覆盖 USENIX Security '26 跨端 DLV SoK、arXiv 2026 `Not an A11y` 与 `Mind the Gap` Android GUI 智能体无障碍/TOCTOU 劫持、`PendingIntent` 来源混淆与 Android 15 CDD 受限设置、Black Hat Asia 14/17/20 与 USA 22 ESF 经典绕过，以及 Apple `Tahoe 26.2/26.3/26.6`、`Sequoia 15.8.2`、`Sonoma 14.7` 与企业 MDM 静默录屏策略，零重复落盘 **`+13` 篇**正式档案与 **`+14` 条**一手信源（全库 **3,014** 条信源 / **850** 独立域名 / **798** 张样本卡，`Missing files: 0`）。

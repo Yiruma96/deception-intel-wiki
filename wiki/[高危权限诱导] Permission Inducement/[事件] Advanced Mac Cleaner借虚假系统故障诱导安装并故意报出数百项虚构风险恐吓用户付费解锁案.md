@@ -31,4 +31,3 @@ Malwarebytes披露高发macOS恐吓式流氓软件PUP.Advanced Mac Cleaner：其
 
 ### 实测在野样本逆向剖析（直接挂载）
 - [[samples/[sample] macOS_MagicDiskCleaner_2026Nov_ScarewareDMG_9333beaf|[sample] macOS_MagicDiskCleaner_2026Nov_ScarewareDMG_9333beaf（2026-11-10 最新假磁盘清理实样Magic Disk Cleaner 5.0.2.dmg：6.63MB无公证DMG诱骗开启磁盘权限与凭据窃密）]]（`sha256:9333beaf8398` · 本地实样已落盘）
-- [[samples/[sample] macOS_MacPowerSuite_2025Aug_FireebokOptimizerDMG_e2395897|[sample] macOS_MacPowerSuite_2025Aug_FireebokOptimizerDMG_e2395897（2025-08-15 假系统优化套件Mac_PowerSuite.dmg：4.53MB经fireebok[.]com分发诱导管理员授权与持续扫描恐吓）]]（`sha256:e23958971d44` · 本地实样已落盘）

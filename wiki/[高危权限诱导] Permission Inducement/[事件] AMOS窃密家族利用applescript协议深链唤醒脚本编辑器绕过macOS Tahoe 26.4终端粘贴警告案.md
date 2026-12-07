@@ -30,4 +30,3 @@ Point Wild 2026年Q3 macOS恶意软件趋势报告揭示AMOS（Atomic macOS Stea
 - [Mac Malware Trend Report Q3 2026: AMOS Script Editor applescript:// Bypass of macOS Tahoe 26.4 Paste Warning](https://www.pointwild.com/threat-intelligence/mac-malware-trend-report/)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] macOS_MSTeamsUpdate_UTF16LE_127Line_Viewport_Pushdown_Script_d9e50d12|macOS MSTeamsUpdate.scpt（2025-11 UTF-16LE 与 127 行空白视口推挤脚本编辑器欺骗实样）]]（`d9e50d12d6ea`，`macOS`，永久落盘验证）

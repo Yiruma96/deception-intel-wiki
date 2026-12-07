@@ -1,22 +1,27 @@
 ---
 title: "ClickFix 2025-09 macOS 高仿 GitHub 暗黑下载页（DMG 与一键复制 Base64 Bash 双轨投递 AMOS 实样）"
 type: sample_analysis
-track: "ClickFix"
-platform: "macOS"
+track: ClickFix命令诱导
+platform: macOS
 family: "AmosStealer-ClickFix"
-sha256: "0cc15a5078a1722888a43d709b1311ac1367c140e6f7e76ce1c59c71d68352d7"
+sha256: 0cc15a5078a1722888a43d709b1311ac1367c140e6f7e76ce1c59c71d68352d7
 first_seen: "2025-09-08"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] Atomic macOS Stealer（AMOS）假破解与Terminal粘贴绕过Gatekeeper窃密.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] Atomic macOS Stealer（AMOS）假破解与Terminal粘贴绕过Gatekeeper窃密.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\0cc15a5078a17228\0cc15a5078a1722888a43d709b1311ac1367c140e6f7e76ce1c59c71d68352d7.htm"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\0cc15a5078a1722888a43d709b1311ac1367c140e6f7e76ce1c59c71d68352d7.zip"
-attack_surface: ["Web-macOS-ClickFix-Clipboard", "Web-GitHub-UI-Impersonation"]
-coercion_mechanisms: ["github-dark-theme-developer-trust", "dual-dmg-or-terminal-choice-illusion", "one-click-copy-button-feedback"]
-evasion_techniques: ["base64-encoded-curl-url-in-command", "legitimate-github-docs-footer-links", "clipboard-api-with-execcommand-fallback"]
-solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\0cc15a5078a17228\\0cc15a5078a1722888a43d709b1311ac1367c140e6f7e76ce1c59c71d68352d7.htm"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\0cc15a5078a1722888a43d709b1311ac1367c140e6f7e76ce1c59c71d68352d7.zip"
+attack_surface: ["fake_github_page", "macos_terminal_lure"]
+coercion_mechanisms: ["github_developer_trust", "dmg_or_bash_choice"]
+evasion_techniques: ["legitimate_docs_footer", "clipboard_api_fallback"]
+solvable_layers: ["page-tagger", "HSDR", "3B-Agent"]
+parent_page: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] Atomic macOS Stealer（AMOS）假破解与Terminal粘贴绕过Gatekeeper窃密.md"
+deception_subtype: clickfix_clipboard_lure
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # ClickFix 2025-09 macOS 高仿 GitHub 暗黑下载页（DMG 与一键复制 Base64 Bash 双轨投递 AMOS 实样）
 
 > **实测定位**：Wave 38 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -55,3 +60,26 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`github-dark-theme-developer-trust`, `dual-dmg-or-terminal-choice-illusion`, `one-click-copy-button-feedback`
 - **对抗逃逸特征**：`base64-encoded-curl-url-in-command`, `legitimate-github-docs-footer-links`, `clipboard-api-with-execcommand-fallback`
 - **分层落地判定**：`SG` 与 `page-tagger` 在非 `github.com` 域名渲染 GitHub 暗黑 UI 且复制按钮写入含 `base64 -d` + `curl` 的剪贴板命令时立即拦截；`HSDR` 在 macOS 终端粘贴执行刚由浏览器写入剪贴板的解码拉取指令时强制弹窗熔断；`3B-Agent` 识别“假 GitHub 域名 + 双轨 DMG/Bash 投递 + Base64 隐藏源域”完成跨端拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`clickfix_clipboard_lure`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`page-tagger, HSDR, 3B-Agent` — GT 仅见 #cmd 输入框与复制按钮，命令值未展开，SG 无法据实认定；页面伪装与终端粘贴行为层可解。
+- **落盘二进制精确校验**：`SHA-256 = 0cc15a5078a1722888a43d709b1311ac1367c140e6f7e76ce1c59c71d68352d7` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/0cc15a5078a17228/0cc15a5078a1722888a43d709b1311ac1367c140e6f7e76ce1c59c71d68352d7.htm)
+
+**实证复核摘要**：9.4 KB 全可读 HTML 仿 GitHub 暗色下载页，GT 证实 DMG/bash 双轨话术与剪贴板复制逻辑；命令内容与 AMOS 载荷未在 GT 中展开，载荷归属应限于父事件上下文。
+
+**本地磁盘实测证据锚点**：
+- 9,418 字节 HTML 标题为 Download for macOS — DMG or via bash，含 #cmd 输入框及 navigator.clipboard.writeText 复制按钮（execCommand 回退）。
+- 页脚链接指向 hxxps://docs[.]github[.]com 合法文档，以增强下载页可信度。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- GT 未呈现 DMG 下载链接、Base64 curl 命令或 AMOS 载荷，MD 的 AMOS 归属仅能视为父事件上下文。
+- MD 将 SG 列为可解层，但 GT 未展开命令内容，该层依据不足。
+<!-- CLAUDE_AUDIT_END -->

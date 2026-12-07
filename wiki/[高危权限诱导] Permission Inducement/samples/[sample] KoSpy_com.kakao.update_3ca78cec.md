@@ -7,13 +7,24 @@ track: 高危权限诱导
 source: MalwareBazaar / Lookout
 first_seen: "2025-03-14 10:19:19"
 analyzed_at: 2026-12-06
-analysis_depth: deep_manual
+analysis_depth: static_metadata_plus_beh_boundary
 ui_self_check: "受害者安装朝鲜 APT37 伪装为韩国国民聊天软件安全组件「카카오 보안（Kakao Security）」的 KoSpy APK 后，冷启动直接被假系统安全权限窗阻塞，被迫连续授予所有文件管理、短信收发及屏幕录制等高危权限。"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\3ca78cecb854ac65\\3ca78cecb854ac65760f875c726a062c3dbfd9570adbaed473125c5c61c2ab21.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\3ca78cecb854ac65760f875c726a062c3dbfd9570adbaed473125c5c61c2ab21.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\3ca78cecb854ac65\\\\3ca78cecb854ac65760f875c726a062c3dbfd9570adbaed473125c5c61c2ab21.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\3ca78cecb854ac65760f875c726a062c3dbfd9570adbaed473125c5c61c2ab21.zip"
 sample_on_disk: true
+platform: Android
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[APT] KoSpy 朝鲜APT37伪装文件管理与安全工具上架Play商店Android间谍软件.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[APT] KoSpy 朝鲜APT37伪装文件管理与安全工具上架Play商店Android间谍软件.md"
+deception_subtype: android_zero_a11y_dropper
+attack_surface: ["sms-and-screen-capture", "accessibility-node"]
+coercion_mechanisms: ["fake-system-security-permission-dialog", "staged-consent-blocking"]
+evasion_techniques: ["mediaprojection-screen-capture", "sms-data-exfil"]
+solvable_layers: ["SG", "HSDR", "3B-Agent"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # [深度样本剖析] KoSpy（朝鲜 APT37） / 카카오 보안（`com.kakao.update` · `3ca78cecb854` · 仿 Kakao 安全组件假权限阻塞窗 × 录屏与短信全量收割实证）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -43,3 +54,26 @@ sample_on_disk: true
 
 - **国民社交品牌仿冒 + 冷启动无业务直弹多高危权限（SG + 3B Agent）**：包名为 `com.kakao.update`（非 Kakao 官方签名证书），显示名宣称安全更新却在零主业务界面下连续拉起 `MANAGE_EXTERNAL_STORAGE` + `SMS` + `MediaProjection` 录屏弹窗，并携带 `InMemoryDexClassLoader`，直接满足最高置信端侧阻断判据。
 - **反“分池多包”跨样本泛化**：两份 APT37 实测包分用不同 Firebase 项目但共用同一套 `InMemoryDexClassLoader + PackageInstaller$Session + Firebase Firestore` 架构，HSDR 监测“非官方品牌更新包 + 运行期 Firebase 拉配置后内存加载 DEX + 录屏/无障碍”可实现跨行动变体泛化检出。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — MD 记录冷启动假系统安全权限阻塞窗，属 UI 层可静态识别的诱导文本，但本轮字节证据未直接复核该弹窗资源。
+- **落盘二进制精确校验**：`SHA-256 = 3ca78cecb854ac65760f875c726a062c3dbfd9570adbaed473125c5c61c2ab21` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//3ca78cecb854ac65//3ca78cecb854ac65760f875c726a062c3dbfd9570adbaed473125c5c61c2ab21.apk)
+
+**实证复核摘要**：该 APK 在字节层表现为“短信+录屏”能力型窃密投放器，未检出无障碍服务声明证据，按严苛口径应归入零无障碍投放子轨；静态层面无法确认 MD 所述无障碍插件为内置还是二阶段拉取。
+
+**本地磁盘实测证据锚点**：
+- manifest 含 `READ_SMS`/`RECEIVE_SMS`/`SEND_SMS`/`WRITE_SMS`、`MANAGE_EXTERNAL_STORAGE`、`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`、`DUMP` 等高风险组合，短信收割面完整。
+- a11y_and_perm_hits 实测为 `AccessibilityNodeInfo`、`MediaProjection`、`createVirtualDisplay`，无 `BIND_ACCESSIBILITY_SERVICE`/`AccessibilityService` 字样；单 DEX 1.99MB 未加壳，非零 DEX。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 称假权限窗诱导授予无障碍，但 a11y_and_perm_hits 未命中 `BIND_ACCESSIBILITY_SERVICE` / `AccessibilityService`，仅命中 `AccessibilityNodeInfo`、`MediaProjection`、`createVirtualDisplay`
+- E8-PLATFORM-NONSTANDARD 标记与 Android APK 实测格式不符
+<!-- CLAUDE_AUDIT_END -->

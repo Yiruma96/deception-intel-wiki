@@ -1,22 +1,27 @@
 ---
 title: "ClickFix LummaStealer 假 hCaptcha 人机验证页（三大主流 CAPTCHA 全覆盖 + 阿里云新加坡 OSS 托管载荷实样）"
 type: sample_analysis
-track: "ClickFix"
-platform: "Windows"
+track: ClickFix命令诱导
+platform: Web
 family: "LummaStealer-hCaptcha-ClickFix"
-sha256: "93e3d9f27acfa81dc9e186f36a92a4e07a0a464874b5131d1f71268f312215fe"
+sha256: 93e3d9f27acfa81dc9e186f36a92a4e07a0a464874b5131d1f71268f312215fe
 first_seen: "2024-11-17"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] Lumma_Stealer假破解软件与Fake_CAPTCHA大面积窃密集群.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] Lumma_Stealer假破解软件与Fake_CAPTCHA大面积窃密集群.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\93e3d9f27acfa81d\93e3d9f27acfa81dc9e186f36a92a4e07a0a464874b5131d1f71268f312215fe.html"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\93e3d9f27acfa81dc9e186f36a92a4e07a0a464874b5131d1f71268f312215fe.zip"
-attack_surface: ["Web-ClickFix-Clipboard", "Web-FakeHCaptcha-Impersonation", "Web-Cloud-OSS-Payload-Hosting"]
-coercion_mechanisms: ["fake-hcaptcha-bot-check-lure", "step-by-step-verification-popup"]
-evasion_techniques: ["worldvectorlogo-hcaptcha-svg-hotlink", "alibaba-cloud-oss-whitelist-hosting", "split-cmdvar-powershell-assembly"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\93e3d9f27acfa81d\\93e3d9f27acfa81dc9e186f36a92a4e07a0a464874b5131d1f71268f312215fe.html"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\93e3d9f27acfa81dc9e186f36a92a4e07a0a464874b5131d1f71268f312215fe.zip"
+attack_surface: ["fake_hcaptcha_verification", "clipboard_command_injection", "cloud_oss_payload_hosting"]
+coercion_mechanisms: ["fake_bot_check_lure", "step_by_step_verification_instruction"]
+evasion_techniques: ["legitimate_logo_cdn_hotlink", "alibaba_cloud_oss_hosting", "split_powershell_variable_assembly"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_page: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] Lumma_Stealer假破解软件与Fake_CAPTCHA大面积窃密集群.md"
+deception_subtype: clickfix_clipboard_lure
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # ClickFix LummaStealer 假 hCaptcha 人机验证页（三大主流 CAPTCHA 全覆盖 + 阿里云新加坡 OSS 托管载荷实样）
 
 > **实测定位**：Wave 42 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,27 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`fake-hcaptcha-bot-check-lure`, `step-by-step-verification-popup`
 - **对抗逃逸特征**：`worldvectorlogo-hcaptcha-svg-hotlink`, `alibaba-cloud-oss-whitelist-hosting`, `split-cmdvar-powershell-assembly`
 - **分层落地判定**：`SG` 与 `page-tagger` 针对非官方域热链 `hcaptcha`/`recaptcha`/`turnstile` 徽标并绑定 `clipboard.writeText` + 引导操作弹窗实现三大 CAPTCHA 品牌通杀拦截；`HSDR` 在 `Win+R` 入口拦截阿里云 OSS `.txt` 远程内存执行。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`clickfix_clipboard_lure`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为 4,473 字节明文 HTML，假 hCaptcha 标题、剪贴板写入脚本与阿里云 OSS 外链均明文可见，SG 可提取品牌冒用与命令特征，故保留。
+- **落盘二进制精确校验**：`SHA-256 = 93e3d9f27acfa81dc9e186f36a92a4e07a0a464874b5131d1f71268f312215fe` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/93e3d9f27acfa81d/93e3d9f27acfa81dc9e186f36a92a4e07a0a464874b5131d1f71268f312215fe.html)
+
+**实证复核摘要**：该样本仅 4,473 字节，明文 HTML 伪装 hCaptcha 人机验证，诱导用户复制由 cmdVar1–cmdVar4 分段拼接的 PowerShell 命令并写入剪贴板，属典型 ClickFix 剪贴板注入。页面借用 worldvectorlogo 的 hCaptcha SVG 热链提升可信度，载荷指向阿里云新加坡 OSS 的 `pennicle[.]txt`。样本本身是 Web 页面，MD 所标 Windows 平台与 LummaStealer 家族归属无法由本文件字节证实，“三大 CAPTCHA 全覆盖”亦超出单一文件证据，需降级为外部情报或补充全文复核。
+
+**本地磁盘实测证据锚点**：
+- 实测文件为 4,473 字节 HTML，SHA-256 为 93e3d9f27acfa81dc9e186f36a92a4e07a0a464874b5131d1f71268f312215fe，title 为 `Verify You're Not Bot Check`，伪装人机验证页。
+- 脚本以 `navigator[.]clipboard[.]writeText(powershellCommand)` 写入剪贴板，命令由 `${step3}` 与 `${cmdVar1}`–`${cmdVar4}` 分段拼接，符合 ClickFix 注入。
+- 页面引用 `hxxps://cdn[.]worldvectorlogo[.]com/logos/hcaptcha-2[.]svg` 与 `hxxps://storageinstance[.]oss-ap-southeast-1[.]aliyuncs[.]com/link/process/pennicle[.]txt`，分别为公共 logo CDN 热链与阿里云新加坡 OSS 载荷地址；has_pwd_input=false。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 将平台/家族标为 `Windows` 与 `LummaStealer-hCaptcha-ClickFix`，但 ground_truth 仅证明样本是 4,473 字节 HTML 假 hCaptcha 页，LummaStealer 归属无法由页面字节或 `pennicle[.]txt` 外链直接证实。
+- 标题“三大主流 CAPTCHA 全覆盖”超出实测：ground_truth 仅见 `hxxps://cdn[.]worldvectorlogo[.]com/logos/hcaptcha-2[.]svg` 的 hCaptcha 标识，单一文件未体现三类 CAPTCHA 模板。
+<!-- CLAUDE_AUDIT_END -->

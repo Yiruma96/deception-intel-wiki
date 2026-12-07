@@ -5,32 +5,28 @@ platform: Android
 family: Brata
 sha256: 5395936963df4d72b365fd30ab52a00a88f8a5f75336ba84ac8a9fc369e0f811
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Brata__5395936963.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Brata__5395936963.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\03_未跑通_仅静态审计\Brata__5395936963"
 source_pool: Pool03_StaticOnly
 package_name: "com.waatt25"
 year: 2019
 target_sdk: 28
 permission_count: 6
-attack_surface:
-  - android_minimal_6perm_a11y_banker
-  - android_fake_whatsapp_update_coercion
-coercion_mechanisms:
-  - imperative_portuguese_update_must_activate_dialog
-  - 1s_polling_plus_45s_self_restart_loop
-evasion_techniques:
-  - only_6_manifest_permissions
-  - forged_google_inc_self_signed_cert
-solvable_layers:
-  - page-tagger
-  - SG
-  - HSDR
-  - 3B-Agent
-parent_event: "[事件] BanBra巴西银行木马伪装Defensor Digital数字防护借Firebase实时操控无障碍覆盖窃密案.md"
+attack_surface: ["android-overlay-phishing", "accessibility-credential-harvest"]
+coercion_mechanisms: ["fake-banking-login-overlay"]
+evasion_techniques: ["android-manifest-permission-abuse"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] BanBra巴西银行木马伪装Defensor Digital数字防护借Firebase实时操控无障碍覆盖窃密案.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-25
+track: 密码框诱导
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] BanBra巴西银行木马伪装Defensor Digital数字防护借Firebase实时操控无障碍覆盖窃密案.md"
+deception_subtype: mobile_banking_overlay
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] Android_Brata_6PermWhatsAppUpdateLoop_53959369（BRATA极简6权限假WhatsApp 2.5更新：伪Google Inc.签名+每秒轮询+45秒自重启死循环）
 
 > **一句话画像**：仅申请 **6 项权限**的巴西银行远控 `BRATA` 极简实样（`com.waatt25` / `Atualização WA 2.5`，伪造 `O=Google Inc.` 证书）：冷启动以命令式葡语（`você deve ATIVAR`）将开启无障碍包装为 WhatsApp 更新必经步骤，未授权即每秒轮询重弹并在 **45 秒后自我重启进程**确保持久施压。
@@ -69,3 +65,22 @@ wave: overnight-wave-25
   - **SG（静态图谱）**：校验品牌-包名-官方签名强绑定、泄露 AOSP/Debug/全空字段/团伙模板证书（`CR1/CR2`、`CN=Th`、NP 南京）、伪造 `isAccessibilityTool=true`、Manifest 属性名污染、伪字体/伪 JSON 加密载荷、QS Tile 非标准入口及多系统图标别名异常。
   - **HSDR（高敏行为识别）**：拦截 700ms–15s 高频拒权循环跳转、越锁屏透明 Activity、运行期 `DexClassLoader`/`Application.attach` 反射解密、`EXTRA_COMPONENT_NAME` 直达无障碍开关及 Xposed 系统设置篡改。
   - **page-tagger / 3B-Agent（语义研判）**：识别动态换标 HTML、按语种变脸伪装、俄语故意错拼避检、“绕过受限设置”显式教唆按钮及“一词替换型”假系统保护名称，严守良性软件误报率 `< 1%`。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 921,044 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 5395936963df4d72b365fd30ab52a00a88f8a5f75336ba84ac8a9fc369e0f811` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/Brata__5395936963.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 921,044 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, MediaProjection, SYSTEM_ALERT_WINDOW，归类为 `mobile_banking_overlay`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 921,044 字节），packer_hits 为空，AndroidManifest 声明 7 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, BIND_ACCESSIBILITY_SERVICE, MediaProjection, SYSTEM_ALERT_WINDOW, WRITE_SETTINGS, createVirtualDisplay, dispatchGesture。
+<!-- CLAUDE_AUDIT_END -->

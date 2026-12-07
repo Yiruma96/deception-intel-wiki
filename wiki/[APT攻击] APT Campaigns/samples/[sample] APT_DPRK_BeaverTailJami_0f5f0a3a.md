@@ -6,19 +6,26 @@ family: BeaverTail
 sha256: 0f5f0a3ac843df675168f82021c24180ea22f764f87f82f9f77fe8f0ba0b7132
 archive_sha256: 8ed5456b7c0fe10d7e4a5b9114207839bcd65f66729d63d89f2196150eeddcf0
 first_seen: ObjectiveSee_Archive
-parent_event: "[[[APT] FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密]]"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\BeaverTail.zip"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\BeaverTail.zip"
-attack_surface: ["macos_trojanized_video_meeting_app", "macos_keychain_theft", "macos_browser_credential_theft"]
-coercion_mechanisms: ["fake_job_interview_video_app_jami_lure"]
-evasion_techniques: ["qt_or_native_video_app_masquerade", "auto_pip_install_requests_bootstrap", "hardcoded_ip_port1224_c2"]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\0f5f0a3ac843df67\\inner_extracted\\0f5f0a3a_Jami"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\BeaverTail.zip"
+attack_surface: ["macos_keychain_theft", "browser_credential_theft", "trojanized_video_meeting_app"]
+coercion_mechanisms: ["video_meeting_app_impersonation"]
+evasion_techniques: ["uncertified_macho_payload", "auto_pip_dependency_bootstrap", "multi_payload_decoy_package"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
 tags: [实测在野样本, 个案逆向剖析, macOS, APT攻击, BeaverTail]
 created: 2026-12-06
 updated: 2026-12-06
+track: APT攻击
+source_pool: live_malwarebazaar
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] APT_DPRK_BeaverTailJami_0f5f0a3a（朝鲜假面试冒充Jami视频客户端盗取login.keychain-db+自动pip装包downloader.py）
 
 > **一句话核心结论**：真实 Objective-See `BeaverTail.zip` 实测套件（21.3 MB，含冒充开源视频会议客户端的 `Jami` `0f5f0a3ac843` 与 Python 加载器 `downloader.py`），借“技术面试视频会议软件”诱饵落地，直取 `Keychains/login.keychain-db` 与浏览器钱包并外传至 `95[.]164[.]17[.]24:1224`。
@@ -34,7 +41,7 @@ updated: 2026-12-06
 | 归档内核心路径 | `BeaverTail/Jami` |
 | Mach-O 架构 / 签名链 | `x86_64` / `无签名` (`id=N/A`) |
 | 静态命中行为特征 | `browser_or_wallet_theft, keychain_theft` |
-| 本地实体归档路径（密码 `infect3d`） | [BeaverTail.zip](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/mac/malware/objective_see/BeaverTail.zip) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\BeaverTail.zip`) |
+| 本地实体归档路径（密码 `infect3d`） | [BeaverTail.zip](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/0f5f0a3ac843df67/inner_extracted/0f5f0a3a_Jami) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\0f5f0a3ac843df67\inner_extracted\0f5f0a3a_Jami`) |
 
 ## 2. 实测逆向证据与攻击手法剖析
 
@@ -54,3 +61,31 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`fake_job_interview_video_app_jami_lure`
 - **对抗规避手法（`evasion_techniques`）**：`qt_or_native_video_app_masquerade`, `auto_pip_install_requests_bootstrap`, `hardcoded_ip_port1224_c2`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — Jami 为未加密 Mach-O，C2 与 login.keychain-db、Chrome/Brave 配置目录均为明文字符串，SG 静态层可直接命中；但原报告声称的签名链核验、UPX 加壳与 com.apple.* 伪造标识在字节中无证据。
+- **落盘二进制精确校验**：`SHA-256 = 0f5f0a3ac843df675168f82021c24180ea22f764f87f82f9f77fe8f0ba0b7132` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/0f5f0a3ac843df67/inner_extracted/0f5f0a3a_Jami)
+- **容器解包修正 (E1/E2)**：已从原归档解出精确内层载荷（`point_to_extracted_inner`），`local_sample_path` 现与 `sha256` 逐字节一致。
+
+**实证复核摘要**：本地字节核验确认该样本为 Objective-See 收录的 BeaverTail 套件：归档含以 Jami、MiroTalk 等视频会议软件命名伪装的 Mach-O 主载荷、MiroTalk.dmg、Python 下载器 downloader.py 与 readMe.txt。Jami 明文暴露 C2 hxxp://95[.]164[.]17[.]24:1224 与 login[.]keychain-db、Chrome/Brave 配置目录路径；downloader.py 复用同一 C2，具备 ~/[.]n2/pay 落地与自动 pip 补依赖逻辑，符合 macOS 凭据窃取加加载器特征。静态边界在于未解包 MiroTalk.dmg、未做代码级反编译，且 bin_certs 为空；「假面试」与 InvisibleFerret 衔接属战役层推断，本次字节未直接验证，SG 仅可基于明文路径与 URL 字符串判定。
+
+**本地磁盘实测证据锚点**：
+- BeaverTail.zip 实测解包 4 项：BeaverTail/Jami、BeaverTail/MiroTalk.dmg、BeaverTail/downloader.py、BeaverTail/readMe.txt；Jami 为 Mach-O（magic cffaedfe07000001），SHA-256 0f5f0a3ac843df67…，大小 770,832 字节。
+- Jami 二进制明文含 C2 hxxp://95[.]164[.]17[.]24:1224，以及 Chrome/Brave 用户数据目录、/Library/Keychains/login[.]keychain-db 路径字符串，命中浏览器凭据与钥匙串窃取特征。
+- downloader.py 明文硬编码 host1 = 95[.]164[.]17[.]24，构造 hxxp://{host1}:1224，落盘目标为 ~/[.]n2/pay，并在缺少 requests 时自动执行 pip install requests。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 本地落盘路径未按 E1 修正：MD 的 local_sample_path/local_archive_path 仍指向 BeaverTail.zip 归档，而实测核验对象为解包后的 inner 文件 0f5f0a3a_Jami（SHA-256 0f5f0a3ac843df67…，770,832 字节）。
+- MD 声称归档体积 21,294,939 字节、归档 SHA-256 8ed5456b…，ground_truth 未提供归档级哈希与体积，无法验证。
+- MD 仅描述 Jami 与 downloader.py，遗漏归档成员 BeaverTail/MiroTalk.dmg 与 BeaverTail/readMe.txt（实测共 4 项）。
+- MD 的 SG 行声称 UPX 加壳、com.apple.* 同形/伪造标识与签名链核验，实测 bin_certs 为空且无对应字符串证据，属超出字节事实的推断。
+- MD 所称 InvisibleFerret 跨阶段衔接、假面试语境与归档密码 infect3d，均未在本次 ground_truth 中出现，无法做字节级验证。
+<!-- CLAUDE_AUDIT_END -->

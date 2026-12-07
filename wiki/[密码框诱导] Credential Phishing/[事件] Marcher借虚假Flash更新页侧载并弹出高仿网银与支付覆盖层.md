@@ -41,4 +41,3 @@ tags:
 2. [New Android Marcher Trojan Masquerades as Flash Update - Infosecurity Magazine (quoting Zscaler)](https://www.infosecurity-magazine.com/news/android-marcher-trojan-masquerades/)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] Android_Cerberus_FlashPlayer_10Perms_NoDisplayAOSP_728a6ea4|[sample] Android_Cerberus_FlashPlayer_10Perms_NoDisplayAOSP_728a6ea4（Cerberus仅10权限极简银行木马Flash Player：泄露AOSP密钥+多枚空标题NoDisplay隐身Activity+无描述无障碍与加密二阶段载荷）]]（`sha256:728a6ea44aab` · 本地实样已落盘）

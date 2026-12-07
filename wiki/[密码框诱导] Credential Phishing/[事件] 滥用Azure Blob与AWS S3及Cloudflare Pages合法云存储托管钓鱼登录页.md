@@ -33,4 +33,3 @@ tags:
 - [Proofpoint: S3 Redirect & Phishing Infrastructure Analysis](https://www.proofpoint.com/us/blog/threat-insight/10-things-i-hate-about-attribution-romcom-vs-transferloader)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[[sample] MacStealer_CloudflarePagesDMG_11110a44]] — 1.07 MB 真实在野 macOS `.dmg` 磁盘映像载体，将二阶段窃密下载端点托管于高信誉合法静态云服务 `*.pages[.]dev`（Cloudflare Pages），规避传统域名黑名单并在挂载运行后触发后续密码框与钥匙串窃取。

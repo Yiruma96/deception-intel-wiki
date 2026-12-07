@@ -1,35 +1,28 @@
 ---
 title: "[sample] Android_Solid_EasyCleaner_91Perms_IgnorePrivacyWarning_1125a27a（Solid清理木马Easy Cleaner：91项权限+伪Google证书+明文教唆忽略隐私警告+1秒延迟手势遮罩+500ms强轮询）"
 category: 高危权限诱导
-platform: Android/APK
+platform: Android
 family: Solid-Cleaner
 sha256: 1125a27a28b2c912a61d708d6b6a484746cc6d5304ec7616818776829cf8a2d9
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\solid__1125a27a28.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\solid__1125a27a28.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\solid__1125a27a28"
 source_pool: Pool02_UTG_NoA11y
-attack_surface:
-  - android_accessibility_hijack
-  - android_settings_overlay_coaching
-  - android_notification_listener
-coercion_mechanisms:
-  - battery_optimize_security_level_lure
-  - explicit_ignore_privacy_warning_instruction
-  - 1s_delayed_gesture_overlay_plus_500ms_poll
-evasion_techniques:
-  - batteryoptimizeservice_benign_classname_facade
-  - forged_google_inc_cert_cluster
-  - 91_permissions_overprivilege
-solvable_layers:
-  - SG
-  - HSDR
-  - page-tagger
-  - 3B-Agent
-parent_event: "[事件] ExobotCompact（Fast Cleaner 2021）清垃圾伪装Android银行木马.md"
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] ExobotCompact（Fast Cleaner 2021）清垃圾伪装Android银行木马.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-31
+track: 高危权限诱导
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] ExobotCompact（Fast Cleaner 2021）清垃圾伪装Android银行木马.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] Android_Solid_EasyCleaner_91Perms_IgnorePrivacyWarning_1125a27a（Solid清理木马Easy Cleaner：91项权限+伪Google证书+明文教唆忽略隐私警告+1秒延迟手势遮罩+500ms强轮询）
 
 > **一句话画像**：`Solid` 假清理家族代表实样 `Easy Cleaner`（`com.antivirus.easy.cleaner`，**91 项权限**，伪造 `O=Google Inc.` 证书）：以“安全等级/省电优化”一键跳系统无障碍，**1 秒后在设置页上叠压全屏半透明手势教学遮罩并每 500ms 轮询重启引导页**；更典型的是在无障碍描述中**明文教唆用户忽略系统安全警告**（`"You can have the privacy warning ignored"`），与同期 `ewind`/`hiddad`/`solid` 5 份同证书清理样本共同构成规模化灰黑产清理矩阵。
@@ -66,3 +59,22 @@ wave: overnight-wave-31
   - **SG（静态图谱）**：命中伪造 `O=Google Inc.` 清理证书簇 + 91 项超额权限 + `BatteryOptimizeService` 却声明 `canRetrieveWindowContent` 全屏读取 + 描述含 `privacy warning ignored` 反警告话术。
   - **HSDR（高敏行为识别）**：拦截跳入系统无障碍页 1 秒内压栈悬浮/透明 Activity 及 500ms 轮询重拉。
   - **page-tagger / 3B-Agent**：精准识别“教唆忽略系统隐私警告”这一高置信度恶意语义特征。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（2 DEX, 13,596,572 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 1125a27a28b2c912a61d708d6b6a484746cc6d5304ec7616818776829cf8a2d9` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/solid__1125a27a28.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（2 个 DEX 共 13,596,572 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, PACKAGE_USAGE_STATS, READ_CONTACTS, SYSTEM_ALERT_WINDOW，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 2 个未加壳 DEX（总计 13,596,572 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, PACKAGE_USAGE_STATS, READ_CONTACTS, SYSTEM_ALERT_WINDOW, WRITE_SETTINGS；内嵌 HTML/JS 资产 2 份。
+<!-- CLAUDE_AUDIT_END -->

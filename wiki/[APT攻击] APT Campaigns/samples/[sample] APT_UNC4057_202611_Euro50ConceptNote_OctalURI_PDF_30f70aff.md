@@ -1,22 +1,27 @@
 ---
 title: "UNC4057 APT 2026-11 欧洲政策简报 Euro50_Compact_Concept_Note_Revised_2026.pdf（首例 PDF 八进制转义 /URI 规避实样）"
 type: sample_analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "UNC4057"
-sha256: "30f70aff08c856d470933a9d1f0d8387723ebd7141c0131e85808ba22ed7e633"
+sha256: 30f70aff08c856d470933a9d1f0d8387723ebd7141c0131e85808ba22ed7e633
 first_seen: "2026-11-16"
-source_pool: "live_malwarebazaar"
-parent_event: "[APT] APT28（Forest Blizzard）Operation RoundPress Webmail XSS静默窃密.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] APT28（Forest Blizzard）Operation RoundPress Webmail XSS静默窃密.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\30f70aff08c856d4\30f70aff08c856d470933a9d1f0d8387723ebd7141c0131e85808ba22ed7e633.pdf"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\30f70aff08c856d470933a9d1f0d8387723ebd7141c0131e85808ba22ed7e633.zip"
-attack_surface: ["Windows-PDF-OctalURI-Evasion", "APT-European-Policy-SpearPhishing"]
-coercion_mechanisms: ["euro50-policy-concept-note-lure"]
-evasion_techniques: ["pdf-octal-escaped-uri-obfuscation", "519kb-official-styled-policy-pdf", "per-victim-tracking-token-at-param"]
-solvable_layers: ["SG", "page-tagger", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\30f70aff08c856d4\\30f70aff08c856d470933a9d1f0d8387723ebd7141c0131e85808ba22ed7e633.pdf"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\30f70aff08c856d470933a9d1f0d8387723ebd7141c0131e85808ba22ed7e633.zip"
+attack_surface: ["PDF-URI-lure", "spearphishing-attachment"]
+coercion_mechanisms: ["policy-document-lure"]
+evasion_techniques: ["octal-escaped-URI", "per-victim-tracking-token"]
+solvable_layers: ["page-tagger", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT28（Forest Blizzard）Operation RoundPress Webmail XSS静默窃密.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # UNC4057 APT 2026-11 欧洲政策简报 Euro50_Compact_Concept_Note_Revised_2026.pdf（首例 PDF 八进制转义 /URI 规避实样）
 
 > **实测定位**：Wave 42 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,26 @@ solvable_layers: ["SG", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`euro50-policy-concept-note-lure`
 - **对抗逃逸特征**：`pdf-octal-escaped-uri-obfuscation`, `519kb-official-styled-policy-pdf`, `per-victim-tracking-token-at-param`
 - **分层落地判定**：`SG` 的 PDF 解析器必须严格执行 PDF 字符串八进制（`\ddd`）与十六进制（`<...>`）反序列化后再做 `/URI` 审查，并将“常规 HTTP URL 刻意对 `://.` 进行八进制转义”直接判为高危对抗信号；`page-tagger` 与 `3B-Agent` 在浏览器打开落地页时实时兜底。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`page-tagger, 3B-Agent` — 全文无任何 UI 密码框、无 has_pwd_input、ui_pwd_hits 为空，仅含恶意超链接与诱饵正文，不具备 SG 层可判定对象，故 SG 不成立
+- **落盘二进制精确校验**：`SHA-256 = 30f70aff08c856d470933a9d1f0d8387723ebd7141c0131e85808ba22ed7e633` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/30f70aff08c856d4/30f70aff08c856d470933a9d1f0d8387723ebd7141c0131e85808ba22ed7e633.pdf)
+
+**实证复核摘要**：该样本为 UNC4057 的欧洲政策简报主题 PDF 鱼叉诱饵，6 页正文无任何密码输入界面，欺骗面完全由超链接跳转承载；/URI 经八进制转义规避基于明文字符串的 URL 提取。静态可深度核查（明文 PDF 结构，未触及不透明二进制边界），但 SG 层不适用，应按 page-tagger/3B-Agent 层重新界定可解layer并补录 parent_event。
+
+**本地磁盘实测证据锚点**：
+- PDF 1.4 文档内 /Annot /Subtype /Link 的 /URI 全部采用八进制转义编码，解码后指向 hxxps://swiftoak[.]com/colobus_13724e89e/freestpewitsatoms[.]php?AT=cbjey723fvbnwl8fgrevhbnwa3dj28f4hkg，末尾 AT 参数为逐受害者追踪令牌
+- 样本 SHA-256 与 MD 声明一致，printable_ratio 0.801、6 页 Microsoft Word 2016 生成，属明文可解析文档而非不透明二进制
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 的 solvable_layers 标注含 SG，但 ground_truth 中 ui_pwd_hits 为空且 has_pwd_input 为 false，无任何密码输入诱导面，SG 层应剔除
+- ground_truth.urls 为空数组，而 /URI 字段实际以八进制转义（\072\057\057 等）编码，URL 提取器未能识别，导致 urls 与字节事实不一致
+<!-- CLAUDE_AUDIT_END -->

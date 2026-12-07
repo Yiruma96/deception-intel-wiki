@@ -6,25 +6,24 @@ family: Lamadai-SabPub-APT
 sha256: 7331ec8d56f500d8255ceca46c3df1839b58671b54f8c5aed5597065ae3547b0
 archive_sha256: aeeaf28c483980943e89fe59ef6d1104fbf4022b228bb701d1a6ae915f0da7fe
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\7331ec8d56f500d8\Olyx"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\Lamadai (Olyx, PubSab, SabPub).zip"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\7331ec8d56f500d8\\Olyx"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\Lamadai (Olyx, PubSab, SabPub).zip"
 source_pool: ObjectiveSee_Local
-attack_surface:
-  - apt_targeted_macos_backdoor
-  - macos_launchagent_persistence
-coercion_mechanisms:
-  - targeted_office_exploit_or_spear_phish_drop
-evasion_techniques:
-  - compact_46kb_unsigned_apt_implant
-  - msdn_forum_decoy_traffic_strings
-solvable_layers:
-  - SG
-  - HSDR
-parent_event: "[APT] APT28 OSX.Komplex与定向监控CDDS及CallMe针对macOS外交与社会活动人士的间谍行动.md"
+attack_surface: ["macos_apt_backdoor_implant", "unsigned_mach_o_payload", "embedded_launchagent_plist"]
+coercion_mechanisms: ["targeted_spearphish_delivery"]
+evasion_techniques: ["no_code_signing", "minimal_plaintext_strings"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] APT28 OSX.Komplex与定向监控CDDS及CallMe针对macOS外交与社会活动人士的间谍行动.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-28
+track: APT攻击
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT28 OSX.Komplex与定向监控CDDS及CallMe针对macOS外交与社会活动人士的间谍行动.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: opaque_binary_behavior_only
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] APT_Lamadai_SabPub_MSDNForumBackdoor_7331ec8d（APT定向macOS后门Lamadai/SabPub/Olyx.C：LaunchAgents驻留与MSDN论坛伪装特征）
 
 > **一句话画像**：面向 NGO/外交人士的经典定向 macOS APT 后门 `Lamadai / SabPub / Olyx.C`（46.1 KB 无签名 Mach-O）：借定向鱼叉办公文档释放并写入 `LaunchAgents` 驻留，内部伪装微软 MSDN 论坛 URL 混淆网络特征。
@@ -58,3 +57,29 @@ wave: overnight-wave-28
   - **SG（静态图谱）**：解析 Windows ShellLink 结构体（检出 `SW_SHOWMINNOACTIVE=7` + 文档/记事本图标伪装 + `conhost/certutil/GZip` 内存流 + 8.9MB 异常膨胀 + `.lNk` 混排后缀）以及 macOS 灰产企业签名复用（`VS9Q8BRRRJ`）、`InstallerPlugin` 注入、盗版激活器占位 `NULL.prova` 与无签名 TCC 监控原语。
   - **HSDR（高敏行为识别）**：实时阻断 `.lnk -> 脚本 -> 白利用侧加载/合法 ConnectWise RMM 静默安装/GitHub Raw 脚本落地`，以及 macOS `xattr` 剥离隔离、AWS S3 阶段拉取与 `java -jar` 写 `LaunchAgents` 行为。
   - **page-tagger / 3B-Agent（语义研判）**：结合韩文退税单、军政防务 PDF、外贸 PO 扫描件注释、盗版 Office 激活窗及免费屏保诱导语境与真实进程行为链联合研判，严守良性工具误报率 `< 1%`。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`opaque_binary_behavior_only`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 样本是 46,120 字节无签名 Mach-O，除内嵌一条 Apple plist DTD 字符串外无任何明文 URL、域名、命令行或脚本结构，SG 静态图谱无可解析落点，按零信任原则剔除 SG、仅保留行为侧研判。
+- **落盘二进制精确校验**：`SHA-256 = 7331ec8d56f500d8255ceca46c3df1839b58671b54f8c5aed5597065ae3547b0` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/7331ec8d56f500d8/Olyx)
+
+**实证复核摘要**：本样本为 46,120 字节无签名 64 位 Mach-O（Olyx），SHA-256 与 Objective-See 归档一致，确为 Lamadai/SabPub 家族载荷实体。ground_truth 仅提取到一条 Apple plist DTD 明文字符串，暗示内嵌 LaunchAgent 驻留模板，但无标签、路径或命令可供验证，其余网络通信与持久化细节均不可静态确认。原报告 SG 段落大量援引 Windows LNK、VS9Q8BRRRJ 签名、ConnectWise RMM、韩文退税单等无关特征，均无字节支撑，属跨样本拼接。按零信任原则，本样本静态边界为不透明二进制，仅保留 HSDR 与 3B-Agent 行为侧研判，SG 静态层予以剔除。
+
+**本地磁盘实测证据锚点**：
+- 落盘实样 SHA-256 为 `7331ec8d…3547b0`，大小 46,120 字节，magic `cefaedfe` 确证为 64 位 Mach-O；`bin_certs` 为空，样本无任何代码签名。
+- `bin_beh` 仅命中一条明文 plist 声明：`<!DOCTYPE plist … "hxxp://www[.]apple[.]com/DTDs/PropertyList-1[.]0[.]dtd">`，提示二进制内嵌 LaunchAgent plist 模板，但无可读标签、路径或命令。
+- 除上述 DTD 外未提取到任何 URL、域名或 shell 命令字符串，静态可读面极小，行为链无法从字节层还原。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 原报告 SG 段落所列 Windows ShellLink 结构体（SW_SHOWMINNOACTIVE=7）、conhost/certutil/GZip 内存流、.lNk 后缀混排、企业签名 VS9Q8BRRRJ、InstallerPlugin 注入、NULL.prova、ConnectWise RMM 静默安装等特征，在 ground_truth 中无任何字节支持（bin_certs 为空，bin_beh 仅一条 plist DTD）。
+- 原报告声称的「MSDN 论坛伪装 URL」未被 bin_beh 检出；唯一可读 URL 为 hxxp://www[.]apple[.]com/DTDs/PropertyList-1[.]0[.]dtd（plist DOCTYPE 声明），不构成 MSDN 伪装证据。
+- 原报告 SG 层援引韩文退税单、军政防务 PDF、外贸 PO 扫描件、盗版 Office 激活窗等诱导语境，与本地 46KB Mach-O 实样无对应关系，属跨样本拼接。
+- 原报告将「launchd」列为行为命中，但 ground_truth 仅提供 plist DOCTYPE 字符串，无法验证任何 LaunchAgents 写入路径、plist 标签名或启动参数。
+<!-- CLAUDE_AUDIT_END -->

@@ -41,5 +41,3 @@ tags:
 2. [Wallet Security Newsletter #1: Fake websites and wallets - imToken](https://token.im/blog/en-us/articles/4402167159449-Wallet-Security-Newsletter-1-Fake-websites-and-wallets-)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] iOS_SeaFlower_MetaMask_ZeroDylib_DirectJSBundlePatch_IPA_7f855542|iOS SeaFlower 藏海花木马化 MetaMask v3.0.1 IPA（零注入动态库 + 直接篡改 19.98MB main.jsbundle 源码级后门 + 个人超级签实样）]]（`7f8555421a9b`，`iOS`，永久落盘验证）
-- [[samples/[sample] iOS_SeaFlower_Trojanized_TokenPocket_IPA_SuperSign_DylibHook_46002ac5|iOS SeaFlower 藏海花木马化 TokenPocket 钱包 IPA（38MB 完整包 + 超级签 SuperSign GNY64NUGXC + libpocketDylib 助记词窃取实样）]]（`46002ac5a0ca`，`iOS`，永久落盘验证）

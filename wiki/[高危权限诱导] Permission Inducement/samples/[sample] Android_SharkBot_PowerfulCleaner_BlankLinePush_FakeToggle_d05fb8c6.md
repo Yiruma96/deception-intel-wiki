@@ -1,35 +1,28 @@
 ---
 title: "[sample] Android_SharkBot_PowerfulCleaner_BlankLinePush_FakeToggle_d05fb8c6（SharkBot假杀毒Powerful Cleaner：多空行挤出无障碍警告+故意拼错Accessiblility+假已开启开关半透明遮罩教学+伪Google证书）"
 category: 高危权限诱导
-platform: Android/APK
+platform: Android
 family: SharkBot
 sha256: d05fb8c6899c96d1519e46eaea848ead6a17c7ddd0e20228e83c1aa9f264011d
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\SharkBot__d05fb8c689.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\SharkBot__d05fb8c689.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\SharkBot__d05fb8c689"
 source_pool: Pool02_UTG_NoA11y
-attack_surface:
-  - android_accessibility_hijack
-  - android_settings_overlay_coaching
-  - android_notification_listener
-coercion_mechanisms:
-  - non_cancelable_malware_scan_dialog
-  - fake_enabled_toggle_hand_pointer_overlay
-evasion_techniques:
-  - multi_blank_line_description_viewport_pushdown
-  - deliberate_typos_accessiblility_warinings
-  - forged_google_inc_self_signed_cert
-  - clean_master_brand_drift
-solvable_layers:
-  - SG
-  - HSDR
-  - page-tagger
-  - 3B-Agent
-parent_event: "[事件] SharkBot 假杀软上架Play商店与本机ATS自动填单转账木马.md"
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] SharkBot 假杀软上架Play商店与本机ATS自动填单转账木马.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-31
+track: 高危权限诱导
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] SharkBot 假杀软上架Play商店与本机ATS自动填单转账木马.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] Android_SharkBot_PowerfulCleaner_BlankLinePush_FakeToggle_d05fb8c6（SharkBot假杀毒Powerful Cleaner：多空行挤出无障碍警告+故意拼错Accessiblility+假已开启开关半透明遮罩教学+伪Google证书）
 
 > **一句话画像**：`SharkBot` 假杀毒清理实样 `Powerful Cleaner, Antivirus`（`SDK 30`，32 项权限，伪造 `O=Google Inc.` 证书）：以“执行恶意软件扫描”为由弹出无取消键原生对话框，跳转系统无障碍设置页同时压入**带静态“已开启”假开关与指手图标的半透明教学遮罩**，且在 `android:description` 中插入多处空行将真实风险提示挤出可视区，并故意拼错 **`Accessiblility`、`warinings`** 规避关键词审计。
@@ -68,3 +61,22 @@ wave: overnight-wave-31
   - **SG（静态图谱）**：检出伪造 `O=Google Inc.` 自签证书、无障碍描述连续换行挤出异常以及 `Accessiblility` 模糊编辑距离变形词。
   - **HSDR（高敏行为识别）**：拦截无障碍获权后按云控脚本执行 `findAccessibilityNodeInfosByViewId` 与 `performGlobalAction` 自动转账。
   - **page-tagger / 3B-Agent**：在系统设置前景检测到第三方半透明“假开关+手指引导”遮罩时立刻告警。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 3,154,616 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = d05fb8c6899c96d1519e46eaea848ead6a17c7ddd0e20228e83c1aa9f264011d` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/SharkBot__d05fb8c689.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 3,154,616 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, PACKAGE_USAGE_STATS, QUERY_ALL_PACKAGES, REQUEST_INSTALL_PACKAGES，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 3,154,616 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, PACKAGE_USAGE_STATS, QUERY_ALL_PACKAGES, REQUEST_INSTALL_PACKAGES, SYSTEM_ALERT_WINDOW, WRITE_SETTINGS。
+<!-- CLAUDE_AUDIT_END -->

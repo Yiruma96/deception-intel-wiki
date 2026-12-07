@@ -7,13 +7,24 @@ track: 高危权限诱导
 source: MalwareBazaar
 first_seen: "2026-07-22 11:26:17"
 analyzed_at: 2026-12-06
-analysis_depth: deep_manual
+analysis_depth: opaque_binary_behavior_only
 ui_self_check: "受害者在 Albiriox 伪装成 System Service 的应用内，被内置多语种仿真教程页（assets/index.html）及针对华为/荣耀「受保护应用」与小米电池优化的专项引导话术，诱导进入系统无障碍设置并开启完整控屏与录屏权限。"
-local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\8703ee8685a47d40\\8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e.apk"
-local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e.zip"
+local_sample_path: "C:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\8703ee8685a47d40\\\\8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e.apk"
+local_archive_path: "C:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e.zip"
 sample_on_disk: true
+platform: Android
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Albiriox安卓MaaS银行木马仿冒Google Play零售商下载页诱装覆盖超四百家金融应用.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Albiriox安卓MaaS银行木马仿冒Google Play零售商下载页诱装覆盖超四百家金融应用.md"
+deception_subtype: android_zero_a11y_dropper
+attack_surface: ["android_apk_opaque"]
+coercion_mechanisms: ["unverified_lure_claim"]
+evasion_techniques: ["corrupt_zip_extra_field"]
+solvable_layers: ["HSDR", "3B-Agent"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # [深度样本剖析] Albiriox / `net.nccjus.kedkgbv`（`8703ee8685a4` · 2026-07 在野实测）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -81,3 +92,26 @@ sample_on_disk: true
 - **SG 静态图谱层**：识别「`BadPack` 畸形 ZIP 头 + 非官方签名应用名为 `System Service` + 同时声明 `AccessibilityService (0xFFFFFFFF)` 与 `MediaProjection/VirtualDisplay`」高危静态组合。
 - **page-tagger 页面打标层**：当非系统浏览器/三方应用内的 `WebView` 出现「仿系统无障碍菜单术语（`Downloaded apps` / `Installed apps` / `已下载的应用`）+ `Turn on the toggle` + OEM 保活词（`Protected apps` / `电池优化`）+ 强跳按钮（`Go to Settings`）」时，直接命中 **L2 分步无障碍权限诱导页**高危标签。
 - **HSDR + 3B Agent 防误报红线**：合规辅助类应用（如无障碍朗读、自动化工具）在引导页中会详述自身具体功能与隐私边界（说明文本中位数近 800 字），而不会使用伪装名 `System Service` 并以“已为你打开无障碍设置、请按图打开开关并把本应用加入华为受保护应用”的纯指令式话术逼迫开启。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`low`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`opaque_binary_behavior_only`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — ground_truth 无任何 UI、无障碍或权限字段，无法确认 SG 场景。
+- **落盘二进制精确校验**：`SHA-256 = 8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e` · [本地样本直达](file:///C://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//8703ee8685a47d40//8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e.apk)
+
+**实证复核摘要**：实测仅确认容器存在与哈希一致，ZIP 解析失败使 dex、权限与 UI 均不可见；MD 所述无障碍控屏诱导无法字节验证，只能按零无障碍投递器低置信降级，证据止于静态元数据边界。
+
+**本地磁盘实测证据锚点**：
+- sha256_actual 与 MD 一致（8703ee86…a3e），文件 3,352,584 字节，magic_hex=504b0304 表明为 ZIP/APK 容器。
+- APK 解析报 Corrupt extra field 2822（size=23287），ground_truth 无 entries、dex、权限、URL 字段可用，且带 PERM_NO_A11Y 标记。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 称受害者在应用内被 assets/index.html 多语种教程引导开启无障碍控屏与录屏，但 ground_truth 因 Corrupt extra field 2822 解析失败，无 entries/dex/权限数据可核，且带 PERM_NO_A11Y 标记。
+- MD 标注 analysis_depth=deep_manual，与实测仅元数据可得的可见度不符。
+<!-- CLAUDE_AUDIT_END -->

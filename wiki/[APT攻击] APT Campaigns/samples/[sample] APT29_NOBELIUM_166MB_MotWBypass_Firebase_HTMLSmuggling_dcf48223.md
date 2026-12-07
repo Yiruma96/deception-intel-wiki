@@ -1,22 +1,27 @@
 ---
 title: "俄 SVR APT29 / NOBELIUM 1.66MB MotW 绕过 HTML 走私页（saved from url=localhost + Firebase RTDB + iPhone 分流实样）"
 type: sample_analysis
-track: "APT攻击"
-platform: "Web"
+track: APT攻击
+platform: Web
 family: "APT29 (NOBELIUM)"
-sha256: "dcf48223af8bb423a0b6d4a366163b9308e9102764f0e188318a53f18d6abd25"
+sha256: dcf48223af8bb423a0b6d4a366163b9308e9102764f0e188318a53f18d6abd25
 first_seen: "2024-12-05"
-source_pool: "live_malwarebazaar"
-parent_event: "[APT] APT29（Midnight Blizzard）假欧洲外交酒会邀请与WineLoader侧载.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] APT29（Midnight Blizzard）假欧洲外交酒会邀请与WineLoader侧载.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\dcf48223af8bb423\dcf48223af8bb423a0b6d4a366163b9308e9102764f0e188318a53f18d6abd25.html"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\dcf48223af8bb423a0b6d4a366163b9308e9102764f0e188318a53f18d6abd25.zip"
-attack_surface: ["Web-APT-HTML-Smuggling", "Web-Firebase-C2-Exfil", "Web-CrossOS-Device-Routing"]
-coercion_mechanisms: ["diplomatic-attachment-html-smuggling"]
-evasion_techniques: ["motw-localhost-comment-bypass", "firebase-realtime-db-telemetry", "safari-iphone-secondary-redirect", "1.66mb-embedded-payload-smuggling"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\dcf48223af8bb423\\dcf48223af8bb423a0b6d4a366163b9308e9102764f0e188318a53f18d6abd25.html"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\dcf48223af8bb423a0b6d4a366163b9308e9102764f0e188318a53f18d6abd25.zip"
+attack_surface: ["HTML-smuggling-ISO-delivery", "Firebase-RTDB-telemetry", "browser-fingerprint-profiling"]
+coercion_mechanisms: ["fake-email-attachment-lure", "cross-OS-device-routing"]
+evasion_techniques: ["saved-from-url-localhost-comment", "at-sign-padded-payload-obfuscation", "legitimate-cloud-C2-via-firebase", "Safari-iPhone-decoy-redirect"]
 solvable_layers: ["SG", "page-tagger", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT29（Midnight Blizzard）假欧洲外交酒会邀请与WineLoader侧载.md"
+deception_subtype: rat_loader_dropper
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # 俄 SVR APT29 / NOBELIUM 1.66MB MotW 绕过 HTML 走私页（saved from url=localhost + Firebase RTDB + iPhone 分流实样）
 
 > **实测定位**：Wave 41 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,29 @@ solvable_layers: ["SG", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`diplomatic-attachment-html-smuggling`
 - **对抗逃逸特征**：`motw-localhost-comment-bypass`, `firebase-realtime-db-telemetry`, `safari-iphone-secondary-redirect`, `1.66mb-embedded-payload-smuggling`
 - **分层落地判定**：`SG` 针对 `>500 KB` 空 `<body>` HTML 含 `saved from url=(0016)http://localhost` + `firebaseio.com/*.json` + `ActiveXObject` 直接判为高级 APT Smuggling；`page-tagger` 与 `3B-Agent` 在浏览器打开本地大体积空白 HTML 并发起多探针外联与跨端跳转时实时阻断。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`rat_loader_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, page-tagger, 3B-Agent` — 页面为明文 HTML，顶层 JS 直接暴露 Blob 构造、application/x-cd-image 类型、saveAs 落盘与跨 OS 设备重定向，SG 静态规则可在不依赖不透明二进制的前提下命中投递链特征。
+- **落盘二进制精确校验**：`SHA-256 = dcf48223af8bb423a0b6d4a366163b9308e9102764f0e188318a53f18d6abd25` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/dcf48223af8bb423/dcf48223af8bb423a0b6d4a366163b9308e9102764f0e188318a53f18d6abd25.html)
+
+**实证复核摘要**：该样本为一份 1,665,453 字节的明文 HTML 投递页（哈希 dcf48223… 已字节级校验），标题为 `dppy/attach.html`，属典型的 HTML Smuggling 投递载体。字节级可验证的行为仅有：以 `application/x-cd-image` 类型构造 Blob 并 `saveAs` 落盘为 `dppy/empty[.]iso`，通过 Safari/iPhone UA 分支把移动端重定向至 `hxxps://supportcdn[.]web[.]app/c/drsuna`，并外联 ipify、ipinfo 与 Firebase RTDB 三个端点做画像/遥测。页面不含任何密码输入元素，故其诱骗类别应归为静默投递器而非密码框诱导。诚实边界在于：主体载荷以 `@` 填充的自定义编码块存放于 HTML 内部，本轮未解出 ISO 内层文件（如 LNK/脚本），因此实际执行链仅到"载体 ISO 落盘"这一层，原报告对其后行为与 MotW 绕过有效性的描述均属推断而非字节实证。
+
+**本地磁盘实测证据锚点**：
+- 文件 SHA-256 `dcf48223…abd25` 与磁盘落盘一致，大小 1,665,453 字节，magic `0a3c21444f435459`（即 `\n<!DOCTYPE`），text_head 实测含 `<!-- saved from url=(0016)hxxp://localhost -->` 及 `X-UA-Compatible: IE=11`。
+- text_tail 实测 `blob = new Blob([bA], {type: "application/x-cd-image"}); saveAs(blob, "dppy/empty[.]iso");`，并以 `pl[.]indexOf("Safari")!=-1 || pl[.]indexOf("iPhone")!=-1` 判定后执行 `location[.]href = "hxxps://supportcdn[.]web[.]app/c/drsuna"`。
+- 实测外联端点仅四个：`hxxps://api[.]ipify[.]org?format=json`、`hxxps://ipinfo[.]io/json`、`hxxps://security-updater-default-rtdb[.]firebaseio[.]com/root[.]json`、`hxxps://supportcdn[.]web[.]app/c/drsuna`；`has_pwd_input: false`，全程无任何密码输入框或伪造登录模态。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 样本元信息文件名标注为 "166MB"，实测磁盘字节为 1,665,453（约 1.66 MB），存在百倍量级笔误。
+- 原报告称桌面端"在本地 1.66 MB 数据中直接解码走私载荷"，实测尾部为 `blob = new Blob([bA], {type: "application/x-cd-image"}); saveAs(blob, "dppy/empty[.]iso");`，即直接落盘载体 ISO，原报告未体现这一关键落盘事实。
+- 原报告将 `<!-- saved from url=(0016)hxxp://localhost -->` 定性为 MotW 绕过，实测该字节仅为 IE 时代的区域来源标记注释，现代 Edge/Chrome 已不据此调整区域判定，机制定性偏夸大。
+- text_head 中 `awpng` 变量为大段 `@` 字符填充的自定义编码块，原报告未给出解码算法，ISO 内部载荷（如 LNK/脚本）未做字节级解包验证。
+<!-- CLAUDE_AUDIT_END -->

@@ -7,11 +7,23 @@ track: 高危权限诱导
 source: MalwareBazaar
 first_seen: "2024-07-09 09:24:00"
 analyzed_at: 2026-12-03
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\26f9e19c2a82d2ed\\26f9e19c2a82d2ed4d940c2ec535ff2aba8583ae3867502899a7790fe3628400.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\26f9e19c2a82d2ed4d940c2ec535ff2aba8583ae3867502899a7790fe3628400.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\26f9e19c2a82d2ed\\\\26f9e19c2a82d2ed4d940c2ec535ff2aba8583ae3867502899a7790fe3628400.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\26f9e19c2a82d2ed4d940c2ec535ff2aba8583ae3867502899a7790fe3628400.zip"
 sample_on_disk: true
+platform: Android
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Vultur假McAfee与Xenomorph与Mandrake高危无障碍木马.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Vultur假McAfee与Xenomorph与Mandrake高危无障碍木马.md"
+deception_subtype: android_zero_a11y_dropper
+analysis_depth: static_metadata_plus_beh_boundary
+attack_surface: ["android_remote_access_trojan", "vpn_service_abuse"]
+coercion_mechanisms: ["security_brand_impersonation", "sideload_update_lure"]
+evasion_techniques: ["obfs4_traffic_obfuscation", "sqlcipher_encrypted_storage"]
+solvable_layers: ["SG", "HSDR", "3B-Agent"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # [样本剖析] Vultur / com.wsandroid.suite（`26f9e19c2a82`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -80,3 +92,26 @@ sample_on_disk: true
 ## 四、端侧检测智能体研判与关联模式
 - 对应攻击模式归属：[[攻击模式与套路]]
 - 后续深度分析建议：可将该解压样本 `26f9e19c2a82d2ed4d940c2ec535ff2aba8583ae3867502899a7790fe3628400.apk` 送入 `C:\my_huawei\APKAudit` 执行代码面深审或真机 UTG 跑测，回填 UI 诱导页面截图与状态转移链。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 含 SG（弱）：ui_pwd_hits 命中 password/login/credit_card/bank，资源层存在凭证类 UI 文本的命中面，但未见真实弹窗 UI 证据。
+- **落盘二进制精确校验**：`SHA-256 = 26f9e19c2a82d2ed4d940c2ec535ff2aba8583ae3867502899a7790fe3628400` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//26f9e19c2a82d2ed//26f9e19c2a82d2ed4d940c2ec535ff2aba8583ae3867502899a7790fe3628400.apk)
+
+**实证复核摘要**：实测为 58.5 MB、7 dex 并捆绑 OpenVPN/SQLCipher/obfs4 组件的 Android 载荷，清单具备 VPN 服务与广泛权限但无无障碍服务；按零无障碍投放器口径重分类，行为性结论仅达静态组件边界。
+
+**本地磁盘实测证据锚点**：
+- APK 58,457,910 字节，sha256 与 MD 一致；3161 条目、7 个 dex，含 libovpn3.so、libsqlcipher.so、libshapeshifter-obfs4.so、libmcs6.so 等原生库。
+- 清单声明 REQUEST_INSTALL_PACKAGES、QUERY_ALL_PACKAGES、BIND_VPN_SERVICE、ACCESS_BACKGROUND_LOCATION、ACCESS_FINE_LOCATION 等权限；a11y 命中仅 AccessibilityNodeInfo，无 BIND_ACCESSIBILITY_SERVICE/AccessibilityService。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 将其定位为 Vultur McAfee Security 伪装的权限诱导样本，但清单无 BIND_ACCESSIBILITY_SERVICE/AccessibilityService，a11y 命中仅 AccessibilityNodeInfo（PERM_NO_A11Y），与“无障碍授权诱导”叙事不符。
+- 样本捆绑 BIND_VPN_SERVICE、obfs4 与 SQLCipher 组件，更接近完整远控/投放载荷；ui_pwd_hits 的 bank/credit_card 仅为字符串命中，不能据此认定存在银行覆盖层 UI。
+<!-- CLAUDE_AUDIT_END -->

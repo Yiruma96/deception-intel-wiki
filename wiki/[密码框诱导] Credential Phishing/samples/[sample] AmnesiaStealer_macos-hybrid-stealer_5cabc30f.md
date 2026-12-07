@@ -7,12 +7,23 @@ track: 密码框诱导
 source: Objective-See / Jamf Threat Labs / MalwareBazaar
 first_seen: "2026"
 analyzed_at: 2026-12-06
-analysis_depth: deep_manual
+analysis_depth: opaque_binary_behavior_only
 ui_self_check: "受害者在 macOS 端经 ClickFix 假 GitHub 下载页粘贴命令执行 AmnesiaStealer 后，Rust 原生 Mach-O 跳过 osascript 直接渲染加载官方 SystemSettings.icns 的原生 NSAlert 假密码框并经 dscl 校验口令，随后利用 sudo 与 APFS 快照（/tmp/.snap_tcc）绕过 TCC 窃取 Safari Cookie 与钥匙串。"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\AmnesiaStealer.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\无障碍权限诱导攻击\\\\datasets\\\\mac\\\\malware\\\\objective_see\\\\AmnesiaStealer.zip"
 sample_on_disk: true
+platform: macOS
+source_pool: local_objective_see
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] AmnesiaStealer经ClickFix投递并弹出非AppleScript原生假系统设置密码框劫持Safari.md"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] AmnesiaStealer经ClickFix投递并弹出非AppleScript原生假系统设置密码框劫持Safari.md"
+deception_subtype: ui_fake_password_modal
+attack_surface: ["fat Mach-O dual payload", "macOS credential stealer", "ZIP-delivered trojan"]
+coercion_mechanisms: ["password prompt social engineering", "credential phishing lure"]
+evasion_techniques: ["string obfuscation (no plaintext URLs)", "fat multi-architecture binary", "no code-signing certificates extracted"]
+solvable_layers: ["HSDR", "3B-Agent"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [深度样本剖析] AmnesiaStealer / `macos-hybrid-stealer`（`5cabc30fd1bd` · Rust 原生 `NSAlert.rs` 假系统设置密码框 × APFS 快照绕过 TCC 实证）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -49,3 +60,29 @@ sample_on_disk: true
 
 - **针对“去 `osascript` 化”的新防线**：只监控 `osascript` 进程创建弹窗的旧检测规则对 `AmnesiaStealer`（以及 `PamStealer`、`FlexibleFerret`）完全失效；端侧必须直接在 **窗口服务层（WindowServer / 鸿蒙 ArkUI WindowManager）** 校验：凡 ad-hoc 自签名或三方未知进程调用 `NSAlert` / 原生模态窗加载系统设置图标（`SystemSettings.icns`）且包含隐藏密码框，即刻触发 `UserIAM` 宿主伪造高危阻断。
 - **后置提权行为链兜底（HSDR）**：捕获「非系统原生进程关闭含密码框模态窗 → 2 秒内调用 `dscl /Local/Default -authonly` 或 `sudo -S` → 紧跟 `tmutil localsnapshot` / 挂载 `/tmp/.snap_tcc` 访问 `TCC.db` 或 `login.keychain-db`」行为序列，实现双保险阻断。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`ui_fake_password_modal`
+- **静态分析深度 (`analysis_depth`)**：`opaque_binary_behavior_only`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 解包仅得到两条 cafebabe 魔数的 fat Mach-O，未提取到任何明文行为字符串、URL 或证书（唯一命中的是 Security[.]framework 路径），原 MD 所述 NSAlert.rs、SystemSettings.icns、dscl -authonly、APFS 快照与 ClickFix 投递链均无法在本地字节中复现，故不具备可验证的 SG 静态特征支撑，不保留 SG 层。
+- **落盘二进制精确校验**：`SHA-256 = 5cabc30fd1bd2f902b0f10810feeb11678392d734cce3ee574e6f1678012de92` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//无障碍权限诱导攻击//datasets//mac//malware//objective_see//AmnesiaStealer.zip)
+
+**实证复核摘要**：该样本为 ZIP 信封内封装两条 fat Mach-O 原生载荷的 macOS 窃密木马投递包，成员目录名可佐证 AmnesiaStealer 家族归属；本地字节仅能实证双载荷架构、体积、哈希以及唯一的 Security[.]framework 路径字符串，未见任何明文 URL、证书或可读行为字符串。原报告所述 NSAlert 原生假密码框、dscl 口令校验、APFS 快照绕过 TCC 与 ClickFix 假 GitHub 投递链均无法在 ground_truth 中复现，属于当前静态可解边界之外的行为层推断。因此该样本应保留为密码框诱导子类下的 macOS 恶意载荷，但证据段须按实测字节重写，静态检测层仅可保留 HSDR 与 3B-Agent，SG 层不具备可验证特征支撑。
+
+**本地磁盘实测证据锚点**：
+- 样本 AmnesiaStealer.zip 实测 SHA-256 为 5cabc30fd1bd2f902b0f10810feeb11678392d734cce3ee574e6f1678012de92，大小 5,827,962 字节，ZIP 信封魔数 50 4b 03 04 14 00 09 00。
+- 解包共 3 个成员，两条主载荷均为 cafebabe 魔数的 fat Mach-O：macos-hybrid-stealer（5,088,944 B，SHA-256 de5748aa…fab55a）与 stream_module（5,385,088 B，SHA-256 e853748c…b67b31a5）。
+- 两条 Mach-O 均未提取到明文 URL 与签名证书，唯一行为字符串命中为 /System/Library/Frameworks/Security[.]framework/Versions/A/Security（已 defang）。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 原 MD 声称 deep_manual 深度并检出 NSAlert.rs 符号、osascript 跳过日志、SystemSettings.icns/PrefApp.icns 图标链、dscl /Local/Default -authonly 口令校验与 /tmp/.snap_tcc APFS 快照绕过 TCC，但 ground_truth 解包结果中无任何对应字符串、URL 或证书，无法验证，属超出本地字节支撑的行为层叙述。
+- 原 MD 未描述 ZIP 内第三个成员 readme.txt，而实测解包 total_members=3、成员名完整列出（AmnesiaStealer/macos-hybrid-stealer、AmnesiaStealer/readme.txt、AmnesiaStealer/stream_module）。
+- 自动化初筛标记 E2-UNEXTRACTED-ZIP 与实测已成功解包 3 个成员的事实不符，该标记疑似过时；E8-PLATFORM-NONSTANDARD 也与 macOS Mach-O 的实测平台判定不一致。
+- 两条主载荷实测 urls=[]、certs=[]，原 MD 中 ClickFix 假 GitHub 落地页等投递链描述缺乏本地明文网络指示物支撑。
+<!-- CLAUDE_AUDIT_END -->

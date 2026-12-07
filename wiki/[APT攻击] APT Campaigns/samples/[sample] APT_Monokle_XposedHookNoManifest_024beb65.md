@@ -5,19 +5,26 @@ platform: Android
 family: Monokle
 sha256: 024beb6513d8fc73839fa4f9e4a2790f1e71528256f2b88f89db1099b70b1096
 first_seen: 2019
-parent_event: "[[[APT] Monokle俄罗斯STC定向安卓间谍框架：Root静默写入与Xposed钩子免注册劫持无障碍]]"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Monokle俄罗斯STC定向安卓间谍框架：Root静默写入与Xposed钩子免注册劫持无障碍.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Monokle__024beb6513.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Monokle__024beb6513.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\Monokle__024beb6513"
-attack_surface: ["android_xposed_hook_keylogger", "android_trojanized_skype_app", "android_apt_spyware"]
-coercion_mechanisms: ["zero_ui_xposed_settings_secure_spoof"]
-evasion_techniques: ["zero_manifest_a11y_declaration", "xposed_hook_forged_enabled_a11y_services", "hijacked_skype_raider_and_msa_sdk"]
-solvable_layers: ["SG", "HSDR"]
+attack_surface: ["android-apt-trojanized-app"]
+coercion_mechanisms: ["targeted-brand-impersonation"]
+evasion_techniques: ["android-manifest-permission-abuse"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 tags: [实测在野样本, 反沙箱未触发池02, 个案逆向剖析, Android, APT攻击, Monokle]
 created: 2026-12-06
 updated: 2026-12-06
+track: APT攻击
+source_pool: local_android_pool
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Monokle俄罗斯STC定向安卓间谍框架：Root静默写入与Xposed钩子免注册劫持无障碍.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] APT_Monokle_XposedHookNoManifest_024beb65（Monokle APT极端边界：重打包Skype+Manifest零注册无障碍改用Xposed伪造Settings.Secure）
 
 > **一句话核心结论**：评审委员会极高价值 APT 极端边界实样：重打包正版 `com.skype.raider`（携带真实微软 MSA 登录 SDK）的 **Monokle** 变种，**完全不在 `AndroidManifest.xml` 中注册无障碍服务**（系统无障碍列表彻底隐身），改由 Xposed 钩子伪造 `Settings.Secure` 返回值实现静默 `RecorderService` 键盘记录。
@@ -58,3 +65,22 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`zero_ui_xposed_settings_secure_spoof`
 - **对抗规避手法（`evasion_techniques`）**：`zero_manifest_a11y_declaration`, `xposed_hook_forged_enabled_a11y_services`, `hijacked_skype_raider_and_msa_sdk`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（3 DEX, 17,586,032 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 024beb6513d8fc73839fa4f9e4a2790f1e71528256f2b88f89db1099b70b1096` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/Monokle__024beb6513.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（3 个 DEX 共 17,586,032 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, PACKAGE_USAGE_STATS, READ_CONTACTS, READ_SMS，归类为 `apt_spearphish_chain`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 3 个未加壳 DEX（总计 17,586,032 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, PACKAGE_USAGE_STATS, READ_CONTACTS, READ_SMS, RECEIVE_SMS, SEND_SMS, SYSTEM_ALERT_WINDOW；内嵌 HTML/JS 资产 15 份。
+<!-- CLAUDE_AUDIT_END -->

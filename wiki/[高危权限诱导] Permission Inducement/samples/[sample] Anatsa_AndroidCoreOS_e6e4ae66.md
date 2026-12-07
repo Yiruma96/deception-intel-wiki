@@ -9,17 +9,24 @@ package: com.wetlkemty.bjauxqirv
 app_name: "Android Core OS"
 target_sdk: 28
 date_analyzed: 2026-12-06
-parent_event: "../[事件] Anatsa TeaBot借Play商店PDF与清理工具热更新波及831家金融机构.md"
-attack_surface: Android_A1_Accessibility_And_BankingOverlay
-coercion_mechanisms: [system_os_name_spoof, blank_desc_accessibility, password_complexity_biometric_probe]
-evasion_techniques: [dual_cert_aosp_plus_np_nanjing, chinese_superapp_31_decoy_assets, dynamic_dex_loader]
-solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Anatsa TeaBot借Play商店PDF与清理工具热更新波及831家金融机构.md"
+attack_surface: ["android_stage2_apk", "webview_js_asset"]
+coercion_mechanisms: ["unverified_lure_claim"]
+evasion_techniques: ["unsupported_compression_method"]
+solvable_layers: ["HSDR", "3B-Agent"]
 tags: [sample-analysis, Anatsa, TeaBot, Android, A1无障碍诱导, 密码框诱导, 双重黑产签名, 淘宝支付宝资产噪声, asclllservizio, 2024样本]
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\e6e4ae665101ec3c\\e6e4ae665101ec3cd8db93016b79494df4080966974ee074490d1dd8839f451f.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\e6e4ae665101ec3cd8db93016b79494df4080966974ee074490d1dd8839f451f.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\e6e4ae665101ec3c\\\\e6e4ae665101ec3cd8db93016b79494df4080966974ee074490d1dd8839f451f.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\e6e4ae665101ec3cd8db93016b79494df4080966974ee074490d1dd8839f451f.zip"
 sample_on_disk: true
+track: 高危权限诱导
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Anatsa TeaBot借Play商店PDF与清理工具热更新波及831家金融机构.md"
+deception_subtype: android_zero_a11y_dropper
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # 实测样本逆向剖析：Anatsa / TeaBot 2024-01 变体（`com.wetlkemty.bjauxqirv` / `Android Core OS` / `e6e4ae66`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -48,3 +55,27 @@ sample_on_disk: true
 
 - **SG 静态图谱（100% 穿透多代 TeaBot/Anatsa 的稳定指纹）**：无论外层塞入 QQ 邮箱（`554e71b4`）还是淘宝/支付宝/芒果 TV（`e6e4ae66`）噪声文件，**`res/xml/asclllservizio.xml` + 入口名 `KAopneaoniAoiasM` + `AOSP 测试密钥 / NP Manager 南京证书` + 冒充 `Android Core OS` 系统名 + 零描述全手势无障碍** 均可实现零误报秒杀。
 - **HSDR 与 3B Agent**：针对冒充 `Android Core OS` 且在系统无障碍详情页无任何描述的未签名/测试签名应用，在用户拨开无障碍开关前即刻强阻断，防止其后续触发 831 家金融机构登录覆盖与 ATS 自动转账。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 无 a11y 或密码框 UI 命中，SG 无实测依据。
+- **落盘二进制精确校验**：`SHA-256 = e6e4ae665101ec3cd8db93016b79494df4080966974ee074490d1dd8839f451f` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//e6e4ae665101ec3c//e6e4ae665101ec3cd8db93016b79494df4080966974ee074490d1dd8839f451f.apk)
+
+**实证复核摘要**：实测确认 173 个条目、单个 dex 与 behavior.js 资产，但压缩方法不受支持导致 manifest 不可读；a11y 命中缺失，故不维持无障碍诱导子轨，按零无障碍投递器重分类。
+
+**本地磁盘实测证据锚点**：
+- apk_entries=173，dex_count=1（classes.dex），so_files 为空；html_assets 仅 assets/behavior.js，cert_files 仅 META-INF/ANDROID.RSA。
+- 解析报 'That compression method is not supported'，无 a11y_and_perm_hits/manifest_permissions 明细，PERM_NO_A11Y 标记成立。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 记录 asclllservizio 无障碍服务，但 ground_truth 无 a11y_and_perm_hits，仅见 PERM_NO_A11Y 标记。
+- MD 称 AOSP+NP 双签，ground_truth 仅枚举出单一 META-INF/ANDROID.RSA。
+- APK 解析报压缩方法不支持，MD 的 deep_manual 行为结论不可字节复核。
+<!-- CLAUDE_AUDIT_END -->

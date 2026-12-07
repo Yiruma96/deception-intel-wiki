@@ -6,27 +6,24 @@ family: HiddenRisk-BlueNoroff
 sha256: bd2aa5805b76f272b43a595b3d73e29d0fc4647e15e87950b8f904ea26dcf053
 archive_sha256: 747b5adfc9bbbcdd46ffd214138857a63c52ffe00dbfb0eadd6e9964d715a9f6
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\bd2aa5805b76f272\growth"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\HiddenRisk.zip"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\bd2aa5805b76f272\\growth"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\HiddenRisk.zip"
 source_pool: ObjectiveSee_Local
-attack_surface:
-  - apt_signed_fake_pdf_research_app
-  - macos_google_drive_decoy_distraction
-coercion_mechanisms:
-  - fake_bitcoin_price_surge_research_report_app_lure
-evasion_techniques:
-  - valid_apple_developer_id_avantis_regtech
-  - real_google_drive_pdf_decoy_plus_matuaner_c2
-  - benign_codesign_id_education_lessonone
-solvable_layers:
-  - SG
-  - HSDR
-  - 3B-Agent
-parent_event: "[APT] APT38 BlueNoroff伪装加密新闻PDF诱饵与zshenv持久化定向渗透macOS.md"
+attack_surface: ["macos_macho_signed_binary", "apt_lure_payload_delivery"]
+coercion_mechanisms: ["financial_research_report_lure"]
+evasion_techniques: ["apple_developer_id_signature_trust_claim_unverified", "stripped_binary_no_plaintext_strings"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] APT38 BlueNoroff伪装加密新闻PDF诱饵与zshenv持久化定向渗透macOS.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-24
+track: APT攻击
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT38 BlueNoroff伪装加密新闻PDF诱饵与zshenv持久化定向渗透macOS.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: opaque_binary_behavior_only
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] APT_BlueNoroff_HiddenRisk_SignedPDF_bd2aa580（朝鲜BlueNoroff 2024-2025 HiddenRisk行动：有效签名Avantis Regtech+假比特币研报.app+Google Drive真PDF掩护）
 
 > **一句话画像**：SentinelOne 2024 年末披露的朝鲜 **BlueNoroff** 定向加密金融 APT 实样 **`Hidden Risk Behind New Surge of Bitcoin Price.app`**（5.33 MB，`codesign_id=Education.LessonOne`）：滥用被盗/壳公司有效苹果证书 **`Developer ID Application: Avantis Regtech Private Limited (2S8XHJ7948)`** 绕过 Gatekeeper，双击后一边从合法 Google Drive 下载展示真实加密研究 PDF 掩人耳目，一边静默回连 `matuaner[.]com/kgtjixwidu` 植入持久后门。
@@ -61,3 +58,29 @@ wave: overnight-wave-24
   - **SG（静态图谱）**：校验有效个人/壳公司 Developer ID 证书与粗糙 `com.example.www` / 盗用大厂 Bundle ID（`com.adobe.acc.installer`、`RossetaInfra`）的语义冲突、Unicode RTLO (`U+202E`) 文件名欺骗、`LSUIElement=True` 隐身 Automator 应用包、UPX 壳及扩展名-魔数背离。
   - **HSDR（高敏行为识别）**：实时阻断非浏览器进程读取 `Chrome` Safe Storage 钥匙串、执行 `xattr -c` 剥离隔离标记、无签名二进制高频调用 Solana RPC / Google Drive API 及写入 `LaunchAgents/LaunchDaemons`。
   - **page-tagger / 3B-Agent（语义研判）**：结合假 Bitdefender/Flash/改密三连框/假杀毒绑卡弹窗与后台签名主体进行联合核验，在保持良性软件 `< 1%` 误报红线下实现高召回拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`opaque_binary_behavior_only`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — ground_truth 的 bin_certs 与 bin_beh 均为空数组，本地未提取到任何签名证书链或明文行为字符串，报告中 Avantis Regtech 证书、Education.LessonOne 标识及 matuaner 回连等 SG 层证据均无法在实测字节中复核，故剔除 SG 静态层。
+- **落盘二进制精确校验**：`SHA-256 = bd2aa5805b76f272b43a595b3d73e29d0fc4647e15e87950b8f904ea26dcf053` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/bd2aa5805b76f272/growth)
+
+**实证复核摘要**：本地实体为 5,337,372 字节的 Mach-O 64-bit x86_64 可执行文件，哈希与报告一致，平台归属 macOS 可确认。但本次取证仅完成文件级魔数与哈希校验，bin_certs 与 bin_beh 均为空，样本呈不透明二进制形态，无明文签名证书或行为字符串可供静态核对。因此报告中关于 Avaltis Regtech 有效开发者证书、Google Drive 真实 PDF 掩护、matuaner 域名回连与 zshenv 持久化的论述应视为未经验证的外部情报，须降级表述并移出 SG 静态层结论。
+
+**本地磁盘实测证据锚点**：
+- 本地样本 `growth` 体积 5,337,372 字节，SHA-256 `bd2aa5805b76f272b43a595b3d73e29d0fc4647e15e87950b8f904ea26dcf053`，与报告主载荷哈希完全一致。
+- 文件头魔数 `cffaedfe07000001` 证实为 Mach-O 64-bit 小端，cputype `0x01000007` 即 x86_64，与报告的平台与架构判定相符。
+- ground_truth 的 `bin_certs` 与 `bin_beh` 字段均为空数组，说明本次静态取证未取得代码签名证书与行为关键词。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ground_truth 中 bin_certs 为空，报告声称的 `Developer ID Application: Avantis Regtech Private Limited (2S8XHJ7948)` 与 `Education.LessonOne` 签名标识在本地字节层无任何佐证。
+- ground_truth 中 bin_beh 为空，报告所述 Google Drive 真实 PDF 掩护、`matuaner[.]com/kgtjixwidu` C2 回连、zshenv 持久化均无本地实测证据支撑，属不可验证的二手情报转述。
+- 报告 solvable_layers 含 SG，但样本无明文证书与行为字符串，SG 静态层在当前取证深度下不可命中，层划分与实测不符。
+- 报告 `local_sample_path` 指向 unpacked 目录，而实测文件名仅为 `growth`（无扩展名），.app 外层结构未在 ground_truth 中体现。
+<!-- CLAUDE_AUDIT_END -->

@@ -1,22 +1,27 @@
 ---
 type: sample-analysis
 title: "Windows 2026-10 FakeCaptcha 7 维硬件指纹门控载荷 pidor.ps1（Base64 上报 MachineGuid/卷号/BIOS/GPU 过筛沙箱 + 滥用 VoidTools Everything.exe 官方自启参数驻留实样）"
-track: "ClickFix"
-platform: "Windows"
+track: ClickFix命令诱导
+platform: Windows
 family: "FakeCaptcha-EverythingPersist-PS1"
-sha256: "7623bd07f235e9969183d6d4b5069b4689948e3996b04b4c5d39d90cbcbf0e52"
+sha256: 7623bd07f235e9969183d6d4b5069b4689948e3996b04b4c5d39d90cbcbf0e52
 sample_date: "2026-10-12"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
 local_sample_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/7623bd07f235e996/7623bd07f235e9969183d6d4b5069b4689948e3996b04b4c5d39d90cbcbf0e52.ps1"
 local_archive_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/raw/7623bd07f235e9969183d6d4b5069b4689948e3996b04b4c5d39d90cbcbf0e52.zip"
-parent_page: "[事件] ClearFake仿Google reCAPTCHA人机校验弹窗分步图文诱开终端粘贴命令.md"
-attack_surface: ["Windows-ClickFix-PowerShell", "ServerSide-AntiSandbox-Fingerprinting"]
-coercion_mechanisms: ["fake-captcha-winr-powershell-execution"]
-evasion_techniques: ["7field-hardware-gpu-bios-base64-url-gating", "voidtools-everything-legitimate-startup-flag-persistence"]
+parent_page: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] ClearFake仿Google reCAPTCHA人机校验弹窗分步图文诱开终端粘贴命令.md"
+attack_surface: ["Windows-ClickFix-loader", "hardware-fingerprint-gating"]
+coercion_mechanisms: ["fake-captcha-lure"]
+evasion_techniques: ["seven-field-hardware-fingerprint-gating", "legitimate-tool-startup-abuse"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_event: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] ClearFake仿Google reCAPTCHA人机校验弹窗分步图文诱开终端粘贴命令.md"
+deception_subtype: clickfix_clipboard_lure
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Windows 2026-10 FakeCaptcha 7 维硬件指纹门控载荷 pidor.ps1（Base64 上报 MachineGuid/卷号/BIOS/GPU 过筛沙箱 + 滥用 VoidTools Everything.exe 官方自启参数驻留实样）
 
 > 归属主线：`ClickFix` | 平台：`Windows` | 家族：`FakeCaptcha-EverythingPersist-PS1` | 关联事件页：[[[事件] ClearFake仿Google reCAPTCHA人机校验弹窗分步图文诱开终端粘贴命令]]
@@ -47,3 +52,22 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 
 - **可覆盖检测层**：`SG, HSDR, 3B-Agent`
 - **分层检出与防御落地**：`SG` 针对 PowerShell 同时采集 `MachineGuid`+`Win32_VideoController`+`Win32_BIOS` 并 Base64 拼入 `Invoke-WebRequest` URL 100% 静态判黑；`HSDR` 阻断未知来源脚本落地并启动伪装 `VoidTools\Everything.exe`。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`clickfix_clipboard_lure`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 含 SG：全明文 PS1 可静态解析 7 维指纹门控下载与 Everything 驻留命令链，具备 SG 研判条件。
+- **落盘二进制精确校验**：`SHA-256 = 7623bd07f235e9969183d6d4b5069b4689948e3996b04b4c5d39d90cbcbf0e52` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/7623bd07f235e996/7623bd07f235e9969183d6d4b5069b4689948e3996b04b4c5d39d90cbcbf0e52.ps1)
+
+**实证复核摘要**：898 字节明文 PS1 与 MD 描述一致：先做 7 维硬件指纹的 URL 门控下载，再滥用 VoidTools Everything 官方自启参数驻留；属 ClickFix 后续 loader，字节可完整复核。
+
+**本地磁盘实测证据锚点**：
+- 脚本将 MachineGuid、C: 卷序列号、计算机名、BIOS 厂商、机型、GPU、用户名拼为 `$e`，Base64 后拼入 hxxps://wall[.]casajuanchos[.]com/d/ 作为服务端门控参数。
+- 随后下载 `Everything-1.5.0.1423b.x64.zip` 至 %LOCALAPPDATA%\Programs\VoidTools，解压后以 `-install-current-user-run-on-system-startup` 参数启动 Everything.exe 实现自启，并删除压缩包。
+<!-- CLAUDE_AUDIT_END -->

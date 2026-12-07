@@ -35,5 +35,3 @@ date_updated: 2026-12-06
 ### 实测在野样本逆向剖析（直接挂载）
 - [[samples/[sample] Android_Veltrix_2026mParivahan_SDK35_d99d7150|[sample] Android_Veltrix_2026mParivahan_SDK35_d99d7150（2026-12-03 Veltrix Android 15印度假交通罚款NxtGen mParivahan：14权限零无障碍+VPN+InMemoryDexLoader）]]（`sha256:d99d71501fda` · 本地实样已落盘）
 
-- [`[sample] RTO_eChallan_com.tjmonh.android_d17d2f0a.md`](./samples/%5Bsample%5D%20RTO_eChallan_com.tjmonh.android_d17d2f0a.md) — **2026-01 实测样本**（`com.tjmonh.android` / `RTO eChallan`，`targetSdk=35`，仅 4 项权限，伪造 Google 山景城自签证书 + NP Manager 8.0 控制流混淆水印 + `VpnService` + `PackageInstaller.Session` 极简双轨 Dropper）
-- [`[sample] MParivahan_com.eldubf.homwor7ganic_44b5086d.md`](./samples/%5Bsample%5D%20MParivahan_com.eldubf.homwor7ganic_44b5086d.md) — **2026-06 实测样本**（`com.eldubf.homwor7ganic` / `MParivan.apk`，12.4 MB 原生库 `libsubungual.so` 强加壳 + 桌面伪装名 `Completedness` + `REQUEST_INSTALL_PACKAGES` + 电池优化保活投递器）

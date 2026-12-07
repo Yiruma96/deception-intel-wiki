@@ -1,22 +1,27 @@
 ---
 title: "Android 2025-02 AhMyth / L3MON 仿进程管理 Process Manager（17 权限零无障碍 + 通知跳转 + 明文 C2 实样）"
 type: sample_analysis
-track: "高危权限诱导"
-platform: "Android"
+track: 高危权限诱导
+platform: Android
 family: "AhMyth (L3MON)"
-sha256: "0c258de0590aefc9b66be08a33015581373e19fe9887355c57d9fef59153906a"
+sha256: 0c258de0590aefc9b66be08a33015581373e19fe9887355c57d9fef59153906a
 first_seen: "2025-02-21"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] AhMyth开源远控伪装俾路支音乐电台Radio Balouch两度打入Google Play诱导通讯与录音权限案.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] AhMyth开源远控伪装俾路支音乐电台Radio Balouch两度打入Google Play诱导通讯与录音权限案.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\0c258de0590aefc9\0c258de0590aefc9b66be08a33015581373e19fe9887355c57d9fef59153906a.apk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\0c258de0590aefc9b66be08a33015581373e19fe9887355c57d9fef59153906a.zip"
-attack_surface: ["Android-Notification-Listener", "Android-OpenSource-RAT-Abuse"]
-coercion_mechanisms: ["fake-system-process-manager-lure"]
-evasion_techniques: ["zero-manifest-a11y-declaration", "custom-highport-22222-c2", "l3mon-opensource-rat-rebrand"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\0c258de0590aefc9\\0c258de0590aefc9b66be08a33015581373e19fe9887355c57d9fef59153906a.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\0c258de0590aefc9b66be08a33015581373e19fe9887355c57d9fef59153906a.zip"
+attack_surface: ["android_notification_listener_abuse", "domain_c2_high_port"]
+coercion_mechanisms: ["claimed_fake_process_manager_lure"]
+evasion_techniques: ["zero_a11y_declaration", "notification_listener_instead_of_a11y"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] AhMyth开源远控伪装俾路支音乐电台Radio Balouch两度打入Google Play诱导通讯与录音权限案.md"
+deception_subtype: android_zero_a11y_dropper
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # Android 2025-02 AhMyth / L3MON 仿进程管理 Process Manager（17 权限零无障碍 + 通知跳转 + 明文 C2 实样）
 
 > **实测定位**：Wave 40 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,25 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 - **诱导心理机制**：`fake-system-process-manager-lure`
 - **对抗逃逸特征**：`zero-manifest-a11y-declaration`, `custom-highport-22222-c2`, `l3mon-opensource-rat-rebrand`
 - **分层落地判定**：`SG` 针对 `com.etechd.l3mon` 等开源 RAT 默认包名及高端口 `?model=` 上线心跳直接秒级阻断；`HSDR` 拦截未签名系统优化应用读取全部第三方通知并直连动态 DNS 高端口；`3B-Agent` 兜底识别。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 含 SG：单 dex 完整可读，17 项权限、通知监听组件与明文域名 C2 均可被静态门控提取。
+- **落盘二进制精确校验**：`SHA-256 = 0c258de0590aefc9b66be08a33015581373e19fe9887355c57d9fef59153906a` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/0c258de0590aefc9/0c258de0590aefc9b66be08a33015581373e19fe9887355c57d9fef59153906a.apk)
+
+**实证复核摘要**：AhMyth/L3MON 马甲以通知监听组件替代无障碍服务，配合 17 项敏感权限与高端口域名 C2，呈零无障碍后台窃密（含 OTP 截获面）形态；仿冒进程管理界面之说不被静态证据支持。
+
+**本地磁盘实测证据锚点**：
+- manifest 声明 BIND_NOTIFICATION_LISTENER_SERVICE 及 READ_SMS/READ_CALL_LOG/READ_CONTACTS/CAMERA/RECORD_AUDIO 等 17 项权限，a11y 命中为零。
+- 单 dex 约 510,564 字节，硬编码明文 C2 hxxp://zoonux[.]nontonlah[.]site:22222?model=，APK 仅 10 entries 且无证书文件。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 称仿'进程管理'界面与通知跳转诱骗，ground_truth 可确认 BIND_NOTIFICATION_LISTENER_SERVICE 声明，但无资源/字符串证据坐实仿冒进程管理 UI。
+<!-- CLAUDE_AUDIT_END -->

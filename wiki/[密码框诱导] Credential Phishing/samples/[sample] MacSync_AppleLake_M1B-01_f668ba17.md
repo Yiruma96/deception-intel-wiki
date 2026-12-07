@@ -8,17 +8,24 @@ sha256: f668ba1794464bcdb5a2428dfcc7230a3aaee208e917ef4b7d2a34e0d3ec3c22
 package: com.utils.AppleLake
 app_name: "AppleLake"
 date_analyzed: 2026-12-06
-parent_event: "../[事件] Odyssey与MacSync窃密器结合ClickFix与SwiftUI假弹窗接管macOS窃密市场.md"
-attack_surface: macOS_FakePasswordBox
-coercion_mechanisms: [single_button_no_cancel, refusal_loop, system_icon_spoof, 150s_persistent_modal]
-evasion_techniques: [multilayer_base64_gzip_eval, dscl_authonly_oracle, multi_artifact_dropper]
-solvable_layers: [SG, HSDR, page-tagger, 3B-Agent]
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] Odyssey与MacSync窃密器结合ClickFix与SwiftUI假弹窗接管macOS窃密市场.md"
+attack_surface: ["macOS_zsh_loader", "DMG_payload", "VBA_artifact"]
+coercion_mechanisms: ["multi_artifact_lure_archive", "osascript_prompt_artifact"]
+evasion_techniques: ["multilayer_base64_gzip_eval", "artifact_spraying", "payload_compression"]
+solvable_layers: ["HSDR", "3B-Agent"]
 tags: [sample-analysis, MacSync, macOS, 密码框诱导, 假密码框, 单按钮Continue, LockedIcon图标冒用, dscl校验, Chrome钥匙串, 2026样本]
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\f668ba1794464bcd\\f668ba1794464bcdb5a2428dfcc7230a3aaee208e917ef4b7d2a34e0d3ec3c22.zip"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\f668ba1794464bcdb5a2428dfcc7230a3aaee208e917ef4b7d2a34e0d3ec3c22.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\f668ba1794464bcd\\\\f668ba1794464bcdb5a2428dfcc7230a3aaee208e917ef4b7d2a34e0d3ec3c22.zip"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\f668ba1794464bcdb5a2428dfcc7230a3aaee208e917ef4b7d2a34e0d3ec3c22.zip"
 sample_on_disk: true
+track: 密码框诱导
+source_pool: local_verified_archive
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Odyssey与MacSync窃密器结合ClickFix与SwiftUI假弹窗接管macOS窃密市场.md"
+deception_subtype: ui_fake_password_modal
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # 实测样本逆向剖析：MacSync 2026 变体（`SPAM.zip` / `AppleLake` / `f668ba17`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -70,3 +77,29 @@ sample_on_disk: true
    - 实时监控 **`osascript` 弹窗含 `with hidden answer` → 紧随 3 秒内触发 `dscl . authonly` 本地口令核验 → 再调用 `security find-generic-password`** 的三联行为链（正常软件绝不会先用 AppleScript 弹密码框再用 `dscl` 自验密码）。
 3. **page-tagger 与 3B Agent（评审核心可解决点）**：
    - 窗口归属进程为非系统 `osascript` / 未公证 `com.utils.AppleLake`，却渲染系统 `LockedIcon.icns`、自称 `System Preferences`、包含密文密码框且**缺失取消按钮**；一档 UI 树 + 窗口归属校验即可在受害者敲下回车前 100% 拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`ui_fake_password_modal`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 可见的 zsh 脚本壳仅提供 base64/gzip/eval 混淆加载特征，假密码弹窗文本与窃密字符串位于未解包 DMG 及压缩内层，ground_truth 无任何 UI 文本、URL 或证书可支撑 SG 静态门控，故如实仅保留 HSDR 与 3B-Agent。
+- **落盘二进制精确校验**：`SHA-256 = f668ba1794464bcdb5a2428dfcc7230a3aaee208e917ef4b7d2a34e0d3ec3c22` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//f668ba1794464bcd//f668ba1794464bcdb5a2428dfcc7230a3aaee208e917ef4b7d2a34e0d3ec3c22.zip)
+
+**实证复核摘要**：本地字节核验显示，该样本为 185,287 字节的 ZIP 容器，SHA-256 与文件名一致，实际解包 13 个成员：8 个 zsh 脚本、1 个 .vba、1 个 .osacript、1 个 .dmg 及 2 个无扩展名文件。两个样例 .sh 均以 base64 -D | gunzip 的多层包裹方式加载有效载荷，外层元数据未提取到任何 URL 或证书，DMG 未被进一步解包。归档同时携带 AppleScript 与 DMG 载体，整体结构与 macOS 假密码弹窗类窃密链相符，但弹窗文本、应用包标识及具体窃密行为均处于未解包或压缩层。本审计仅对上述字节事实负责，不对原报告所述具体弹窗参数等未见于 ground_truth 的细节作静态背书。
+
+**本地磁盘实测证据锚点**：
+- 本地 ZIP 实测 185,287 字节，SHA-256 与文件名 f668ba17…c3c22 完全一致，magic 为 504b0304；解包共 13 个成员，与成员清单逐一对应。
+- 成员中 8 个为 .sh，另有 1 个 .vba、1 个 .osacript、1 个 .dmg 及 2 个无扩展名文件；两个样例 .sh（93ca…/c99e…，各 1,450 字节）首行均为 #!/bin/zsh。
+- 两个样例 .sh 均以 base64 -D <<'PAYLOAD_…' | gunzip 的多层包裹方式承载压缩有效载荷，top_payloads 的 urls 与 certs 字段均为空，DMG 成员未被进一步解包。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 原 MD 标题与正文称归档含 15 个成员，ground_truth 实测 total_members=13，成员数量存在偏差（8 个 .sh + 1 个 .vba + 1 个 .osacript + 1 个 .dmg + 2 个无扩展名文件）。
+- 原 MD 所述 150 秒单按钮、LockedIcon 图标冒用、dscl authonly 校验、Chrome 钥匙串窃取等 UI/行为细节，在 ground_truth 的 top_payloads 与解包元数据中均无对应字节：DMG 未解包，脚本内层 gunzip 后明文亦未提供。
+- 原 MD 给出的包名/应用名 com.utils.AppleLake 与 SPAM.zip 命名未获 ground_truth 印证；归档文件名为哈希值，解包成员清单中无 Info.plist 或可读包标识字符串。
+- 自动化初筛标记 E2-UNEXTRACTED-ZIP 与实测已解 ZIP 13 成员之间存在状态落差，且内嵌 DMG 仍未解包，原 MD 的 DMG 层结论超出当前取证范围。
+<!-- CLAUDE_AUDIT_END -->

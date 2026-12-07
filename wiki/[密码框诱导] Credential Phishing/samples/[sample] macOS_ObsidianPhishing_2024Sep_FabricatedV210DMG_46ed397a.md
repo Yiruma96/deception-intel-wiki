@@ -1,32 +1,29 @@
 ---
 title: "[sample] macOS_ObsidianPhishing_2024Sep_FabricatedV210DMG_46ed397a（2024-09-09 同日并行投毒Obsidian_v.2.10.dmg：5.03MB无公证DMG虚构超前大版本号诱骗老用户抢先升级窃密）"
 category: 密码框诱导
-platform: macOS/DMG
+platform: macOS
 family: Obsidian-Phishing-DMG
 sha256: 46ed397a3907971ffdf3111ec78c23022e5f6037b409404af30acd5865a02670
 archive_sha256: b14adcaf275b2298ff27c1db1cb8884744d3a560b7018b52a39847b27b79cbad
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\46ed397a3907971f\46ed397a3907971ffdf3111ec78c23022e5f6037b409404af30acd5865a02670.dmg"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\malwarebazaar\46ed397a3907971ffdf3111ec78c23022e5f6037b409404af30acd5865a02670.zip"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\46ed397a3907971f\\46ed397a3907971ffdf3111ec78c23022e5f6037b409404af30acd5865a02670.dmg"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\malwarebazaar\\46ed397a3907971ffdf3111ec78c23022e5f6037b409404af30acd5865a02670.zip"
 source_pool: MalwareBazaar_MacLocal
-attack_surface:
-  - macos_fake_developer_pkm_app_dmg
-  - macos_credential_and_keychain_stealer
-coercion_mechanisms:
-  - fabricated_obsidian_v2_10_early_upgrade_lure
-evasion_techniques:
-  - 5_03mb_unsigned_obsidian_dmg
-  - ab_testing_v1_7_vs_v2_10_same_day_campaign
-solvable_layers:
-  - SG
-  - HSDR
-  - page-tagger
-  - 3B-Agent
-parent_event: "[事件] DigitStealer与KoiStealer及CrashStealer仿冒系统与开发工具窃取macOS密码及硬件钱包.md"
+attack_surface: ["macos_fake_update_dmg", "wallet_extension_data_theft", "keychain_credential_harvest"]
+coercion_mechanisms: ["fabricated_version_upgrade_lure", "osascript_credential_dialog"]
+evasion_techniques: ["unsigned_no_certs_dmg", "obsidian_brand_masquerade"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] DigitStealer与KoiStealer及CrashStealer仿冒系统与开发工具窃取macOS密码及硬件钱包.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-35
+track: 密码框诱导
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] DigitStealer与KoiStealer及CrashStealer仿冒系统与开发工具窃取macOS密码及硬件钱包.md"
+deception_subtype: ui_fake_password_modal
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] macOS_ObsidianPhishing_2024Sep_FabricatedV210DMG_46ed397a（2024-09-09 同日并行投毒Obsidian_v.2.10.dmg：5.03MB无公证DMG虚构超前大版本号诱骗老用户抢先升级窃密）
 
 > **一句话画像**：**2024-09-09** 与 `Obsidian_v.1.7`（`2d52d65e`）**同日并行投放**的 A/B 测试姐妹实样 **`Obsidian_v.2.10.dmg`**（5.03 MB 无公证 DMG）：刻意编造尚不存在的超前大版本号 `v2.10`（同期官方最新仅 `v1.6/1.7`）吸引老用户抢先下载升级，挂载运行后直接触发凭据与钱包窃密。
@@ -61,3 +58,29 @@ wave: overnight-wave-35
   - **SG（静态图谱）**：直接阻断无 `Dynalist Inc.` 官方公证的 `Obsidian_v.2.10.dmg`。
   - **HSDR（高敏行为识别）**：拦截运行后非授权密码窗弹出与敏感配置打包外传。
   - **page-tagger / 3B-Agent**：在克隆升级页拦截虚假大版本更新诱导。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`ui_fake_password_modal`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — DMG 已成功解包，含明文 osascript 脚本、3 个 Mach-O 及可直接命中的钱包/钥匙串行为字符串，静态层可解，故保留 SG。
+- **落盘二进制精确校验**：`SHA-256 = 46ed397a3907971ffdf3111ec78c23022e5f6037b409404af30acd5865a02670` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/46ed397a3907971f/46ed397a3907971ffdf3111ec78c23022e5f6037b409404af30acd5865a02670.dmg)
+
+**实证复核摘要**：磁盘实样为 5,032,880 字节的 DMG，actual_sha256 与文件名哈希一致；ground_truth 显示解包成功，解压后 3,602,432 字节，含 3 个 Mach-O 与 `osascript -e 'di...` 脚本，行为命中 `display dialog`、`keychain` 以及 MetaMask/Exodus/TronLink/Wasabi 等钱包扩展名，符合仿冒 Obsidian 升级诱导的 macOS 凭据与钱包窃取链。certs 与 urls 为空，仅能说明未检出证书与硬编码 URL，无法据此断言公证状态或排除网络回连；`display dialog` 文案在静态提取中被截断，假密码弹窗属性由“osascript 弹窗 + keychain 定向”组合推断。原始文件名、MalwareBazaar 标签、首捕日期与同日姐妹样本等叙述均不在 ground_truth 内，须降级为不可核验信息。该镜像为可解包明文静态样本，并非全加密不透明二进制，静态证据足以支撑保留判定，但证据段需重写。
+
+**本地磁盘实测证据锚点**：
+- 磁盘实样 5,032,880 字节，`actual_sha256` 与文件名哈希 46ed397a… 一致，magic=`78da...` 呈 zlib 流头；解包状态 ok，`decompressed_size`=3,602,432，检出 3 个 Mach-O 与 `osascript -e 'di...` 脚本。
+- 解包行为命中 `display dialog` 与 `osascript -e 'di...` 调用（提取文案被截断为 'So...'），并同时命中 `keychain`、Safari 容器路径片段 `group[.]com[.]apple...` 及 `txt`/`doccx`/`rtf` 扩展列表。
+- 行为字符串命中 MetaMask/Metamask、Exodus、TronLink、Wasabi、iWallet 等钱包扩展名（另有 CoinWallet/BlockWallet 片段），`certs` 与 `urls` 字段均为空。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 自动初筛仍标 `E2-UNEXTRACTED-DMG`，与 ground_truth 解包成功（3 个 Mach-O、osascript 脚本、行为字符串可读）直接矛盾，属陈旧/失效旗标。
+- 文件 magic 为 `78da...`（zlib 流头），与常规 UDIF DMG 头不符；原 MD 未解释该格式异常及解包口径，`E8-PLATFORM-NONSTANDARD` 亦未在文中回应。
+- MD 所载 MalwareBazaar 标签 `dmg, macos, obsidian_phishing`、原始文件名 `Obsidian_v.2.10.dmg`、首捕日期 2024-09-09、`archive_sha256` 与同日姐妹样本 `2d52d65e` 均无法在 ground_truth 中验证。
+- MD 断言“无代码签名/未公证镜像”：`certs: []` 仅支持“未检出证书”，公证状态无法由该静态 JSON 确认，表述需收敛。
+<!-- CLAUDE_AUDIT_END -->

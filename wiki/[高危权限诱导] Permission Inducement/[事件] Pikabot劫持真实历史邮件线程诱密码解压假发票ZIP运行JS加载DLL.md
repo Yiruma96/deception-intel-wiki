@@ -35,4 +35,3 @@ Trend Micro 披露 Water Curupira（关联 Black Basta）利用窃取的邮件�
 - [Trend Micro: Water Curupira Pikabot Thread-Hijacking Campaign](https://www.trendmicro.com/en/research/24/a/a-look-into-pikabot-spam-wave-campaign.html)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] Windows_202403_PikaBot_Document0326_BlackSeaNewsChaff_PointEXE_JS_b26eea12|Windows 2024-03 PikaBot 邮件线程劫持载荷 document_03.26.js（填充黑海刻赤海峡新闻报道注释稀释 + MSXML2/ADODB.Stream 拉取巴西失陷站 Point.exe 实样）]]（`2024-03-26` | `Windows` | `b26eea12f033`）

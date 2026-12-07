@@ -1,22 +1,27 @@
 ---
 title: "巴基斯坦 APT36（Transparent Tribe）2026-02 CrimsonRAT 极简快捷方式 LNK（start /MIN ~\mycsd.bat + shell32 图标实样）"
 type: sample_analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "APT36 (Transparent Tribe / CrimsonRAT)"
-sha256: "94719581be164d57ce482f3759dbc40d772a6b469687b88036e3075cca784ea5"
+sha256: 94719581be164d57ce482f3759dbc40d772a6b469687b88036e3075cca784ea5
 first_seen: "2026-02-13"
-source_pool: "live_malwarebazaar"
-parent_event: "[APT] Transparent Tribe APT36监控招标邮件ISO镜像诱双击LNK落ObliqueRAT.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Transparent Tribe APT36监控招标邮件ISO镜像诱双击LNK落ObliqueRAT.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\94719581be164d57\94719581be164d57ce482f3759dbc40d772a6b469687b88036e3075cca784ea5.lnk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\94719581be164d57ce482f3759dbc40d772a6b469687b88036e3075cca784ea5.zip"
-attack_surface: ["Windows-LNK-SiblingBat-Exec", "APT-SouthAsia-Defense-SpearPhishing"]
-coercion_mechanisms: ["shell32-document-icon-masquerade"]
-evasion_techniques: ["minimal-2.5kb-cmd-start-min-sibling-bat", "tilde-hidden-dir-mycsd-bat", "zero-network-ioc-in-lnk"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\94719581be164d57\\94719581be164d57ce482f3759dbc40d772a6b469687b88036e3075cca784ea5.lnk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\94719581be164d57ce482f3759dbc40d772a6b469687b88036e3075cca784ea5.zip"
+attack_surface: ["windows_lnk_shortcut", "cmd_execution_chain"]
+coercion_mechanisms: ["lnk_double_click_lure"]
+evasion_techniques: ["no_plaintext_ioc", "minimal_lnk_payload"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Transparent Tribe APT36监控招标邮件ISO镜像诱双击LNK落ObliqueRAT.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: opaque_binary_behavior_only
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # 巴基斯坦 APT36（Transparent Tribe）2026-02 CrimsonRAT 极简快捷方式 LNK（start /MIN ~\mycsd.bat + shell32 图标实样）
 
 > **实测定位**：Wave 42 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,26 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 - **诱导心理机制**：`shell32-document-icon-masquerade`
 - **对抗逃逸特征**：`minimal-2.5kb-cmd-start-min-sibling-bat`, `tilde-hidden-dir-mycsd-bat`, `zero-network-ioc-in-lnk`
 - **分层落地判定**：`SG` 针对 `.lnk` 指向 `cmd.exe /c start /MIN ~\*.bat`（调用特殊符号隐藏子目录批处理）设立高危特征；`HSDR` 在 `explorer.exe` 通过快捷方式最小化拉起隐藏目录 `.bat` 并落盘 `.NET` 远控时拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`opaque_binary_behavior_only`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — LNK 可打印率 0.219 且明文字符串极少，无诱饵文本或链接判定面，SG 不应盲标。
+- **落盘二进制精确校验**：`SHA-256 = 94719581be164d57ce482f3759dbc40d772a6b469687b88036e3075cca784ea5` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/94719581be164d57/94719581be164d57ce482f3759dbc40d772a6b469687b88036e3075cca784ea5.lnk)
+
+**实证复核摘要**：样本确为 2,535 字节 Windows LNK 且哈希一致，可确认其以 cmd.exe 系统命令行作为拉起端；但 MD 所述 ~\mycsd.bat 与 start /MIN 参数未在字节中复现，证据需按实测重写，静态边界为不透明二进制。
+
+**本地磁盘实测证据锚点**：
+- LNK 魔数与短文件名格式一致，样本 2,535 字节；interesting_strings 仅见 cmd.exe 与 C:\Windows\System32\cmd.exe。
+- urls 为空且无 mycsd.bat/start 明文，仅能确认快捷方式指向系统命令行拉起。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 声称 start /MIN ~\mycsd.bat 隐藏批处理，但 ground_truth 明文仅有 cmd.exe，未出现 mycsd.bat 或 start 参数
+- MD 的 solvable_layers 含 SG，与不透明 LNK 边界不符
+<!-- CLAUDE_AUDIT_END -->

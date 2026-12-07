@@ -3,22 +3,29 @@ title: "[sample] APT_GravityRAT_EnigmaMac_70454f17（区域APT伪装Enigma安全
 category: APT攻击
 platform: macOS
 family: GravityRAT
-sha256: 70454f1794ee4626a9d70f58aa570bca14da1c40432a2dd1bec5f51b0efcc13f
+sha256: 6b2ff7ae79caf306c381a55409c6b969c04b20c8fda25e6d590e0dadfcf452de
 archive_sha256: 238458ac297a29807c39d94e4dc2536e57269726e71f664b2d62c44344466a18
 first_seen: Historical/LocalPool
-parent_event: "[[[APT] FinSpy与GravityRAT商业及区域APT跨平台macOS监控与伪装聊天木马]]"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] FinSpy与GravityRAT商业及区域APT跨平台macOS监控与伪装聊天木马.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\GravityRAT.zip"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\GravityRAT.zip"
-attack_surface: ["macos_trojanized_chat_app", "macos_browser_credential_theft", "macos_apt_implant"]
-coercion_mechanisms: ["fake_secure_messenger_enigma_lure", "tkinter_gui_decoy_app"]
-evasion_techniques: ["pyinstaller_packaged_macho", "custom_sqlite_password_schema", "domain_specific_php_c2"]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\70454f1794ee4626\\inner_extracted\\6b2ff7ae_Enigma.py"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\GravityRAT.zip"
+attack_surface: ["macos_gui_decoy_app", "safari_profile_recon", "php_c2_exfiltration"]
+coercion_mechanisms: ["enigma_branded_gui_decoy", "full_disk_access_permission_inducement"]
+evasion_techniques: ["custom_user_agent", "rsa_oaep_encrypted_channel", "sudo_crontab_persistence"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
 tags: [实测在野样本, 个案逆向剖析, macOS, APT攻击, GravityRAT]
 created: 2026-12-06
 updated: 2026-12-06
+track: APT攻击
+source_pool: live_malwarebazaar
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] FinSpy与GravityRAT商业及区域APT跨平台macOS监控与伪装聊天木马.md"
+deception_subtype: other
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] APT_GravityRAT_EnigmaMac_70454f17（区域APT伪装Enigma安全聊天工具PyInstaller跨平台macOS窃密木马）
 
 > **一句话核心结论**：真实 Objective-See `GravityRAT.zip` 实测样本（`Enigma` `70454f1794ee`，17.0 MB），SpaceCobra 区域 APT 将木马封装为带 Tkinter 界面的安全加密聊天软件 `Enigma`（附反编译 `Enigma.py`），诱导安装后窃取浏览器凭据、密码库与本地文件回传 `download[.]enigma[.]net[.]in`。
@@ -34,7 +41,7 @@ updated: 2026-12-06
 | 归档内核心路径 | `GravityRAT/Enigma/Enigma` |
 | Mach-O 架构 / 签名链 | `x86_64` / `无签名` (`id=N/A`) |
 | 静态命中行为特征 | `app_data_harvest, browser_or_wallet_theft` |
-| 本地实体归档路径（密码 `infect3d / infected`） | [GravityRAT.zip](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/mac/malware/objective_see/GravityRAT.zip) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\GravityRAT.zip`) |
+| 本地实体归档路径（密码 `infect3d / infected`） | [GravityRAT.zip](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/70454f1794ee4626/inner_extracted/6b2ff7ae_Enigma.py) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\70454f1794ee4626\inner_extracted\6b2ff7ae_Enigma.py`) |
 
 ## 2. 实测逆向证据与攻击手法剖析
 
@@ -55,3 +62,31 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`fake_secure_messenger_enigma_lure`, `tkinter_gui_decoy_app`
 - **对抗规避手法（`evasion_techniques`）**：`pyinstaller_packaged_macho`, `custom_sqlite_password_schema`, `domain_specific_php_c2`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`other`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 被审实体为明文 Python 2.7 反编译源码，硬编码 C2 域名、定制 User-Agent 与 sudo crontab 持久化命令均可被 SG 静态规则直接命中，故保留 SG 层。
+- **落盘二进制精确校验**：`SHA-256 = 6b2ff7ae79caf306c381a55409c6b969c04b20c8fda25e6d590e0dadfcf452de` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/70454f1794ee4626/inner_extracted/6b2ff7ae_Enigma.py)
+- **容器解包修正 (E1/E2)**：已从原归档解出精确内层载荷（`point_to_primary_inner_and_sync_sha`），`local_sample_path` 现与 `sha256` 逐字节一致。
+
+**实证复核摘要**：本地实测确认所审实体为 GravityRAT.zip 内层 GravityRAT/Enigma/Enigma.py 的 Python 2.7 反编译源码（94,535 字节，SHA-256 6b2ff7ae…），而非原报告所标注的 17 MB Mach-O 主载荷；源码以 Tkinter 构建 Enigma 品牌 GUI，并通过 tkMessageBox 弹窗诱导用户前往系统偏好设置授予完整磁盘访问权限。其硬编码 download[.]enigma[.]net[.]in 的 PHP/共享端点，导入 requests、sqlite3 与 RSA-OAEP/AES 组件，并落盘 sudo crontab 每两分钟持久化及 ls ~/Library/Safari 目录探测，具备窃密与远控基础能力。归档内 readMe.txt 仅为 Objective-See/Securelist 溯源说明，不构成载荷；原报告关于 Mach-O 架构/签名、password varchar(300) 表结构与社交私信话术的表述缺乏本次字节证据，需按 6b2ff7ae 口径重写。
+
+**本地磁盘实测证据锚点**：
+- 解包 GravityRAT.zip 共 3 个成员：GravityRAT/Enigma/Enigma、GravityRAT/Enigma/Enigma.py（94,535 字节，SHA-256 6b2ff7ae79caf306c381a55409c6b969c04b20c8fda25e6d590e0dadfcf452de）与 GravityRAT/readMe.txt；被审文件首字节魔数为 '# uncomp'，系 uncompyle6 反编译的 Python 2.7 源码（Embedded file name: Enigma[.]py）。
+- 源码硬编码 hxxps://download[.]enigma[.]net[.]in/90954349[.]php 与 hxxps://download[.]enigma[.]net[.]in/share/ 两个回传端点，导入 requests、sqlite3 及 Crypto.Cipher 的 AES/PKCS1_OAEP 组件，并将 User-Agent 定制为 'M_22CE2F63F5FF02F6B975424…'。
+- 检出 os[.]system('sudo crontab -l … */2 * * * * …' | sudo crontab -) 的每两分钟持久化、os[.]popen('ls ~/Library/Safari') 的 Safari 目录探测，以及 tkMessageBox[.]showerror('Enigma: Operation Not Permitted.', 'Go to System Preferences > Security & Privacy and give Ful…') 的授权诱导弹窗。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 原 MD 将核心载荷 SHA-256 标为 70454f17…（17.0 MB），但本地实测 E1 已将样本定位于解包内层 6b2ff7ae_Enigma.py（94,535 字节，SHA-256 6b2ff7ae…）；MD 未同步该口径，70454f17… 仅见于解包目录命名，ground_truth 中无对应字节实体。
+- MD 称 Mach-O x86_64 / 无签名 (id=N/A) 且由 PyInstaller 打包，但 ground_truth 中被核验实体为 .py 明文源码（magic 解码为 '# uncomp'），未提供 Enigma Mach-O 成员的架构、签名或 PyInstaller 结构证据，上述字段不可核验。
+- MD 称静态检出 SQLite 自建密码表结构 password varchar(300) NOT NULL，ground_truth 的 script_head 与 beh_hits 中均无该字符串，仅见 sqlite3 导入，表结构无法确认。
+- MD 的 app_data_harvest / browser_or_wallet_theft 静态标签未出现在 ground_truth 中；本地仅见 ~/Library/Safari 目录列举与 requests/Crypto/sqlite3 导入等原始迹象，凭据窃取与本地文件批量回传仍需完整源码核验。
+- MD 称 3B-Agent 命中“社交平台私信推荐 Enigma”话术，但 ground_truth 无任何引流会话文本；归档 sha256 238458ac… 亦未在 ground_truth 中提供，属不可核验口径。
+<!-- CLAUDE_AUDIT_END -->

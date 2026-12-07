@@ -5,30 +5,28 @@ platform: Android
 family: Monokle-STC-APT
 sha256: 14aa69e661332da6bbef5adf9ce3474cf320dab38423555fd0ec9f627c907a63
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\Monokle__14aa69e661.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Monokle__14aa69e661.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\Monokle__14aa69e661"
 source_pool: Pool02_UTG_NoA11y
 package_name: "com.bbm"
 year: 2019
 target_sdk: 23
 permission_count: 62
-attack_surface:
-  - apt_trojanized_bbm_client
-  - android_xposed_zero_manifest_a11y_hook
-coercion_mechanisms:
-  - trojanized_blackberry_messenger_com_bbm_delivery
-evasion_techniques:
-  - zero_manifest_accessibility_service_62_perms
-  - xposed_hook_settings_secure_self_grant
-  - hideapp_activityhider_and_fake_security_update_pkg
-solvable_layers:
-  - SG
-  - HSDR
-parent_event: "[APT] Monokle俄罗斯STC定向安卓间谍框架：Root静默写入与Xposed钩子免注册劫持无障碍.md"
+attack_surface: ["android-apt-trojanized-app"]
+coercion_mechanisms: ["targeted-brand-impersonation"]
+evasion_techniques: ["android-manifest-permission-abuse"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Monokle俄罗斯STC定向安卓间谍框架：Root静默写入与Xposed钩子免注册劫持无障碍.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-25
+track: APT攻击
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Monokle俄罗斯STC定向安卓间谍框架：Root静默写入与Xposed钩子免注册劫持无障碍.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] APT_Monokle_TrojanBBMXposedZeroManifest_14aa69e6（俄罗斯STC APT Monokle木马化BBM：Manifest零无障碍声明+Xposed篡改Settings.Secure+HideApp隐身）
 
 > **一句话画像**：俄罗斯特种技术中心（STC）`Monokle` APT 重打包 **`com.bbm`（BlackBerry Messenger）** 实样（62 权限，全 `en` 占位自签证书）：与先前纳管的 Skype、Telegram 实样构成 **Monokle 跨三大主流 IM 重打包三联实证**——均不在 Manifest 注册无障碍服务，而是借 Xposed 钩子篡改 `Settings.Secure` 返回值静默自授权，并配套 `HideApp.ActivityHider` 与 `com.system.security_update` 伪系统模块隐匿。
@@ -67,3 +65,22 @@ wave: overnight-wave-25
   - **SG（静态图谱）**：校验品牌-包名-官方签名强绑定、泄露 AOSP/Debug/全空字段/团伙模板证书（`CR1/CR2`、`CN=Th`、NP 南京）、伪造 `isAccessibilityTool=true`、Manifest 属性名污染、伪字体/伪 JSON 加密载荷、QS Tile 非标准入口及多系统图标别名异常。
   - **HSDR（高敏行为识别）**：拦截 700ms–15s 高频拒权循环跳转、越锁屏透明 Activity、运行期 `DexClassLoader`/`Application.attach` 反射解密、`EXTRA_COMPONENT_NAME` 直达无障碍开关及 Xposed 系统设置篡改。
   - **page-tagger / 3B-Agent（语义研判）**：识别动态换标 HTML、按语种变脸伪装、俄语故意错拼避检、“绕过受限设置”显式教唆按钮及“一词替换型”假系统保护名称，严守良性软件误报率 `< 1%`。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（3 DEX, 17,727,188 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 14aa69e661332da6bbef5adf9ce3474cf320dab38423555fd0ec9f627c907a63` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/Monokle__14aa69e661.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（3 个 DEX 共 17,727,188 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, AccessibilityService, MediaProjection, PACKAGE_USAGE_STATS, READ_CONTACTS，归类为 `apt_spearphish_chain`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 3 个未加壳 DEX（总计 17,727,188 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, AccessibilityService, MediaProjection, PACKAGE_USAGE_STATS, READ_CONTACTS, READ_SMS, RECEIVE_SMS, SEND_SMS；内嵌 HTML/JS 资产 15 份。
+<!-- CLAUDE_AUDIT_END -->

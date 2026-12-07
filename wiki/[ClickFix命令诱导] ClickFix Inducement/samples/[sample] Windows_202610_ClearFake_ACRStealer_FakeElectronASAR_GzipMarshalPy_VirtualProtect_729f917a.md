@@ -1,22 +1,27 @@
 ---
 type: sample-analysis
 title: "Windows 2026-10 ClearFake 伪装 Electron 归档 app2.asar（实为 534 KB gzip+marshal Python 字节码，ctypes.VirtualProtect(0x40) 内存拉起 PE 实样）"
-track: "ClickFix"
-platform: "Windows"
+track: ClickFix命令诱导
+platform: Windows
 family: "ClearFake-FakeASAR-PyLoader"
-sha256: "729f917a016df231164a233c20538f4c2927af811e3fe1bc226c2eb548353a6a"
+sha256: 729f917a016df231164a233c20538f4c2927af811e3fe1bc226c2eb548353a6a
 sample_date: "2026-10-06"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
 local_sample_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/729f917a016df231/729f917a016df231164a233c20538f4c2927af811e3fe1bc226c2eb548353a6a.js"
 local_archive_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/raw/729f917a016df231164a233c20538f4c2927af811e3fe1bc226c2eb548353a6a.zip"
-parent_page: "[事件] ClearFake 滥用BSC智能合约托管加密假Turnstile与ClickFix攻击.md"
-attack_surface: ["Windows-ClickFix-ClearFake", "Python-Fileless-Memory-PE-Loader"]
-coercion_mechanisms: ["clearfake-electron-app-asar-extension-masquerade"]
-evasion_techniques: ["fake-electron-asar-extension-disguise", "gzip-marshal-python-bytecode-packing", "ctypes-virtualprotect-rwx-cfunc-memory-exec"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] ClearFake 滥用BSC智能合约托管加密假Turnstile与ClickFix攻击.md"
+attack_surface: ["python-fileless-loader", "electron-asar-disguise"]
+coercion_mechanisms: ["benign-js-file-masquerade"]
+evasion_techniques: ["gzip-marshal-packing", "fake-asar-extension"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_event: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] ClearFake 滥用BSC智能合约托管加密假Turnstile与ClickFix攻击.md"
+deception_subtype: rat_loader_dropper
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # Windows 2026-10 ClearFake 伪装 Electron 归档 app2.asar（实为 534 KB gzip+marshal Python 字节码，ctypes.VirtualProtect(0x40) 内存拉起 PE 实样）
 
 > 归属主线：`ClickFix` | 平台：`Windows` | 家族：`ClearFake-FakeASAR-PyLoader` | 关联事件页：[[[事件] ClearFake 滥用BSC智能合约托管加密假Turnstile与ClickFix攻击]]
@@ -48,3 +53,26 @@ ClearFake ClickFix 一阶段拉取便携 Python 解释器与伪装扩展名 `app
 
 - **可覆盖检测层**：`SG, HSDR, 3B-Agent`
 - **分层检出与防御落地**：`SG` 校验 `.asar` 魔数/文本头，凡非 ASAR 头而含 `gzip.decompress`+`marshal.loads` 直接判黑；`HSDR` 阻断便携/未知 Python 进程调用 `VirtualProtect(PAGE_EXECUTE_READWRITE)` 并执行堆内存函数指针。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`rat_loader_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 载荷被 gzip/marshal 封装，节选无任何诱骗文案、假验证 UI 或密码框，不含 SG。
+- **落盘二进制精确校验**：`SHA-256 = 729f917a016df231164a233c20538f4c2927af811e3fe1bc226c2eb548353a6a` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/729f917a016df231/729f917a016df231164a233c20538f4c2927af811e3fe1bc226c2eb548353a6a.js)
+
+**实证复核摘要**：该文件是自解压 Python 字节码装载器，外层 gzip+marshal 封装使后续逻辑不可静态审阅；作为 ClearFake 投递链一环成立，但 VirtualProtect 内存拉起 PE 的结论超出本次节选可验证边界。
+
+**本地磁盘实测证据锚点**：
+- 534,730 字节文件以 import gzip,marshal 与 exec(marshal.loads(gzip.decompress(b'...'))) 自解压执行，其后为不可读 gzip/marshal 字节流。
+- SHA-256 与 MD 一致；首尾节选未见 ctypes/VirtualProtect 调用或 PE 头明文，内存拉起细节无法静态核验。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 宣称 ctypes.VirtualProtect(0x40) 内存拉起 PE，但节选仅见 gzip/marshal 自解压壳，关键行为处于不可读封装内。
+- 文件扩展名为 .js，MD 称伪装 Electron app2.asar，命名与伪装口径存在差异。
+<!-- CLAUDE_AUDIT_END -->

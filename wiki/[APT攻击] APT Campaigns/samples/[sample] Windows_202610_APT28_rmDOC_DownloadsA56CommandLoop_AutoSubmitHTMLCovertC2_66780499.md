@@ -1,22 +1,27 @@
 ---
 type: sample-analysis
 title: "Windows 2026-10 俄罗斯 GRU APT28 双向隐蔽浏览器 C2 宏文档 rm.doc（监控 Downloads\*.a56 取指令 + 拼接 .htm/.xhtml 经浏览器自动表单回传 + 清理下载痕迹实样）"
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "APT28-BrowserFormC2-DOC"
-sha256: "6678049918dda2d5859de0a95e0573fec9496c62bbe72967ae0d3deeb5bda68f"
+sha256: 6678049918dda2d5859de0a95e0573fec9496c62bbe72967ae0d3deeb5bda68f
 sample_date: "2026-10-20"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
 local_sample_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/6678049918dda2d5/6678049918dda2d5859de0a95e0573fec9496c62bbe72967ae0d3deeb5bda68f.doc"
 local_archive_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/raw/6678049918dda2d5859de0a95e0573fec9496c62bbe72967ae0d3deeb5bda68f.zip"
-parent_page: "[APT] APT28（Forest Blizzard）Operation RoundPress Webmail XSS静默窃密.md"
-attack_surface: ["Windows-Word-VBA-Macro", "APT-Browser-Form-Bidirectional-C2"]
-coercion_mechanisms: ["targeted-word-macro-enable-content-lure"]
-evasion_techniques: ["downloads-folder-a56-file-command-channel", "envvar-sliced-cmd-del-type-copy-commands", "htm-output-xhtml-concat-browser-form-exfil"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT28（Forest Blizzard）Operation RoundPress Webmail XSS静默窃密.md"
+attack_surface: ["word_document_macro", "browser_form_c2"]
+coercion_mechanisms: ["enable_content_macro_lure"]
+evasion_techniques: ["downloads_folder_dead_drop", "envvar_sliced_command"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] APT28（Forest Blizzard）Operation RoundPress Webmail XSS静默窃密.md"
+deception_subtype: office_macro_or_template
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # Windows 2026-10 俄罗斯 GRU APT28 双向隐蔽浏览器 C2 宏文档 rm.doc（监控 Downloads\*.a56 取指令 + 拼接 .htm/.xhtml 经浏览器自动表单回传 + 清理下载痕迹实样）
 
 > 归属主线：`APT攻击` | 平台：`Windows` | 家族：`APT28-BrowserFormC2-DOC` | 关联事件页：[[[APT] APT28（Forest Blizzard）Operation RoundPress Webmail XSS静默窃密]]
@@ -47,3 +52,26 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 
 - **可覆盖检测层**：`SG, HSDR, 3B-Agent`
 - **分层检出与防御落地**：`SG` 针对 `vbaProject.bin` 命中 `Downloads\*.a56` + `.crdownload` 清理 + `.htm + ... + .xhtml` 拼接模板 100% 静态判黑；`HSDR` 阻断计划任务脚本遍历 `Downloads` 执行并将输出拼入本地自动提交 HTML。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`office_macro_or_template`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 文档以 Enable Content 横幅诱导执行，但 ground_truth 未解出正文或横幅文本，SG 层证据缺失。
+- **落盘二进制精确校验**：`SHA-256 = 6678049918dda2d5859de0a95e0573fec9496c62bbe72967ae0d3deeb5bda68f` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/6678049918dda2d5/6678049918dda2d5859de0a95e0573fec9496c62bbe72967ae0d3deeb5bda68f.doc)
+
+**实证复核摘要**：该 36,873 字节文件同为 ZIP 容器结构（24 条目），顶层未见明文 URL 或命令串，只能确认容器级元数据。MD 所述的双向浏览器 C2 与痕迹清理属压缩包内部行为，判定停留于静态元数据加行为边界。
+
+**本地磁盘实测证据锚点**：
+- ground_truth 实测文件 36,873 字节，magic_hex=504b0304、apk_entries=24、total_dex_bytes=0，sha256 与 MD 一致。
+- 静态解析返回的 urls、a11y_and_perm_hits、cert_files 均为空，说明关键行为串未在顶层字节中暴露。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ground_truth 未提取到 urls、宏明文串与命令片段，MD 所述 Downloads 目录 .a56 指令轮询与 htm/xhtml 表单回传无法在顶层静态解析中确认
+- 扩展名 .doc 与实测 ZIP 容器 magic 不符，需按容器事实重述格式归属
+<!-- CLAUDE_AUDIT_END -->

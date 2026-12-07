@@ -6,19 +6,26 @@ family: AtomicStealer
 sha256: ce3c57e6c025911a916a61a716ff32f2699f3e3a84eb0ebbe892a5d4b8fb9c7a
 archive_sha256: 957a4433d057ddfac7861e2fdedde7bcffdc8e2d887720528ce6bf8a1c0a644d
 first_seen: ObjectiveSee_Archive
-parent_event: "[[[事件] Atomic macOS Stealer AMOS 2025演进新增持久化后门与ClickFix分发]]"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] Atomic macOS Stealer AMOS 2025演进新增持久化后门与ClickFix分发.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\AtomicStealer.zip"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\AtomicStealer.zip"
-attack_surface: ["macos_fake_password_dialog", "macos_keychain_theft", "macos_browser_credential_theft"]
-coercion_mechanisms: ["fake_tradingview_app_lure", "fake_system_preferences_icon_pwd_dialog", "live_dscl_password_verification"]
-evasion_techniques: ["universal_fat_adhoc_huy", "osascript_hidden_answer_loop"]
-solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\ce3c57e6c025911a\\inner_extracted\\ce3c57e6_Trading View"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\AtomicStealer.zip"
+attack_surface: ["macos_fake_system_password_dialog", "keychain_and_browser_credential_harvest", "crypto_wallet_data_theft"]
+coercion_mechanisms: ["fake_tradingview_app_lure", "system_preferences_password_lure"]
+evasion_techniques: ["universal_fat_binary", "runtime_osascript_dialog_construction", "live_dscl_password_validation"]
+solvable_layers: ["SG", "HSDR", "3B-Agent"]
 tags: [实测在野样本, 个案逆向剖析, macOS, 密码框诱导, AtomicStealer]
 created: 2026-12-06
 updated: 2026-12-06
+track: 密码框诱导
+source_pool: live_malwarebazaar
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Atomic macOS Stealer AMOS 2025演进新增持久化后门与ClickFix分发.md"
+deception_subtype: ui_fake_password_modal
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] AMOS_TradingViewSysPrefDialog_ce3c57e6（实测二进制直出Trading View假System Preferences密码弹窗AppleScript全文）
 
 > **一句话核心结论**：真实 Objective-See `AtomicStealer.zip` 实测二进制（`Trading View`，`ce3c57e6c025`），静态直接提取出完整伪造 AppleScript 弹窗原文 `display dialog "macOS needs to access System settings..." with title "System Preferences" with icon file "System:Library:CoreServices:..."`，叠加 `dscl` 验密、钥匙串与钱包收割六大特征。
@@ -34,7 +41,7 @@ updated: 2026-12-06
 | 归档内核心路径 | `AtomicStealer/Trading View` |
 | Mach-O 架构 / 签名链 | `Universal Fat` / `Ad-Hoc 临时签名` (`id=huy-55554944ea13e6c02eaf3a6ca71dc5742a9f368b`) |
 | 静态命中行为特征 | `app_data_harvest, browser_or_wallet_theft, dscl_pwd_verify, keychain_theft, osascript, osascript_hidden_pwd_dialog` |
-| 本地实体归档路径（密码 `infect3d`） | [AtomicStealer.zip](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/mac/malware/objective_see/AtomicStealer.zip) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\AtomicStealer.zip`) |
+| 本地实体归档路径（密码 `infect3d`） | [AtomicStealer.zip](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/ce3c57e6c025911a/inner_extracted/ce3c57e6_Trading View) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\ce3c57e6c025911a\inner_extracted\ce3c57e6_Trading View`) |
 
 ## 2. 实测逆向证据与攻击手法剖析
 
@@ -55,3 +62,29 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`fake_tradingview_app_lure`, `fake_system_preferences_icon_pwd_dialog`, `live_dscl_password_verification`
 - **对抗规避手法（`evasion_techniques`）**：`universal_fat_adhoc_huy`, `osascript_hidden_answer_loop`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `page-tagger`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`ui_fake_password_modal`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — Universal Fat Mach-O 明文串含 osascript display dialog、dscl 验密、login.keychain 路径与钱包名，SG 可静态命中，故保留；该载荷无 Web 页面，不纳入 page-tagger。
+- **落盘二进制精确校验**：`SHA-256 = ce3c57e6c025911a916a61a716ff32f2699f3e3a84eb0ebbe892a5d4b8fb9c7a` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/ce3c57e6c025911a/inner_extracted/ce3c57e6_Trading View)
+- **容器解包修正 (E1/E2)**：已从原归档解出精确内层载荷（`point_to_extracted_inner`），`local_sample_path` 现与 `sha256` 逐字节一致。
+
+**实证复核摘要**：该样本为 790,688 字节 Universal Fat Mach-O（magic cafebabe00000002），字节级字符串证实其通过 osascript 构造「macOS needs to access System settings」伪系统设置密码弹窗，并以 dscl -authonly 活体验密、读取 login.keychain 与 Chrome 凭据、收割多款钱包及 Firefox 配置。原 MD 宣称的完整弹窗标题/图标原文与 Ad-Hoc 签名标识未在 ground_truth 中出现（bin_certs 为空），只能确认截断前缀；未提取到 C2 URL。静态分析边界为字符串行为层，未覆盖运行时载荷与网络回传验证。
+
+**本地磁盘实测证据锚点**：
+- 实测 790,688 字节 Mach-O Universal Fat（magic cafebabe00000002），字节中含 osascript 调用及「macOS needs to access System settings %s」字符串前缀，伪造系统设置密码弹窗成立。
+- `dscl /Local/Default -authonly`、`/Library/Keychains/login[.]keychain-db`、`security ... find-generic-password -ga 'Chrome'` 证实活体验密与钥匙串/Chrome 凭据窃取。
+- MetaMask、CardWallet、TronWallet、Binance Chain Wallet、Math Wallet、Coinbase Wallet、Ronin Wallet 等钱包名及 Firefox `Profiles` 路径证实浏览器/钱包数据收割。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 原 MD 宣称直出完整弹窗原文含 `with title "System Preferences"` 与图标路径，ground_truth 仅见「macOS needs to access System settings %s」前缀，完整标题与图标未获字节级验证。
+- 原 MD 宣称 Ad-Hoc 签名 `id=huy-55554944…`，ground_truth 的 `bin_certs` 为空，签名身份未获字节级验证。
+- 原 MD 的 `local_sample_path` 仍指向 AtomicStealer.zip 归档，未采用 E1 修正后的解包内 `Trading View` 实体；归档级 SHA-256/体积亦未在 ground_truth 中复算。
+<!-- CLAUDE_AUDIT_END -->

@@ -18,8 +18,4 @@
 * [Netskope Threat Labs: New Bumblebee Loader Infection Chain Signals Resurgence (2024-10-18)](https://www.netskope.com/de/blog/new-bumblebee-loader-infection-chain-signals-possible-resurgence)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] Windows_202303_Emotet_vbn540_LeftRightSlice_WScriptVBS_TempTxtDrop_31fb4bf4|Windows 2023-03 Emotet（首次入库全球头号僵尸网络家族）切片混淆脚本 vbn540.vbs（89 KB Left/Right 拼接 wscript.exe //E:vbscript + GetSpecialFolder(51-7*7) 释放实样）]]（`2023-03-23` | `Windows` | `31fb4bf411dc`）
-- [[samples/[sample] Windows_202505_Bumblebee_WirelessNetworkWatcher_GlobalSignEVSigned_DwmMsimg32Sideload_MSI_bd4a1d11|Windows 2025-05 Bumblebee（首次入库高端勒索加载器）木马化 NirSoft Wireless_Network_Watcher.msi（有效 GlobalSign EV 扩展验证代码签名 + dwm.exe 侧载 msimg32.dll 实样）]]（`2025-05-29` | `Windows` | `bd4a1d110e65`）
-- [[samples/[sample] Windows_202304_QakBot_QuiONE_AzureCloudService_EmbeddedAprilClaimWSF_bbdde10c|Windows 2023-04 QakBot 伪装 Azure 云服务通知 OneNote 文档 Qui.one（1.11 MB 内嵌隐藏附件 AprilClaim(B5691).wsf 诱点击实样）]]（`2023-04-05` | `Windows` | `bbdde10ca285`）
 - [[samples/[sample] Android_202111_FluBot_Voicemail_WiFiMasterPkgSpoof_ResetPwd_36158735|Android 2021-11 FluBot 语音留言诱饵 Voicemail（冒用国内 WiFi 万能钥匙包名 com.snda.wifilocating + 改密原语实样）]]（`36158735c544` · `Android` · 本地实样已落盘）
-- [[samples/[sample] Windows_IcedID_OneNote_DoubleClickOverlay_WScriptVBS_4cdab057|Windows IcedID OneNote 陷阱 RussvetLLC_Invoice.one（首例 *double click to open 视觉遮罩隐藏 VBS 实样）]]（`4cdab0573e8b`，`Windows`，永久落盘验证）

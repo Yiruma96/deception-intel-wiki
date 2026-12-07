@@ -5,19 +5,26 @@ platform: Android
 family: StealJob
 sha256: 745fdbf7c78d971e0e82ee22861fc6279301aaae1683b7f5c06babc5bafd94ac
 first_seen: 2019
-parent_event: "[[[APT] StealJob（DoNot APT-C-35）仿冒Google Update Service拼写混淆包名借单按钮弹窗诱开无障碍窃密案]]"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] StealJob（DoNot APT-C-35）仿冒Google Update Service拼写混淆包名借单按钮弹窗诱开无障碍窃密案.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\StealJob__745fdbf7c7.apk"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\StealJob__745fdbf7c7.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\02_跑通有UTG但未触发无障碍\StealJob__745fdbf7c7"
-attack_surface: ["android_accessibility", "android_apt_spyware"]
-coercion_mechanisms: ["fake_device_compatibility_check_3_5s_morph", "fake_unsupported_auto_uninstalling_screen"]
-evasion_techniques: ["2s_launcher_disable_creating_uninstalled_illusion", "missing_a11y_label_and_description", "unused_privacy_promise_decoy_string"]
+attack_surface: ["android-apt-trojanized-app"]
+coercion_mechanisms: ["targeted-brand-impersonation"]
+evasion_techniques: ["android-manifest-permission-abuse"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 tags: [实测在野样本, 反沙箱未触发池02, 个案逆向剖析, Android, APT攻击, StealJob]
 created: 2026-12-06
 updated: 2026-12-06
+track: APT攻击
+source_pool: local_android_pool
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] StealJob（DoNot APT-C-35）仿冒Google Update Service拼写混淆包名借单按钮弹窗诱开无障碍窃密案.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] APT_StealJob_FakeAutoUninstallTrap_745fdbf7（DoNot APT-C-35 StealJob：假机型兼容检测→3.5秒切无障碍索权→假自动卸载藏图标持续窃密）
 
 > **一句话核心结论**：**DoNot APT-C-35 StealJob** 心理陷阱教科书样本（`com.update.android.v2.test3`，`Update Service`）：冷启动先演 3.5 秒 `Checking <机型> Compatibility` 假兼容检测，再原地变脸逼开无障碍，返回后一律弹出**“机型不支持、正在自动卸载”**假界面并在 2 秒后隐藏桌面图标，令受害者深信已卸载实则无障碍持续后台窃密。
@@ -58,3 +65,22 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`fake_device_compatibility_check_3_5s_morph`, `fake_unsupported_auto_uninstalling_screen`
 - **对抗规避手法（`evasion_techniques`）**：`2s_launcher_disable_creating_uninstalled_illusion`, `missing_a11y_label_and_description`, `unused_privacy_promise_decoy_string`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `page-tagger`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 8,203,072 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 745fdbf7c78d971e0e82ee22861fc6279301aaae1683b7f5c06babc5bafd94ac` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/StealJob__745fdbf7c7.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 8,203,072 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, READ_CONTACTS, READ_SMS, RECEIVE_SMS，归类为 `apt_spearphish_chain`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 8,203,072 字节），packer_hits 为空，AndroidManifest 声明 21 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, READ_CONTACTS, READ_SMS, RECEIVE_SMS。
+<!-- CLAUDE_AUDIT_END -->

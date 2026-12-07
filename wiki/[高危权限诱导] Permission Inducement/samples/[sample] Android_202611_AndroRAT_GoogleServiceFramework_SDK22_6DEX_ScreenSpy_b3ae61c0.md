@@ -1,23 +1,28 @@
 ---
 title: "Android 2026-11 AndroRAT 伪装 Google Service Framework（SDK 22 降级 + 录屏/虚拟屏/锁屏 PIN 6 项 DEX 原语实样）"
 type: sample-analysis
-track: "高危权限诱导"
-platform: "Android"
+track: 高危权限诱导
+platform: Android
 family: "AndroRAT-ScreenSpy"
-sha256: "b3ae61c01e9a1be1cc1c6b39d2bb6158f2a0f99de7ab16bff2c48973b3885e40"
+sha256: b3ae61c01e9a1be1cc1c6b39d2bb6158f2a0f99de7ab16bff2c48973b3885e40
 first_seen: "2026-11-18"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\b3ae61c01e9a1be1\b3ae61c01e9a1be1cc1c6b39d2bb6158f2a0f99de7ab16bff2c48973b3885e40.apk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\b3ae61c01e9a1be1cc1c6b39d2bb6158f2a0f99de7ab16bff2c48973b3885e40.zip"
-parent_page: "[事件] BankBot-YNRK仿冒数字身份核验覆盖层诱开无障碍并输入银行凭据.md"
-attack_surface: ["Android-MediaProjection-ScreenSpy", "Android-VirtualDisplay-Abuse", "Android-Legacy-SDK22-Downgrade"]
-coercion_mechanisms: ["fake-google-service-framework-system-disguise"]
-evasion_techniques: ["targetsdk22-runtime-permission-bypass", "zero-a11y-manifest-6dex-screen-control", "android-debug-cert-signing"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\b3ae61c01e9a1be1\\b3ae61c01e9a1be1cc1c6b39d2bb6158f2a0f99de7ab16bff2c48973b3885e40.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\b3ae61c01e9a1be1cc1c6b39d2bb6158f2a0f99de7ab16bff2c48973b3885e40.zip"
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] BankBot-YNRK仿冒数字身份核验覆盖层诱开无障碍并输入银行凭据.md"
+attack_surface: ["screen-capture-abuse", "overlay-window-abuse"]
+coercion_mechanisms: ["system-framework-disguise"]
+evasion_techniques: ["mediaprojection-display-capture", "custom-cert-signing"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] BankBot-YNRK仿冒数字身份核验覆盖层诱开无障碍并输入银行凭据.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # Android 2026-11 AndroRAT 伪装 Google Service Framework（SDK 22 降级 + 录屏/虚拟屏/锁屏 PIN 6 项 DEX 原语实样）
 
 ## 1. 样本档案与本地落盘索引
@@ -54,3 +59,26 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 针对 `Google Service Framework` 仿冒名 + `Android Debug` 证书 + `reverseshell` 包名与录屏原语直接判黑；`HSDR` 阻断非系统应用申请 `MediaProjection`。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 成立：4,039,744 字节可读 classes.dex 与完整 manifest，无障碍节点、MediaProjection、录屏与短信/摄像头权限等 SG 特征齐全。
+- **落盘二进制精确校验**：`SHA-256 = b3ae61c01e9a1be1cc1c6b39d2bb6158f2a0f99de7ab16bff2c48973b3885e40` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/b3ae61c01e9a1be1/b3ae61c01e9a1be1cc1c6b39d2bb6158f2a0f99de7ab16bff2c48973b3885e40.apk)
+
+**实证复核摘要**：2.33 MB 单 DEX 样本字节层可读，manifest 与关键类串显示无障碍节点操作叠加 MediaProjection / createVirtualDisplay 录屏能力，属静默远控窃密形态而非密码框诱导；MD 的 6 DEX 描述与实测不符，需重写证据（静态边界：manifest 与 DEX 串级）。
+
+**本地磁盘实测证据锚点**：
+- 单 classes.dex 合计 4,039,744 字节、无 SO、packer_hits 为空；manifest 声明 READ_SMS、CAMERA、RECORD_AUDIO、SYSTEM_ALERT_WINDOW、READ_CALL_LOG 等 17 项权限。
+- a11y_and_perm_hits 命中 AccessibilityService、AccessibilityNodeInfo、MediaProjection、createVirtualDisplay，但未声明 BIND_ACCESSIBILITY_SERVICE。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 标题与 evasion 称 “6 项 DEX 原语 / zero-a11y-manifest”，实测 dex_count=1、且命中 AccessibilityService 与 AccessibilityNodeInfo（但 manifest_permissions 中确无 BIND_ACCESSIBILITY_SERVICE）。
+- flags DUP_PKG_CLUSTER 提示包名聚集，但 ground_truth 未含包名与证书主体字段，仅见 META-INF/ANDROIDD.RSA，仿冒 Google Service Framework 之说不可直接核验。
+<!-- CLAUDE_AUDIT_END -->

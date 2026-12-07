@@ -1,23 +1,28 @@
 ---
 title: "macOS 2026-03 同日 20 位随机标识符多态混淆 AppleScript 假密码框实样（xxx59361 / 3 倍膨胀）"
 type: sample_analysis
-track: "密码框诱导"
-platform: "macOS"
+track: 密码框诱导
+platform: macOS
 family: "AMOS-MacSync-AppleScript"
-sha256: "2b528e876b772217e575288ce2757183feb05735731efeaa70904fbededeed1f"
+sha256: 2b528e876b772217e575288ce2757183feb05735731efeaa70904fbededeed1f
 archive_sha256: "f546d67b583c984e2af3e7b896d5ebe4e0123c105ee68ed4f9d50c3075f970ab"
 first_seen: "2026-03-06"
-source_pool: "local_malwarebazaar_mac"
-parent_event: "[事件] Atomic_macOS_Stealer_AMOS搜索广告假Homebrew与死循环系统密码框窃密.md"
+source_pool: local_malwarebazaar_mac
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] Atomic_macOS_Stealer_AMOS搜索广告假Homebrew与死循环系统密码框窃密.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\2b528e876b772217\xxx59361.zip"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\malwarebazaar\2b528e876b772217e575288ce2757183feb05735731efeaa70904fbededeed1f.zip"
-attack_surface: ["macOS-Fake-System-Password-Dialog", "macOS-Keychain-Wallet-Exfil"]
-coercion_mechanisms: ["single-button-no-cancel-modal", "caution-icon-urgency-prompt", "dscl-password-verification-loop"]
-evasion_techniques: ["20-digit-polymorphic-ast-renaming", "run-script-dynamic-string-concat", "3x-payload-expansion"]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\2b528e876b772217\\xxx59361.zip"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\malwarebazaar\\2b528e876b772217e575288ce2757183feb05735731efeaa70904fbededeed1f.zip"
+attack_surface: ["macOS-fake-system-password-dialog", "keychain-credential-harvesting", "browser-wallet-extension-exfil"]
+coercion_mechanisms: ["single-button-no-cancel-modal", "repeated-password-prompt-loop"]
+evasion_techniques: ["20-digit-polymorphic-identifier-renaming", "dynamic-run-script-string-concat", "base64-embedded-payload"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Atomic_macOS_Stealer_AMOS搜索广告假Homebrew与死循环系统密码框窃密.md"
+deception_subtype: ui_fake_password_modal
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # macOS 2026-03 同日 20 位随机标识符多态混淆 AppleScript 假密码框实样（xxx59361 / 3 倍膨胀）
 
 > **实测定位**：Wave 37 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -56,3 +61,28 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`single-button-no-cancel-modal`, `caution-icon-urgency-prompt`, `dscl-password-verification-loop`
 - **对抗逃逸特征**：`20-digit-polymorphic-ast-renaming`, `run-script-dynamic-string-concat`, `3x-payload-expansion`
 - **分层落地判定**：`SG` 针对 `osascript` + `run script` + 高频 15–20 位数字标识符特征命中多态混淆壳；`HSDR` 不受标识符随机化影响，直接拦截 `osascript` 唤起密码输入并联动 `dscl` 与 `NotesV7`/`Keychain` 读取的行为链；`page-tagger` 识别单按钮警告图标密码框；`3B-Agent` 实现多态免疫级阻断。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`ui_fake_password_modal`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 主体为明文 AppleScript 文本（magic `osas`），含 `display dialog`、`security find-generic-password` 等可静态提取的字面量与硬编码 C2，静态门控无加密/加壳阻隔。
+- **落盘二进制精确校验**：`SHA-256 = 2b528e876b772217e575288ce2757183feb05735731efeaa70904fbededeed1f` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/2b528e876b772217/xxx59361.zip)
+
+**实证复核摘要**：该样本为 zip 内单文件 AppleScript 文本载荷（非 Mach-O），实测字节中存在 `display dialog` 假系统密码提示与 `security find-generic-password` 钥匙串读取调用，并遍历 MetaMask 扩展、Safari Cookies/Form Values 与 Chrome 凭据目录，具备典型 macOS 假密码框窃密形态。脚本以 20 位随机标识符重命名配合 `run script` 字符串拼接实现多态混淆，载荷较压缩包膨胀约 3.25 倍，静态层可完整读取。原 MD 的核心手法与 C2 描述与本地字节基本吻合，但其 self-claimed archive_sha256 不可验证、E2 解包标记陈旧、且将明文脚本误述为二进制逆向，需按实测重写证据链。
+
+**本地磁盘实测证据锚点**：
+- 归档 xxx59361.zip 实测 15,635 字节（SHA-256 2b528e87…edeed1f），解包仅含单成员 `xxx59361`（50,837 字节，magic `osas`，is_script=true），体积膨胀约 3.25 倍。
+- 脚本内实测出现 `display dialog "Required App…` 及 `do shell script "security … find-generic-password -ga \"Chrome\"`，构成 macOS 假系统密码框与钥匙串凭据读取。
+- 实测硬编码外联 `hxxp://172[.]94[.]9[.]250\`，并出现 `webextension@metamask[.]io`、Safari `Cookies:`/`Form Values` 复制路径及 `/Library/LaunchDaemons/…plist` 持久化写入。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 中 archive_sha256=f546d67b…d5f970ab 在 ground_truth 中无任何对应实测字节值，无法验证；实测文件哈希为 2b528e87…edeed1f，与 MD 的 sha256 字段一致。
+- 自动化初筛标记 E2-UNEXTRACTED-ZIP 与实测不符：该 zip 已被成功解包为单成员 xxx59361（50,837 字节），属陈旧标记。
+- MD 行文将其作为“二进制深度逆向”呈现，但实测主体为明文 AppleScript 文本脚本（is_macho=false、is_pe=false、is_script=true），并非 Mach-O 二进制。
+<!-- CLAUDE_AUDIT_END -->

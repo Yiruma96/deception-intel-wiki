@@ -32,9 +32,4 @@ date_updated: 2026-12-06
 
 ### 实测在野样本逆向剖析（直接挂载）
 
-- [`[sample] RuMMS_ru.sailor.energy_3814d170.md`](./samples/%5Bsample%5D%20RuMMS_ru.sailor.energy_3814d170.md) — **全明文源码 + 真机动态 UTG 双证样本**（`ru.sailor.energy` / `MМS - Послaние` → `Oсновной процесc`，逐字符实证拉丁-西里尔同形字混排、`973ms/9761ms` 轮询透明跳板 `IdeologySword` 及真机拒权 `+5.5s` 自动重拉无障碍设置）
 - [RuMMS (`com.tower.revolution` / `22b04368`) — 19KB极简同形字Фoтo伪装+908ms线程轮询与10秒俄语假系统故障直跳实测逆向](samples/[sample]%20RuMMS_Foto_Homoglyph_22b04368.md)
-- [[[sample] RuMMS_HomoglyphMainProc_1596644c]] — 真机 UTG 实测 RuMMS 样本，在应用名 `'СМC - Сooбщeниe'` 与无障碍服务名 `'Оcновной прoцесc'`（主进程）中刻意混排拉丁 `c`/`o` 与西里尔字母，全程无说明页、无取消钮，以 10 秒轮询静默重跳无障碍页并用俄语 `статистике`（统计）曲解高危无障碍权限。
-- [[[sample] RuMMS_HomoglyphStatsAutoClick_3ba88974]] — 真机 UTG 实测 RuMMS 样本（`ru.shift.element`），在服务名 `Оcновнoй прoцeсс` 与提示词中混入拉丁 `c`/`o`/`a` 绕过正则检测，以“统计访问”避提“无障碍”，冷启动即退场转由后台 Runnable 每 10 秒强拉设置页，获权后自动点击确认并回退隐藏。
-- [[[sample] RuMMS_962msPollHomoglyphProc_05c54c9c]] — 真机 UTG 实测 RuMMS 精确节拍样本（`ru.calendar.pen`，`'СMС - Пoсланиe'`），无可见主界面，靠 962ms 后台轮询每 9.77 秒弹出俄语系统异常 Toast 并强跳无障碍设置页诱开同形字服务 `'Систeмный прoцecc'`（系统进程），获权即自点确认。
-- [[[sample] RuMMS_FinishHeadless900ms_5e1b0977]] — 真机 UTG 实测 RuMMS 变体（`com.difficult.alarm`，`'СМС - Соoбщeние'`），入口 Activity 启动立即 `finish()` 营造无界面假象，后台 `Application` 以 900ms 轮询每 10 秒强拉无障碍页逼开混排拉丁 `O`/`o`/`c` 的 `'Ocнoвнoй прoцecc'`。

@@ -34,7 +34,6 @@ ui_self_check: "受害者在 macOS 运行混淆脚本 Hovdy.scpt 后，冷启动
 
 | 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |
-| `Hovdy (AsTHT)` / `Hovdy.scpt` | `a1027a250677110c...` | 冷启动假报错原话 `An authentication error has occurred. The file could not be repaired!` + `defuxor` 混淆 + 单按钮挂锁索密 + `screencapture -xmC` | [查看完整逆向](./samples/%5Bsample%5D%20Hovdy_Hovdy.scpt_a1027a25.md) |
 
 ## 5. 权威一手信源
 - [Sophos Threat Analysis: OSX/Hovdy-A Detailed Analysis](https://www.sophos.com/en-us/threat-center/threat-analyses/viruses-and-spyware/OSX~Hovdy-A/detailed-analysis.aspx)

@@ -30,4 +30,3 @@ ui_self_check: "受害者在macOS端受诱骗运行伪装Mach-O投放程序（�
 - [The Ventir Trojan: assemble your MacOS modular spy and keylogger](https://securelist.com/the-ventir-trojan-assemble-your-macos-spy/67267/)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[[sample] OSX_Ventir_KeychainLogKext_59539ff9]] — 真实 Objective-See `Ventir.zip` 实测核心二进制（`59539ff9af82`，87 KB），链接 `ApplicationServices`/`Carbon`，明文操作 `Keychains/System.keychain` 并指向硬编码 C2 `220[.]175[.]13[.]250:82`，按是否获 root 提权智能分流部署开源 LogKext 内核键盘记录。

@@ -30,4 +30,3 @@ OSX.Janicab定向间谍木马使用有效Apple开发者ID签名以绕过默认�
 - [New Mac Malware Janicab Uses Old Trick To Hide](https://www.intego.com/mac-security-blog/new-mac-malware-janicab-uses-old-trick-to-hide/)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] macOS_Janicab_UnicodeRTLOSigned_962b879e|[sample] macOS_Janicab_UnicodeRTLOSigned_962b879e（OSX.Janicab有效签名Gladys Brady+Unicode RTLO反转符伪装RecentNews.pdf录屏录音间谍件）]]（`sha256:962b879e9c5c` · 本地实样已落盘）

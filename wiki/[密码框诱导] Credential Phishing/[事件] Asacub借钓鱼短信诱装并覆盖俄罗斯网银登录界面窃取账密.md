@@ -42,8 +42,5 @@ tags:
 
 ### 实测在野样本逆向剖析（直接挂载）
 - [[samples/[sample] Android_Cerberus_TurkishAndroidGuncelleme_OverlayPin_a78eb5e0|[sample] Android_Cerberus_TurkishAndroidGuncelleme_OverlayPin_a78eb5e0（Cerberus土耳其语系统更新实样Android Güncelleme：28权限+悬浮窗+黑屏+锁屏窃PIN+WebView银行注入）]]（`sha256:a78eb5e01531` · 本地实样已落盘）
-- [[samples/[sample] Android_Asacub_FakeDeleteToasts_78sLoop_4FieldHomoglyph_eabc604f|[sample] Android_Asacub_FakeDeleteToasts_78sLoop_4FieldHomoglyph_eabc604f（Asacub银行木马СМС - Послaние：仅12权限+3连假已删除Toast隐标伪装自毁+78秒延迟后台10秒无限死循环弹窗+全4字段西里尔拉丁同形字混排）]]（`sha256:eabc604fe6b5` · 本地实样已落盘）
 - [[samples/[sample] Android_Svpeng_AESRussianToastPlayGoogle_3427862a|[sample] Android_Svpeng_AESRussianToastPlayGoogle_3427862a（俄罗斯银行木马Svpeng假Avito：AES加密俄语完全安全Toast+倒序伪装Play Google无障碍循环）]]（`sha256:3427862a88b3` · 本地APK与审计目录已落盘）
-- [[samples/[sample] Android_Asacub_10sLockBypassHomoglyph_87ffec0f|[sample] Android_Asacub_10sLockBypassHomoglyph_87ffec0f（俄罗斯银行木马Asacub 12权限样本：CМС-Пoслание混排同形字+每10.47秒越锁屏强弹故障窗）]]（`sha256:87ffec0fe0e7` · 本地APK与审计目录已落盘）
-- [[samples/[sample] Android_Asacub_CyrillicHomoglyphLockBypass_158c7688|[sample] Android_Asacub_CyrillicHomoglyphLockBypass_158c7688（俄罗斯银行木马Asacub 11权限样本：西里尔/拉丁同形字混排伪造系统应用+10秒越锁屏透明弹窗）]]（`sha256:158c76888778` · 本地APK与审计目录已落盘）
 - [Asacub (`com.amputate.volunteer` / `c0cfd462`) — 三处拉丁-西里尔同形字+10.5秒循环假系统故障诱开无障碍自点击实测逆向](samples/[sample]%20Asacub_com.amputate.volunteer_c0cfd462.md)

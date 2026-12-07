@@ -1,23 +1,28 @@
 ---
 title: "APT 2026-04 APT41（Winnti，首次入库组织）4.17 MB 武器化安装包 luoma.msi 实样"
 type: sample-analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "APT41-Winnti-MSI"
-sha256: "1b3577d4ef4e553995842f1feae47df6fce2a1e77893dbea2ce5a5135f248507"
+sha256: 1b3577d4ef4e553995842f1feae47df6fce2a1e77893dbea2ce5a5135f248507
 first_seen: "2026-04-25"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\1b3577d4ef4e5539\1b3577d4ef4e553995842f1feae47df6fce2a1e77893dbea2ce5a5135f248507.msi"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\1b3577d4ef4e553995842f1feae47df6fce2a1e77893dbea2ce5a5135f248507.zip"
-parent_page: "[APT] APT41（Winnti）窃取签名证书与官方软件更新供应链投毒.md"
-attack_surface: ["Windows-MSI-APT-Installer", "SupplyChain-Trojanized-Package"]
-coercion_mechanisms: ["disguised-software-installer-msi-execution"]
-evasion_techniques: ["417mb-compressed-msi-embedded-pe-cab", "non-ascii-encoded-lure-filename"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\1b3577d4ef4e5539\\1b3577d4ef4e553995842f1feae47df6fce2a1e77893dbea2ce5a5135f248507.msi"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\1b3577d4ef4e553995842f1feae47df6fce2a1e77893dbea2ce5a5135f248507.zip"
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT41（Winnti）窃取签名证书与官方软件更新供应链投毒.md"
+attack_surface: ["msi_installer_execution", "supply_chain_trojanized_installer"]
+coercion_mechanisms: ["disguised_software_installer", "non_ascii_lure_filename"]
+evasion_techniques: ["ole2_opaque_container", "large_binary_bloat"]
+solvable_layers: ["HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] APT41（Winnti）窃取签名证书与官方软件更新供应链投毒.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: opaque_binary_behavior_only
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # APT 2026-04 APT41（Winnti，首次入库组织）4.17 MB 武器化安装包 luoma.msi 实样
 
 ## 1. 样本档案与本地落盘索引
@@ -51,3 +56,26 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 对非正规签名来源的 4 MB 级 MSI 执行深度 CAB/CustomAction 提取校验；`HSDR` 阻断 `msiexec.exe` 落地未签名 DLL 实施白加黑侧载或异常外联。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`opaque_binary_behavior_only`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 不含：OLE2 不透明容器，printable_ratio 为 0.0 且无有趣行为串，按静态边界禁止盲标 SG。
+- **落盘二进制精确校验**：`SHA-256 = 1b3577d4ef4e553995842f1feae47df6fce2a1e77893dbea2ce5a5135f248507` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/1b3577d4ef4e5539/1b3577d4ef4e553995842f1feae47df6fce2a1e77893dbea2ce5a5135f248507.msi)
+
+**实证复核摘要**：MSI 为 4.17 MB 的 OLE2 不透明容器，字节层仅能确认格式与哈希一致；内部 PE/CAB 与诱饵内容无法静态核验，证据口径须改为不透明二进制边界并剔除 SG 层。
+
+**本地磁盘实测证据锚点**：
+- 4,177,920 B、OLE2 复合文档魔数 d0cf11e0，SHA-256 与 MD 记录一致
+- printable_ratio 0.0、interesting_strings 为空，静态可见面仅为容器元数据与原始字符串池
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 声称的内嵌 PE/CAB 与 SG/HSDR/3B-Agent 三层可解表述与实测不符：printable_ratio 0.0、interesting_strings 为空，属不透明二进制，不得盲标 SG
+- ui_pwd_hits 命中 cvv 但 has_pwd_input=false，属二进制噪声，不构成密码框证据
+<!-- CLAUDE_AUDIT_END -->

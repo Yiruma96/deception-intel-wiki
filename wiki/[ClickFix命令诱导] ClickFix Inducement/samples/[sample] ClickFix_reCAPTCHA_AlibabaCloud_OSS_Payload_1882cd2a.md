@@ -1,22 +1,27 @@
 ---
 title: "ClickFix 假 Google reCAPTCHA 弹窗（滥用阿里云新加坡 OSS 托管二阶段 PowerShell 载荷实样）"
 type: sample_analysis
-track: "ClickFix"
-platform: "Windows"
+track: ClickFix命令诱导
+platform: Web
 family: "reCAPTCHA-ClickFix-AliOSS"
-sha256: "1882cd2a1c88983baf56c539f4957d36aae7f27d5339df7e97c03c807ce2cb79"
+sha256: 1882cd2a1c88983baf56c539f4957d36aae7f27d5339df7e97c03c807ce2cb79
 first_seen: "2024-11-07"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] ClearFake仿Google reCAPTCHA人机校验弹窗分步图文诱开终端粘贴命令.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] ClearFake仿Google reCAPTCHA人机校验弹窗分步图文诱开终端粘贴命令.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\1882cd2a1c88983b\1882cd2a1c88983baf56c539f4957d36aae7f27d5339df7e97c03c807ce2cb79.htm"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\1882cd2a1c88983baf56c539f4957d36aae7f27d5339df7e97c03c807ce2cb79.zip"
-attack_surface: ["Web-ClickFix-Clipboard", "Web-Cloud-OSS-Payload-Hosting"]
-coercion_mechanisms: ["google-recaptcha-modal-overlay", "dimmed-background-forced-steps"]
-evasion_techniques: ["alibaba-cloud-oss-whitelist-hosting", "hidden-textarea-execcommand-copy", "official-gstatic-recaptcha-logo-hotlink"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\1882cd2a1c88983b\\1882cd2a1c88983baf56c539f4957d36aae7f27d5339df7e97c03c807ce2cb79.htm"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\1882cd2a1c88983baf56c539f4957d36aae7f27d5339df7e97c03c807ce2cb79.zip"
+attack_surface: ["ClickFix-clipboard-lure", "cloud-OSS-payload-hosting"]
+coercion_mechanisms: ["fake-reCAPTCHA-verification", "dimmed-overlay-step-coercion"]
+evasion_techniques: ["trusted-cloud-OSS-hosting", "hidden-textarea-execCommand-copy", "hotlinked-gstatic-reCAPTCHA-logo"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_page: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] ClearFake仿Google reCAPTCHA人机校验弹窗分步图文诱开终端粘贴命令.md"
+deception_subtype: clickfix_clipboard_lure
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # ClickFix 假 Google reCAPTCHA 弹窗（滥用阿里云新加坡 OSS 托管二阶段 PowerShell 载荷实样）
 
 > **实测定位**：Wave 38 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -55,3 +60,27 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`google-recaptcha-modal-overlay`, `dimmed-background-forced-steps`
 - **对抗逃逸特征**：`alibaba-cloud-oss-whitelist-hosting`, `hidden-textarea-execcommand-copy`, `official-gstatic-recaptcha-logo-hotlink`
 - **分层落地判定**：`SG` 针对非 Google 域热链 `gstatic.com/recaptcha/api2/logo_48.png` 且绑定 `execCommand('copy')` 写入含公有云 OSS/Invoke-WebRequest 文本直接判黑；`page-tagger` 捕捉假 reCAPTCHA 弹窗含键盘组合键教学；`HSDR` 与 `3B-Agent` 在 `Win+R` / PowerShell 启动瞬间拦截公有云 `.txt` 远程内存执行。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`clickfix_clipboard_lure`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为 3,991 字节明文 HTML，Magic 字节与脚本尾部均完整可见，SG 静态规则层可直接命中隐藏 textarea 的 document.execCommand('copy') 剪贴板写入与假 reCAPTCHA 遮罩叠层逻辑，无需剔除静态层。
+- **落盘二进制精确校验**：`SHA-256 = 1882cd2a1c88983baf56c539f4957d36aae7f27d5339df7e97c03c807ce2cb79` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/1882cd2a1c88983b/1882cd2a1c88983baf56c539f4957d36aae7f27d5339df7e97c03c807ce2cb79.htm)
+
+**实证复核摘要**：该样本为 3,991 字节明文 HTML，字节级 SHA-256、文件大小与 Magic 均与落盘台账完全一致。页面以 dimmed 遮罩叠加假 Google reCAPTCHA 弹窗制造『先完成人机校验』的强迫式交互，并通过隐藏 textarea 与 document.execCommand('copy') 将命令静默写入剪贴板，属典型 ClickFix 剪贴板诱导链路。外链均指向阿里云新加坡 OSS 的 v2-sep-baba[.]txt，但该二阶段载荷本体未在 ground_truth 中取回，故原报告『PowerShell 载荷』与 Windows 平台属性只能作为待验证推断，静态可见范围仅限页面级诱骗字节。
+
+**本地磁盘实测证据锚点**：
+- 磁盘实测 SHA-256 为 1882cd2a1c88983baf56c539f4957d36aae7f27d5339df7e97c03c807ce2cb79，大小 3,991 字节，Magic 为 3c21444f43545950（即『<!DOCTYPE』），确证为明文 HTML 页面。
+- 页面尾部含 document[.]execCommand('copy') 与隐藏 textarea、点击后置 display=block 的 overlay/recaptchaPopup 遮罩层，构成典型的 ClickFix 假人机校验→剪贴板注入链路；has_pwd_input 实测为 false，无密码输入框。
+- 全页外链仅 3 条：hxxps://zip-store[.]oss-ap-southeast-1[.]aliyuncs[.]com/v2-sep-baba[.]txt 作为二阶段载荷托管，另有 hxxps://cdnjs[.]cloudflare[.]com 字体与 hxxps://www[.]gstatic[.]com/recaptcha/api2/logo_48[.]png 官方图标热链以增强可信度。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 原 MD 标题与正文称『二阶段 PowerShell 载荷实样』，但 ground_truth 仅含 3,991 字节的 htm 本体，未取回 hxxps://zip-store[.]oss-ap-southeast-1[.]aliyuncs[.]com/v2-sep-baba[.]txt 的内容，故 PowerShell 脚本属性与命令内容均无法字节级验证。
+- 原 MD 标注 platform 为 Windows，但落盘样本是浏览器渲染的 HTML 网页本身，ground_truth 中不存在任何 Windows 可执行体或 PowerShell 明文字节，目标平台判定缺少载荷侧佐证。
+<!-- CLAUDE_AUDIT_END -->

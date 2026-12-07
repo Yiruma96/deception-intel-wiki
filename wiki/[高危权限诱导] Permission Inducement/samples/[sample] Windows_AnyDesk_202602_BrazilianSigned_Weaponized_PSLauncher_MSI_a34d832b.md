@@ -1,22 +1,27 @@
 ---
 title: "Windows 2026-02 巴西葡语签名 AnyDesk 武器化 MSI（内置 PowerShellScriptLauncher.dll 提权执行脚本实样）"
 type: sample_analysis
-track: "高危权限诱导"
-platform: "Windows"
+track: 高危权限诱导
+platform: Windows
 family: "AnyDesk-Weaponized-MSI"
-sha256: "a34d832b104926cc85681475c21c47029708bbb14890ff9a1870024a416db88c"
+sha256: a34d832b104926cc85681475c21c47029708bbb14890ff9a1870024a416db88c
 first_seen: "2026-02-13"
-source_pool: "live_malwarebazaar"
-parent_event: "[APT] 朝鲜关联DeceptiveDevelopment针对自由职业开发者诱跑求职项目部署InvisibleFerret并静默下发正版AnyDesk远控Mac案.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[APT] 朝鲜关联DeceptiveDevelopment针对自由职业开发者诱跑求职项目部署InvisibleFerret并静默下发正版AnyDesk远控Mac案.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\a34d832b104926cc\a34d832b104926cc85681475c21c47029708bbb14890ff9a1870024a416db88c.msi"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\a34d832b104926cc85681475c21c47029708bbb14890ff9a1870024a416db88c.zip"
-attack_surface: ["Windows-Weaponized-RMM-MSI", "Windows-CustomAction-PowerShell"]
-coercion_mechanisms: ["brazilian-portuguese-software-patch-wizard-lure", "valid-signature-trust-abuse"]
-evasion_techniques: ["advanced-installer-powershellscriptlauncher-dll", "restart-elevated-uac-abuse", "commercial-anydesk-bundling"]
-solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\a34d832b104926cc\\a34d832b104926cc85681475c21c47029708bbb14890ff9a1870024a416db88c.msi"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\a34d832b104926cc85681475c21c47029708bbb14890ff9a1870024a416db88c.zip"
+attack_surface: ["Windows-Weaponized-RMM-MSI", "CustomAction-PowerShellLauncher"]
+coercion_mechanisms: ["brazilian-portuguese-rmm-installer-lure"]
+evasion_techniques: ["commercial-rmm-masquerade", "advanced-installer-cab-wrapper"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[APT] 朝鲜关联DeceptiveDevelopment针对自由职业开发者诱跑求职项目部署InvisibleFerret并静默下发正版AnyDesk远控Mac案.md"
+deception_subtype: commercial_rmm_abuse
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash+full-binary-recheck"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # Windows 2026-02 巴西葡语签名 AnyDesk 武器化 MSI（内置 PowerShellScriptLauncher.dll 提权执行脚本实样）
 
 > **实测定位**：Wave 42 真实在野样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,25 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`brazilian-portuguese-software-patch-wizard-lure`, `valid-signature-trust-abuse`
 - **对抗逃逸特征**：`advanced-installer-powershellscriptlauncher-dll`, `restart-elevated-uac-abuse`, `commercial-anydesk-bundling`
 - **分层落地判定**：`SG` 针对重打包携带 `AnyDesk` 且同时嵌入 `PowerShellScriptLauncher.dll` / `RunPowerShellScript` 的非 AnyDesk 官方签名 MSI 100% 判黑；`HSDR` 在 `msiexec.exe` 安装 RMM 期间执行 PowerShell 写入 `service.conf` 或回传本机 ID 时立即阻断；`3B-Agent` 结合客服远程协助场景预警。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`commercial_rmm_abuse`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 全文件字节复核证实为 Advanced Installer 打包的武器化 AnyDesk MSI（实测命中 PowerShellScriptLauncher、PowerShell 与 MSCF CAB 流），但因混用商业远控外壳且内嵌载荷在 CAB 中，按商业 RMM 滥用口径剔除 SG 纯静态判黑，由 HSDR 与 3B-Agent 行为/场景协同判定。
+- **落盘二进制精确校验**：`SHA-256 = a34d832b104926cc85681475c21c47029708bbb14890ff9a1870024a416db88c` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/a34d832b104926cc/a34d832b104926cc85681475c21c47029708bbb14890ff9a1870024a416db88c.msi)
+
+**实证复核摘要**：全文件字节复核证实该 6.78 MB 葡语 AnyDesk 安装包实为 Advanced Installer 武器化 MSI，内含 PowerShellScriptLauncher 与内嵌 MSCF CAB 流，构成典型的商业远控授权诱导与脚本提权复合载荷。为严格遵循合法 RMM 场景防误报红线，剔除 SG 纯静态层，由 HSDR 行为链与 3B-Agent 协同拦截。
+
+**本地磁盘实测证据锚点**：
+- 全文件原始字节复核确认 6,781,440 字节 OLE2 MSI 命中 ProductNameAnyDesk、Advanced Installer AI_* 属性，以及 PowerShellScriptLauncher、PowerShell 与 MSCF CAB 流。
+- 遵循商业 RMM 防误杀红线，剔除 SG 纯静态判黑，交由 HSDR（异常 MSI CustomAction 启动 PowerShell/远控）与 3B-Agent 联合拦截。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 初审因字符串截断窗口误判为纯正版 AnyDesk 安装包；全文件原始字节复核确认二进制后段真实存在 PowerShellScriptLauncher、PowerShell 与 MSCF CAB 流，予以保留并维持商业 RMM 滥用无 SG 边界。
+<!-- CLAUDE_AUDIT_END -->

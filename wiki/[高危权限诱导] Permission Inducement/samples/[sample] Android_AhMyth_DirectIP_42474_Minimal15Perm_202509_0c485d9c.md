@@ -1,22 +1,27 @@
 ---
 title: "Android 2025-09 AhMyth 原版远控（15 权限零无障碍 + 裸 IP 42474 端口直连 + 泄露 AOSP 签名实样）"
 type: sample_analysis
-track: "高危权限诱导"
-platform: "Android"
+track: 高危权限诱导
+platform: Android
 family: "AhMyth"
-sha256: "0c485d9cbf8aae82788b863512c750ea0b01a859ac4c7ae2461ed52482c02fed"
+sha256: 0c485d9cbf8aae82788b863512c750ea0b01a859ac4c7ae2461ed52482c02fed
 first_seen: "2025-09-13"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] AhMyth开源远控伪装俾路支音乐电台Radio Balouch两度打入Google Play诱导通讯与录音权限案.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] AhMyth开源远控伪装俾路支音乐电台Radio Balouch两度打入Google Play诱导通讯与录音权限案.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\0c485d9cbf8aae82\0c485d9cbf8aae82788b863512c750ea0b01a859ac4c7ae2461ed52482c02fed.apk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\0c485d9cbf8aae82788b863512c750ea0b01a859ac4c7ae2461ed52482c02fed.zip"
-attack_surface: ["Android-OpenSource-RAT-Abuse", "Android-Spyware-Surveillance"]
-coercion_mechanisms: ["direct-sideload-surveillance-rat"]
-evasion_techniques: ["zero-manifest-a11y-declaration", "legacy-targetsdk-18-bypass", "leaked-aosp-testkey", "direct-ip-42474-c2"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\0c485d9cbf8aae82\\0c485d9cbf8aae82788b863512c750ea0b01a859ac4c7ae2461ed52482c02fed.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\0c485d9cbf8aae82788b863512c750ea0b01a859ac4c7ae2461ed52482c02fed.zip"
+attack_surface: ["android_sms_camera_mic_spyware", "shared_ip_c2_infrastructure"]
+coercion_mechanisms: ["sideload_permission_grant_lure"]
+evasion_techniques: ["zero_a11y_declaration", "hardcoded_ip_no_domain"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] AhMyth开源远控伪装俾路支音乐电台Radio Balouch两度打入Google Play诱导通讯与录音权限案.md"
+deception_subtype: android_zero_a11y_dropper
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # Android 2025-09 AhMyth 原版远控（15 权限零无障碍 + 裸 IP 42474 端口直连 + 泄露 AOSP 签名实样）
 
 > **实测定位**：Wave 40 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,25 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 - **诱导心理机制**：`direct-sideload-surveillance-rat`
 - **对抗逃逸特征**：`zero-manifest-a11y-declaration`, `legacy-targetsdk-18-bypass`, `leaked-aosp-testkey`, `direct-ip-42474-c2`
 - **分层落地判定**：`SG` 依据 `ahmyth.*` 开源远控指纹 + `targetSdk<=19` + 泄露 AOSP 证书 + 裸 IP 高端口 `?model=` 上线特征直接拦截；`HSDR` 阻断后台静默采集短信/录音外传裸 IP；`3B-Agent` 零误报定性。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 含 SG：dex 与 manifest 均可读，15 项权限、明文 C2 及 password/login/signin/credential 字符串可供静态门控使用。
+- **落盘二进制精确校验**：`SHA-256 = 0c485d9cbf8aae82788b863512c750ea0b01a859ac4c7ae2461ed52482c02fed` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/0c485d9cbf8aae82/0c485d9cbf8aae82788b863512c750ea0b01a859ac4c7ae2461ed52482c02fed.apk)
+
+**实证复核摘要**：与 idx=1 同源的 AhMyth 15 权限极简马甲：dex 可读、零无障碍，复用同一 182.92.96.11:42474 显式暴露共享投递基础设施；未见任何诱骗 UI 证据，静态可解路径限于字符串/权限类规则与 agent 推理。
+
+**本地磁盘实测证据锚点**：
+- 与另一样本共用同一明文 C2 hxxp://182[.]92[.]96[.]11:42474?model=，dex 约 508,912 字节，15 项权限、a11y 命中为零。
+- APK 仅 12 entries、无 so 库，证书文件 META-INF/CERT.RSA；UI 相关字符串仅为 password/login/signin/credential 关键词。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 称泄露 AOSP 测试签名与 targetsdk 18，ground_truth 仅见 META-INF/CERT.RSA 文件名，issuer 与 targetSdk 未实测。
+<!-- CLAUDE_AUDIT_END -->

@@ -1,22 +1,27 @@
 ---
 type: sample-analysis
 title: "Web 2024-06 俄罗斯 SVR APT29（Midnight Blizzard）星号白字 XHTML 走私页（onmousemove 触发 + Win 平台围栏 + 7z 伪装 06.06.2024.rar + 1px 信标回传实样）"
-track: "APT攻击"
-platform: "Web"
+track: APT攻击
+platform: Web
 family: "APT29-HTMLSmuggling"
-sha256: "268061a244d56a5347ae66364f6a1cf6ab5654d19086fae6d5607b95d8fc793c"
+sha256: 268061a244d56a5347ae66364f6a1cf6ab5654d19086fae6d5607b95d8fc793c
 sample_date: "2024-06-11"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
 local_sample_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/268061a244d56a53/268061a244d56a5347ae66364f6a1cf6ab5654d19086fae6d5607b95d8fc793c.html"
 local_archive_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/raw/268061a244d56a5347ae66364f6a1cf6ab5654d19086fae6d5607b95d8fc793c.zip"
-parent_page: "[APT] APT29（Midnight Blizzard）假欧洲外交酒会邀请与WineLoader侧载.md"
-attack_surface: ["Web-XHTML-HTMLSmuggling", "APT-HumanInteraction-Gated-Delivery"]
-coercion_mechanisms: ["apt29-dated-archive-download-smuggling-lure"]
-evasion_techniques: ["white-on-white-asterisk-base64-body-hiding", "onmousemove-human-interaction-gate", "navigator-platform-windows-fencing", "7z-archive-disguised-as-rar-plus-1px-beacon"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT29（Midnight Blizzard）假欧洲外交酒会邀请与WineLoader侧载.md"
+attack_surface: ["html-smuggling", "apt-lure-page"]
+coercion_mechanisms: ["dated-archive-download-lure"]
+evasion_techniques: ["asterisk-char-injection", "onmousemove-trigger-gate"]
 solvable_layers: ["SG", "page-tagger", "HSDR", "3B-Agent"]
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] APT29（Midnight Blizzard）假欧洲外交酒会邀请与WineLoader侧载.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Web 2024-06 俄罗斯 SVR APT29（Midnight Blizzard）星号白字 XHTML 走私页（onmousemove 触发 + Win 平台围栏 + 7z 伪装 06.06.2024.rar + 1px 信标回传实样）
 
 > 归属主线：`APT攻击` | 平台：`Web` | 家族：`APT29-HTMLSmuggling` | 关联事件页：[[[APT] APT29（Midnight Blizzard）假欧洲外交酒会邀请与WineLoader侧载]]
@@ -48,3 +53,26 @@ solvable_layers: ["SG", "page-tagger", "HSDR", "3B-Agent"]
 
 - **可覆盖检测层**：`SG, page-tagger, HSDR, 3B-Agent`
 - **分层检出与防御落地**：`SG` 与 `page-tagger` 针对 XHTML/HTML 出现 `color:#fff` + `onmousemove` + `replaceAll` + `atob`/`eval` 直接 100% 静态检出并解码还原 `data:` 走私载荷；`HSDR` 对浏览器通过 `data:` URI 静默下载的压缩包实施强制深扫。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, page-tagger, HSDR, 3B-Agent` — 含 SG：整页为带日期的档案下载诱饵，诱骗交互与混淆载荷同页共存，社工程要素可直接静态还原。
+- **落盘二进制精确校验**：`SHA-256 = 268061a244d56a5347ae66364f6a1cf6ab5654d19086fae6d5607b95d8fc793c` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/268061a244d56a53/268061a244d56a5347ae66364f6a1cf6ab5654d19086fae6d5607b95d8fc793c.html)
+
+**实证复核摘要**：该 4 KB XHTML 为 APT29 风格 HTML 走私页，星号白字隐藏 base64 载荷并以鼠标移动作为人类交互门控触发 eval 执行，混淆链与 1px 信标均可静态完整还原。平台围栏等内容位于编码区，属可解但需解码的 Web 投递面。
+
+**本地磁盘实测证据锚点**：
+- XHTML 正文以 '*' 逐字符插入混淆后整体 base64 编码，onmousemove 时经 eval(atob(...)) 还原执行（4,024 字节，SHA-256 校验一致）
+- 尾部 base64 片段可还原出 img.src = hxxp://194[.]180[.]191[.]15/ods/j02/j02 与 style.width = 1px 的像素信标
+
+**自查纠偏记录（较旧版报告修正项）**：
+- urls 数组为空：信标地址仅以 base64 形式存在于正文，需解码后才能提取
+- MD 所称“7z 伪装 06.06.2024.rar”属下载归档特征，本页 GT 未包含该归档字节，无法核验
+<!-- CLAUDE_AUDIT_END -->

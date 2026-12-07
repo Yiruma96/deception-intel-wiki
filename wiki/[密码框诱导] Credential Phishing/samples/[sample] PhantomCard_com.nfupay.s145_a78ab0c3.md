@@ -7,13 +7,24 @@ track: 密码框诱导
 source: MalwareBazaar / ThreatFabric
 first_seen: "2025-07"
 analyzed_at: 2026-12-06
-analysis_depth: deep_manual
+analysis_depth: static_metadata_plus_beh_boundary
 ui_self_check: "受害者安装伪装为巴西银行卡防盗工具「Proteção Cartões（卡片保护）」的 PhantomCard APK 后，在假卡片安全检测页被诱导输入银行卡密码并将实体卡贴靠手机背面 NFC 感应区，实则通过 EmulationService/IsoDep 将芯片数据实时中继盗刷。"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\a78ab0c38fc97406\\a78ab0c38fc97406727e48f0eb5a803b1edb9da4a39e613f013b3c5b4736262f.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\a78ab0c38fc97406727e48f0eb5a803b1edb9da4a39e613f013b3c5b4736262f.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\a78ab0c38fc97406\\\\a78ab0c38fc97406727e48f0eb5a803b1edb9da4a39e613f013b3c5b4736262f.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\a78ab0c38fc97406727e48f0eb5a803b1edb9da4a39e613f013b3c5b4736262f.zip"
 sample_on_disk: true
+platform: Android
+source_pool: local_verified_archive
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] NFC欺诈幽灵NFUPay与PhantomCard与DevilNFC霸屏贴卡中继.md"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] NFC欺诈幽灵NFUPay与PhantomCard与DevilNFC霸屏贴卡中继.md"
+deception_subtype: web_credential_phishing
+attack_surface: ["NFC payment relay", "fake banking UI"]
+coercion_mechanisms: ["fake card protection lure", "tap-card credential entry"]
+evasion_techniques: ["app masquerading", "direct-IP C2"]
+solvable_layers: ["SG"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [深度样本剖析] PhantomCard / Proteção Cartões（`com.nfupay.s145` · `a78ab0c38fc9` · 巴西语“卡片保护”伪装与 `nfc.share` 商业中继框架实证）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -36,3 +47,26 @@ sample_on_disk: true
 
 - **“反欺诈安全保护”反讽伪装**：与意大利 `SuperCard X` 的 `Verifica Carta`（验证银行卡）如出一辙，巴西 `PhantomCard` 采用 `Proteção Cartões`（保护银行卡）作为心理诱饵，精准利用用户担心被盗刷的焦虑促使其主动贴卡与输密。
 - **跨家族共性特征锚定（SG + `page-tagger`）**：无论前端品牌换壳为 `Verifica Carta`、`GhostNFC Cliente` 还是 `Proteção Cartões`，底层均暴露「随机乱敲自签/Debug 证书 + `NFC_PREFERRED_PAYMENT_INFO` / `HostApduService` (`nfc.share` / `io.dxpay.remotenfc`) + 前台索要银行卡 PIN 与贴卡动作」三大硬特征，端侧智能体可统一泛化拦截整个 NFC 中继木马谱系。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`web_credential_phishing`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG` — 是：字符串含 password、login、bank、webview 等假银行页面文案及直连 IP 后端，属 SG 层可覆盖的 UI 文本欺骗信号。
+- **落盘二进制精确校验**：`SHA-256 = a78ab0c38fc97406727e48f0eb5a803b1edb9da4a39e613f013b3c5b4736262f` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//a78ab0c38fc97406//a78ab0c38fc97406727e48f0eb5a803b1edb9da4a39e613f013b3c5b4736262f.apk)
+
+**实证复核摘要**：该 PhantomCard 样本（SHA-256 a78ab0c3…）伪装为巴西银行卡保护工具，具备 NFC 中继权限链与 WebView 假页面文案，属于凭证诱导类恶意 Android 样本。审计仅基于 ground_truth 的清单与字符串级实测，未做代码级行为验证，证据边界为 static_metadata_plus_beh_boundary。
+
+**本地磁盘实测证据锚点**：
+- APK 约 2.2MB、763 entries、单 classes.dex，清单声明 BIND_NFC_SERVICE、NFC、NFC_PREFERRED_PAYMENT_INFO、DUMP 等权限，并命中 AccessibilityService、AccessibilityNodeInfo。
+- 字符串含 password、login、bank、webview 及 hxxp://154[.]205[.]156[.]112//baxi/b/?step=cartao-aproximado 等后端端点，支持“假银行页面诱导贴卡”的判断。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 声称 analysis_depth=deep_manual，并给出 EmulationService、IsoDep 等类级细节；但 ground_truth 未提供 total_dex_bytes 与类级实测，独立审计只能确认到静态元数据与行为边界，无法复核该深度。
+- CRED_NO_OVERLAY 提示本样本并非覆盖层钓鱼；deception_subtype 应采用 WebView 假页面口径（web_credential_phishing），而非 mobile_banking_overlay。
+<!-- CLAUDE_AUDIT_END -->

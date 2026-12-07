@@ -3,19 +3,26 @@ title: "[sample] Anubis 2025 (wocwvy.czyxoxmbauu.slsa / c7411c0d) Chrome更新�
 category: "[高危权限诱导] Permission Inducement"
 date: "2026-12-06"
 family: "Anubis"
-platform: "Android"
-sha256: "c7411c0daff520468c3accff4318076a66034b2d14cbae08a5d3ecec2c6ce9ed"
+platform: Android
+sha256: c7411c0daff520468c3accff4318076a66034b2d14cbae08a5d3ecec2c6ce9ed
 package: "wocwvy.czyxoxmbauu.slsa"
-parent_event: "../[事件] Anubis伪装工具应用上架商店诱开无障碍并劫持数百金融覆盖层.md"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Anubis__c7411c0daf.apk"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Anubis伪装工具应用上架商店诱开无障碍并劫持数百金融覆盖层.md"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\无障碍权限诱导攻击\\\\datasets\\\\android\\\\样本库\\\\恶意样本\\\\Anubis__c7411c0daf.apk"
 local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\Anubis__c7411c0daf"
 sample_on_disk: true
-attack_surface: ["android_accessibility", "android_usage_stats", "android_overlay", "android_sms_call_mic"]
-coercion_mechanisms: ["1s_infinite_silent_a11y_jump_loop", "non_cancelable_usage_access_scare_dialog", "auto_click_self_grant_in_settings", "anti_uninstall_home_kickback"]
-evasion_techniques: ["immediate_icon_hiding", "brand_mismatch_chrome_vs_android_security", "blank_a11y_description"]
-solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+attack_surface: ["android_accessibility_overlay", "android_sms_otp_interception"]
+coercion_mechanisms: ["usage_access_scare_dialog", "a11y_self_grant_loop"]
+evasion_techniques: ["randomized_package_name", "icon_hiding"]
+solvable_layers: ["SG", "HSDR", "3B-Agent"]
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Anubis伪装工具应用上架商店诱开无障碍并劫持数百金融覆盖层.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] Anubis 2025 (wocwvy.czyxoxmbauu.slsa / c7411c0d) Chrome更新自禁图标+1秒循环静默跳无障碍与自点击勾选防卸载逆向剖析
 
 ## 1. 样本元数据与本地落盘路径
@@ -42,3 +49,26 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 
 ## 4. 面向检测体系的分层可解决性与评审边界
 - **四层高置信全覆盖（✅）**：268 KB 极简无界面包 + 9 项全量隐私/悬浮窗权限 + 1 秒级后台重跳循环 + `Chrome 更新` vs `Android Security` 身份错配，SG 与 HSDR 均可秒级拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — DEX 命中 login/bank/webview 等 UI 文案串并具备 SYSTEM_ALERT_WINDOW 悬浮层能力，存在 SG 可判文本面。
+- **落盘二进制精确校验**：`SHA-256 = c7411c0daff520468c3accff4318076a66034b2d14cbae08a5d3ecec2c6ce9ed` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//无障碍权限诱导攻击//datasets//android//样本库//恶意样本//Anubis__c7411c0daf.apk)
+
+**实证复核摘要**：实测 268,344 字节单 DEX 无壳 APK，其权限与字符串证据确证为无障碍+悬浮层+短信/录音采集的 Android 银行木马；'1 秒静默跳转'等行为细节属动态观测，静态未逐指令复核。
+
+**本地磁盘实测证据锚点**：
+- 清单含 BIND_ACCESSIBILITY_SERVICE、SYSTEM_ALERT_WINDOW、READ/RECEIVE/SEND/WRITE_SMS、RECORD_AUDIO、PACKAGE_USAGE_STATS 等 23 项权限，与无障碍+悬浮层+短信窃取链吻合
+- DEX 命中 login/bank/webview、AccessibilityNodeInfo、MediaProjection，且回连 URL 含 hxxp://en[.]utrace[.]de 等域名
+
+**自查纠偏记录（较旧版报告修正项）**：
+- '1 秒循环静默跳转/自点击勾选/图标自禁'等细节属动态观测，GT 静态清单不可直接证实
+- 批注 DUP_PKG_CLUSTER 提示该样本与同包名簇重复，需在语料层去重
+<!-- CLAUDE_AUDIT_END -->

@@ -22,7 +22,7 @@
 
 | 家族 / 实测包名 | SHA-256 | 静态逆向提取的高危权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |
-| 专题逆向实证 | `—` | 静态解包与代码/载荷逆向实证 | [查看完整逆向](./samples/%5Bsample%5D%20%E5%9C%A8%E9%87%8E%E6%B6%89%E8%AF%88APK%E4%BB%A3%E7%A0%81%E7%BA%A7%E9%80%86%E5%90%91%E5%AE%9E%E8%AF%81_FeiQQ%E4%B8%8ENHNCapital.md) |
+| 专题逆向实证 | `—` | 静态解包与代码/载荷逆向实证 | [查看完整逆向](./samples/%5B%E6%96%87%E7%8C%AE%E5%AE%9E%E8%AF%81%5D%20%E5%9C%A8%E9%87%8E%E6%B6%89%E8%AF%88APK%E4%BB%A3%E7%A0%81%E7%BA%A7%E9%80%86%E5%90%91%E5%AE%9E%E8%AF%81_FeiQQ%E4%B8%8ENHNCapital.md) |
 
 ### 汇聚信源与样本
 * [GitHub AtsermyyRE: com.FeiQQ.FeiQQ 逆向剖析](https://github.com/aalmaz1/AtsermyyRE)

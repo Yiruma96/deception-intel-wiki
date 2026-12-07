@@ -1,22 +1,27 @@
 ---
 title: "Web 2025-07 AiTM 全视口 foreignObject-iframe SVG（伪装 CMS/LCP 注释 + 315ms 延迟定向钓鱼实样）"
 type: sample_analysis
-track: "密码框诱导"
-platform: "Web"
+track: 密码框诱导
+platform: Web
 family: "AiTM-SVG-Iframe-Kit"
-sha256: "956e28af0e42c6ddbf818bbe15d8b80d38ed2a195cabf2c32e2e32287e60a3e4"
+sha256: 956e28af0e42c6ddbf818bbe15d8b80d38ed2a195cabf2c32e2e32287e60a3e4
 first_seen: "2025-07-30"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] EvilProxy 反向代理AiTM绕过M365高管MFA与绑定验证器接管.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] EvilProxy 反向代理AiTM绕过M365高管MFA与绑定验证器接管.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\956e28af0e42c6dd\956e28af0e42c6ddbf818bbe15d8b80d38ed2a195cabf2c32e2e32287e60a3e4.svg"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\956e28af0e42c6ddbf818bbe15d8b80d38ed2a195cabf2c32e2e32287e60a3e4.zip"
-attack_surface: ["Web-SVG-ForeignObject-AiTM", "Web-FullViewport-Iframe-Phish"]
-coercion_mechanisms: ["targeted-enterprise-email-prefill", "seamless-fullscreen-aitm-portal"]
-evasion_techniques: ["fake-cms-lcp-base64-comments", "fake-xss-sanitizer-comment", "315ms-settimeout-delay", "percent-encoded-c2-url"]
-solvable_layers: ["SG", "page-tagger", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\956e28af0e42c6dd\\956e28af0e42c6ddbf818bbe15d8b80d38ed2a195cabf2c32e2e32287e60a3e4.svg"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\956e28af0e42c6ddbf818bbe15d8b80d38ed2a195cabf2c32e2e32287e60a3e4.zip"
+attack_surface: ["SVG-iframe-smuggling", "AiTM-portal"]
+coercion_mechanisms: ["targeted-enterprise-prefill"]
+evasion_techniques: ["percent-encoded-C2", "fake-source-comments"]
+solvable_layers: ["page-tagger", "3B-Agent"]
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] EvilProxy 反向代理AiTM绕过M365高管MFA与绑定验证器接管.md"
+deception_subtype: web_credential_phishing
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Web 2025-07 AiTM 全视口 foreignObject-iframe SVG（伪装 CMS/LCP 注释 + 315ms 延迟定向钓鱼实样）
 
 > **实测定位**：Wave 37 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -55,3 +60,25 @@ solvable_layers: ["SG", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`targeted-enterprise-email-prefill`, `seamless-fullscreen-aitm-portal`
 - **对抗逃逸特征**：`fake-cms-lcp-base64-comments`, `fake-xss-sanitizer-comment`, `315ms-settimeout-delay`, `percent-encoded-c2-url`
 - **分层落地判定**：`SG` 针对 `.svg` 出现 `<foreignObject><iframe style="width:100vw;height:100vh">` + `decodeURIComponent` 延迟赋值 `iframe.src` 设立零误报强特征，且显式忽略 XML/JS 注释中的“防 XSS/优化 LCP”自证话术；`page-tagger` 穿透 `file://` 本地 SVG 内嵌跨域 `iframe` 识别密码框与企业品牌克隆；`3B-Agent` 对“本地 SVG 载体 + 全屏跨域登录 `iframe` + 伪良性注释”实施 100% 拦截（同时针对此类注释注入做好提示词防污染隔离）。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`web_credential_phishing`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`page-tagger, 3B-Agent` — SVG 无静态密码框文本，iframe 内容运行时注入，SG 难以直接命中，需渲染后页面判定。
+- **落盘二进制精确校验**：`SHA-256 = 956e28af0e42c6ddbf818bbe15d8b80d38ed2a195cabf2c32e2e32287e60a3e4` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/956e28af0e42c6dd/956e28af0e42c6ddbf818bbe15d8b80d38ed2a195cabf2c32e2e32287e60a3e4.svg)
+
+**实证复核摘要**：1079 字节 SVG 通过全视口 foreignObject-iframe 在 315ms 后加载百分号编码的 AiTM 站点并预填企业邮箱，属定向网页凭据钓鱼投递件；文件全明文可读，结论为深字节验证。
+
+**本地磁盘实测证据锚点**：
+- SVG 以全视口 foreignObject-iframe 在 315ms 后加载百分号编码地址，解码为 hxxps://antech-co[.]uk/?fae...&email=，并预填硬编码企业邮箱参数。
+- 文件仅 1079 字节、printable_ratio=1[.]0，含伪造 CMS/LCP 的 Base64 注释与伪 XSS 清洗注释。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- ground_truth.urls 为空，C2 地址以百分号编码藏在脚本中，需解码才可见。
+<!-- CLAUDE_AUDIT_END -->

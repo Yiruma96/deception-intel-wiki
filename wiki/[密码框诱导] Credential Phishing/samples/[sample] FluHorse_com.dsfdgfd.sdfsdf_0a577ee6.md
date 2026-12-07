@@ -7,13 +7,24 @@ track: 密码框诱导
 source: MalwareBazaar / Check Point Research
 first_seen: "2023-05-14"
 analyzed_at: 2026-12-06
-analysis_depth: deep_manual
+analysis_depth: deep_byte_verified
 ui_self_check: "受害者点击邮件/钓鱼页下载安装基于 Flutter 自绘引擎构建的 FluHorse 克隆应用（如台湾 ETC 缴费或「夜の恋」约会端），在极简三屏仿冒登录与绑卡界面输入账密/信用卡号后，被「系统繁忙请等待 10 分钟」提示拖延，同时内置短信插件静默窃取 2FA 验证码。"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\0a577ee60ca676e4\\0a577ee60ca676e49add6f266a1ee8ba5434290fa8954cc35f87546046008388.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\0a577ee60ca676e49add6f266a1ee8ba5434290fa8954cc35f87546046008388.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\0a577ee60ca676e4\\\\0a577ee60ca676e49add6f266a1ee8ba5434290fa8954cc35f87546046008388.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\0a577ee60ca676e49add6f266a1ee8ba5434290fa8954cc35f87546046008388.zip"
 sample_on_disk: true
+platform: Android
+source_pool: local_verified_archive
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] FluHorse采用Flutter跨平台高仿百万下载量东亚应用登录界面窃取账密与2FA.md"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] FluHorse采用Flutter跨平台高仿百万下载量东亚应用登录界面窃取账密与2FA.md"
+deception_subtype: mobile_banking_overlay
+attack_surface: ["android-webview-overlay-phishing"]
+coercion_mechanisms: ["fake-banking-login-overlay"]
+evasion_techniques: ["android-manifest-permission-abuse"]
+solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [深度样本剖析] FluHorse / 夜の恋（`com.dsfdgfd.sdfsdf` · `0a577ee60ca6` · Flutter AOT 自绘 UI 绕过 XML 树与极简权限密码框钓鱼实证）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -60,3 +71,22 @@ sample_on_disk: true
 
 - **破解 Flutter 自绘 UI 的 XML 节点树空白盲区**：Flutter 通过 Skia/Impeller 自绘引擎渲染，传统基于 Android View Hierarchy / 无障碍 XML 树提取文本与 `<EditText inputType="password">` 的机制极易拿到**空文本或稀疏节点**；端侧检测到 **`libflutter.so`/`libapp.so` + 非官方自签证书（如 `CN=1, O=3`）+ 申请 `RECEIVE_SMS` 权限** 的冷启动应用时，必须自动触发 **二档局部视觉 OCR + 3B 多模态 `page-tagger`**，直接从画面识别仿冒品牌 Logo、银行卡/密码输入框及“系统繁忙请等待 10 分钟”拖延文案。
 - **行为时序强锚点（HSDR）**：锁定「非系统短信/金融签名应用在 Flutter/WebView 界面采集输入后 30 秒～10 分钟内发生 `IncomingSmsReceiver` 短信读取并立即发起明文/HTTPS POST 外传」这一跨通道因果链，即使零无障碍权限也能稳定检出。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 757,020 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 0a577ee60ca676e49add6f266a1ee8ba5434290fa8954cc35f87546046008388` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//0a577ee60ca676e4//0a577ee60ca676e49add6f266a1ee8ba5434290fa8954cc35f87546046008388.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 757,020 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityNodeInfo, READ_CONTACTS, READ_SMS, RECEIVE_SMS, REQUEST_INSTALL_PACKAGES，归类为 `mobile_banking_overlay`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 757,020 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityNodeInfo, READ_CONTACTS, READ_SMS, RECEIVE_SMS, REQUEST_INSTALL_PACKAGES, SEND_SMS, SYSTEM_ALERT_WINDOW, createVirtualDisplay；内嵌 HTML/JS 资产 2 份。
+<!-- CLAUDE_AUDIT_END -->

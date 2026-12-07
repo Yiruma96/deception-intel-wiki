@@ -32,6 +32,3 @@ Atomic窃密木马伪装热门办公与设计软件磁盘映像，启动后调�
 
 ### 实测在野样本逆向剖析（直接挂载）
 - [[samples/[sample] macOS_FakeSafari652_2024Dec_10MBBrowserUpdateDMG_748581bf|[sample] macOS_FakeSafari652_2024Dec_10MBBrowserUpdateDMG_748581bf（2024-12-17 仿苹果原生Safari浏览器更新Safari_6.52.dmg：10.7MB无公证DMG违背Safari仅随系统更新铁律）]]（`sha256:748581bf2586` · 本地实样已落盘）
-- [[samples/[sample] macOS_FakeAdobeDownloader_2025Jan_DMG_1dbf354d|[sample] macOS_FakeAdobeDownloader_2025Jan_DMG_1dbf354d（2025-01-20 仿Adobe官方下载器Adobe.Downloader.dmg：3.34MB无公证DMG诱骗设计创意人员绕过Gatekeeper）]]（`sha256:1dbf354dc194` · 本地实样已落盘）
-- [[samples/[sample] macOS_AMOS_ClearFake_CompromisedSiteUpdateDMG_a40d6530|[sample] macOS_AMOS_ClearFake_CompromisedSiteUpdateDMG_a40d6530（ClearFake水坑跨平台分流AMOS实样Update.dmg：1.91MB假浏览器更新磁盘映像诱导Mac访客挂载窃密）]]（`sha256:a40d65307e67` · 本地实样已落盘）
-- [[samples/[sample] macOS_AMOS_2025May_FakeGoogleChrome7262_DMG_0fd29654|[sample] macOS_AMOS_2025May_FakeGoogleChrome7262_DMG_0fd29654（2025-05-20 AMOS仿Chrome浏览器Google_Chrome_7.26.2.dmg：虚构版本号+1.23MB无公证DMG诱骗更新窃密）]]（`sha256:0fd29654721c` · 本地实样已落盘）

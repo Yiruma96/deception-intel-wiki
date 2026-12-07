@@ -3,20 +3,27 @@ title: "[sample] Sova (com.card.gift / f3fc80a8) 仿PancakeSwap去中心化钱�
 category: "[密码框诱导] Credential Phishing"
 date: "2026-12-06"
 family: "Sova"
-platform: "Android"
-sha256: "f3fc80a8793e60a901da44b9ab315931699e64a4f3eddb8aba839fe860de46dc"
+platform: Android
+sha256: f3fc80a8793e60a901da44b9ab315931699e64a4f3eddb8aba839fe860de46dc
 package: "com.card.gift"
-parent_event: "../[事件] Sova_v5防卸载Cookie窃取与勒索加密Android银行木马.md"
-local_sample_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\f3fc80a8793e60a9\f3fc80a8793e60a901da44b9ab315931699e64a4f3eddb8aba839fe860de46dc.apk"
-local_archive_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\f3fc80a8793e60a901da44b9ab315931699e64a4f3eddb8aba839fe860de46dc.zip"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] Sova_v5防卸载Cookie窃取与勒索加密Android银行木马.md"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\f3fc80a8793e60a9\\f3fc80a8793e60a901da44b9ab315931699e64a4f3eddb8aba839fe860de46dc.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\f3fc80a8793e60a901da44b9ab315931699e64a4f3eddb8aba839fe860de46dc.zip"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\Sova__f3fc80a879"
 sample_on_disk: true
-attack_surface: ["android_accessibility", "android_overlay", "android_device_admin", "android_notification_listener", "android_crypto_wallet_phishing"]
-coercion_mechanisms: ["animated_cursor_fake_settings_html", "dead_reject_button_dark_pattern", "js_bridge_finish_inject_jump", "softened_scanner_a11y_description", "trapped_lure_loop_on_refusal"]
-evasion_techniques: ["brand_impersonation_pancakeswap_and_chrome", "dynamic_dex_loader", "npci_otp_regex_rules", "multi_locale_lure_strings"]
+attack_surface: ["android-overlay-phishing", "accessibility-credential-harvest"]
+coercion_mechanisms: ["fake-banking-login-overlay"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+track: 密码框诱导
+source_pool: live_malwarebazaar
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Sova_v5防卸载Cookie窃取与勒索加密Android银行木马.md"
+deception_subtype: mobile_banking_overlay
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] Sova (`com.card.gift` / `f3fc80a8`) 仿 PancakeSwap 去中心化钱包 + 动画鼠标高仿系统设置 HTML 与死链 `Reject` 按钮逆向剖析
 
 ## 1. 样本元数据与本地落盘路径
@@ -42,3 +49,22 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 ## 3. 面向检测体系的分层可解决性与评审边界
 
 - **四层高置信全覆盖（✅）**：SG 命中 `com.card.gift` 伪装 `PancakeSwap` + 44 项权限 + `Android Debug` 签名 + 离线 `unique.html`/`chrome.html` 与 `npci_otp_rules.json`；`page-tagger` + `HSDR` + `3B-Agent` 在 `AccessibilityGuideActivity` 假 Chrome 更新教学页及拒权死困闭环处零延迟拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（2 DEX, 1,881,092 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = f3fc80a8793e60a901da44b9ab315931699e64a4f3eddb8aba839fe860de46dc` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/f3fc80a8793e60a9/f3fc80a8793e60a901da44b9ab315931699e64a4f3eddb8aba839fe860de46dc.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（2 个 DEX 共 1,881,092 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES, READ_CONTACTS，归类为 `mobile_banking_overlay`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 2 个未加壳 DEX（总计 1,881,092 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES, READ_CONTACTS, READ_SMS, RECEIVE_SMS, REQUEST_INSTALL_PACKAGES；内嵌 HTML/JS 资产 4 份。
+<!-- CLAUDE_AUDIT_END -->

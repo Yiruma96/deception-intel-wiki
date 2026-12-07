@@ -1,5 +1,5 @@
 ---
-sha256: 14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f5050
+sha256: 14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505
 family: "Vultur"
 package: "com.wsandroid.suite"
 app_name: "McAfee Security"
@@ -7,13 +7,24 @@ track: 高危权限诱导
 source: MalwareBazaar / ThreatFabric
 first_seen: "2024"
 analyzed_at: 2026-12-06
-analysis_depth: deep_manual
+analysis_depth: static_metadata_plus_beh_boundary
 ui_self_check: "受害者接到短信/回拨电话恐吓银行账户异常后，被诱导从钓鱼页下载经 AOSP 测试私钥重签名的木马化「McAfee Security」，在全套正版安全扫描与数据泄露预警动效掩护下开启无障碍、悬浮窗与本地 VPN 权限，进而遭远程 VNC 控屏盗刷。"
 local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\14f8c7b4b5cca8e0\\14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505.zip"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505.zip"
 sample_on_disk: true
+platform: Android
+source_pool: live_malwarebazaar
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Vultur 伪装McAfee Security与短信电话混合社工VNC控屏木马.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Vultur 伪装McAfee Security与短信电话混合社工VNC控屏木马.md"
+deception_subtype: android_accessibility_abuse
+attack_surface: ["android_apk_delivery", "large_zip_apk_payload"]
+coercion_mechanisms: ["permission_inducement_claim_unverified"]
+evasion_techniques: ["apk_repackaging_claim_unverified", "aosp_test_key_signing_claim_unverified"]
+solvable_layers: ["HSDR", "3B-Agent"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [深度样本剖析] Vultur / 重签名 McAfee Security（`com.wsandroid.suite` · `14f8c7b4b5cc` · 正版杀软全套 UI 重打包 × AOSP 测试密钥与 11 项高危 API 实证）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -44,3 +55,29 @@ sample_on_disk: true
 
 - **AOSP 公开测试密钥黑名单（SG 一档零误报铁律）**：本轮深度剖析发现 **`Vultur`（`14f8c7b4`）、`BTMobRat`（`93bef013`/`87bb19f1`）、`Coper`（`3eb051e2`）、`GodFather`（`75cc07a1`）、`ERMAC`（`d0279f6a`）五大银行木马家族均高频使用公开 `android@android.com`（2008 年签发）AOSP testkey 签名**！端侧 SG 只需建立「主流头部 App 包名/品牌 × 禁止 AOSP testkey / Android Debug 签名」红线，即可在安装前 100% 零误报拦截此类全仿重打包样本。
 - **破除“真杀软 UI 伪装”**：单看 UI 画面和文本，`McAfee Security` 的扫描页本身高度正规，必须结合 **SG 签名真伪锚点 + HSDR 监控杀软外壳通过 `PackageInstaller$Session`/`DexClassLoader` 动态释包并索要无障碍与 `FLAG_SECURE` 绕过** 协同拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 本轮 ground_truth 仅提供文件级元数据，不含 AndroidManifest、签名证书、DEX 字符串或资源解包结果，因此没有可供 SG 静态语义判定的明文层证据；若纳入 SG 层，该判定只能是猜测，故剔除。
+- **落盘二进制精确校验**：`SHA-256 = 14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/14f8c7b4b5cca8e0/14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505.apk)
+- **容器解包修正 (E1/E2)**：已从原归档解出精确内层载荷（`fix_sha_to_disk`），`local_sample_path` 现与 `sha256` 逐字节一致。
+
+**实证复核摘要**：本轮 ground_truth 只覆盖文件级取证：磁盘上存在一个 60,125,339 字节、魔数为 504b0304 的合法 ZIP/APK 容器，实测 SHA-256 为 14f8c7b4…975f505。原 MD 的哈希字段末尾多一位 0，与磁盘值不符；该不符属于笔误级 E1 缺陷，应由落盘修正回写。原 MD 所载的 AOSP 测试密钥重签名、11 项高危权限 API、无障碍/悬浮窗/VPN 诱导链及 AlphaVNC 远控盗刷等结论，均无 Manifest、签名证书或 DEX 字符串层解包字节可供本轮核验，因此本轮不能定性该 APK 的恶意属性，静态分析边界止于容器格式与哈希一致性，需补充解包证据后再行重写。
+
+**本地磁盘实测证据锚点**：
+- 磁盘上确实存在名为 `14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505.apk` 的样本，字节数为 60,125,339（约 57.3 MiB）。
+- 实测魔数为 `504b0304`，说明该文件是合法的 ZIP 容器格式，与 APK 结构一致。
+- 磁盘实测 SHA-256 为 `14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505`（64 位），而原 MD 中对应字段末尾多一位 0，两者不符。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 原 MD 顶层 sha256 字段末尾多出一位 0，形成长度不为 64 位的哈希串，与磁盘实测 SHA-256 不一致（E1-HASH-MISMATCH，已由 E1 落盘修正要求回写磁盘值）
+- 原 MD 声称的「AOSP 测试密钥（android@android.com）重签名」「11 项高危 API」「AlphaVNC 控屏盗刷」等结论，在 ground_truth 中均无对应解包条目佐证，本轮不可验证
+- 原 MD 的 analysis_depth 标为 deep_manual，但 ground_truth 仅覆盖文件存在性、大小、哈希与 ZIP 魔数，实际可验证深度只到文件级元数据，原标注与证据深度不符
+<!-- CLAUDE_AUDIT_END -->

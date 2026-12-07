@@ -1,22 +1,27 @@
 ---
 type: sample-analysis
 title: "Windows 2026-03 巴基斯坦 APT36（Transparent Tribe）5.35 MB 自包含武器化表格 .xls（xl/embeddings 内暗藏双 ZIP + 5.23 MB RAR5 + Shell.Application.CopyHere 离线释放实样）"
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "APT36-SelfContainedOLE-Excel"
-sha256: "26b8ea7bb37f273ac6d64b175fcf3f97c247a4f6f89b3dd77c279acbf443867f"
+sha256: 26b8ea7bb37f273ac6d64b175fcf3f97c247a4f6f89b3dd77c279acbf443867f
 sample_date: "2026-03-07"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
 local_sample_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/26b8ea7bb37f273a/26b8ea7bb37f273ac6d64b175fcf3f97c247a4f6f89b3dd77c279acbf443867f.xls"
 local_archive_path: "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/raw/26b8ea7bb37f273ac6d64b175fcf3f97c247a4f6f89b3dd77c279acbf443867f.zip"
-parent_page: "[APT] Transparent Tribe APT36监控招标邮件ISO镜像诱双击LNK落ObliqueRAT.md"
-attack_surface: ["Windows-Excel-VBA-Macro", "APT-Offline-SelfContained-Dropper"]
-coercion_mechanisms: ["south-asian-defense-or-govt-excel-macro-lure"]
-evasion_techniques: ["zip-and-rar5-archives-disguised-as-ooxml-oleobjects", "shell-application-copyhere-zero-network-extraction", "underscore-obfuscated-ooxml-internal-path"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Transparent Tribe APT36监控招标邮件ISO镜像诱双击LNK落ObliqueRAT.md"
+attack_surface: ["excel-ooxml-container", "embedded-archive-objects"]
+coercion_mechanisms: ["defense-tender-excel-lure", "macro-enable-pressure"]
+evasion_techniques: ["self-contained-offline-dropper", "embedded-zip-rar-payload"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Transparent Tribe APT36监控招标邮件ISO镜像诱双击LNK落ObliqueRAT.md"
+deception_subtype: office_macro_or_template
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # Windows 2026-03 巴基斯坦 APT36（Transparent Tribe）5.35 MB 自包含武器化表格 .xls（xl/embeddings 内暗藏双 ZIP + 5.23 MB RAR5 + Shell.Application.CopyHere 离线释放实样）
 
 > 归属主线：`APT攻击` | 平台：`Windows` | 家族：`APT36-SelfContainedOLE-Excel` | 关联事件页：[[[APT] Transparent Tribe APT36监控招标邮件ISO镜像诱双击LNK落ObliqueRAT]]
@@ -48,3 +53,26 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 
 - **可覆盖检测层**：`SG, HSDR, 3B-Agent`
 - **分层检出与防御落地**：`SG` 深度校验 OOXML `embeddings/oleObject*.bin` 真实魔数，凡伪装 OLE 对象实为 ZIP/RAR5 归档并伴随 `vbaProject.bin` 含 `CopyHere` 直接 100% 静态判黑；`HSDR` 阻断 `EXCEL.EXE` 调用 `Shell.Application` 向临时目录释放并执行可执行载荷。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`office_macro_or_template`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 含 SG：OOXML 内嵌对象结构可静态核查，但本轮未提取归档路径与宏串，信号有限。
+- **落盘二进制精确校验**：`SHA-256 = 26b8ea7bb37f273ac6d64b175fcf3f97c247a4f6f89b3dd77c279acbf443867f` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/26b8ea7bb37f273a/26b8ea7bb37f273ac6d64b175fcf3f97c247a4f6f89b3dd77c279acbf443867f.xls)
+
+**实证复核摘要**：5.35 MB OOXML 容器零 dex、无外联，符合自包含离线投放器的体积与结构侧写；但 CopyHere 调用与内嵌 ZIP/RAR5 未在实测中体现。静态深度止于容器元数据层。
+
+**本地磁盘实测证据锚点**：
+- 实测 5,353,494 字节、PK 魔数 OOXML、15 个条目、dex_count=0，体积与自包含投放器描述相符。
+- urls 为空、packer_hits 为空，未见外联与加壳证据，方向与离线释放一致。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 所述 Shell.Application.CopyHere 与双 ZIP/RAR5 内嵌路径未出现在 ground_truth 字节结果中
+- ground_truth 仅给 15 个条目计数，未列出 xl/embeddings 具体路径，内嵌归档结构无法确证
+<!-- CLAUDE_AUDIT_END -->

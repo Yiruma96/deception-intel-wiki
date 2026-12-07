@@ -1,23 +1,28 @@
 ---
 title: "APT 2024-04 UAC-0050（首次入库组织）乌克兰法律索赔函双扩展名 LNK Форма претензії.chm.lnk（双载荷拉取 RemcosRAT 实样）"
 type: sample-analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "UAC0050-UkrainianClaim-LNK"
-sha256: "2e7aa640b2da6d9350afba1b8ad0b65bc85ac335dde42f08cd540da8580e2a78"
+sha256: 2e7aa640b2da6d9350afba1b8ad0b65bc85ac335dde42f08cd540da8580e2a78
 first_seen: "2024-04-05"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\2e7aa640b2da6d93\2e7aa640b2da6d9350afba1b8ad0b65bc85ac335dde42f08cd540da8580e2a78.lnk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\2e7aa640b2da6d9350afba1b8ad0b65bc85ac335dde42f08cd540da8580e2a78.zip"
-parent_page: "[APT] TAG-110 UAC-0063 中亚政务Word宏文档与HATVIBE定向渗透.md"
-attack_surface: ["Windows-LNK-PowerShell-Execution", "Targeted-Ukrainian-Legal-Spearphishing"]
-coercion_mechanisms: ["ukrainian-legal-claim-form-pretext", "double-extension-chm-lnk-masquerade"]
-evasion_techniques: ["hidden-powershell-appdata-staging", "dual-stage-compromised-ua-domain-delivery"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\2e7aa640b2da6d93\\2e7aa640b2da6d9350afba1b8ad0b65bc85ac335dde42f08cd540da8580e2a78.lnk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\2e7aa640b2da6d9350afba1b8ad0b65bc85ac335dde42f08cd540da8580e2a78.zip"
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] TAG-110 UAC-0063 中亚政务Word宏文档与HATVIBE定向渗透.md"
+attack_surface: ["Windows-LNK-PowerShell", "Spearphishing-Delivery"]
+coercion_mechanisms: ["legal-claim-authority-pretext"]
+evasion_techniques: ["double-extension-disguise"]
+solvable_layers: ["HSDR", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] TAG-110 UAC-0063 中亚政务Word宏文档与HATVIBE定向渗透.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # APT 2024-04 UAC-0050（首次入库组织）乌克兰法律索赔函双扩展名 LNK Форма претензії.chm.lnk（双载荷拉取 RemcosRAT 实样）
 
 ## 1. 样本档案与本地落盘索引
@@ -53,3 +58,25 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + 3B-Agent`
 - **分层拦截落点与评审支撑**：`SG` 针对 `.chm.lnk` 双扩展名指向隐藏 `powershell.exe` 外链拉取 `.exe` 至 `%appdata%` 100% 静态判黑；`HSDR` 阻断 `powershell.exe` 从非常规 HTTP 域落地执行 `%appdata%` 二进制。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 不含 SG：样本为 LNK 加载器，无任何界面型社会工程交互，欺骗性仅体现在文件名与主题诱饵上。
+- **落盘二进制精确校验**：`SHA-256 = 2e7aa640b2da6d9350afba1b8ad0b65bc85ac335dde42f08cd540da8580e2a78` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/2e7aa640b2da6d93/2e7aa640b2da6d9350afba1b8ad0b65bc85ac335dde42f08cd540da8580e2a78.lnk)
+
+**实证复核摘要**：该样本为 UAC-0050 乌克兰法律索赔函诱饵的双扩展名 LNK，字节核验仅确认其包含 PowerShell 调用路径，未直接解出远程拉取命令。RemcosRAT 投递链条超出当前静态可见边界。
+
+**本地磁盘实测证据锚点**：
+- LNK 实测 22,528 字节，printable_ratio=0.181，二进制串仅含 WindowsPowerShell 与 powershell.exe 系统路径痕迹
+- SHA-256 与 MD 记录一致（2e7aa640…e2a78），ground_truth 中 urls 为空，未提取到任何外联地址
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 节选称该 LNK 为双载荷并拉取 RemcosRAT，但实测串仅见 PowerShell 路径，远程拉取命令未被提取（LNK 命令常为 UTF-16，提取受限），处于静态边界
+<!-- CLAUDE_AUDIT_END -->

@@ -1,22 +1,27 @@
 ---
 title: "VShell APT 2026-12-06 macOS x86_64 Go 远控实样（Garble 包名混淆 + HISTFILE=/tmp/.del 反取证 + 115[.]89[.]98[.]94）"
 type: sample_analysis
-track: "APT攻击"
-platform: "macOS"
+track: APT攻击
+platform: macOS
 family: "VShell"
-sha256: "3e327ad58e7738129e41ded156d204fe655cee7e7e163232ee4b4303f26aec8c"
+sha256: 3e327ad58e7738129e41ded156d204fe655cee7e7e163232ee4b4303f26aec8c
 first_seen: "2026-12-06"
-source_pool: "live_malwarebazaar"
-parent_event: "[APT] VShell 跨平台Go远控后门macOS与Linux定向渗透及持久化驻留.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] VShell 跨平台Go远控后门macOS与Linux定向渗透及持久化驻留.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\3e327ad58e773812\3e327ad58e7738129e41ded156d204fe655cee7e7e163232ee4b4303f26aec8c.macho"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\3e327ad58e7738129e41ded156d204fe655cee7e7e163232ee4b4303f26aec8c.zip"
-attack_surface: ["macOS-Go-APT-Backdoor", "macOS-Launchd-Persistence"]
-coercion_mechanisms: ["post-compromise-or-lure-delivered-backdoor"]
-evasion_techniques: ["go-garble-package-obfuscation", "histfile-tmp-del-anti-forensics", "5.5mb-go-static-binary"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\3e327ad58e773812\\3e327ad58e7738129e41ded156d204fe655cee7e7e163232ee4b4303f26aec8c.macho"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\3e327ad58e7738129e41ded156d204fe655cee7e7e163232ee4b4303f26aec8c.zip"
+attack_surface: ["macOS-Go-APT-Backdoor", "large-static-Go-binary"]
+coercion_mechanisms: ["post-compromise-lure-delivery"]
+evasion_techniques: ["go-garble-obfuscation(claimed)", "low-string-density"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] VShell 跨平台Go远控后门macOS与Linux定向渗透及持久化驻留.md"
+deception_subtype: rat_loader_dropper
+analysis_depth: opaque_binary_behavior_only
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # VShell APT 2026-12-06 macOS x86_64 Go 远控实样（Garble 包名混淆 + HISTFILE=/tmp/.del 反取证 + 115[.]89[.]98[.]94）
 
 > **实测定位**：Wave 39 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -55,3 +60,26 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 - **诱导心理机制**：`post-compromise-or-lure-delivered-backdoor`
 - **对抗逃逸特征**：`go-garble-package-obfuscation`, `histfile-tmp-del-anti-forensics`, `5.5mb-go-static-binary`
 - **分层落地判定**：`SG` 针对无签名 Go Mach-O 同时出现 Garble 随机标准库前缀 + `HISTFILE=/tmp/.del` 反取证字符串设立高精准 APT 规则；`HSDR` 在未知后台进程创建伪终端（PTY）并篡改 `HISTFILE` 环境变量或直连裸 IP 隧道时实时阻断；`3B-Agent` 关联 `VShell` 行为图谱告警。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`rat_loader_dropper`
+- **静态分析深度 (`analysis_depth`)**：`opaque_binary_behavior_only`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 样本没有 UI 欺骗文本；SG 仅能依据 Go 静态二进制元数据与稀疏字符串这些弱特征，且 Garble 混淆使签名面受限。
+- **落盘二进制精确校验**：`SHA-256 = 3e327ad58e7738129e41ded156d204fe655cee7e7e163232ee4b4303f26aec8c` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/3e327ad58e773812/3e327ad58e7738129e41ded156d204fe655cee7e7e163232ee4b4303f26aec8c.macho)
+
+**实证复核摘要**：样本身份由元数据与少量字符串确认为 5.5MB x86_64 Go 静态二进制，但 C2 IP、反取证 HISTFILE 等关键行为未在实测中复现；可打印率 0.132、行为串稀疏，属于不透明二进制的元数据加行为边界判定，证据需按实测范围重写。
+
+**本地磁盘实测证据锚点**：
+- SHA-256 3e327ad5… 与 MD 一致；5,636,096 B 的样本经 magic cffaedfe 07 确认为 x86_64 Mach-O 大体积静态二进制，与 5.5MB Go 载荷描述相符。
+- 实测 657 条字符串中，只有 /System/Library/Frameworks/Security[.]framework 指向框架，urls 为空，未检出 C2 IP 或 HISTFILE 明文字符串。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 标题宣称 C2 为 115[.]89[.]98[.]94，并称存在 HISTFILE=/tmp/.del 反取证行为；但 ground_truth 的 urls 为空，字符串提取也未命中该 IP 或路径明文。
+- Garble 包名混淆缺乏 Go 符号层面的实测证据，仅能根据低字符串密度（657 条、可打印率 0.132）间接推断。
+<!-- CLAUDE_AUDIT_END -->

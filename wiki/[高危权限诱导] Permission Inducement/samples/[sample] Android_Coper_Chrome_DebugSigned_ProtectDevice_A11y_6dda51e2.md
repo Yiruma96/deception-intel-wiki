@@ -1,22 +1,27 @@
 ---
 title: "Android Coper 仿 Chrome（33 权限三高危组件 + Android Debug 签名 + 保护设备无障碍诱导实样）"
 type: sample_analysis
-track: "高危权限诱导"
-platform: "Android"
+track: 高危权限诱导
+platform: Android
 family: "Coper"
-sha256: "6dda51e294cc343b50106676ad5708face3cfc7f16d99f69a34e4b3b85c632cc"
+sha256: 6dda51e294cc343b50106676ad5708face3cfc7f16d99f69a34e4b3b85c632cc
 first_seen: "2023-08-18"
-source_pool: "live_malwarebazaar"
-parent_event: "[事件] Coper银行木马仿冒应用弹出设置授权指引诱开无障碍窃密截码.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Coper银行木马仿冒应用弹出设置授权指引诱开无障碍窃密截码.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\6dda51e294cc343b\6dda51e294cc343b50106676ad5708face3cfc7f16d99f69a34e4b3b85c632cc.apk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\6dda51e294cc343b50106676ad5708face3cfc7f16d99f69a34e4b3b85c632cc.zip"
-attack_surface: ["Android-Accessibility-Abuse", "Android-DeviceAdmin-Persistence", "Android-Notification-Listener"]
-coercion_mechanisms: ["fake-chrome-update-lure", "protect-your-device-a11y-persuasion"]
-evasion_techniques: ["android-debug-key-signing", "encrypted-stub-dex", "single-char-and-random-arsc-keys"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\6dda51e294cc343b\\6dda51e294cc343b50106676ad5708face3cfc7f16d99f69a34e4b3b85c632cc.apk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\6dda51e294cc343b50106676ad5708face3cfc7f16d99f69a34e4b3b85c632cc.zip"
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Coper银行木马仿冒应用弹出设置授权指引诱开无障碍窃密截码.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # Android Coper 仿 Chrome（33 权限三高危组件 + Android Debug 签名 + 保护设备无障碍诱导实样）
 
 > **实测定位**：Wave 40 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,22 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`fake-chrome-update-lure`, `protect-your-device-a11y-persuasion`
 - **对抗逃逸特征**：`android-debug-key-signing`, `encrypted-stub-dex`, `single-char-and-random-arsc-keys`
 - **分层落地判定**：`SG` 针对 `CN=Android Debug` 签名且冒充 `Chrome` 并申报 `a11y+admin+notif` 直接 100% 拦截；`HSDR` 与 `page-tagger` 在运行期双层兜底。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 1,899,844 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 6dda51e294cc343b50106676ad5708face3cfc7f16d99f69a34e4b3b85c632cc` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/6dda51e294cc343b/6dda51e294cc343b50106676ad5708face3cfc7f16d99f69a34e4b3b85c632cc.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 1,899,844 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, READ_SMS, RECEIVE_SMS，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 1,899,844 字节），packer_hits 为空，AndroidManifest 声明 34 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, READ_SMS, RECEIVE_SMS, SEND_SMS, WRITE_SETTINGS；内嵌 HTML/JS 资产 15 份。
+<!-- CLAUDE_AUDIT_END -->

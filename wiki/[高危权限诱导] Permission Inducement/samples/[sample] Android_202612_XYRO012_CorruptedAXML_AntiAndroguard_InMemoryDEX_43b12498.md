@@ -1,23 +1,28 @@
 ---
 title: "Android 2026-12 畸形 AXML 致盲静态解析器实样 XYRO-012.apk（Manifest 损坏致权限/包名解析归零却含内存 DEX 与改密原语）"
 type: sample-analysis
-track: "高危权限诱导"
-platform: "Android"
+track: 高危权限诱导
+platform: Android
 family: "XYRO-CorruptedAXML-Dropper"
-sha256: "43b124981f4d31dee1cec19b3f34d7a50a9edb1e8df4393db887e5fb826a2db8"
+sha256: 43b124981f4d31dee1cec19b3f34d7a50a9edb1e8df4393db887e5fb826a2db8
 first_seen: "2026-12-01"
-source_pool: "live_malwarebazaar"
+source_pool: live_malwarebazaar
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\43b124981f4d31de\43b124981f4d31dee1cec19b3f34d7a50a9edb1e8df4393db887e5fb826a2db8.apk"
-local_archive_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\43b124981f4d31dee1cec19b3f34d7a50a9edb1e8df4393db887e5fb826a2db8.zip"
-parent_page: "[事件] 2026年Q2至Q3安卓Mamont与Creduz银行木马大规模转向Dropper壳化分发绕过受限设置统计实证.md"
-attack_surface: ["Android-Malformed-AXML-AntiAnalysis", "Android-InMemoryDex-Dropper", "Android-DeviceAdmin-PasswordReset"]
-coercion_mechanisms: ["social-sideload-malformed-apk-delivery"]
-evasion_techniques: ["corrupted-axml-manifest-blinding-androguard", "inmemory-dex-classloader-unpacking", "randomized-fake-fortune500-x509-cert"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\43b124981f4d31de\\43b124981f4d31dee1cec19b3f34d7a50a9edb1e8df4393db887e5fb826a2db8.apk"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\43b124981f4d31dee1cec19b3f34d7a50a9edb1e8df4393db887e5fb826a2db8.zip"
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] 2026年Q2至Q3安卓Mamont与Creduz银行木马大规模转向Dropper壳化分发绕过受限设置统计实证.md"
+attack_surface: ["corrupted-axml-anti-analysis", "in-memory-dex-dropper"]
+coercion_mechanisms: ["sideload-install-prompt", "launcher-html-decoy"]
+evasion_techniques: ["corrupted-axml", "inmemory-dex-classloading", "private-rsa-cert"]
+solvable_layers: ["SG", "3B-Agent"]
 analyzed_at: "2026-12-07"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] 2026年Q2至Q3安卓Mamont与Creduz银行木马大规模转向Dropper壳化分发绕过受限设置统计实证.md"
+deception_subtype: android_zero_a11y_dropper
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # Android 2026-12 畸形 AXML 致盲静态解析器实样 XYRO-012.apk（Manifest 损坏致权限/包名解析归零却含内存 DEX 与改密原语）
 
 ## 1. 样本档案与本地落盘索引
@@ -54,3 +59,26 @@ analyzed_at: "2026-12-07"
 
 - **可覆盖检测层**：`SG + HSDR + 3B-Agent`
 - **分层拦截落点与评审支撑**：此样本强力向评审委员会证明 `SG` 架构必须实施 **“Manifest 畸形容错告警 + 独立 DEX 字节码直扫 + 证书异常校验”三路并行**：凡 ZIP 内存在 DEX 却出现 AXML 解析异常/权限归零的侧载 APK，直接判为高危对抗加壳样本！
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, 3B-Agent` — 无 ui_pwd_hits、无 URLs，仅有 launcher.html 与通用安装器权限串，诱饵语义薄弱，SG 覆盖力有限。
+- **落盘二进制精确校验**：`SHA-256 = 43b124981f4d31dee1cec19b3f34d7a50a9edb1e8df4393db887e5fb826a2db8` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/43b124981f4d31de/43b124981f4d31dee1cec19b3f34d7a50a9edb1e8df4393db887e5fb826a2db8.apk)
+
+**实证复核摘要**：样本为零无障碍的内存 DEX 投放器，按严苛口径归 android_zero_a11y_dropper；AXML 致盲说法与实测可解析权限并存、dex 统计与体积矛盾，静态结论限于壳层元数据与行为边界。
+
+**本地磁盘实测证据锚点**：
+- 实测权限 15 项（含 BIND_VPN_SERVICE、DUMP、REQUEST_INSTALL_PACKAGES），无 READ_SMS/SEND_SMS，亦无任何无障碍服务声明
+- apk_entries=363、dex_count=192、含 libnsk.so 与 assets/launcher.html，呈内存 DEX 投放器形态，但 dex 字节统计与包体积严重不符
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 称 Manifest 损坏致权限/包名解析归零，但实测仍解析出 15 项权限且返回 BIND_VPN_SERVICE、DUMP，与致盲叙事矛盾
+- total_dex_bytes=200,192,320 远超样本体积 3,517,526 字节，dex 统计疑为重复计数，字节层结论不可全信
+<!-- CLAUDE_AUDIT_END -->

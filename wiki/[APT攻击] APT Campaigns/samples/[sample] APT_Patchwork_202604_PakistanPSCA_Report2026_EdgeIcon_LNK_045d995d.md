@@ -1,22 +1,27 @@
 ---
 title: "南亚 Patchwork APT 2026-04 仿巴基斯坦平安城市局 Report_2026.lnk（psca-gop-org 政务冒充 + Edge PDF 图标实样）"
 type: sample_analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "Patchwork (Dropping Elephant)"
-sha256: "045d995dee9b3fba080415be55c932f245582c44d70243fc3fbf0174fd3495bd"
+sha256: 045d995dee9b3fba080415be55c932f245582c44d70243fc3fbf0174fd3495bd
 first_seen: "2026-04-15"
-source_pool: "live_malwarebazaar"
-parent_event: "[APT] Patchwork（Dropping Elephant）假无人机学术会议LNK与VLC侧载.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] Patchwork（Dropping Elephant）假无人机学术会议LNK与VLC侧载.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\045d995dee9b3fba\045d995dee9b3fba080415be55c932f245582c44d70243fc3fbf0174fd3495bd.lnk"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\045d995dee9b3fba080415be55c932f245582c44d70243fc3fbf0174fd3495bd.zip"
-attack_surface: ["Windows-LNK-PowerShell-Exec", "Windows-Edge-PDF-Icon-Spoof", "APT-SouthAsia-Gov-SpearPhishing"]
-coercion_mechanisms: ["pakistan-psca-police-gov-impersonation", "annual-report-2026-lure"]
-evasion_techniques: ["msedge-pdf-icon-masquerade", "gov-domain-typosquat-psca-gop-org", "powershell-lnk-stager"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\045d995dee9b3fba\\045d995dee9b3fba080415be55c932f245582c44d70243fc3fbf0174fd3495bd.lnk"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\045d995dee9b3fba080415be55c932f245582c44d70243fc3fbf0174fd3495bd.zip"
+attack_surface: ["windows_lnk_powershell_stager", "systemsettings_dll_sideloading", "gov_impersonation_lure"]
+coercion_mechanisms: ["annual_report_2026_pdf_lure", "pakistani_gov_domain_impersonation"]
+evasion_techniques: ["single_quote_token_splitting", "edge_icon_masquerade", "minute_scheduled_task_persistence"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Patchwork（Dropping Elephant）假无人机学术会议LNK与VLC侧载.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # 南亚 Patchwork APT 2026-04 仿巴基斯坦平安城市局 Report_2026.lnk（psca-gop-org 政务冒充 + Edge PDF 图标实样）
 
 > **实测定位**：Wave 40 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,23 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 - **诱导心理机制**：`pakistan-psca-police-gov-impersonation`, `annual-report-2026-lure`
 - **对抗逃逸特征**：`msedge-pdf-icon-masquerade`, `gov-domain-typosquat-psca-gop-org`, `powershell-lnk-stager`
 - **分层落地判定**：`SG` 针对 `.lnk` 使用 `msedge.exe` 图标却指向 `powershell.exe` 形成强矛盾拦截；`HSDR` 在 `explorer.exe` 借快捷方式静默启动 PowerShell 外联仿政务 `.org` 域名时立即熔断；`3B-Agent` 关联南亚政务冒充定性。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 明文 LNK 内含完整 PowerShell 下载链、域名、释放文件名与计划任务名，SG 规则/签名层可直接命中，无需二阶段展开。
+- **落盘二进制精确校验**：`SHA-256 = 045d995dee9b3fba080415be55c932f245582c44d70243fc3fbf0174fd3495bd` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/045d995dee9b3fba/045d995dee9b3fba080415be55c932f245582c44d70243fc3fbf0174fd3495bd.lnk)
+
+**实证复核摘要**：该 3,762 字节 LNK 是明文可解的 Patchwork 式 PowerShell 加载器，以年度报告 `Report_2026[.]pdf` 为诱饵，从 `hxxps://psca-gop[.]org` 下载并立即展示诱饵，同时在 `C:\Users\Public` 释放 `SystemSettings.exe` 及配套 DLL 与 `readme.DAT`，并注册每分钟执行的 `GoogleReport` 计划任务。命令以 `iw''r`、`s''ap''s` 等单引号插入切分规避字符串匹配，并借 `msedge.exe` 作为图标来源伪装文档。LNK 明文字符串完整支撑上述链路，未发现与原 MD 的字节级冲突。
+
+**本地磁盘实测证据锚点**：
+- LNK（3,762 字节，SHA-256 `045d995d…`）的目标为 `powershell.exe`，参数以 `$ProgressPreference = 'SilentlyContinue'` 开始，并从 `hxxps://psca-gop[.]org/AM/B1` 等路径下载载荷。
+- 命令将诱饵 `Report_2026[.]pdf` 保存后立即 `c''p''i` 打开，同时把 `SystemSettings[.]exe`、`SystemSettings[.]dll`、`vcruntime140[.]dll`、`msvcp140[.]dll` 与 `readme[.]DAT` 释放到 `C:\Users\Public`。
+- 通过 `&(g''cm sch*) /c''r''e''a''te /''S''c minute /''tn GoogleReport /t''r $b\SystemSettings /f` 注册每分钟触发的计划任务，并以 `msedge[.]exe` 作为图标来源伪装。
+<!-- CLAUDE_AUDIT_END -->

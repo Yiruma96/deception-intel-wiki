@@ -1,23 +1,28 @@
 ---
 title: "macOS AmosStealer installer.dmg（2.66MB 滥用 gofile[.]io 外链加载伪装背景图实样）"
 type: sample_analysis
-track: "密码框诱导"
-platform: "macOS"
+track: 密码框诱导
+platform: macOS
 family: "AmosStealer"
-sha256: "5e4346270c59a09c95102d526099d20d7ee75f352c85d5511b0aec1c7d68abd7"
+sha256: 5e4346270c59a09c95102d526099d20d7ee75f352c85d5511b0aec1c7d68abd7
 archive_sha256: "3c479f1612beed5ac8653926fb44bff76740bfd23f3726d9e7b1c5ba96469866"
 first_seen: "2024-04-26"
-source_pool: "local_malwarebazaar_mac"
-parent_event: "[事件] Google赞助商广告伪装Loom录屏工具官网投递AMOS变种弹窗窃取macOS钥匙串.md"
+source_pool: local_malwarebazaar_mac
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] Google赞助商广告伪装Loom录屏工具官网投递AMOS变种弹窗窃取macOS钥匙串.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\5e4346270c59a09c\installer.dmg"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\malwarebazaar\5e4346270c59a09c95102d526099d20d7ee75f352c85d5511b0aec1c7d68abd7.zip"
-attack_surface: ["macOS-DMG-Gatekeeper-Bypass", "macOS-Cloud-Storage-Abuse"]
-coercion_mechanisms: ["fake-installer-visual-coaching", "cloud-hosted-lure-assets"]
-evasion_techniques: ["gofile-io-asset-hosting", "2.6mb-dmg-packing", "hfs-zlib-compression"]
-solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\5e4346270c59a09c\\installer.dmg"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\malwarebazaar\\5e4346270c59a09c95102d526099d20d7ee75f352c85d5511b0aec1c7d68abd7.zip"
+attack_surface: ["macOS-DMG-install", "gofile-cloud-download", "multi-Mach-O-payload"]
+coercion_mechanisms: ["fake-installer-visual-coaching", "remote-background-image-lure"]
+evasion_techniques: ["UDIF-zlib-block-compression", "remote-lure-asset-fetch", "Mach-O-payload-in-DMG-container"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Google赞助商广告伪装Loom录屏工具官网投递AMOS变种弹窗窃取macOS钥匙串.md"
+deception_subtype: ui_fake_password_modal
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # macOS AmosStealer installer.dmg（2.66MB 滥用 gofile[.]io 外链加载伪装背景图实样）
 
 > **实测定位**：Wave 37 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -56,3 +61,27 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`fake-installer-visual-coaching`, `cloud-hosted-lure-assets`
 - **对抗逃逸特征**：`gofile-io-asset-hosting`, `2.6mb-dmg-packing`, `hfs-zlib-compression`
 - **分层落地判定**：`SG` 针对 DMG 解压内容中出现 `gofile.io` 等高风险匿名网盘下载链与 `.1.dylib`/`www.app` 模板组合直接预警；`HSDR` 与 `page-tagger` 在挂载执行阶段阻断伪系统密码弹窗与浏览器凭据库读取。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`medium`）
+- **细分诱骗子类 (`deception_subtype`)**：`ui_fake_password_modal`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — DMG 经 UDIF zlib 块解压后仅呈现 3 个 Mach-O 与一条 gofile 外链，ground_truth 未提取到任何明文行为字符串（无 osascript、密码提示、钥匙串相关文本），静态门控缺少可验证的字节级判定依据，故不纳入 SG。
+- **落盘二进制精确校验**：`SHA-256 = 5e4346270c59a09c95102d526099d20d7ee75f352c85d5511b0aec1c7d68abd7` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/5e4346270c59a09c/installer.dmg)
+
+**实证复核摘要**：落盘 installer.dmg 实测 2,727,934 字节、SHA-256 与 MD 一致，UDIF 解包成功并经 0x80000005 zlib 块解压至 4,012,032 字节，卷内含 3 个 Mach-O，无脚本、证书与 plist，唯一外链指向 gofile[.]io 的 backm.png，与远程背景图伪装安装器的手法吻合。该样本按目录归类与家族叙事属 macOS 假密码弹窗窃密链路，但 ground_truth 未提供 Mach-O 内部行为字符串，无法字节级证实密码弹窗与钥匙串窃取，静态结论应严格限定在容器结构与外链层面。样本本身非良性误报，但原 MD 的解压体积与行为断言需按实测证据重写。
+
+**本地磁盘实测证据锚点**：
+- 落盘样本 installer.dmg 实测 2,727,934 字节，SHA-256 为 `5e4346270c59a09c95102d526099d20d7ee75f352c85d5511b0aec1c7d68abd7`，与 MD 声明一致。
+- UDIF 解包状态 ok，块类型含 0x80000005（zlib 压缩数据）与 0xffffffff（终止块），解压总体积 4,012,032 字节；卷内 Mach-O 计 3 个，脚本、证书、plist 均为 0。
+- 卷内唯一外链为 `hxxps://store15[.]gofile[.]io/download/af7e4757-06db-4dac-a1cf-48eeff30cb9f/backm[.]png`，与『gofile 外链伪装背景图』叙事吻合（已 defang）。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 原 MD 称『块级解压（993 KB）』，而 ground_truth 实测解压总体积为 4,012,032 字节（约 3.83 MiB），压缩块与解压卷总量的口径不一致，需在报告中区分并更正。
+- 原 MD 以 AmosStealer 假密码弹窗窃密为核心叙事，但 ground_truth 仅验证到 3 个 Mach-O 与一条 gofile backm.png 外链，未提取到 osascript/SwiftUI 密码弹窗或钥匙串读取等行为字符串，该行为层未被字节级证实。
+<!-- CLAUDE_AUDIT_END -->

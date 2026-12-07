@@ -1,22 +1,27 @@
 ---
 title: "俄 SVR APT29（Midnight Blizzard）外交品酒会 WINELOADER 一阶段 wine.pdf（/OpenAction -> seeceafcleaners[.]co[.]uk/wine.php 实样）"
 type: sample_analysis
-track: "APT攻击"
-platform: "Windows"
+track: APT攻击
+platform: Windows
 family: "APT29 (Midnight Blizzard / WINELOADER)"
-sha256: "3739b2eae11c8367b576869b68d502b97676fb68d18cc0045f661fbe354afcb9"
+sha256: 3739b2eae11c8367b576869b68d502b97676fb68d18cc0045f661fbe354afcb9
 first_seen: "2024-03-02"
-source_pool: "live_malwarebazaar"
-parent_event: "[APT] APT29 Cozy Bear假冒外交品酒会与政党晚宴PDF诱饵投放WINELOADER后门.md"
+source_pool: live_malwarebazaar
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] APT29 Cozy Bear假冒外交品酒会与政党晚宴PDF诱饵投放WINELOADER后门.md"
 sample_on_disk: true
-local_sample_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\3739b2eae11c8367\3739b2eae11c8367b576869b68d502b97676fb68d18cc0045f661fbe354afcb9.pdf"
-local_archive_path: "C:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\raw\3739b2eae11c8367b576869b68d502b97676fb68d18cc0045f661fbe354afcb9.zip"
-attack_surface: ["Windows-PDF-OpenAction-URI", "APT-Diplomatic-SpearPhishing"]
-coercion_mechanisms: ["european-embassy-wine-tasting-invitation-lure"]
-evasion_techniques: ["pdf-openaction-auto-redirect", "compromised-uk-smb-website-staging"]
+local_sample_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\3739b2eae11c8367\\3739b2eae11c8367b576869b68d502b97676fb68d18cc0045f661fbe354afcb9.pdf"
+local_archive_path: "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\3739b2eae11c8367b576869b68d502b97676fb68d18cc0045f661fbe354afcb9.zip"
+attack_surface: ["pdf_embedded_uri_link", "apt_spearphishing_delivery"]
+coercion_mechanisms: ["wine_themed_event_lure"]
+evasion_techniques: ["external_uri_redirect", "user_click_gated_delivery"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT29 Cozy Bear假冒外交品酒会与政党晚宴PDF诱饵投放WINELOADER后门.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: deep_byte_verified
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # 俄 SVR APT29（Midnight Blizzard）外交品酒会 WINELOADER 一阶段 wine.pdf（/OpenAction -> seeceafcleaners[.]co[.]uk/wine.php 实样）
 
 > **实测定位**：Wave 41 真实在野/权威归档样本个体深度逆向剖析（样本二进制已永久落盘并经字节级 SHA-256 校验，服务于评审委员会手法比例统计与端侧四层防御可解决率实证）。
@@ -54,3 +59,25 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 - **诱导心理机制**：`european-embassy-wine-tasting-invitation-lure`
 - **对抗逃逸特征**：`pdf-openaction-auto-redirect`, `compromised-uk-smb-website-staging`
 - **分层落地判定**：`SG` 针对外交邀请 PDF 含 `/OpenAction` 跳往无关第三方中小企业域名 `*.php` 直接标高危；`page-tagger` 与 `3B-Agent` 拦截跳转后触发 `.zip`/`.hta` 下载；`HSDR` 在二阶段 `mshta.exe` 执行时强制阻断。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — PDF 为可阅读诱饵文档且带外链注解，SG 可做文档层文本或链接诱饵判定，但诱饵正文未被 ground_truth 明文覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 3739b2eae11c8367b576869b68d502b97676fb68d18cc0045f661fbe354afcb9` · [本地样本直达](file:///C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/3739b2eae11c8367/3739b2eae11c8367b576869b68d502b97676fb68d18cc0045f661fbe354afcb9.pdf)
+
+**实证复核摘要**：PDF 1.5 样本哈希校验一致，字节层可见 3 处外链注解指向 hxxps://seeceafcleaners[.]co[.]uk/wine[.]php，支持定向投递诱饵判断；但 /OpenAction 自动跳转未获字节证实，MD 技术描述应改写为注解链接投递，且落地页内容不在本样本静态边界内。
+
+**本地磁盘实测证据锚点**：
+- PDF 内 3 处 /Annot Link 注解的 /URI 均指向 hxxps://seeceafcleaners[.]co[.]uk/wine[.]php。
+- PDF 头为 %PDF-1.5，SHA-256 与 MD 一致；未见 /OpenAction 明文串。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 标题称 /OpenAction 自动跳转，但 ground_truth 仅见 /Annot/Subtype/Link 的 /URI 注解，自动跳转说法未获字节证实
+<!-- CLAUDE_AUDIT_END -->

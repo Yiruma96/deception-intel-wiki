@@ -7,13 +7,24 @@ track: 高危权限诱导
 source: MalwareBazaar
 first_seen: "2026-03"
 analyzed_at: 2026-12-06
-analysis_depth: deep_manual
+analysis_depth: static_metadata_plus_beh_boundary
 ui_self_check: "受害者在 WhatsApp 收到并安装伪装为印度婚礼请柬（Wedding Invitation）的 APK 后，先被印地语/英语宗教祝福页（Shubh Aarambh）诱导将其设为系统默认桌面 Launcher，再被伪造 Google Play 更新页诱导点击升级并启用 Netshield VPN 本地 VpnService 隧道。"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\3b55697f406cca0e\\3b55697f406cca0e05da75b78f54246728d128aae028101cc97cbb8244ff4adb.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\3b55697f406cca0e05da75b78f54246728d128aae028101cc97cbb8244ff4adb.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\3b55697f406cca0e\\\\3b55697f406cca0e05da75b78f54246728d128aae028101cc97cbb8244ff4adb.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\3b55697f406cca0e05da75b78f54246728d128aae028101cc97cbb8244ff4adb.zip"
 sample_on_disk: true
+platform: Android
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] 印度MR_ROBOT与GhostBat交通罚单及婚礼请柬侧载木马.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] 印度MR_ROBOT与GhostBat交通罚单及婚礼请柬侧载木马.md"
+deception_subtype: android_zero_a11y_dropper
+attack_surface: ["android_vpn_service", "android_launcher_role_hijack"]
+coercion_mechanisms: ["wedding_invitation_lure", "fake_google_play_update"]
+evasion_techniques: ["tiny_multi_dex_staging", "fake_store_page_asset"]
+solvable_layers: ["SG", "page-tagger", "HSDR", "3B-Agent"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: RECLASSIFY_SUBTRACK
+audit_date: 2026-12-07
 ---
-
 # [深度样本剖析] Wedding Invitation / Netshield VPN（`app.yeyvy.vmbf.wh65` · `3b55697f406c` · A8 本地 VPN 黑洞 + 默认桌面劫持）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -63,3 +74,26 @@ sample_on_disk: true
 
 - **跨品类权限断层（最高置信特征）**：显示名为 `Wedding Invitation`（社交请柬）的应用，却在应用内渲染 `Google Play` 假更新页、索取**默认桌面（`ROLE_HOME`）**与 **`VpnService` 本地隧道**，且不含任何正常请柬详情内容，SG 静态图谱 + `page-tagger` 可在唤起系统默认桌面/VPN 弹窗前直接阻断。
 - **反规避价值**：本样本不注册 `AccessibilityService`（借默认桌面 + `VpnService` + `InMemoryDexClassLoader` 绕过纯无障碍检测器），提示 HSDR 必须将「非系统包诱导设置 `ROLE_HOME` 默认桌面」与「非正规 VPN 应用触发 `VpnService.prepare`」纳入与无障碍同级的高敏拦截事件。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`RECLASSIFY_SUBTRACK`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, page-tagger, HSDR, 3B-Agent` — 含 assets/play_install.html、launcher.html 等可渲染页面及 bank/cvv 字段串，SG 与 page-tagger 存在页面文本层可捕获。
+- **落盘二进制精确校验**：`SHA-256 = 3b55697f406cca0e05da75b78f54246728d128aae028101cc97cbb8244ff4adb` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//3b55697f406cca0e//3b55697f406cca0e05da75b78f54246728d128aae028101cc97cbb8244ff4adb.apk)
+
+**实证复核摘要**：该 1.57 MB APK 以 192 个微型 dex 分片与 libnsk.so 承载，声明本地 VPN 与安装包权限而零无障碍，静态行为受分片/混淆遮蔽；应改判 android_zero_a11y_dropper，bank/cvv 字段串提示可能叠加钓鱼页，需动态核验。
+
+**本地磁盘实测证据锚点**：
+- APK 1,569,332 字节却含 dex_count=192，并带 assets/play_install.html 与 assets/launcher.html。
+- 实测清单含 BIND_VPN_SERVICE、REQUEST_INSTALL_PACKAGES，未含无障碍服务；ui_pwd_hits 命中 password/login/bank/cvv/credit_card/webview。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 仅 1,569,332 字节却含 dex_count=192，dex 分片数量与体积严重不匹配，疑似分片桩/壳结构
+- MD 聚焦本地 VPN 黑洞与默认桌面劫持，但 ui_pwd_hits 含 bank/cvv/credit_card，静态面貌更接近可叠加钓鱼页的投递器
+<!-- CLAUDE_AUDIT_END -->

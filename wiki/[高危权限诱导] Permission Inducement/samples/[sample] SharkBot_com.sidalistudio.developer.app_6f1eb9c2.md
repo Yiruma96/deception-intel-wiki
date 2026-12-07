@@ -7,12 +7,24 @@ track: 高危权限诱导
 source: MalwareBazaar
 first_seen: "2022-11-24 08:03:31"
 analyzed_at: 2026-12-03
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\6f1eb9c21b026eec\\6f1eb9c21b026eecfd65459ec4cffe3954d24619010741e18722108d7bacf3d1.apk"
-local_archive_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\raw\\6f1eb9c21b026eecfd65459ec4cffe3954d24619010741e18722108d7bacf3d1.zip"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\unpacked\\\\6f1eb9c21b026eec\\\\6f1eb9c21b026eecfd65459ec4cffe3954d24619010741e18722108d7bacf3d1.apk"
+local_archive_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\诱骗类调研wiki\\\\corpus\\\\samples\\\\raw\\\\6f1eb9c21b026eecfd65459ec4cffe3954d24619010741e18722108d7bacf3d1.zip"
 local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\02_跑通有UTG但未触发无障碍\\SharkBot__6f1eb9c21b"
 sample_on_disk: true
+platform: Android
+source_pool: local_verified_archive
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Vultur假McAfee与Xenomorph与Mandrake高危无障碍木马.md"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Vultur假McAfee与Xenomorph与Mandrake高危无障碍木马.md"
+deception_subtype: android_zero_a11y_dropper
+analysis_depth: static_metadata_plus_beh_boundary
+attack_surface: ["android_dropper_shell", "android_notification_listener"]
+coercion_mechanisms: ["fake_cleaner_booster_lure", "installer_session_prompt"]
+evasion_techniques: ["zero_a11y_manifest", "bundletool_signed_shell"]
+solvable_layers: ["HSDR", "3B-Agent"]
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [样本剖析] SharkBot / com.sidalistudio.developer.app（`6f1eb9c21b02`）
 
 > **本地落盘样本路径（已持久化到本机磁盘，可供后续深度逆向复查）**：
@@ -76,3 +88,26 @@ sample_on_disk: true
 ## 四、端侧检测智能体研判与关联模式
 - 对应攻击模式归属：[[攻击模式与套路]]
 - 后续深度分析建议：可将该解压样本 `6f1eb9c21b026eecfd65459ec4cffe3954d24619010741e18722108d7bacf3d1.apk` 送入 `C:\my_huawei\APKAudit` 执行代码面深审或真机 UTG 跑测，回填 UI 诱导页面截图与状态转移链。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_zero_a11y_dropper`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — cvv 与 password 仅为字符串级残留，无实测覆盖层或密码 UI，且零无障碍，SG 不能成立。
+- **落盘二进制精确校验**：`SHA-256 = 6f1eb9c21b026eecfd65459ec4cffe3954d24619010741e18722108d7bacf3d1` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//诱骗类调研wiki//corpus//samples//unpacked//6f1eb9c21b026eec//6f1eb9c21b026eecfd65459ec4cffe3954d24619010741e18722108d7bacf3d1.apk)
+
+**实证复核摘要**：Phone AID, Cleaner, Booster 为同源假清理加速投放器壳：manifest 权限组合含安装会话/使用统计/通知监听并残留 cvv 凭据串，但零无障碍与零实测覆盖层。定性应归 android_zero_a11y_dropper，证据止于静态边界。
+
+**本地磁盘实测证据锚点**：
+- 实测 SHA256 6f1eb9c2…7bacf3d1 匹配；APK 共 1039 条目、仅 1 个 classes.dex、15.66MB、无 so/html 资产、packer_hits 为空。
+- a11y_and_perm_hits 无无障碍项；manifest 含 REQUEST_INSTALL_PACKAGES、PACKAGE_USAGE_STATS、BIND_NOTIFICATION_LISTENER_SERVICE、DUMP；ui_pwd_hits 含 password 与 cvv，仅字符串级命中。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- MD 归入 [高危权限诱导] 主轨，但实测零无障碍声明，应改标 android_zero_a11y_dropper 子轨口径
+- ui_pwd_hits 含 cvv 提示残留金融凭据串，但无实测覆盖层/密码 UI，不能升级为 mobile_banking_overlay
+<!-- CLAUDE_AUDIT_END -->

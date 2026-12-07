@@ -3,19 +3,26 @@ title: "[sample] Cerberus 2024 (com.wood.area / 501eb3e8) 冒充Playstore+系统
 category: "[高危权限诱导] Permission Inducement"
 date: "2026-12-06"
 family: "Cerberus"
-platform: "Android"
-sha256: "501eb3e8474ddd35728b11248df2e9629afb6852b9281940059fcae7b9043522"
+platform: Android
+sha256: 501eb3e8474ddd35728b11248df2e9629afb6852b9281940059fcae7b9043522
 package: "com.wood.area"
-parent_event: "../[事件] Cerberus 无障碍覆盖与短信拦截Android银行木马.md"
-local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\Cerberus__501eb3e847.apk"
+parent_event: "wiki/[高危权限诱导] Permission Inducement/[事件] Cerberus 无障碍覆盖与短信拦截Android银行木马.md"
+local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\无障碍权限诱导攻击\\\\datasets\\\\android\\\\样本库\\\\恶意样本\\\\Cerberus__501eb3e847.apk"
 local_utg_dir: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\调研结果\\01_实测应用分析\\恶意应用\\01_复现无障碍页面\\Cerberus__501eb3e847"
 sample_on_disk: true
-attack_surface: ["android_accessibility", "android_overlay", "android_package_install", "android_sms_call"]
-coercion_mechanisms: ["imperative_command_as_service_name", "webview_all_attacks_security_scare", "blank_component_labels"]
-evasion_techniques: ["native_libbyteaidt_dex_loader", "reflection_classloader_override", "double_space_empty_labels", "blank_a11y_description"]
+attack_surface: ["android-accessibility-service-abuse", "high-risk-permission-escalation"]
+coercion_mechanisms: ["accessibility-permission-inducement"]
+evasion_techniques: ["android-manifest-permission-abuse", "device-admin-anti-uninstall"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+track: 高危权限诱导
+source_pool: local_android_pool
+parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Cerberus 无障碍覆盖与短信拦截Android银行木马.md"
+deception_subtype: android_accessibility_abuse
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] Cerberus 2024 (com.wood.area / 501eb3e8) 冒充Playstore+系统无障碍服务名直写土耳其语祈使句“请授予权限”与原生脱壳恐吓逆向剖析
 
 ## 1. 样本元数据与本地落盘路径
@@ -42,3 +49,22 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 
 ## 4. 面向检测体系的分层可解决性与评审边界
 - **运行时 UTG 完美穿透原生壳 + SG 精准识别指令型服务名（✅）**：无障碍服务名出现祈使动作短语（“请授予权限”）叠加 `Playstore` 冒名、双空格标签、9 项隐私权限与 `libByteAIDT.so` 反射注入，SG 与运行时 `page-tagger` / `3B-Agent` 形成双重必杀。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`android_accessibility_abuse`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 1,117,516 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = 501eb3e8474ddd35728b11248df2e9629afb6852b9281940059fcae7b9043522` · [本地样本直达](file:///c://my_huawei//端安全检测智能体//无障碍权限诱导攻击//datasets//android//样本库//恶意样本//Cerberus__501eb3e847.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 1,117,516 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES, READ_CONTACTS，归类为 `android_accessibility_abuse`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 1,117,516 字节），packer_hits 为空，AndroidManifest 声明 35 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, BIND_DEVICE_ADMIN, QUERY_ALL_PACKAGES, READ_CONTACTS, READ_SMS, RECEIVE_SMS, REQUEST_INSTALL_PACKAGES；内嵌 HTML/JS 资产 12 份。
+<!-- CLAUDE_AUDIT_END -->

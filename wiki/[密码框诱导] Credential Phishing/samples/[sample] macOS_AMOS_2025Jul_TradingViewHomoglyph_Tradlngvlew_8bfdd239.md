@@ -1,33 +1,29 @@
 ---
 title: "[sample] macOS_AMOS_2025Jul_TradingViewHomoglyph_Tradlngvlew_8bfdd239（2025-07-07 AMOS双字母同形域名tradlngvlew[.]com投毒T_View-desktop.dmg：瞄准金融加密交易员窃取钥匙串与钱包）"
 category: 密码框诱导
-platform: macOS/DMG
+platform: macOS
 family: AMOS-TradingView
 sha256: 8bfdd239da6948b4903a92287cd6e15f86d96187c36ed75e796d99adcc09f66f
 archive_sha256: 3ea68eddf17d750345e8cb5d57f89fe1789cb0aa1b4c351ba7156f0bbd2e4e54
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\8bfdd239da6948b4\8bfdd239da6948b4903a92287cd6e15f86d96187c36ed75e796d99adcc09f66f.dmg"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\malwarebazaar\8bfdd239da6948b4903a92287cd6e15f86d96187c36ed75e796d99adcc09f66f.zip"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\8bfdd239da6948b4\\8bfdd239da6948b4903a92287cd6e15f86d96187c36ed75e796d99adcc09f66f.dmg"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\malwarebazaar\\8bfdd239da6948b4903a92287cd6e15f86d96187c36ed75e796d99adcc09f66f.zip"
 source_pool: MalwareBazaar_MacLocal
-attack_surface:
-  - macos_fake_trading_client_dmg
-  - typosquat_homoglyph_domain_delivery
-coercion_mechanisms:
-  - tradingview_desktop_verification_lure
-  - l_for_i_double_homoglyph_tradlngvlew_domain
-evasion_techniques:
-  - double_l_replaces_i_domain_spoofing
-  - 1_36mb_unsigned_amos_dmg
-solvable_layers:
-  - SG
-  - HSDR
-  - page-tagger
-  - 3B-Agent
-parent_event: "[事件] Atomic macOS Stealer AMOS 2025演进新增持久化后门与ClickFix分发.md"
+attack_surface: ["macos_dmg_delivery", "lzfse_encoded_payload"]
+coercion_mechanisms: ["dmg_mount_and_launch_lure"]
+evasion_techniques: ["lzfse_compression_blocks_unpack", "no_readable_static_surface"]
+solvable_layers: ["HSDR", "3B-Agent"]
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] Atomic macOS Stealer AMOS 2025演进新增持久化后门与ClickFix分发.md"
 analyzed_at: 2026-12-07
 wave: overnight-wave-34
+track: 密码框诱导
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Atomic macOS Stealer AMOS 2025演进新增持久化后门与ClickFix分发.md"
+deception_subtype: ui_fake_password_modal
+analysis_depth: opaque_binary_behavior_only
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] macOS_AMOS_2025Jul_TradingViewHomoglyph_Tradlngvlew_8bfdd239（2025-07-07 AMOS双字母同形域名tradlngvlew[.]com投毒T_View-desktop.dmg：瞄准金融加密交易员窃取钥匙串与钱包）
 
 > **一句话画像**：**2025-07-07** 捕获的金融交易圈定向 `AmosStealer` 实样 **`T_View-desktop.dmg`**（1.36 MB 无公证 DMG）：其投递域名采用极难察觉的双字符形似伪造 **`tradlngvlew[.]com`**（用小写 `l` 同时替换 `tradingview` 中两处 `i`）叠加 `-verification-us-com` 权威后缀，专门诱骗加密与证券交易员下载假 TradingView 客户端并在输入开机密码后盗空钱包与交易所会话。
@@ -62,3 +58,28 @@ wave: overnight-wave-34
   - **SG（静态图谱）**：结合 URL 视觉形似检测（`tradlngvlew` -> `tradingview`）与缺失 `TradingView, Inc.` 官方公证的 1.36 MB `T_View*.dmg` 秒级阻断。
   - **HSDR（高敏行为识别）**：拦截挂载执行后的 `osascript` 循环密码框与钱包目录打包外传。
   - **page-tagger / 3B-Agent**：在克隆 TradingView 下载/验证落地页前置拦截。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`ui_fake_password_modal`
+- **静态分析深度 (`analysis_depth`)**：`opaque_binary_behavior_only`
+- **诚实可解层级 (`solvable_layers`)**：`HSDR, 3B-Agent` — 该 DMG 含不受支持的 0x80000007（LZFSE）压缩块，解包失败且 fs_info 为 null，不存在可供 SG 规则匹配的明文静态面，故剔除 SG，仅保留 HSDR 与 3B-Agent 行为边界层。
+- **落盘二进制精确校验**：`SHA-256 = 8bfdd239da6948b4903a92287cd6e15f86d96187c36ed75e796d99adcc09f66f` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/8bfdd239da6948b4/8bfdd239da6948b4903a92287cd6e15f86d96187c36ed75e796d99adcc09f66f.dmg)
+
+**实证复核摘要**：该样本为 1,363,980 字节的 DMG，哈希与体积在本地磁盘可核验；但其数据块包含不受支持的 0x80000007（LZFSE）压缩类型，解包失败、fs_info 为空，静态面仅剩文件级元数据。原报告所述 tradlngvlew[.]com 同形域名投递、AMOS 钥匙串/钱包窃取与密码框诱导均无法在本地字节层复核，属于典型的不透明二进制边界。按零信任口径应将可解层收缩为 HSDR 与 3B-Agent，并把具体行为链降级为外部情报口径。
+
+**本地磁盘实测证据锚点**：
+- 本地磁盘实样 SHA-256 为 8bfdd239da6948b4903a92287cd6e15f86d96187c36ed75e796d99adcc09f66f，体积 1,363,980 字节，扩展名为 .dmg，文件真实存在。
+- DMG 解包工具返回 unsupported_compression:['0x2','0x80000007','0xffffffff']，fs_info 为 null，未取得任何文件系统或内部二进制内容。
+- 由于 0x80000007（LZFSE）压缩块无法解压，原报告所述 tradlngvlew[.]com 同形域名投递、AMOS 钥匙串窃取与假密码弹窗均无法在本字节层复核。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 原报告称实样已永久解包落盘，但本地解包返回 unsupported_compression:['0x2','0x80000007','0xffffffff'] 且 fs_info 为 null，未生成任何解包内容。
+- 原报告引用的投递域名 tradlngvlew[.]com 与 -verification-us-com 后缀在本地取证 JSON 中无任何对应字节证据。
+- 原报告 archive_sha256（3ea68e 开头）未包含在本地取证 JSON 中，无法复核。
+<!-- CLAUDE_AUDIT_END -->

@@ -3,19 +3,26 @@ title: "[sample] BanBra (com.brazil.android.free / b5a64791) Defensor Digital极
 category: "[密码框诱导] Credential Phishing"
 date: "2026-12-06"
 family: "BanBra"
-platform: "Android"
-sha256: "b5a64791728aa641838d2a478375f5d46f91c91b8df0cde34b21dda2d4d7d8a1"
+platform: Android
+sha256: b5a64791728aa641838d2a478375f5d46f91c91b8df0cde34b21dda2d4d7d8a1
 package: "com.brazil.android.free"
-parent_event: "../[事件] BanBra巴西银行木马伪装Defensor Digital数字防护借Firebase实时操控无障碍覆盖窃密案.md"
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\android\样本库\恶意样本\BanBra__b5a6479172.apk"
+parent_event: "wiki/[密码框诱导] Credential Phishing/[事件] BanBra巴西银行木马伪装Defensor Digital数字防护借Firebase实时操控无障碍覆盖窃密案.md"
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\android\\样本库\\恶意样本\\BanBra__b5a6479172.apk"
 local_utg_dir: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\调研结果\01_实测应用分析\恶意应用\01_复现无障碍页面\BanBra__b5a6479172"
 sample_on_disk: true
-attack_surface: ["android_accessibility", "android_overlay", "android_write_settings", "android_firebase_rat", "android_banking_overlay"]
-coercion_mechanisms: ["cold_start_non_cancelable_single_button_dialog", "minimal_info_rationale_permission_needed", "overlay_permission_refusal_loop", "fullscreen_gif_touch_intercept_overlay"]
-evasion_techniques: ["minimal_permission_footprint", "firebase_legit_cloud_c2", "reused_fakelock_template"]
+attack_surface: ["android-overlay-phishing", "accessibility-credential-harvest"]
+coercion_mechanisms: ["fake-banking-login-overlay"]
+evasion_techniques: ["android-manifest-permission-abuse"]
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
+track: 密码框诱导
+source_pool: local_android_pool
+parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] BanBra巴西银行木马伪装Defensor Digital数字防护借Firebase实时操控无障碍覆盖窃密案.md"
+deception_subtype: mobile_banking_overlay
+analysis_depth: deep_byte_verified
+audit_verified_by: "deterministic-apk-manifest-dex-forensics"
+audit_verdict: KEEP_VERIFIED
+audit_date: 2026-12-07
 ---
-
 # [sample] BanBra (`com.brazil.android.free` / `b5a64791`) `Defensor Digital` 极简无信息弹窗 + Firebase 实时远控与 FakeLock 全屏 GIF 叠层逆向剖析
 
 ## 1. 样本元数据与本地落盘路径
@@ -47,3 +54,22 @@ solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 ## 4. 面向检测体系的分层可解决性与评审边界
 
 - **极简权限面突破传统杀软，但 HSDR + page-tagger + 3B-Agent 可 100% 稳检（✅）**：该样本故意放弃短信/通话/通讯录等传统银行木马权限，证明“按权限数量打分”的粗粒度策略会漏检；而端侧通过 **HSDR** 捕获冷启动连环强跳悬浮窗/写系统设置/无障碍三类高敏设置（含悬浮窗拒权死循环），结合 **page-tagger** 识别“空壳界面 + 不可取消单按钮无解释 `Permission is needed`”，叠加 **SG** 检出 Firebase 远控全能力手势服务与 FakeLock 全屏覆盖窗，可精准检出。
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地确定性 APK Manifest+DEX 字节取证引擎 (`deterministic-apk-manifest-dex-forensics`)
+- **复核结论**：`KEEP_VERIFIED`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`mobile_banking_overlay`
+- **静态分析深度 (`analysis_depth`)**：`deep_byte_verified`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, page-tagger, 3B-Agent` — 样本为未加壳标准 APK（1 DEX, 3,356,676 字节），Manifest 权限与关键组件字节明文可读，SG 静态图谱可直接覆盖。
+- **落盘二进制精确校验**：`SHA-256 = b5a64791728aa641838d2a478375f5d46f91c91b8df0cde34b21dda2d4d7d8a1` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/android/样本库/恶意样本/BanBra__b5a6479172.apk)
+
+**实证复核摘要**：经本地 ZIP/AXML/DEX 确定性取证核验，该未加壳 APK 落盘哈希与报告完全一致（1 个 DEX 共 3,356,676 字节，无商用加壳特征），Manifest 与 DEX 明文命中 AccessibilityService, BIND_ACCESSIBILITY_SERVICE, SYSTEM_ALERT_WINDOW, WRITE_SETTINGS，归类为 `mobile_banking_overlay`，SG 静态层与端侧行为/页面/3B-Agent 协同可解。
+
+**本地磁盘实测证据锚点**：
+- 实测 APK 含 1 个未加壳 DEX（总计 3,356,676 字节），packer_hits 为空，AndroidManifest 声明 10 项权限。
+- 实测高敏权限/组件命中：AccessibilityService, BIND_ACCESSIBILITY_SERVICE, SYSTEM_ALERT_WINDOW, WRITE_SETTINGS；内嵌 HTML/JS 资产 1 份。
+<!-- CLAUDE_AUDIT_END -->

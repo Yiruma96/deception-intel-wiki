@@ -6,19 +6,26 @@ family: OSX.Komplex
 sha256: 2a06f142d87bd9b66621a30088683d6fcec019ba5cc9e5793e54f8d920ab0134
 archive_sha256: 015b4b893074795d80a713733068c38dc2f4c22e3e931457f7e6e0556fdca755
 first_seen: ObjectiveSee_Archive
-parent_event: "[[[APT] APT28 OSX.Komplex与定向监控CDDS及CallMe针对macOS外交与社会活动人士的间谍行动]]"
+parent_event: "wiki/[APT攻击] APT Campaigns/[APT] APT28 OSX.Komplex与定向监控CDDS及CallMe针对macOS外交与社会活动人士的间谍行动.md"
 sample_on_disk: true
-local_sample_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\Komplex.zip"
-local_archive_path: "c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\Komplex.zip"
-attack_surface: ["macos_trojanized_pdf_app", "macos_apt_implant"]
-coercion_mechanisms: ["aerospace_pdf_decoy_double_click_lure"]
-evasion_techniques: ["embedded_decoy_pdf_display", "launchd_persistence", "browser_and_system_recon"]
+local_sample_path: "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\2a06f142d87bd9b6\\inner_extracted\\2a06f142_binder"
+local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\Komplex.zip"
+attack_surface: ["macos_apt_first_stage_binder", "launchagent_persistence"]
+coercion_mechanisms: ["payload_binding_decoy_lure"]
+evasion_techniques: ["apple_update_plist_masquerade", "launchagent_persistence", "embedded_shell_script"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
 tags: [实测在野样本, 个案逆向剖析, macOS, APT攻击, OSX.Komplex]
 created: 2026-12-06
 updated: 2026-12-06
+track: APT攻击
+source_pool: live_malwarebazaar
+parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT28 OSX.Komplex与定向监控CDDS及CallMe针对macOS外交与社会活动人士的间谍行动.md"
+deception_subtype: apt_spearphish_chain
+analysis_depth: static_metadata_plus_beh_boundary
+audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
+audit_verdict: KEEP_REWRITE_EVIDENCE
+audit_date: 2026-12-07
 ---
-
 # [sample] APT_APT28_KomplexBinder_2a06f142（APT28 macOS首阶段PDF捆绑加载器Komplex与LaunchAgents持久驻留）
 
 > **一句话核心结论**：真实 Objective-See `Komplex.zip` 实测 APT28 macOS 捆绑器 `binder`（`2a06f142d87b`，1.29 MB），与 Wave 12 剖析的 `XAgent` 组成完整 APT28 macOS 杀伤链——打开真实航天规划 PDF 掩护的同时在后台释放持久后门。
@@ -34,7 +41,7 @@ updated: 2026-12-06
 | 归档内核心路径 | `Komplex/binder` |
 | Mach-O 架构 / 签名链 | `x86_64` / `无签名` (`id=N/A`) |
 | 静态命中行为特征 | `browser_or_wallet_theft, launchd_persist` |
-| 本地实体归档路径（密码 `infect3d`） | [Komplex.zip](file:///c:/my_huawei/端安全检测智能体/无障碍权限诱导攻击/datasets/mac/malware/objective_see/Komplex.zip) (`c:\my_huawei\端安全检测智能体\无障碍权限诱导攻击\datasets\mac\malware\objective_see\Komplex.zip`) |
+| 本地实体归档路径（密码 `infect3d`） | [Komplex.zip](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/2a06f142d87bd9b6/inner_extracted/2a06f142_binder) (`c:\my_huawei\端安全检测智能体\诱骗类调研wiki\corpus\samples\unpacked\2a06f142d87bd9b6\inner_extracted\2a06f142_binder`) |
 
 ## 2. 实测逆向证据与攻击手法剖析
 
@@ -54,3 +61,31 @@ updated: 2026-12-06
 - **胁迫/诱骗机制（`coercion_mechanisms`）**：`aerospace_pdf_decoy_double_click_lure`
 - **对抗规避手法（`evasion_techniques`）**：`embedded_decoy_pdf_display`, `launchd_persistence`, `browser_and_system_recon`
 - **可解决分层（`solvable_layers`）**：`SG`, `HSDR`, `3B-Agent`
+
+---
+
+<!-- CLAUDE_AUDIT_START -->
+## 独立字节实证复核与静态边界（离线审计）
+
+- **审计引擎与模型**：本地 Claude Code (`volcengine/deepseek-v4.1-flash`) · 零信任本地字节核验
+- **复核结论**：`KEEP_REWRITE_EVIDENCE`（置信度：`high`）
+- **细分诱骗子类 (`deception_subtype`)**：`apt_spearphish_chain`
+- **静态分析深度 (`analysis_depth`)**：`static_metadata_plus_beh_boundary`
+- **诚实可解层级 (`solvable_layers`)**：`SG, HSDR, 3B-Agent` — 样本为无证书的 64 位 Mach-O，但含明文 /bin/sh 脚本与 launchd 持久化字符串，静态字符串/规则层可诚实命中，不属于全加密不透明二进制。
+- **落盘二进制精确校验**：`SHA-256 = 2a06f142d87bd9b66621a30088683d6fcec019ba5cc9e5793e54f8d920ab0134` · [本地样本直达](file:///c:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/2a06f142d87bd9b6/inner_extracted/2a06f142_binder)
+- **容器解包修正 (E1/E2)**：已从原归档解出精确内层载荷（`point_to_extracted_inner`），`local_sample_path` 现与 `sha256` 逐字节一致。
+
+**实证复核摘要**：实测确认该样本为 APT28 Komplex 套装中的首阶段捆绑器 binder：无签名 x86_64 Mach-O，内嵌 shell 脚本通过 com.apple.updates.plist 伪装名完成 LaunchAgent 持久化，字符串含 google[.]com、iec[.]ch 等探测/主题线索。同包另有未展开的 kextd（89,116 字节）与 readme.txt，构成待补证的第二组件。原报告中的浏览器/钱包窃取、航天 PDF 诱饵、IOKit/CoreFoundation 链接、TCC/钥匙串特征及归档哈希体积均无法由 ground_truth 复核，需按实测证据重写。SG 静态层可基于明文持久化脚本串诚实保留，但检测面不应夸大至未验证的凭据窃取能力。
+
+**本地磁盘实测证据锚点**：
+- 实测落盘为无代码签名证书的 64 位 Mach-O（magic cffaedfe，CPUTYPE 0x01000007 即 x86_64），SHA-256 2a06f142…；同 ZIP 解包含 Komplex/binder（1,766,908 字节）、Komplex/kextd（227b7fe4…，89,116 字节）与 Komplex/readme.txt 三个成员。
+- binder 字符串含内嵌脚本：`mkdir -p ~/Library/LaunchAgents/ &> /dev/null`、`cp /Users/Shared/com[.]apple[.]updates[.]plist $HOME/Library/LaunchAgents/` 与 `launchctl load -w ~/Library/LaunchAgents/com[.]apple[.]updates[.]plist`，即以 Apple 更新同名 plist 伪装实现 LaunchAgent 持久化。
+- 字符串仅见 hxxp://www[.]google[.]com、hxxp://www[.]iec[.]ch 与 Apple plist DTD 地址（hxxp://www[.]apple[.]com/DTDs/PropertyList-1[.]0[.]dtd），未见 PDF 诱饵或凭据窃取相关字串，`bin_certs` 为空。
+
+**自查纠偏记录（较旧版报告修正项）**：
+- 原报告称静态命中 browser_or_wallet_theft，但 ground_truth 行为串仅含 launchd 持久化与内嵌 shell 脚本，无任何浏览器/钱包凭据窃取证据。
+- 原报告称内置航天规划 PDF 诱饵并链接 IOKit/CoreFoundation，然而解包成员仅有 Komplex/binder、Komplex/kextd、readme.txt，无 PDF 文件，亦无 IOKit/CoreFoundation 链接证据。
+- 原报告「一句话结论」称核心载荷约 1.29 MB，与实测 binder 1,766,908 字节不符；归档 SHA-256 015b4b…/1,291,257 字节在 ground_truth 中无对应事实，无法复核；且 local_sample_path 仍指向 Komplex.zip，与实测哈希主体（解包内 binder）不一致。
+- 原报告遗漏同包第二 Mach-O 组件 Komplex/kextd（227b7fe4…，89,116 字节）与 readme.txt，双组件链条未展开。
+- 原报告 SG 层「直接命中」所引用的 TCC/钥匙串/钱包/UPX 特征在实测字符串与证书字段中均不存在，属未验证推断。
+<!-- CLAUDE_AUDIT_END -->

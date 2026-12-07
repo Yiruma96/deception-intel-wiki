@@ -33,5 +33,3 @@ Socket（在 Firefox 扩展商店查获 16 款仿冒 Rabby/OKX 钱包扩展）�
 - [Kaspersky Blog: Fake Crypto Wallet Apps on iOS & macOS](https://www.kaspersky.com/blog/ios-macos-fake-crypto-apps/55665/)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] macOS_ChatZum_SignedBrowserPlugin_458a9ac0|[sample] macOS_ChatZum_SignedBrowserPlugin_458a9ac0（OSX.ChatZum有效签名Eyal Fishler浏览器插件劫持器：借正规安装器注入恶意插件窃取浏览会话）]]（`sha256:458a9ac08611` · 本地实样已落盘）
-- [[samples/[sample] macOS_CoinThief_ExchangeExtStealer_7f32fdca|[sample] macOS_CoinThief_ExchangeExtStealer_7f32fdca（OSX.CoinThief比特币窃密木马：注入恶意浏览器扩展劫持交易所登录表单与钱包）]]（`sha256:7f32fdcaefee` · 本地实样已落盘）
