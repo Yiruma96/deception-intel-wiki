@@ -896,3 +896,7 @@
 ## [2026-12-08] Hop 201A–201B（v7.5.5）｜高危权限诱导双端批量入库（+12，0 重复；连续 51 轮零重复，全库一手来源跨过 3,900+）
 - **Hop-201A（Android +8）**：ThreatFabric Massiv（伪装 IPTV 侧载南欧 DTO 盗刷）、Perseus（伪装 IPTV 侧载监听备忘录与远控）；NVD `CVE-2024-31322`（`AccessibilityManagerService` 设置列表隐身保活）、`CVE-2022-27837`（三星无障碍 `PendingIntent` 系统权限读文件）、`CVE-2022-20279`（`DevicePolicyManager` 侧信道摸排包名）、`CVE-2022-20214`（车载设置点击劫持）、`CVE-2022-20212`（`RequestToggleWifiActivity` 点击劫持）、`CVE-2021-0523`（`WifiScanModeActivity` 点击劫持）。
 - **Hop-201B（macOS +4）**：NVD `CVE-2024-23745`（Dirty NIB 篡改绕过 Gatekeeper）、`CVE-2021-1873`（辅助功能 TCC 泄露安全输入框凭据）、`CVE-2021-30972`、`CVE-2021-31007`（隐私偏好设置绕过）。
+
+## [2026-12-08] Hop 202A–202B（v7.6.0）｜高危权限诱导双端批量入库（+14，0 重复；连续 52 轮零重复，全库正式档案跨过 2,950+）
+- **Hop-202A（Android +9）**：NVD `CVE-2021-0992`（`PaymentDefaultDialog` 点击劫持篡改默认支付应用）、`CVE-2021-1036`（`LocationSettingsActivity` 点击劫持）、`CVE-2021-1038`（`UserDetailsActivity` 点击劫持）、`CVE-2020-27059`（`AuthenticationClient` 指纹认证点击劫持）、`CVE-2021-0302`（`PackageInstaller` 安装确认点击劫持）、`CVE-2020-0416`（多处系统设置页点击劫持）、`CVE-2020-0099`（`WindowManagerService` 叠加层点击劫持）、`CVE-2020-0387`（SmartSpace 点击劫持账户接管）、`CVE-2020-0394`（`BluetoothPairingDialog` 蓝牙配对与通讯录点击劫持）。
+- **Hop-202B（macOS +5）**：NVD `CVE-2023-41067`（macOS `<14` Gatekeeper 逻辑绕过）、`CVE-2022-22616`（特制 ZIP 绕过 Gatekeeper）、`CVE-2022-22663`（恶意应用绕过 Gatekeeper）、`CVE-2021-30657`（在野积极利用 Gatekeeper 零弹窗绕过）、`CVE-2023-28191`（敏感信息脱敏不足绕过 TCC 隐私偏好）。
