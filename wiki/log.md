@@ -629,3 +629,7 @@
 ## 2026-12-07 — Hop 136A–136B（v4.0.5 双里程碑：Android 16 AAPM、AndroidX Security State、Intent Redirection/ZipSlip、OBTS v2 合成点击、Apple MDM SystemPolicyControl/PPPC 规范与英国 NCSC macOS 指南，+10 篇 100% 净新增，高危权限目录突破 1,200 篇达 1206 篇，一手信源突破 3,100 条，全库达 2,214 篇）
 
 - **双大里程碑达成（高危权限目录突破 1,200+ & 全库一手信源突破 3,100+）**：覆盖 Android 16 高级保护模式（AAPM）一键禁侧载、AndroidX `Security State` + `Play Integrity`、`Intent Redirection`、`ZipSlip` 与 OWASP MASVS 2026-11 全景目录，以及 OBTS v2 Patrick Wardle `Mouse Keys` 合成点击绕过、Apple 官方 `SystemPolicyControl`（`EnableAssessment=false` 静默关 Gatekeeper）与 `PPPC`/全局代理 MDM 规范、英国 NCSC macOS 零接触托管指南和 Apple `Sonoma 14.7.7` 安全公告，零重复落盘 **`+10` 篇**正式档案与 **`+11` 条**一手信源（全库 **3,107** 条信源 / **855** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 137A–137B（v4.1.0：Android 官方 DownloadManager/WebView URI/createPackageContext、UK NCSC Android 16、ACSC 签名白名单、OBTS v1/v4 与 Apple MDM CertificateRoot/ManagedLoginItems/NonRemovableExtensions 专题，+12 篇 100% 净新增，全库突破 2,225 页达 2,226 篇，高危权限达 1218 篇）
+
+- **里程碑达成（全库突破 2,225+ & 权威信源突破 3,120+）**：覆盖 Android 官方 `Unsafe Download Manager`、`WebView Unsafe URI Loading`、`createPackageContext`/`Cross-App Scripting`、英国 NCSC Android 16 工作托管指南、澳大利亚 ACSC 签名白名单基线，以及 OBTS v4（CSUIA XPC `$HOME/.profile` 逃逸与 Electron `NODE_OPTIONS` Unicode 绕过）、OBTS v1（Gatekeeper 摘除隔离后不再复检签名）、Apple 官方 MDM `CertificateRoot`/`ServiceManagementManagedLoginItems`/`NonRemovableSystemExtensions` 滥用面和 `Ventura 13.7.4`（`CVE-2025-43200` 定向利用）/`Sonoma 14.7.6` 安全公告，零重复落盘 **`+12` 篇**正式档案与 **`+13` 条**一手信源（全库 **3,120** 条信源 / **855** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
