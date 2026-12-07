@@ -964,3 +964,7 @@
 ## [2026-12-08] Hop 218A–218B（v8.6.0｜连续第 68 轮 100% 净新增零重复，深挖 Android 通知监听/角色/锁屏边界与 macOS 第三方宿主 TCC 弹窗伪造簇）
 - **新增条目**：`+13` 篇正式 `[事件]` 页面（Android `+7`：`CVE-2025-22427` 锁屏上方授通知监听、`CVE-2025-22433` `IntentForwarderActivity`、`CVE-2025-26427` `Android/data` 遍历、`CVE-2025-26444` 零交互授 `ROLE_ASSISTANT`、`CVE-2025-22425` `InstallStart`、`CVE-2025-26442` NLS 过滤器校验、`CVE-2025-26428` `LockTaskController` 锁屏绕过；macOS `+6`：`CVE-2025-31268`、`CVE-2025-31201`、`CVE-2025-31191` 安全作用域书签沙箱逃逸、`CVE-2025-4280` Poedit Python TCC 伪造、`CVE-2025-4412` Viscosity `LaunchAgent` TCC 伪造、`CVE-2025-4081` DaVinci Resolve 动态库替换 TCC 伪造）。
 - **新增一手源**：`+13` 条（全部通过 `corpus/manifest.json` 零重复校验）。
+
+## [2026-12-08] Hop 219A–219B（v8.6.5｜连续第 69 轮 100% 净新增零重复，双破 3,150 全局正式页面与 2,150 高危权限诱导目录页面！）
+- **新增条目**：`+13` 篇正式 `[事件]` 页面（Android `+8`：`CVE-2025-48552` `DevicePolicyManagerService` 全局代理持久化失步、`CVE-2025-48535` `AppRestrictionsFragment` Parcel 错位任意启动、`CVE-2025-26452` `ResourcesImpl` 混淆代理窃取他应用任务快照、`CVE-2025-26445` `ConnectivityService` `offerNetwork` 权限缺失、`CVE-2025-32319` `RemotePrintService` 后台保活前台权限、`CVE-2025-48580` `MediaBrowser` 后台绕过仅使用时权限、`CVE-2025-26418` 受管设备添加账号绕过用户弹窗、`CVE-2025-48549` 后台静默录音；macOS `+5`：`CVE-2025-5963` Postbox DYLD 注入绕过 TCC、`CVE-2025-1398` Mattermost 冗余 Entitlements 绕过 TCC、`CVE-2025-43332` Sequoia/Sonoma/Tahoe 文件隔离绕过与沙盒逃逸、`CVE-2025-64723` Arduino IDE 宽松 Entitlements 绕过 Hardened Runtime 与 TCC、`CVE-2025-5255` Phoenix Code DYLD 注入绕过 TCC）。
+- **新增一手源**：`+13` 条（全部通过 `corpus/manifest.json` 零重复校验）。
