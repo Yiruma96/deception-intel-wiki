@@ -856,3 +856,7 @@
 ## [2026-12-08] ingest | Hop 191A-191B (v7.0.5) — +12 高危权限诱导 (Android +5 / macOS +7, 0 重复)
 - **Android (`Hop-191A`, +5)**：Google GTIG `PROMPTSPY` `GeminiAutomationAgent` XML UI 树实时解析点击坐标、NVD `CVE-2026-58886`（`InputMonitor.java` 点击劫持 CVSS 7.8 HIGH）、NVD `CVE-2026-0061`（`CWE-1021` 悬浮窗点击劫持授权）、NVD `CVE-2026-10984`（Chrome for Android 无障碍 UI 欺骗）、Avast 安卓银行木马安装后免交互自启演进。
 - **macOS (`Hop-191B`, +7)**：NVD `CVE-2026-28954`（恶意 DMG 绕过 Gatekeeper CVSS 7.5 HIGH）、`CVE-2026-28900`（恶意 ZIP 绕过文件隔离与 Gatekeeper）、`CVE-2026-112675`（Entitlement 校验缺失）、`CVE-2026-86923`（`CWE-200` 隐私控制绕过）、`CVE-2026-84617`（授权状态管理绕过 CVSS 5.5）、`CVE-2026-84508`（调用方访问校验绕过）、`CVE-2026-28828`（Tahoe 26.4 移除漏洞代码封堵权限读取）。
+
+## [2026-12-08] ingest | Hop 192A-192B (v7.1.0) — +9 高危权限诱导 (Android +4 / macOS +5, 0 重复)
+- **Android (`Hop-192A`, +4)**：CYFIRMA 俄罗斯 TaxiSpy RAT（Firebase 驱动无障碍+`MediaProjection`实时 VNC 控屏）、CYFIRMA 印度 KYCShadow（假 KYC 核验+本地 `VpnService` 流量劫持+OTP 收割）、Google 安全博客 2025 防诈年报（Play Protect 增强防诈覆盖 185 市场 28 亿台设备拦截 2.66 亿次高危侧载）、NVD `CVE-2026-133615`（导出设备凭据认证 Activity 遭同机恶意 App 劫持 Intent 越权）。
+- **macOS (`Hop-192B`, +5)**：Huntress `/tmp` 目录 MacSync 窃密实战拦截复盘、Huntress GitHub 假 OpenClaw 安装器投递 GhostSocks 与窃密木马、NVD `CVE-2026-112534`（App Sandbox 绕过）、`CVE-2026-112511`（Screen Sharing `root` 任意符号链接）、`CVE-2026-65400`（Screen Sharing 免凭据认证绕过）。
