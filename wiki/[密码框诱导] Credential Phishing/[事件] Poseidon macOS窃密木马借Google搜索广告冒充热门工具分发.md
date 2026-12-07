@@ -32,6 +32,8 @@ Malwarebytes 与 Jamf 披露 Poseidon（由 RodStealer 演化）作为 AMOS 竞�
 - [Jamf: Security 360 2025 Mac Report (PDF)](https://media.jamf.com/documents/white_papers/security-360-2025-Mac.pdf)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_202612_PoseidonStealer_DocSendInstaller_ARM64ObjC_SpoofAppleSoftwareUpdateUA_9a30421a|macOS 2026-12-06 Poseidon Stealer 伪装 DocSend 安装器（371 KB 原生 ARM64 Obj-C Mach-O，直连 Security.framework 并伪造 Apple 官方软件更新 User-Agent 实样）]]（`2026-12-06` | `macOS` | `9a30421a755d`）
+- [[samples/[sample] macOS_202612_PoseidonStealer_MagicDiskUpdate_GoMachO_SameDayDualStack_f9260b6f|macOS 2026-12-06 Poseidon Stealer 伪装磁盘工具更新 magicdisk_update（2026-12-06 实时 Go 编译 Mach-O，与同日 Obj-C 变体构成双技术栈对照实样）]]（`2026-12-06` | `macOS` | `f9260b6f0bca`）
 - [[samples/[sample] macOS_PoseidonStealer_2024Aug_LauncherDMG_325KB_82bda195|[sample] macOS_PoseidonStealer_2024Aug_LauncherDMG_325KB_82bda195（2024-08-24 PoseidonStealer 325KB极简Launcher.dmg实样：与Odyssey共享Launcher.dmg通用壳模板窃密）]]（`sha256:82bda195fd4b` · 本地实样已落盘）
 - [[samples/[sample] macOS_Poseidon_2026Jul_AccountsHelperFat_23f900e9|[sample] macOS_Poseidon_2026Jul_AccountsHelperFat_23f900e9（2026-07-14 Poseidon窃密器AccountsHelper实样：仿冒系统账户助手名+payload-55554944临时签名双架构Mach-O）]]（`sha256:23f900e9fb8f` · 本地实样已落盘）
 - [Poseidon (`unix001.bin` / `9447e664`) — 2026-08 双架构C++ filesystem批量遍历与system()派生密码框窃密Mach-O实测逆向](samples/[sample]%20Poseidon_unix001_MachO_9447e664.md)

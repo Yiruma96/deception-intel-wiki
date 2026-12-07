@@ -28,3 +28,6 @@ Proofpoint披露长期活跃威胁簇TA2541专攻全球航空、航天、防务�
 
 ## 5. 权威一手信源
 - [TA2541: Threats to Aviation, Aerospace, & Travel | Proofpoint](https://www.proofpoint.com/us/blog/threat-insight/charting-ta2541s-flight)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202309_TA558_ANIMAL_WSF_PRNGSwapPermutationCipher_35544068|Windows 2023-09 拉美酒旅攻击团伙 TA558 伪随机置换加密脚本 ANIMAL.wsf（4.38 KB 线性同余置换算法 gSp 重排整段恶意 JScript 实样）]]（`2023-09-21` | `Windows` | `355440683f3a`）

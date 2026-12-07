@@ -35,6 +35,7 @@ SentinelOne 披露朝鲜 APT43（Kimsuky）冒充 Daily NK 首席执行官发送
 - [SentinelOne Labs: Kimsuky Tailored Reconnaissance Toolkit](https://www.sentinelone.com/labs/kimsuky-ongoing-campaign-using-tailored-reconnaissance-toolkit/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202604_Kimsuky_CondorAPI_DeveloperHelp_ITSF_CHM_a32e2d40|Windows 2026-04 朝鲜 Kimsuky 面向开发者的伪造 API 帮助文档 Condor_API-1.chm（16.3 KB ITSF 编绎帮助载体，与同期 api_reference.chm 形成研发鱼叉系列实样）]]（`2026-04-15` | `Windows` | `a32e2d400bb7`）
 - [[samples/[sample] APT_202309_ScarCruft_APT37_DPRK_12KB_StartHtml_CHM_b31b89e6|APT 2023-09 朝鲜 ScarCruft（APT37，首次入库 CHM 载体）12.9 KB 极简编译帮助陷阱 1.chm（内嵌 /Start.html 实样）]]（`b31b89e646de` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] APT_202605_DPRK_Kimsuky_BN_FIU_2026_FinancialIntel_CHM_bc0fe921|APT 2026-05 朝鲜 Kimsuky 冒充金融情报机构诱饵 BN_FIU_2026.chm（15.8 KB 精简 ITSF 帮助文件实样）]]（`bc0fe921f3da` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] APT_202606_DPRK_Kimsuky_ReviewCHM_CompiledHelp_Spearphish_0efbd18c|APT 2026-06 朝鲜 Kimsuky 组织审稿诱饵 Review.chm（15.6 KB 精简 ITSF 帮助文件定向钓鱼实样）]]（`0efbd18c7747` · `Windows` · 本地实样已落盘）

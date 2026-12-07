@@ -27,6 +27,7 @@ tags:
 对实用工具类应用索取无障碍服务或安装未知应用权限一律拒绝；端侧 Agent 监控应用动态加载未签名 DEX 并叠加窗口覆盖层的行为。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_202401_Hydra_CommerzbankUpdate_TripleCrown_A11yAdminNotif_AbuAzizCert_3779e67d|Android 2024-01 Hydra 德国商业银行 Commerzbank Banking Update（无障碍 + 设备管理器 + 通知监听三冠王 + 录屏禁用锁屏 + 印尼自签证书实样）]]（`2024-01-11` | `Android` | `3779e67d696b`）
 
 | 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |

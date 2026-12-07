@@ -21,6 +21,7 @@
 * [Huntress: Attackers Turn Rippling & Hexnode MDM Enrollment via Fake DocuSign into Remote Access (2026-10)](https://www.huntress.com/blog/attackers-turn-mdm-into-remote-access)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Web_202503_SVGPhish_BWD_AIPoeticProseComments_DataURIBase64Script_d3e9144f|Web 2025-03 生成式英文散文注释对抗 SVG 钓鱼 bwd.svg（4 KB 随机抒情句子 XML 注释 + data: Base64 内联脚本动态注入 href 实样）]]（`2025-03-24` | `Web` | `d3e9144f5d9d`）
 - [[samples/[sample] Web_SVG_202503_Onload_HexToString_VectorPath_Redirect_d7c17b9e|Web 2025-03 含真实矢量路径掩护的 onload + hexToString 解码跳转 SVG 钓鱼实样（d7c17b9e）]]（`d7c17b9e274b`，`Web`，永久落盘验证）
 - [[samples/[sample] Web_SVG_202503_Receipt_KratosKit_AzSharePoint_Prefill_fa0f8f21|Web 2025-03 Receipt_.svg 凭据钓鱼（Kratos 套件隐藏锚点 + 仿 Azure SharePoint 预填企业邮箱实样）]]（`fa0f8f2150a1`，`Web`，永久落盘验证）
 - [[samples/[sample] WebSVG_ClickBlobTab_2026Apr_InteractiveBlobPhish_837a3d2d|[sample] WebSVG_ClickBlobTab_2026Apr_InteractiveBlobPhish_837a3d2d（2026-04-13 1.04MB交互触发式SVG钓鱼载体：点击事件动态合成Blob text/html并window.open新标签页规避无头沙箱）]]（`sha256:837a3d2da109` · 本地实样已落盘）

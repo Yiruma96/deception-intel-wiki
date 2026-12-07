@@ -37,5 +37,6 @@ Zimperium 综述披露 BRATA 经假银行安全警报短信引导侧载仿冒 Ap
 ---
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_202109_BRATA_VivoInternetGratis_8Perm_Full8DEX_VirtualDisplay_4c57c5ea|Android 2021-09 BRATA 巴西运营商免费流量诱饵 Vivo Internet Gratis（仅 8 项极简权限却塞满 8/8 全栈 DEX 控屏/黑屏/虚拟显示能力实样）]]（`2021-09-14` | `Android` | `4c57c5eae5a1`）
 
 - [`[sample] BRATA_com.xd.craft.school_27e0ec79.md`](./samples/%5Bsample%5D%20BRATA_com.xd.craft.school_27e0ec79.md) — Beingyi 加固 + B4A 未加密布局 + 真机 UTG 双证（西语单按钮 `Proceder` + 意西双语通知 + 悬浮窗引导 `manuale_over.bal` + 仿 Android 系统 PIN 密码页 `assets/pin_geeet.bal`）

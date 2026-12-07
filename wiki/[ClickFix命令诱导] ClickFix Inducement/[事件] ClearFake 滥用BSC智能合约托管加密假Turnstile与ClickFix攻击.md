@@ -46,6 +46,7 @@ Sekoia（2025-03）测绘出超 9,300 个被 ClearFake 篡改的合法 WordPress
 - [ClearFake's New Widespread Variant: Increased Web3 Exploitation for Malware Delivery - Sekoia](https://www.sekoia.com/blog/clearfakes-new-widespread-variant-increased-web3-exploitation-for-malware-delivery)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202609_ClearFake_WindowsUpdateAssistant_141MB_AzureTeam2026_BitnessAutoPipe_PS1_5d05c8ae|Windows 2026-09 ClearFake 伪造微软 Azure 团队 Windows Update Assistant（1.41 MB 注释稀释 + R9-005f 32/64 位宿主自动校验重管道执行实样）]]（`2026-09-22` | `Windows` | `5d05c8ae987c`）
 - [[samples/[sample] Windows_202610_ClearFake_ACRStealer_FakeElectronASAR_GzipMarshalPy_VirtualProtect_729f917a|Windows 2026-10 ClearFake 伪装 Electron 归档 app2.asar（实为 534 KB gzip+marshal Python 字节码，ctypes.VirtualProtect(0x40) 内存拉起 PE 实样）]]（`2026-10-06` | `Windows` | `729f917a016d`）
 - [[samples/[sample] Windows_202610_ClearFake_ACRStealer_Stage2Decoded_ASCIIArmor_MemWipe_PS1_a826b9cc|Windows 2026-10 ClearFake 投递 ACRStealer 无文件壳脚本 stage2_decoded.ps1（370 KB ASCII 编码块内存注入 + Array.Clear 痕迹擦除实样）]]（`2026-10-06` | `Windows` | `a826b9cc584b`）
 - [[samples/[sample] Web_202604_ClickFix_Russian4Step_CSRF_DynamicAPI_Captcha_f678e909|Web 2026-04 俄语开发 4 步状态机 CSRF 保护 ClickFix HTML（/get_captcha_text 动态云端注入剪贴板命令实样）]]（`f678e909972a` · `Web` · 本地实样已落盘）

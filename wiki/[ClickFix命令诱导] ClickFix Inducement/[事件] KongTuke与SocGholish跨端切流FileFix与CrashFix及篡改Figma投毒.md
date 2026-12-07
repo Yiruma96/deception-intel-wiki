@@ -20,3 +20,6 @@
 * [Huntress: Dissecting CrashFix — KongTuke's Malicious Browser Extension NexShield (2026)](https://www.huntress.com/blog/malicious-browser-extention-crashfix-kongtuke)
 * [Proofpoint: Operation Endgame Disrupts SocGholish Operation (2026)](https://www.proofpoint.com/us/blog/threat-insight/sayonara-socgholish-operation-endgame-disrupts-major-cybercrime-operation)
 * [ADAMnetworks: SocGholish drops a trojanized Figma app (2026)](https://adamnet.works/blog/socgholish-trojanized-figma-rust-tor-backdoor/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202609_KongTuke_ClickFix_CorpProxyNegotiateCurl_DelphiTRegSvrBPLSideload_6bb845df|Windows 2026-09 KongTuke（首次入库 FileFix/ClickFix 顶流集群）企业代理穿透载荷（curl --proxy-negotiate 下载 Borland TRegSvr.exe + vclimg370.bpl 实施 Delphi BPL 侧载实样）]]（`2026-09-23` | `Windows` | `6bb845dfe223`）

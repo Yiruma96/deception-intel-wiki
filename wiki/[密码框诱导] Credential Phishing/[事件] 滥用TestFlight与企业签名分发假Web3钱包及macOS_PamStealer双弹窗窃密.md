@@ -14,6 +14,7 @@
 | **4. 盗刷/收割** | 窃取助记词清空多链资产，或用已验证的开机密码解锁 `login.keychain-db` 并热补丁替换 `/Applications/Ledger Live.app` 内的 `app.asar` 持久窃密。 | — |
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_202612_PamStealer_FakeMaccyClipboardManager_HFS_DMG_140ee28f|macOS 2026-12 PamStealer（首次入库实样）仿冒开源剪贴板工具 Maccy.dmg（734 KB HFS 压缩镜像，借开发者刚需工具投毒窃取钥匙串与双弹窗口令实样）]]（`2026-12-04` | `macOS` | `140ee28ff537`）
 
 | 家族 / 实测包名 | SHA-256 | 深度逆向提取的诱骗话术、权限与代码特征 | 单包详情 |
 | :--- | :--- | :--- | :--- |

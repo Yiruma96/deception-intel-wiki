@@ -39,3 +39,6 @@ tags:
 
 1. [New Password-Stealing Phishing Campaign Targets Corporate Dropbox Credentials - Infosecurity Magazine](https://www.infosecurity-magazine.com/news/password-stealing-phishing-pdf/)
 2. [Dropbox Phishing: How to Identify Scam Emails - CloudSEK](https://www.cloudsek.com/knowledge-base/dropbox-phishing)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202608_FakePayroll_DoublePDF_ReportLab_RawIPInvoiceZIP_PDF_f077cc70|Windows 2026-08 ReportLab 自动化生成假工资单 Payroll_statement.pdf.pdf（双扩展名 + 裸 IP 84[.]54[.]33[.]215:8080/Invoice[.]zip 钓鱼投递实样）]]（`2026-08-24` | `Windows` | `f077cc7061c6`）

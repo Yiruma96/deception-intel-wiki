@@ -31,5 +31,6 @@ Proofpoint 与 Elastic 披露的新一代主力加载器 Latrodectus（被视为
 - [Elastic Security Labs: Spring Cleaning with Latrodectus](https://www.elastic.co/security-labs/threat-command/spring-cleaning-with-latrodectus)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202509_Latrodectus_AdobeConceptor_SSLComTimestamp_IgfxSDKSideload_MSI_dd62428e|Windows 2025-09 Latrodectus 伪装 adobe conceptor 安装包 3009_.msi（SSL.com 时间戳 + Intel igfxSDK.exe 侧载 wtsapi32/version.dll + 伪装 Run\onedrive + 域控探测实样）]]（`2025-09-30` | `Windows` | `dd62428e9979`）
 - [[samples/[sample] Windows_TA577_QakBot_Signed_ManagedCustomAction_Noteswx_MSI_8db0b8f4|Windows TA577 / QakBot 商业签名 MSI Noteswx.msi（WiX 进程外托管自定义动作落地实样）]]（`8db0b8f45f72`，`Windows`，永久落盘验证）
 - [[samples/[sample] Windows_Latrodectus_Kongtuke_BELLAP_SSLcomSigned_WiX_MSI_202603_17014299|Windows 2026-03 Latrodectus / Kongtuke 伪装 Updater Wizard 有效商业签名 WiX MSI（BELLAP LIMITED / SSL.com 实样）]]（`17014299f399`，`Windows`，永久落盘验证）

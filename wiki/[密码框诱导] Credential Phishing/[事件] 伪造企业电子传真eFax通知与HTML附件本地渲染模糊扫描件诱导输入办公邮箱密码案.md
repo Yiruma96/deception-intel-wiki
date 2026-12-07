@@ -31,6 +31,9 @@ Proofpoint与Cofense披露高频针对高校与企业财务法务的电子传真
 - [Phishing Attack Targets Microsoft Users Via HTML Attachment - Cofense](https://cofense.com/blog/phishing-attack-targets-microsoft-users-via-html-attachment)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Web_202607_GermanTravel_MuellerTouristik_Word15VML_MIMEBase64_HTMLPhish_3ee30b09|Web 2026-07 冒充德国旅游社 Müller-Touristik 客户账单 MIME-Base64 钓鱼附件 Anhang_add619f1_0.html（Microsoft Word 15 VML 滤镜包裹实样）]]（`2026-07-02` | `Web` | `3ee30b097c1f`）
+- [[samples/[sample] Web_202607_GermanHealthcare_ARZdent_MIMEBase64_HTMLPhish_Luxcocinas_7616f0be|Web 2026-07 冒充德国汉堡牙科结算商 ARZ.dent GmbH（teemer）MIME-Base64 钓鱼附件 AR10-10584065_2.html（实名商事登记号 + 失陷站 luxcocinas[.]com 实样）]]（`2026-07-02` | `Web` | `7616f0be60de`）
+- [[samples/[sample] Web_202607_GermanUtilityInvoice_MIMEBase64_HTMLPhish_SeekerTecBr_ce1c3fa6|Web 2026-07 德语公用事业账单 MIME-Base64 钓鱼附件 GER26GEC0003746.html（44.52 欧元催缴 + 失陷巴西站 seeker[.]tec[.]br/?u= 分流实样）]]（`2026-07-02` | `Web` | `ce1c3fa67f4b`）
 - [[samples/[sample] Web_HTML_SoftHyphen_Shy_Entity_M365_WordPress_Exfil_202412_5102722b|Web 2024-12 软连字符 &shy; 与十进制实体拆分绕过凭据钓鱼 HTML（tmpCA68.HtM / P&shy;as&shy;sw&shy;ord 实样）]]（`5102722bb679`，`Web`，永久落盘验证）
 - [[samples/[sample] WebHTML_HTMLSmuggling_MalformedTag_MixedHexBinary_287691ad|[sample] WebHTML_HTMLSmuggling_MalformedTag_MixedHexBinary_287691ad（127KB畸形标签HTML走私实样：</script/script><script ~~~>抗解析器语法+十六进制与二进制混合数组编码规避静态检测）]]（`sha256:287691ade84c` · 本地实样已落盘）
 - [[samples/[sample] WebHTM_HTMLSmuggling_2026Jun_ItalianBonificoZip_2dee3209|[sample] WebHTM_HTMLSmuggling_2026Jun_ItalianBonificoZip_2dee3209（2026-06-22 意大利银行转账回单Bonifico_Bancario.htm：308KB HTML走私前端Blob动态拼装并自动触发下载ZIP）]]（`sha256:2dee3209d21d` · 本地实样已落盘）

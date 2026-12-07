@@ -20,6 +20,7 @@
 
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Android_202611_SpyNote_WeChatMasquerade_99Perm_ClassGen12A11y_PackedDEX_2138f6e7|Android 2026-11 SpyNote 仿冒微信包名 com.tencent.mm（99 项极限权限 + ClassGen12 无障碍服务 + 加密加壳零明文 DEX 实样）]]（`2026-11-19` | `Android` | `2138f6e7b164`）
 - [[samples/[sample] Android_LiveNetTV_13Perm_A11y_DynamicDex_SessionDropper_e6e736df|Android 仿免费直播软件 LiveNetTV（13 权限无障碍 + 动态 DEX + PackageInstaller Session 投放实样）]]（`e6e736df1923`，`Android`，永久落盘验证）
 - [[samples/[sample] Android_PlayGamesExtension_7Perm_ZeroA11y_7DEX_202504_3055fc20|Android 2025-04 仿谷歌游戏组件 Play Games Extension（仅 7 权限零无障碍却藏 7 项高危 DEX 原语实样）]]（`3055fc207f21`，`Android`，永久落盘验证）
 - [[samples/[sample] Android_AndroRAT_202504_MyGallery_ZeroA11y_MediaProjection_Notif_d6270518|Android 2025-04 AndroRAT 仿相册应用 My Gallery（25 权限零无障碍 + 通知监听 + 录屏/虚拟显示实样）]]（`d62705186c48`，`Android`，永久落盘验证）

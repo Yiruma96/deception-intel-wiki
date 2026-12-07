@@ -35,6 +35,7 @@ Trend Micro 2026 年 5 月深度分析 ClearFake 最新跨平台演变：网页�
 - [Trend Micro: ClearFake Smart Contracts & Cross-Platform Terminal Lure](https://www.trendmicro.com/en_us/research/26/e/smart-contracts-for-command-and-control.html)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202610_FakeCaptcha_HWFingerprintURLGating_VoidToolsEverythingPersist_PS1_7623bd07|Windows 2026-10 FakeCaptcha 7 维硬件指纹门控载荷 pidor.ps1（Base64 上报 MachineGuid/卷号/BIOS/GPU 过筛沙箱 + 滥用 VoidTools Everything.exe 官方自启参数驻留实样）]]（`2026-10-12` | `Windows` | `7623bd07f235`）
 - [[samples/[sample] Windows_202610_FakeCaptcha_ClickFix_NetOptService_OneShotSchtasks_Outline_PS1_96f7d97b|Windows 2026-10 FakeCaptcha 伪造网络优化服务 stage2.ps1（一次性自毁计划任务 OneShotwiv6pw 脱离父进程 + 落地 Outline.exe 实样）]]（`2026-10-26` | `Windows` | `96f7d97b54a2`）
 - [[samples/[sample] Windows_202612_FakeCaptcha_ClickFix_k7zq2m_DoubleBase64_JSONCallback_PS1_e0dba4d0|Windows 2026-12 FakeCaptcha ClickFix 剪贴板回执载荷 k7zq2m.ps1（双层 UTF-16LE+ASCII Base64 回传 idt/ids 至 swappshome[.]com 实样）]]（`2026-12-01` | `Windows` | `e0dba4d04d87`）
 - [[samples/[sample] ClickFix_reCAPTCHA_AlibabaCloud_OSS_Payload_1882cd2a|ClickFix 假 Google reCAPTCHA 弹窗（滥用阿里云新加坡 OSS 托管二阶段 PowerShell 载荷实样）]]（`1882cd2a1c88`，`Windows`，永久落盘验证）

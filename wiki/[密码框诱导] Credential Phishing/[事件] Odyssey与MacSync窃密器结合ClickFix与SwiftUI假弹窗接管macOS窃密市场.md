@@ -28,6 +28,7 @@ Jamf 与 Huntress 持续追踪发现，AMOS 退出后 Odyssey（2026 上半年�
 结合本库 `[[[样本] macOS行为1B-自绘与跨平台框架假密码框UTG空文本对抗（实测样本与比例分析）]]`，对 SwiftUI/自绘假密码框与 ClickFix `curl | sh` 链路同步实施二档视觉与命令拦截。
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] macOS_202510_OdysseyStealer_Launcher_AppleHFS_CompressedDMG_fb6c9a88|macOS 2025-10 OdysseyStealer 苹果磁盘映像 Launcher.dmg（283 KB HFS 压缩镜像载体 + 绕过 Gatekeeper 诱骗终端/拖拽执行窃密实样）]]（`2025-10-13` | `macOS` | `fb6c9a88868e`）
 - [[samples/[sample] macOS_202610_MacSync_Zsh_YouthfulIntelligence_SharedApiKey_93e784fd|macOS 2026-10 MacSync .zsh 窃密器（跨活动共享 api-key 实证 + youthfulintelligence.com 云端流式 osascript 实样）]]（`93e784fdb589` · `macOS` · 本地实样已落盘）
 - [[samples/[sample] macOS_202612_MacSync_NativeObjCMachO_WaaakoLauncher_XUploadToken_4a7c2ec2|macOS 2026-12 MacSync 原生 Objective-C Mach-O 启动器 waaakoinstaller_launcher（175 KB + X-Upload-Token + /tmp/.agent-curl 实样）]]（`4a7c2ec21e4e` · `macOS` · 本地实样已落盘）
 - [[samples/[sample] macOS_202510_OdysseyStealer_LauncherDMG_276KB_UDIF_koly_4670b878|macOS 2025-10 OdysseyStealer 完整磁盘镜像 Launcher.dmg（276 KB UDIF koly 镜像配对全加密 C++ Launcher 实样）]]（`4670b878a898` · `macOS` · 本地实样已落盘）

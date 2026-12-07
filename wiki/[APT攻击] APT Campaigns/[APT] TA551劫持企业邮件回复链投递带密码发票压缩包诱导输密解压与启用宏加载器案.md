@@ -29,3 +29,6 @@ TA551劫持企业真实商务邮件回复链，发送附带密码的伪装商业
 ## 5. 权威一手信源
 - [TA551: Email Attack Campaign Switches from Valak to IcedID - Unit 42](https://unit42.paloaltonetworks.com/ta551-shathak-icedid/)
 - [Security Brief: TA551 Uses 'SLIVER' Red Team Tool in New Activity - Proofpoint](https://www.proofpoint.com/us/blog/security-briefs/ta551-uses-sliver-red-team-tool-new-activity)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Web_202404_TA577_VOLUPTASW_PDF20_OctalEncodedURI_LoginMlcrosoftOnline_197e9e75|Web 2024-04 知名初始访问团伙 TA577 八进制编码 URI 钓鱼 PDF（PDF 2.0 隐藏 https\072\057\057loginmlcrosoftonline[.]wobilya[.]info 同形字 M365 诱骗实样）]]（`2024-04-03` | `Web` | `197e9e7523f0`）

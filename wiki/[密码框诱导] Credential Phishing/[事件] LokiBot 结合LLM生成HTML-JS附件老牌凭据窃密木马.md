@@ -42,6 +42,7 @@ Broadcom 2025 年 11 月《AI 安全报告》披露，老牌窃密木马 LokiBot
 - [Broadcom AI Security Report (November 2025, PDF)](https://sed-cms.broadcom.com/sites/default/files/2025-11/2025_11_AI_Security.pdf)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202407_LokiBot_HungarianConfirmation_322MB_SubstringSliceCrypter_CMD_6a3e2eec|Windows 2024-07 LokiBot（首次入库经典窃密家族）匈牙利语确认单 3.22 MB megerosites.cmd（64 字符映射表 + 全文 %_:~i,1% 逐字符切片重构实样）]]（`2024-07-25` | `Windows` | `6a3e2eecb7f7`）
 - [[samples/[sample] Windows_202510_LokiBot_ItalianPO_ISO_FakePDFDecoy_DocExe_8e6e963f|Windows 2025-10 LokiBot 意大利采购单光盘镜像 Ordine di acquisto.iso（内嵌 _DOC.EXE 与真假发票混排实样）]]（`8e6e963f6859` · `Windows` · 本地实样已落盘）
 - [[samples/[sample] Windows_VenomRAT_202605_PurchaseOrder_1MB_CJK_CodepointXOR_JS_57908558|Windows 2026-05 VenomRAT 采购订单 Purchase_Order.js（1.07MB 中文变更日志注释 + 汉字 Unicode 码点异或解码实样）]]（`579085581348`，`Windows`，永久落盘验证）
 - [[samples/[sample] Windows_AveMaria_WarzoneRAT_202611_PSSecureLoaderV2_AESGZip_PS1_b8219fa8|Windows 2026-11 AveMaria / WarzoneRAT 工程化加载器 PS Secure Loader v2（B64->AES-CBC->GZip->SHA256 校验实样）]]（`b8219fa87e29`，`Windows`，永久落盘验证）

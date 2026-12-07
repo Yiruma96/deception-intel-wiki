@@ -47,6 +47,9 @@ SentinelOne（2024）披露合法商业软件 Remcos RAT 被大规模恶意滥�
 - [Analysis: New Remcos RAT Arrives Via Phishing Email - Trend Micro](https://www.trendmicro.com/en/research/19/h/analysis-new-remcos-rat-arrives-via-phishing-email.html)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202612_RemcosRAT_Quote87992_HangulEmojiUnicodeDelim_VBS_2ebfbf4d|Windows 2026-12 RemcosRAT 商业报价单 Quote.87992.vbs（152 KB 韩文+办公符号+古老脚本 13 字符 Unicode 周期分隔符流加密实样）]]（`2026-12-03` | `Windows` | `2ebfbf4d03ce`）
+- [[samples/[sample] Windows_202608_RemcosRAT_Specification_CellBase64_ADODBStream_XLSM_0985cd77|Windows 2026-08 RemcosRAT 规格书宏表格 specification.xlsm（工作表单元格隐藏 Base64 + Workbook_Open 经 ADODB.Stream 释放 .js 实样）]]（`2026-08-04` | `Windows` | `0985cd773b33`）
+- [[samples/[sample] Windows_202611_RemcosRAT_Niceworking_IEEmulateIE8_WhitespacePaddedVBS_HTA_80471f05|Windows 2026-11 RemcosRAT 兼容模式 HTA 载荷 niceworking.hta（IE=EmulateIE8 强降级渲染 + 250 空格拉伸超长 VBScript 变量混淆实样）]]（`2026-11-26` | `Windows` | `80471f058c53`）
 - [[samples/[sample] Windows_202505_WarzoneRAT_GLSItaly_LogisticsLure_CyrillicCJKMix_JS_5c3fb11c|Windows 2025-05 WarzoneRAT（AveMariaRAT）意大利 GLS 快递通知 .js（西里尔字母函数膨胀 + 乱码葡/中文死代码注释混淆实样）]]（`2025-05-23` | `Windows` | `5c3fb11c406f`）
 - [[samples/[sample] WinHTA_RemcosRAT_2026Dec_CaseRandomizedHiddenHTA_0770df32|[sample] WinHTA_RemcosRAT_2026Dec_CaseRandomizedHiddenHTA_0770df32（2026-12-05 RemcosRAT 492KB大小写随机混淆隐身HTA实样：<Hta:APplicaTiON ShOWinTaSkbaR="NO">绕过大小写敏感规则）]]（`sha256:0770df32caae` · 本地实样已落盘）
 - [[samples/[sample] WinHTA_RemcosRAT_2026Dec_SystemUptimeHiddenHTA_738c0c31|[sample] WinHTA_RemcosRAT_2026Dec_SystemUptimeHiddenHTA_738c0c31（2026-12-05 RemcosRAT隐身HTA Cleanest.hta：伪装System Uptime无边框最小化隐藏任务栏释放远控）]]（`sha256:738c0c3109d8` · 本地实样已落盘）

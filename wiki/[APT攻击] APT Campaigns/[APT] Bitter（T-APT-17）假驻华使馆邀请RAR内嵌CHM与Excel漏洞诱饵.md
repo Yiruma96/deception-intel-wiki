@@ -49,4 +49,5 @@ Intezer 与 Cisco Talos 披露南亚 APT 组织 Bitter 冒充驻华使馆（如�
 - [Bitter APT adds Bangladesh to their targets - Cisco Talos](https://blog.talosintelligence.com/bitter-apt-adds-bangladesh-to-their/)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202511_Bitter_WordGlobalTemplate_NormalDOTM_EventDocOpenShell_a39a2683|Windows 2025-11 南亚 Bitter（T-APT-17）Word 全局模板持久化实样 Normal.dotm（vbaData.xml eventDocOpen 劫持所有新建/打开 Word 文档触发 Call Shell 实样）]]（`2025-11-07` | `Windows` | `a39a26838e6b`）
 - [[samples/[sample] APT_202511_Bitter_SouthAsia_212thConfirmMinutes_CHM_dd057578|APT 2025-11 南亚 Bitter（T-APT-17）组织会议纪要武器化 CHM 212th_Confirm_Minutes.chm 实样]]（`dd057578e314` · `Windows` · 本地实样已落盘）

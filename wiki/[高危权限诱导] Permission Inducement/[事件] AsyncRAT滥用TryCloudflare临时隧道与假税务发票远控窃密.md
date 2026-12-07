@@ -18,6 +18,9 @@
 * [Proofpoint: Security Brief — Threat Actors Take Taxes Into Account (2025-01)](https://www.proofpoint.com/us/blog/threat-insight/security-brief-threat-actors-take-taxes-account)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202604_VenomRAT_InvoicePaymentProcessing_ArabicHindiBanner_JS_d7de7d85|Windows 2026-04 VenomRAT（首次入库商业远控家族）付款发票 Invoice_PaymentProcessing_INV-26.js（阿拉伯语+印地语方框横幅注释伪装多语种混淆实样）]]（`2026-04-14` | `Windows` | `d7de7d851061`）
+- [[samples/[sample] Windows_202610_NanoCore_Sacombank_LLMModular_ScheduleServiceCOM_JS_00d3d01d|Windows 2026-10 NanoCore（首次入库远控家族）越南西贡商信银行诱饵 Sacombank_DIEN.js（第 5 例显式 LLM 模块化 JS + Schedule.Service COM 免 schtasks 延时 5 分钟持久化实样）]]（`2026-10-28` | `Windows` | `00d3d01d3a9e`）
+- [[samples/[sample] Windows_202611_AsyncRAT_SpanishTransfer_PDFFLNK_EdgeDistraction_HiddenAttrib_21f0a132|Windows 2026-11 AsyncRAT 西班牙语银行转账诱饵 Transferencia_231162026.pdff.lnk（启动 Edge 掩护 + 混写 PowErshElL 下载隐藏可执行体实样）]]（`2026-11-24` | `Windows` | `21f0a1326abe`）
 - [[samples/[sample] Windows_202611_XWorm_EmployeePerformance_325MB_MathFraktur_JapaneseJSONBloat_JS_57f86505|Windows 2026-11 XWorm 员工绩效评估 3.25 MB .js（Math-Fraktur 鹰标横幅 + 海量日语假名“日本語ヤバい最高”JSON 膨胀反分词实样）]]（`2026-11-30` | `Windows` | `57f86505e11a`）
 - [[samples/[sample] Windows_202611_XWorm_ReqPO_PInvokeHideConsole_StdinPipe_PolyglotTail_JS_92caaab0|Windows 2026-11 XWorm 采购需求单 030 REQ 23ED UHDPO.js（十进制 C# P/Invoke 剥离任务栏+FreeConsole + StandardInput 管道注入 + 自读尾部 XOR 多态实样）]]（`2026-11-30` | `Windows` | `92caaab07b29`）
 - [[samples/[sample] Windows_202604_GermanInvoice_TryCloudflare_WebDAV_URLShortcut_04b2be89|Windows 2026-04 德语假发票 TryCloudflare WebDAV 快捷方式 Rechnung_2026_04.pdf.url（寄生 Cloudflare 临时隧道挂载远程目录实样）]]（`04b2be899ff4` · `Windows` · 本地实样已落盘）

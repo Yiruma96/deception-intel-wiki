@@ -31,3 +31,6 @@ Proofpoint 与 Trend Micro 披露，长期作为勒索软件（含 RansomHub）�
 ## 5. 权威一手信源
 - [Proofpoint: Operation Endgame Disrupts SocGholish](https://www.proofpoint.com/us/blog/threat-insight/sayonara-socgholish-operation-endgame-disrupts-major-cybercrime-operation)
 - [Trend Micro: SocGholish Intrusion Techniques](https://www.trendmicro.com/ja_jp/research/25/c/socgholishs-intrusion-techniques-facilitate-distribution-of-rans.html)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Web_202603_SocGholish_FakeUpdates_OSWin_DynamicScriptInject_qwzx_JS_b151cd35|Web 2026-03 SocGholish（FakeUpdates）被黑站点注入载荷（259 字节 OS:Win 标识 + var qwzx=true 动态拉取 dedicatedservicesusa[.]com 假浏览器更新实样）]]（`2026-03-02` | `Web` | `b151cd35a8aa`）

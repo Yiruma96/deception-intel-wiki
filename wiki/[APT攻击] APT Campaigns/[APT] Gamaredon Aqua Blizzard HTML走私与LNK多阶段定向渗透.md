@@ -29,3 +29,6 @@ Gamaredon（Aqua Blizzard / Trident Ursa）针对乌克兰政务与军方持续�
 ## 5. 权威一手信源
 - [ESET White Paper: Gamaredon in 2024](https://web-assets.esetstatic.com/wls/en/papers/white-papers/gamaredon-in-2024.pdf)
 - [Unit 42: Trident Ursa (Gamaredon) Analysis](https://unit42.paloaltonetworks.com/trident-ursa/)
+
+### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202512_Gamaredon_FSB_171KB_PolymorphicEnglishVar_ADODB_VBS_28431f09|Windows 2025-12 俄罗斯 FSB Gamaredon（Aqua Blizzard）171 KB 高度多态英文词变量 VBS 载荷（碎片化拼装 adodb + 直连 107[.]189[.]19[.]48 实样）]]（`2025-12-02` | `Windows` | `28431f09c871`）

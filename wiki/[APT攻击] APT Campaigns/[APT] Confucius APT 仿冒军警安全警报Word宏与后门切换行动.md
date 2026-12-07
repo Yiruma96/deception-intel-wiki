@@ -31,4 +31,5 @@ Confucius APT 借“监控软件安全警报”或军政内部文件等高紧迫
 - [Trend Micro: Confucius Uses Spyware-Related Lures](https://www.trendmicro.com/en/research/21/h/confucius-uses-pegasus-spyware-related-lures-to-target-pakistani.html)
 
 ### 实测在野样本逆向剖析（直接挂载）
+- [[samples/[sample] Windows_202102_Confucius_DualOLEPackage_UpdateBin_RTF_8ecf1c27|Windows 2021-02 南亚 Confucius APT 双 OLE Package 嵌套武器化 RTF（update.bin 234 KB 内嵌双 \objemb \objclass Package 漏洞载荷实样）]]（`2021-02-07` | `Windows` | `8ecf1c276e10`）
 - [[samples/[sample] APT_202108_Confucius_PegasusList_AES256Encrypted_Docm_dacf7868|APT 2021-08 南亚 Confucius（首次入库组织）热点诱饵 Pegasus_List.docm（AES-256 邮件口令加密绕过网关扫描实样）]]（`dacf7868a714` · `Windows` · 本地实样已落盘）
