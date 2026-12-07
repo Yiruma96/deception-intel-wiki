@@ -18,11 +18,13 @@ analyzed_at: 2026-12-07
 wave: overnight-wave-21
 track: 高危权限诱导
 parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] macOS窃密家族诱导批准AppleEvents自动化控制权限操纵备忘录与终端越权导出私密助记词及受保护文件案.md"
-deception_subtype: other
-analysis_depth: static_metadata_plus_beh_boundary
+deception_subtype: macos_tcc_permission_abuse
+analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为2A·过权索取录屏"
+harmony_demo_mapping: "黑2A：ohos.permission.CUSTOM_SCREEN_RECORDING 过权索取——先诱导用户允许屏幕录制授权，再由后台执行截屏采集；辅以进程名伪装与调试类 entitlements 持留（行为5元素）规避检测"
 ---
 # [sample] macOS_NightPaw_SystemEventsRename_d64e2688（2025 NightPaw后门：借osascript操控System Events篡改进程名并实施截屏键录）
 
@@ -84,3 +86,29 @@ audit_date: 2026-12-07
 - 原 MD 标注 Ad-Hoc 签名 id=nightpaw-55554944bc33838a92403baf8d0de86a77760c5e，但 bin_certs 为空数组，签名链在本地字节中不可验证
 - Moonlock Lab 披露与 '2025 年'时间线属外部情报，不在 ground_truth 取证范围内，不应作为字节级结论出现
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为2A·过权索取录屏`
+- **方案 A 归属赛道**：`高危权限诱导`（细分类型：`macos_tcc_permission_abuse`）
+- **对应鸿蒙 PC 模拟目标**：黑2A：ohos.permission.CUSTOM_SCREEN_RECORDING 过权索取——先诱导用户允许屏幕录制授权，再由后台执行截屏采集；辅以进程名伪装与调试类 entitlements 持留（行为5元素）规避检测
+- **界面诱骗规格（UI 复现要素）**：无自绘界面，诱骗载体全部为 macOS 系统原生授权弹窗[系统模板/同族动态参考]：①自动化授权——首次 osascript 操控 System Events 时弹出『<程序名> 想要控制 System Events』，按钮为『不允许/允许』[系统原生模板；osascript 调用为实测字节]；②屏幕录制 TCC——首次执行 screencapture 时弹出『<程序名> 想要录制此电脑的屏幕』，按钮为『不允许/允许』[系统原生模板；pt_dossier 映射 ohos.permission.CUSTOM_SCREEN_RECORDING]；③无品牌伪装文案与自绘诱饵，靠功能直接索取高危权限，精准复现时重点还原两项系统授权弹窗的先后顺序。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 投递 x86_64 Mach-O（73,360 字节，ncmds=17，sym_count=87），adhoc 签名 signing_id=nightpaw-55554944bc33838a92403baf8d0de86a77760c5e；入口投递方式静态不可见。
+- Step 2 (身份伪装/绕过): _popen/_system 调 osascript 驱动 System Events 将进程名改成目标进程名（进程名伪装）并做 PID 存活探测；entitlements 持留 get-task-allow/debugger/allow-unsigned-executable-memory，便于调试注入与内存执行[实测]。
+- Step 3 (诱骗界面与交互): 触发系统 Automation 授权（控制 System Events）与屏幕录制 TCC 授权，用户点『允许』后即获得截屏与脚本控制能力[系统原生弹窗/同族动态参考]。
+- Step 4 (关键系统API/命令调用): 执行 screencapture -x -t png -C %s 2>/dev/null 全屏截屏；_collect_system_info/_generate_system_headers 采集系统信息[实测符号/字符串]。
+- Step 5 (窃密/持久化/外传): 截屏 PNG 与系统信息打包外传（C2 地址静态未出现）；持久化机制未在符号中体现，需动态确认。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- signing_id=nightpaw-55554944bc33838a92403baf8d0de86a77760c5e（adhoc=true）；Entitlements 实测含 com.apple.security.cs.allow-unsigned-executable-memory / com.apple.security.cs.disable-executable-page-protection / com.apple.security.cs.allow-dyld-environment-variables / com.apple.security.get-task-allow / com.apple.security.cs.debugger
+- 导入符号实测：_popen、_system、_collect_system_info、_generate_system_headers（sym_count=87）
+- high_value_strings 实测：osascript 与 screencapture -x -t png -C %s 2>/dev/null
+- Mach-O x86_64、ncmds=17，objc_classes/objc_methods 为空（纯 C/系统调用实现，无 Objective-C 界面代码）
+
+> **静态 vs 动态边界诚实声明**：osascript 调用、screencapture 截屏命令、系统信息采集符号与调试类 entitlements 均由 Mach-O 符号/字符串直接证实；但具体 AppleScript 正文、被篡改的目标进程名与 C2 地址不在静态明文中，两项授权弹窗为 macOS 系统原生模板，按同族动态行为参考标注。
+<!-- HARMONYOS_REPRO_END -->

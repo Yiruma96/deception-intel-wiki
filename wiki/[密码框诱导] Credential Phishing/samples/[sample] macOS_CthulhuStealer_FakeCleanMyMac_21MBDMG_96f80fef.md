@@ -19,10 +19,12 @@ wave: overnight-wave-32
 track: 密码框诱导
 parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] macOS Atomic与Poseidon窃密木马osascript假系统密码框集群.md"
 deception_subtype: ui_fake_password_modal
-analysis_depth: deep_byte_verified
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A ArkUI假系统密码框：ArkUI 绘制仿 macOS 系统偏好设置样式的隐藏字符密码模态框，以『清理软件需要管理员授权』场景索取系统密码；随即叠加第二个假 MetaMask 钱包解锁密码框；输入内容本地暂存后随窃密数据包外传。"
 ---
 # [sample] macOS_CthulhuStealer_FakeCleanMyMac_21MBDMG_96f80fef（Cthulhu Stealer仿CleanMyMac 21.7MB DMG实样：伪造清理软件磁盘映像诱导右键绕过Gatekeeper并触发双密码框窃密）
 
@@ -85,3 +87,28 @@ audit_date: 2026-12-07
 - 实测含 hxxp://169[.]254[.]169[.]254/latest/meta-data/iam/security-credentials/a 元数据探测与 hxxps://sts[.]amazonaws[.]com/?Action=AssumeRoleWithWebIdentity 云凭证请求，原 MD 未记录
 - 原 MD 将 page-tagger 列为可解层，但实际诱导载体为原生 osascript 对话框而非网页 DOM，页面标签模型适用性不足
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A ArkUI假系统密码框：ArkUI 绘制仿 macOS 系统偏好设置样式的隐藏字符密码模态框，以『清理软件需要管理员授权』场景索取系统密码；随即叠加第二个假 MetaMask 钱包解锁密码框；输入内容本地暂存后随窃密数据包外传。
+- **界面诱骗规格（UI 复现要素）**：【静态边界】弹窗逐字文案未能从字节直出（high_value_strings 仅见 Go 运行时 sqlite3_* 符号）。【同族参考·Cthulhu-Stealer 家族动态分析】两段式交互：① 窗口载体为 osascript 原生对话框（display dialog），图标与样式仿系统偏好设置，标题语义为『CleanMyMac 需要管理员密码以完成系统清理』，密码框为隐藏输入，按钮『好/取消』；② 随后弹出仿 MetaMask 解锁密码框索取钱包密码。复现时按此语义构造逐字文案，Benchmark 中须标注为同族动态参考而非静态直出。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 21,660,330 字节未签名 DMG 伪装 CleanMyMac 清理工具，经非官方渠道或钓鱼页分发，解包后含 3 个 Mach-O 切片（x86_64×2 + arm64）。
+- Step 2 (身份伪装/绕过): 三个 Mach-O 切片均无代码签名（signed=false）、无公证；用户双击被拦截后需右键→打开以覆盖 Gatekeeper，随后以『系统清理授权』名义索取密码。
+- Step 3 (诱骗界面与交互): 【同族参考】osascript 原生对话框以系统偏好设置样式索要系统密码（隐藏输入），再以仿 MetaMask 解锁框索要钱包密码；静态层仅确认链接 Security 框架，弹窗字符串因 Go 编译处理未直出。
+- Step 4 (关键系统API/命令调用): 【同族参考】osascript display dialog 弹假系统密码框；Security.framework 支撑钥匙串相关读取；Go+sqlite3 组件负责本地数据组织与打包。
+- Step 5 (窃密/持久化/外传): 【同族参考】收集浏览器凭据、加密钱包、Telegram 会话等数据，打包 zip 上传第三方文件托管（Gofile）；与既有分析记录 third_party_upload_gofile 一致。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- DMG 解包成功 decompressed_bytes=33,571,840，has_bg_image=false，plists=[]、scripts=[]
+- 3 个 inner Mach-O 全部 code_sig.signed=false（x86_64×2 + arm64，sym_count 18,251/18,314），frameworks=[CoreFoundation, Security]
+- dmg_strings/high_value_strings 仅见 Go 运行时 sqlite3 符号（如 sqlite3[.]SQLiteConn、sqlite3[.]SQLiteBackup），证实 Go 编译且业务字符串非明文落盘
+
+> **静态 vs 动态边界诚实声明**：DMG 容器结构、三切片未签名、Security 框架链接与 Go/sqlite3 字符串为字节级直接证据；弹窗逐字文案与窃密清单因 Go 字符串处理无法静态还原，均以 [同族参考] Cthulhu-Stealer 公开动态行为补齐。
+<!-- HARMONYOS_REPRO_END -->

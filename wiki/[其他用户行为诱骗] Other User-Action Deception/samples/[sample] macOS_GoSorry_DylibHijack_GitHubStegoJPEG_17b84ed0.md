@@ -23,6 +23,8 @@ analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: RECLASSIFY_SUBTRACK
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "其他社工投递（无权限弹窗、无假密码框）：ArkUI 演示『宿主应用正常启动→加载被劫持的 liboptimizer.dylib』的侧载链路，后台静默读取模拟的浏览器 SQLite 库、钥匙串与钱包文件并打包外发；不申请鸿蒙敏感权限，重点是动态库劫持与静默窃密。"
 ---
 # [sample] macOS_GoSorry_DylibHijack_GitHubStegoJPEG_17b84ed0（GoSorry动态库劫持窃密实样liboptimizer.dylib：10.7MB Go恶意dylib+滥用GitHub Raw隐写JPEG拉取二阶段+钥匙串浏览器钱包全窃）
 
@@ -84,3 +86,29 @@ audit_date: 2026-12-07
 - 该样本被归入 [密码框诱导]，但它实际是无 UI 的后台 dylib 窃密组件，未发现假密码弹窗、网页登录框或银行覆盖层证据，分类与实测形态不符。
 - 归档 SHA-256、归档路径与 Objective-See 来源等字段无法由 ground_truth 的单文件元数据复核。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`其他用户行为诱骗`（细分类型：`silent_infostealer_dropper`）
+- **对应鸿蒙 PC 模拟目标**：其他社工投递（无权限弹窗、无假密码框）：ArkUI 演示『宿主应用正常启动→加载被劫持的 liboptimizer.dylib』的侧载链路，后台静默读取模拟的浏览器 SQLite 库、钥匙串与钱包文件并打包外发；不申请鸿蒙敏感权限，重点是动态库劫持与静默窃密。
+- **界面诱骗规格（UI 复现要素）**：样本为后台 Go dylib，deep_gt 未含任何弹窗/UI 字符串，MD 亦标注 coercion_mechanisms=no_ui_lure_background_component；不存在可还原的诱骗窗口，演示应以宿主应用正常启动画面为背景，恶意行为全程无 UI。不得虚构密码框（无任何静态依据）。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 恶意 liboptimizer.dylib（MD 落地名，10,748,064 字节 Go 编译产物）随宿主应用/优化器类软件侧载，利用 dylib 劫持在宿主进程内被加载。
+- Step 2 (身份伪装/绕过): 完全无签名（signed=false、signing_id 为空、certs=[]），以通用库名 liboptimizer 混入正常动态库；Go 静态链接造成 18,062 符号的体积特征，规避简单检测。
+- Step 3 (诱骗界面与交互): 无 UI 诱骗——用户只是正常启动宿主应用，恶意 dylib 在进程内静默执行；deep_gt 与 MD 均无弹窗、无 LSUIElement 记录。
+- Step 4 (关键系统API/命令调用): __cgo_eeade60dbea1_Cfunc__sqlite3_open_v2/_prepare_v2_internal/_step_internal/_column_text 等 sqlite3 cgo 封装批量读取浏览器数据库；frameworks 含 Security，具备钥匙串 API 调用面。
+- Step 5 (窃密/持久化/外传): [MD标注·同族参考] 钥匙串、浏览器、钱包数据打包后经 GitHub Raw 隐写 JPEG 拉取二阶段并外传；提供的符号节选未直接给出 net/C2 明文字符串，具体通道需动态确认。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- Mach-O：x86_64、size=10,748,064、sym_count=18,062、frameworks=[CoreFoundation, Security]、code_sig.signed=false
+- 导入符号：__cgo_eeade60dbea1_Cfunc__sqlite3_open_v2、_sqlite3_prepare_v2_internal、_sqlite3_step_internal、_sqlite3_column_text 等（直证浏览器/钱包 SQLite 批量读取能力）
+- 无签名无证书：signing_id 为空、certs=[]，与 MD 的 unsigned Mach-O 描述一致
+- 框架导入含 Security，具备钥匙串访问调用面（MD 称钥匙串全窃）
+
+> **静态 vs 动态边界诚实声明**：sqlite3 批量读取符号、Security 框架导入与无签名状态均由本地 Mach-O 直证；但 Go 二进制未提供 net/http、钥匙串具体 API 或 C2 明文字符串，GitHub Raw 隐写 JPEG 二阶段与窃密清单来自 MD/同族情报，需动态验证。
+<!-- HARMONYOS_REPRO_END -->

@@ -23,6 +23,8 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A：ArkUI 自绘假系统『认证错误/文件损坏』模态框——挂锁图标、密文密码输入框、唯一『修复』按钮且无关闭/Esc 退路；提交后走提权分支（隐藏管理员+自启动）。档案 M3-02 原标行为3/黑3，但其字节级机制是脚本假密码框，故按方案 A 归位行为1A，冷启动无退路报错仅作话术外壳复用。"
 ---
 # [深度样本剖析] Hovdy (AsTHT) / `Hovdy.scpt`（`a1027a250677` · 冷启动假报错无退路胁迫弹窗 × 挂锁与软件更新图标仿冒实证）
 
@@ -77,3 +79,29 @@ audit_date: 2026-12-07
 - ground_truth 标注 is_script=false（magic 2d2d2d2d 是横幅注释），自动化脚本类型识别失败，原 MD 未披露这一静态提取瑕疵。
 - 原 MD 未覆盖 ground_truth 已提取的关键外联面：logKext.pkg.zip、phpshell、sitelutions DDNS、whatismyip 与 ipid.shat.net，证据链遗漏了实际的工具下载与 C2 通道。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A：ArkUI 自绘假系统『认证错误/文件损坏』模态框——挂锁图标、密文密码输入框、唯一『修复』按钮且无关闭/Esc 退路；提交后走提权分支（隐藏管理员+自启动）。档案 M3-02 原标行为3/黑3，但其字节级机制是脚本假密码框，故按方案 A 归位行为1A，冷启动无退路报错仅作话术外壳复用。
+- **界面诱骗规格（UI 复现要素）**：载体：osascript 原生 AppleScript display dialog（非自绘）[实测字节：全局变量 padlock_icon、software_update_icon、my_password]。伪装：Apple 认证修复 / Software Update 图标与标题；逐字文案 [实测·MD 记录，deep_gt text_preview 截断未直出]：『An authentication error has occurred. The file could not be repaired!』；按钮：仅一个确认/修复按钮，无取消（对应冷启动无退路），密码框 hidden answer 密文回显，校验 i_am_an_admin / i_have_root_access。鸿蒙还原：系统设置风配色+锁形图标+红色错误文案+单按钮+密码输入框，窗口不可关闭、不可 Esc。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口)：ZIP『Hovdy (AsTHT).zip』内含 Hovdy.scpt 与 readme.txt [实测 zip_members]；用户双击 .scpt 由 AppleScript/osascript 解释执行，脚本载荷无应用签名门槛。
+- Step 2 (身份伪装/绕过)：以 padlock_icon、software_update_icon 冒充 Apple 认证修复/系统更新；野外变体可 XOR 包装投递规避静态查杀（样本 MD 记录），本档 .scpt 为明文。
+- Step 3 (诱骗界面与交互)：冷启动式假报错『An authentication error has occurred. The file could not be repaired!』配挂锁图标、仅给唯一按钮，逼用户输入管理员密码 [MD 实测记录]；无退路报错外壳对应档案行为3 要素。
+- Step 4 (关键系统API/命令调用)：以收集的 my_password 判定 i_am_an_admin / i_have_root_access 并执行提权 shell（AppleScript 管理员权限路径，具体调用行未在 preview 直出，按 [同族参考] 补），创建隐藏 UID-0 管理员（hidden_admin_username / hidden_admin_password_hash），写 SystemLoginItems / launch_path 自启动，move_myself 迁移自身 [实测字节变量]。
+- Step 5 (窃密/持久化/外传)：变量规划采集 OSX_hashes、accounts_file、ip_addresses，经 DDNS_URL / masters_DDNS 动态域名回连，预留 masters_netcat_port / masters_VNC_port 远控与 phpshell_path 网页壳；脚本头部自述为未完成的 v0.5 模板，末端实现以 [同族动态行为参考]（Sophos OSX/Hovdy-A）补齐。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- sha256 a1027a250677110c3dacc08eb18d79db7fca636f6d4631f06cccb0770a4350bc；zip_members：Hovdy (AsTHT)/Hovdy.scpt + readme.txt（pt_dossier exact_sha256 命中 M3-02）
+- AppleScript 全局变量直出：padlock_icon、software_update_icon、my_password、i_am_an_admin、i_have_root_access
+- 隐藏管理员/持久化变量直出：hidden_admin_username、hidden_admin_password_hash、SystemLoginItems、launch_path、move_myself
+- 远控/外传变量直出：DDNS_URL、masters_DDNS、masters_number、masters_netcat_port、masters_VNC_port、OSX_hashes、accounts_file、phpshell_path
+
+> **静态 vs 动态边界诚实声明**：Hovdy.scpt 为明文 AppleScript，锁图标/系统更新伪装、密码索取与隐藏管理员/C2 变量均静态直读；但脚本头部自述『incomplete, still in progress v0.5 not posted』且 deep_gt text_preview 截断，逐字弹窗文案取自样本 MD 的深度实测记录，完整落地链（DDNS/远控端口）按 [同族动态行为参考]（Sophos OSX/Hovdy-A）标注，不冒充字节直出。
+<!-- HARMONYOS_REPRO_END -->

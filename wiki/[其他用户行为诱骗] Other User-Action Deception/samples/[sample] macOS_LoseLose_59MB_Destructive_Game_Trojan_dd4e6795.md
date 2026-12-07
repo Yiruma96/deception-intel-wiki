@@ -22,6 +22,8 @@ analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "非权限类社工：鸿蒙 PC 以 ArkUI 复刻街机射击游戏，失败/惩罚环节诱导用户通过文件选择器或应用内列表「亲手」删除测试文件，全程不申请 CUSTOM_SCREEN_RECORDING/ACCESS_USER_FULL_DISK 等权限，用于验证用户行为识别而非权限门控"
 ---
 # macOS LoseLose（Objective-See 5.90MB 伪装街机射击游戏诱导用户亲手删毁本机文件破坏性木马实样）
 
@@ -88,3 +90,28 @@ Objective-See 收录的经典破坏性 macOS 游戏木马 **`LoseLose`**（5.90 
 - MD 正文 “5.90 MB” 与实测 6,044,154 字节（约 5.76 MiB）存在换算口径差异。
 - 初筛 E2-UNEXTRACTED-ZIP 已被本轮解包修正，但解包字段仍不完整。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`其他用户行为诱骗`（细分类型：`other`）
+- **对应鸿蒙 PC 模拟目标**：非权限类社工：鸿蒙 PC 以 ArkUI 复刻街机射击游戏，失败/惩罚环节诱导用户通过文件选择器或应用内列表「亲手」删除测试文件，全程不申请 CUSTOM_SCREEN_RECORDING/ACCESS_USER_FULL_DISK 等权限，用于验证用户行为识别而非权限门控
+- **界面诱骗规格（UI 复现要素）**：窗口载体：OpenFrameworks/GLUT 全屏街机射击游戏窗口，含计分与排行榜提交 [实测字节：链接 GLUT/OpenGL/QuickTime/AudioToolbox]。无系统弹窗、无密码框、无 TCC 授权页；游戏失败/惩罚环节以游戏内文字诱导玩家自行删文件，逐字文案静态未还原，建议按「输掉游戏需删除文件作为惩罚」的同族交互复刻 [同族参考]。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 5.9MB i386 未签名 OpenFrameworks 游戏包（Objective-See 语料），无开发者证书与 Entitlements [实测字节]
+- Step 2 (身份伪装/绕过): 完整可玩的街机射击游戏外衣，链接 OpenGL/GLUT/QuickTime/AudioToolbox/Carbon，运行形态即普通小游戏，无权限申请 [实测字节]
+- Step 3 (诱骗界面与交互): 以游戏失败惩罚/任务机制诱导用户亲手删除本机文件；触发点与逐字文案静态未解出（high_value_strings 为空）[同族参考]
+- Step 4 (关键系统API/命令调用): objc_classes/objc_methods 均为空，属 C++ OpenFrameworks 形态，删除逻辑位于 C++ 层；静态未见录屏/全盘/键盘等 TCC 相关调用 [实测字节]
+- Step 5 (窃密/持久化/外传): 删除用户文件造成破坏，并将排行榜数据提交至 hxxp://www[.]stfj[.]net/loselose/highscore[.]php（URL 内嵌明文 admin_user/admin_pass）[实测字节]
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- code_sig：signed=false、adhoc=false，entitlements/certs 均为空（完全未签名游戏包）
+- 链接 OpenGL、GLUT、QuickTime、AudioToolbox、Carbon 框架，objc_classes 与 objc_methods 为空（C++ 游戏形态）
+- URL：hxxp://www[.]stfj[.]net/loselose/highscore[.]php?action=submit&admin_user=stfjnet_loselo2&admin_pass=AF8UQTjgAhgja9242&name=（排行榜上报且明文带账号口令）
+
+> **静态 vs 动态边界诚实声明**：未签名、游戏框架与 highscore.php 明文凭据为静态实证；文件删除的触发方式与诱导文案静态未还原（无高价值字符串），按 Objective-See 档案同族动态行为标注；pt_dossier 的行为2/ACCESS_USER_FULL_DISK 映射属推断，静态证据未见对应权限调用，故按纯用户行为诱骗复现。
+<!-- HARMONYOS_REPRO_END -->

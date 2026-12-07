@@ -25,6 +25,8 @@ analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A·ArkUI 假系统密码框：用 @ohos.window 加 CustomDialog 复刻「系统偏好设置」弹窗。窗口标题固定为「系统偏好设置」；齿轮图标可直接用系统设置资源或 CoreTypes 风格矢量图仿制；输入框设 InputType.Password，并在两端加锁形图标；文案逐字沿用本样本；30 秒倒计时后自动关闭（对应 giving up after 30）；按钮为「好 / 取消」。口令错误时再弹第二个错误提示并循环重输。命令执行侧用 childProcess 拉起子进程，对应 NSTask；目录遍历用 @ohos.file.fs 的递归遍历 API，对应 std::filesystem；外传用 @ohos.net.http 或 net.socket，对应 libcurl[.]4。"
 ---
 # 实测样本逆向剖析：SafariUpdate 假浏览器更新窃密器（`SafariUpdate.dmg` / `4cb531bd`）
 
@@ -102,3 +104,29 @@ audit_date: 2026-12-07
 - 原 MD 称内嵌 3 张 DMG 引导背景图，ground_truth 仅证实 macho_count=3 与两条脚本，背景图清单不可验证；『错误重输死循环/refusal_loop』亦仅有两条独立 display dialog 脚本，循环逻辑未在证据中呈现。
 - 原 MD 标注 page-tagger 可解层，但解包产物无 HTML 页面内容；另 parent_event 标题提及 CSIdentity 校验与绕过 dscl 监控，而本地行为命中为直接调用 dscl -authonly，父子事件行为链口径需统一。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A·ArkUI 假系统密码框：用 @ohos.window 加 CustomDialog 复刻「系统偏好设置」弹窗。窗口标题固定为「系统偏好设置」；齿轮图标可直接用系统设置资源或 CoreTypes 风格矢量图仿制；输入框设 InputType.Password，并在两端加锁形图标；文案逐字沿用本样本；30 秒倒计时后自动关闭（对应 giving up after 30）；按钮为「好 / 取消」。口令错误时再弹第二个错误提示并循环重输。命令执行侧用 childProcess 拉起子进程，对应 NSTask；目录遍历用 @ohos.file.fs 的递归遍历 API，对应 std::filesystem；外传用 @ohos.net.http 或 net.socket，对应 libcurl[.]4。
+- **界面诱骗规格（UI 复现要素）**：窗口载体：[实测字节] 由系统自带 osascript 的 display dialog 构建的原生 AppKit 对话框（非自绘）。标题伪装：[实测字节] with title "System Preferences"。图标伪装：[实测字节] with icon file "System:Library:CoreServices:CoreTypes[.]bundle:Contents:Resources:ToolbarAdvanced[.]icns"，也就是 CoreTypes.bundle 内的 ToolbarAdvanced.icns 齿轮/高级设置图标，视觉上等同「系统设置」面板。逐字正文：[实测字节] "macOS needs to access System settings             %s             \n\nPlease enter your password[.]"，其中 %s 是运行时注入的占位符（[同族参考] 常填入被冒充的设置项名称）。输入框：[实测字节] with hidden answer 掩码密码框，with default answer "" 空默认值。超时：[实测字节] giving up after 30，30 秒无操作自动关闭。按钮：osascript display dialog 默认的「好 / 取消」双键。错误重输循环与假崩溃善后：[同族动态参考] 口令校验失败后弹第二段错误提示框，并循环要求重输；窃密完成后伪造崩溃提示，掩盖收尾动作。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): [实测字节] 投递物为 SafariUpdate.dmg，伪装 Safari 浏览器更新；deep_gt 显示 DMG 解包成功，decompressed_bytes=2953728，且 has_bg_image=true。挂载后展示自定义背景图，以「拖入 Applications / 双击运行」引导用户启动包内程序。
+- Step 2 (身份伪装/绕过): [实测字节] 弹窗由系统自带 osascript 构建，标题硬编码为 "System Preferences"，图标指向系统 CoreTypes[.]bundle 内的 ToolbarAdvanced[.]icns，使对话框在视觉与进程归属上都呈现为系统组件。[同族动态参考] deep_gt 未返回 signing_id/证书字段，dmg.plists 为空；此类 DMG 侧载通常依赖用户右键「打开」或「仍要打开」，从而绕过 Gatekeeper 放行。
+- Step 3 (诱骗界面与交互): [实测字节] display dialog 弹出正文 "macOS needs to access System settings ... Please enter your password[.]"，with hidden answer 掩码输入，giving up after 30 超时；用户把登录口令当作「授予系统设置访问权限」提交。[同族动态参考] 首次输入错误后进入错误重输循环，持续索取直到拿到有效口令或用户放弃。
+- Step 4 (关键系统API/命令调用): [实测字节] 弹窗原文由 DMG 内 osascript 脚本静态解出；内层 Mach-O（x86_64，sym_count=1022）导入 _OBJC_CLASS_$_NSTask 与 std::filesystem 的 recursive_directory_iterator / __copy / __create_directories 等符号，具备拉起子进程与递归遍历复制目录能力。[同族动态参考] 口令回传后以 dscl . -authonly 作为本地口令校验 oracle（MD 记录 dscl_authonly_oracle），避免触发钥匙串授权弹窗而暴露。
+- Step 5 (窃密/持久化/外传): [同族动态参考] 校验通过后遍历钥匙串 login.keychain-db、浏览器凭据与六大加密钱包数据目录（MD 记录 wallet_string_fragmentation，钱包路径字符串编译期分段拼接以规避静态扫描），打包后外传。[实测字节] 内层 Mach-O 的 frameworks 列表含 libcurl[.]4，为网络外传提供静态证据。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- 属于 deep_gt.dmg.scripts 的实测明文：osascript -e 'display dialog "macOS needs to access System settings ... Please enter your password[.]" with title "System Preferences" with icon file "System:Library:CoreServices:CoreTypes[.]bundle:Contents:Resources:ToolbarAdvanced[.]icns" default answer "" giving up after 30 with hidden answer'
+- 属于 deep_gt.dmg.inner_machos[0] 的内层 Mach-O 为 x86_64，ncmds=38，sym_count=1022，运行时常量含 Swift，frameworks 含 AppKit、Foundation、libobjc、libcurl[.]4
+- 属于 deep_gt.dmg.inner_machos[0].api_symbols 的导入符号 _OBJC_CLASS_$_NSTask，以及 std::__fs::filesystem 的 recursive_directory_iterator / directory_iterator / __copy / __create_directories 系列
+- 属于 deep_gt.dmg 的 has_bg_image=true（自定义背景图诱饵），且 plists=[]（未提取到 Info.plist，主体为脚本加裸 Mach-O 投递，而非完整 App Bundle）
+
+> **静态 vs 动态边界诚实声明**：假密码框的 osascript 原文、ToolbarAdvanced 系统图标路径、hidden answer 掩码、30 秒超时，以及内层 Mach-O 架构与 NSTask/filesystem/libcurl[.]4 导入符号，均由本地字节和符号表直接证实。但六大加密钱包的具体名单与路径（MD 记载 wallet_string_fragmentation 分段混淆，deep_gt.high_value_strings 未返回相关项）、外传 C2 端点、dscl -authonly 校验与错误重输/假崩溃的动态编排均无法纯静态还原，已逐条以 [同族动态参考] 标注。
+<!-- HARMONYOS_REPRO_END -->

@@ -18,11 +18,13 @@ analyzed_at: 2026-12-07
 wave: overnight-wave-21
 track: 其他用户行为诱骗
 parent_page: "wiki/[其他用户行为诱骗] Other User-Action Deception/[总览] 其他用户行为诱骗样本清单（非权限且非密码框类社工投递）.md"
-deception_subtype: other
-analysis_depth: static_metadata_plus_beh_boundary
+deception_subtype: rat_loader_dropper
+analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "普通社工投递（无 GUI 诱骗）：鸿蒙 PC 上模拟用户运行脚本 → 写入公共目录 update.py/update.sh 并注册后台任务（持久化任务名伪装成系统更新服务 style，鸿蒙侧以后台任务 + 应用名伪装作类比，仅命名伪装、非 UI 级系统马甲，故不归行为5）→ 反向连接 C2；密码交互仅还原终端 getpass 字符提示。"
 ---
 # [sample] macOS_Flasfa_PythonGetpassPersist_d852ee72（Flasfa Python macOS窃密后门：内置getpass交互索密与/Users/Shared/update.py持久化）
 
@@ -83,3 +85,29 @@ audit_date: 2026-12-07
 - ground_truth 仅含哈希、体积（26,829 字节）与魔数（ASCII 'import o'），未采集任何字符串或行为明细，原 MD 的 getpass 索密、/Users/Shared/update.py 写入、LaunchAgents plist 持久化与 `mac[.]update[.]zyns[.]com` 回连等论断均无法在现有快照中复核。
 - 原 MD 将其归入 [密码框诱导]，但所述机制为命令行 getpass 提示（且未经本次字节复核），既非 macOS 假密码弹窗，也非网页登录框或银行覆盖层，子类宜标为 other 并待复核。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`其他用户行为诱骗`（细分类型：`rat_loader_dropper`）
+- **对应鸿蒙 PC 模拟目标**：普通社工投递（无 GUI 诱骗）：鸿蒙 PC 上模拟用户运行脚本 → 写入公共目录 update.py/update.sh 并注册后台任务（持久化任务名伪装成系统更新服务 style，鸿蒙侧以后台任务 + 应用名伪装作类比，仅命名伪装、非 UI 级系统马甲，故不归行为5）→ 反向连接 C2；密码交互仅还原终端 getpass 字符提示。
+- **界面诱骗规格（UI 复现要素）**：[实测字节] 无 GUI 载体：仅 Python 标准库 getpass 的终端口令提示（字符界面，不伪装 osascript/NSAlert，不冒充系统密码框）。给同事的还原规格：命令行黑底字符提示即可，禁止升级为 ArkUI 假密码框——本样本不属行为1A/1B；持久化侧可展示 com[.]apple[.]Update[.]Services 这一 LaunchAgent 标签的系统风格命名：它只是持久化伪装。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 用户获得并执行 Flasfa.py（26,829 字节明文 Python，archive Flasfa (FlsplyDp).zip）。
+- Step 2 (身份伪装/绕过): 写入 /Users/Shared/update.py 与 update.sh，创建 LaunchAgent 伪装 Label com[.]apple[.]Update[.]Services、RunAtLoad=true 开机自启。
+- Step 3 (诱骗界面与交互): 仅 getpass 终端口令提示（非 osascript/NSAlert/CSIdentity，不构成假系统密码框）；无其他 UI，也无权限/TCC 索取。
+- Step 4 (关键系统API/命令调用): nohup 启动后门进程；BaseHTTPServer/httplib/socket/zlib 隐蔽 HTTP 通信；import getpass、platform、uuid 采集；launchd 自启。
+- Step 5 (窃密/持久化/外传): 轮询 C2 mac[.]update[.]zyns[.]com（adaptative/insane/agressive/normal/polite/paranoid/stealth 七档节奏），Base64 通信，持久化至 com[.]apple[.]Update[.]Services。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- 明文 update_sh：nohup python /Users/Shared/update[.]py -c mac[.]update[.]zyns[.]com -T adaptative
+- 内置 LaunchAgent plist：Label=com[.]apple[.]Update[.]Services、RunAtLoad=true、ProgramArguments=/Users/Shared/update[.]sh
+- 服务端常量：DEFAULT_PORT=80、DEFAULT_HOST=192[.]168[.]1[.]101、POLLING_TYPES=[adaptative,insane,agressive,normal,polite,paranoid,stealth]
+- import getpass / BaseHTTPServer / httplib / zlib / anydbm（凭据交互与隐蔽 HTTP 通信能力）
+
+> **静态 vs 动态边界诚实声明**：该样本为明文 Python 源码，getpass 提示、C2 与 LaunchAgent 持久化全部字节直出，无加密边界；但源码不含任何 GUI 假密码框或权限索取界面，getpass 仅是终端交互，故不归入密码框诱导。
+<!-- HARMONYOS_REPRO_END -->

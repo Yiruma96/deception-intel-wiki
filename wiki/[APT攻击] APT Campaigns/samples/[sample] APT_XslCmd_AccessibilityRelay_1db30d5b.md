@@ -18,11 +18,13 @@ analyzed_at: 2026-12-07
 wave: overnight-wave-21
 track: APT攻击
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT28 OSX.Komplex与定向监控CDDS及CallMe针对macOS外交与社会活动人士的间谍行动.md"
-deception_subtype: rat_loader_dropper
-analysis_depth: deep_byte_verified
+deception_subtype: macos_a11y_domino_antirevoke
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为4·设备控制级联自授权/防撤权"
+harmony_demo_mapping: "黑4·设备控制级联自授权/防撤权 + 黑2C 键盘监听 + 黑2A 截屏：辅助功能探测/CGEventTap 键盘记录 → screencapture 定时截屏 → LaunchAgent 持久化；C2 借翻译站点中继"
 ---
 # [sample] APT_XslCmd_AccessibilityRelay_1db30d5b（FireEye披露APT macOS后门XslCmd：探测AccessibilityAPIEnabled+截屏键录+翻译引擎隐蔽C2中继）
 
@@ -84,3 +86,29 @@ audit_date: 2026-12-07
 - MD「静态高敏行为命中」中的 launchd_persist、app_data_harvest、auth_exec_privs 缺乏逐字节支撑，仅 plist DTD 字符串可侧面提示 plist 使用。
 - 与实测一致部分：bin_certs 为空印证无签名；Universal Fat 三架构（magic cafebabe00000003）；翻译代理 C2 URL、sw_vers 侦察命令与 hxxp://1234/config.htm 均可复核。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为4·设备控制级联自授权/防撤权`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`macos_a11y_domino_antirevoke`）
+- **对应鸿蒙 PC 模拟目标**：黑4·设备控制级联自授权/防撤权 + 黑2C 键盘监听 + 黑2A 截屏：辅助功能探测/CGEventTap 键盘记录 → screencapture 定时截屏 → LaunchAgent 持久化；C2 借翻译站点中继
+- **界面诱骗规格（UI 复现要素）**：无静态明文弹窗原文：[实测] 仅见 `AccessibilityAPIEnabled`、`accessibility[.]api` 权限探测字符串与 `screencapture` 命令模板；[同族参考] FireEye 家族报告中的辅助功能授权引导（系统设置→隐私与安全性→辅助功能）可作 UI 复现，但不得伪造为苹果密码框。窗口载体=系统设置面板，非自定义窗口。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): [实测] 345,360 字节 universal fat（archs=[ppc,x86_64,i386]）、未签名；[MD] APT 定向投放，无前端诱骗。
+- Step 2 (身份伪装/绕过): [实测] code_sig.signed=false、无 entitlements；[实测] urls 指向 Google/Yahoo 翻译接口，[同族参考] 借合法翻译服务流量掩护 C2。
+- Step 3 (诱骗界面与交互): [实测] 探测 `AccessibilityAPIEnabled`/`accessibility[.]api`；[同族参考] 未授权时引导用户在系统设置开启辅助功能（黑4 级联入口），不是假密码框。
+- Step 4 (关键系统API/命令调用): [实测] _CGEventTapCreate 键盘事件监听；_CGWindowListCreateImage 与 `screencapture -mx %s/%s_%04d%02d%02d_%02d%02d_%02d[.]png` 定时截屏；_system/_execve/_system$UNIX2003 命令执行；_sysctl 主机信息采集。
+- Step 5 (窃密/持久化/外传): [实测] `launchctl load %s` + `Library/LaunchAgents/` 实现 LaunchAgent 持久化；C2 经 hxxp://translate[.]google[.]com、hxxp://babelfish[.]yahoo[.]com/translate_url 翻译服务中继，另有 hxxp://1234/config[.]htm 配置地址。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- api_symbols：_CGEventTapCreate、_CGWindowListCreateImage、_system/_execve/_system$UNIX2003（键盘监听/截屏/命令执行）
+- high_value_strings：`screencapture -mx %s/%s_%04d%02d%02d_%02d%02d_%02d[.]png`、`launchctl load %s`、`AccessibilityAPIEnabled`、`accessibility[.]api`、`Library/LaunchAgents/`
+- urls：hxxp://translate[.]google[.]com、hxxp://babelfish[.]yahoo[.]com/translate_url?...（翻译服务 C2 中继）
+- code_sig.signed=false；archs=[ppc,x86_64,i386]，无 entitlements
+
+> **静态 vs 动态边界诚实声明**：键盘监视 API、截屏命令模板、LaunchAgent 持久化与翻译服务 C2 均为字节级实证；辅助功能授权弹窗的具体文案无静态明文，按 FireEye 家族报告以 [同族参考] 标注；按方案A 保留 APT 赛道，行为归位黑4/黑2C。
+<!-- HARMONYOS_REPRO_END -->

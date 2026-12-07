@@ -23,6 +23,8 @@ analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A·用 ArkUI 自绘窗口仿 macOS 系统解锁和授权密码弹窗（窗口使用系统锁图标，标题写着“TheUnarchiver 需要授权”），用户输入密码后，在本地用 PAM 风格的调用校验密码是否正确，再把密码回传给 C2；配套用一个仿 DMG 拖拽安装的引导页（应用图标拖入 Applications 文件夹）降低用户戒心"
 ---
 # [sample] macOS_FakeTheUnarchiver_2024Jul_UtilityDMG_1162e11d（2024-07-29 仿Mac装机解压神器TheUnarchiver.dmg：906KB无公证DMG借刚需工具搜索投毒窃密）
 
@@ -84,3 +86,29 @@ audit_date: 2026-12-07
 - 报告未记录唯一外链 hxxps://cryptomac[.]dev/download/grabber[.]zip（grabber.zip 二级载荷）
 - 报告以 MacSync 父事件叙事，但 GT 无进程、网络或回传证据，窃密链路仍属静态推断
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A·用 ArkUI 自绘窗口仿 macOS 系统解锁和授权密码弹窗（窗口使用系统锁图标，标题写着“TheUnarchiver 需要授权”），用户输入密码后，在本地用 PAM 风格的调用校验密码是否正确，再把密码回传给 C2；配套用一个仿 DMG 拖拽安装的引导页（应用图标拖入 Applications 文件夹）降低用户戒心
+- **界面诱骗规格（UI 复现要素）**：窗口载体：SwiftUI + AppKit 应用窗口（[实测字节] frameworks 含 SwiftUI/AppKit/QuartzCore），外层 DMG 挂载后展示背景图拖拽安装界面（[实测字节] dmg.has_bg_image=true），用来模拟正规解压工具的安装外观。身份伪装：App 的显示身份借用“TheUnarchiver”（[实测字节] bundle_id=Team-Apps.TheUnarchiver），而内部包名却是 CryptoTrade（[实测字节] bundle_name=CryptoTrade），使显示名与内部包名不一致，用于骗取用户信任并规避简单的查杀。诱骗弹窗：以“解压加密压缩包需要系统授权”为由，弹出仿系统密码框；弹窗文案属于编译期未解出的部分，按 [同族参考]（AMOS/Poseidon/AtomicStealer 的假系统密码框）拟定为“TheUnarchiver 想要进行更改。输入您的密码以允许此操作。”，副标题加一句“需验证管理员密码才能继续解压”，输入框为密码框并带锁形图标，按钮为“取消”“好”；错误提示文案仿造系统的“密码不正确，请重试”，诱导用户反复输入。图标伪装：弹窗左上角使用系统偏好设置和锁形图标，不用应用自身图标（[同族参考]）。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 传播的是一个 906KB 的 DMG 文件（sha256=1162e11d…850b），文件名为“仿 TheUnarchiver 解压神器”，来自 MalwareBazaar 2024-07-29；用户挂载 DMG 后看到含背景图的拖拽安装界面（[实测字节] dmg.has_bg_image=true、decompressed_bytes=1148416），并按照常规习惯把 App 拖入 Applications 后启动。
+- Step 2 (身份伪装/绕过): 内层 Mach-O 为 x86_64+arm64 的 Swift 程序，CodeDirectory 的 signing_id 为 Team-Apps.TheUnarchiver；它采用 adhoc 签名（[实测字节] signed=true、adhoc=true），certs=[]、entitlements=[]，即没有开发者证书、没有公证、没有沙箱，因此可被 Gatekeeper 的“右键打开”“仍要打开”绕过；Info.plist 用 bundle_id=Team-Apps.TheUnarchiver 冒充官方工具的身份，而 bundle_name=CryptoTrade 暴露了真实内部包名。
+- Step 3 (诱骗界面与交互): App 启动后加载 SwiftUI/AppKit 界面，先展示正常的“解压”进度和文件选择交互来掩护真实意图，随后弹出仿系统的授权密码框，声称“解压加密包或安装组件需要登录密码”；实际上该密码会被程序自身截获（[同族参考] 弹窗文案和分步交互细节；[实测字节] 仅能证实界面框架与密码校验 API 的存在）。
+- Step 4 (关键系统API/命令调用): 用 OpenDirectory 账户体系校验并截获凭据：[实测字节] 内层 Mach-O 导入 OpenDirectory 框架，ObjC 方法表含 recordWithRecordType:name:attributes:error:（ODRecord 按类型和名称定位账户记录）和 verifyPassword:error:（校验登录密码）；同时导入 _OBJC_CLASS_$_NSTask 与 launchAndReturnError:，具备用 NSTask 执行 shell 命令的能力（例如用 dscl/security 读取钥匙串、探测账户）。
+- Step 5 (窃密/持久化/外传): 通过 URLSession 外传：[实测字节] 方法表含 initWithSession:type:error:，框架含 Foundation，内嵌 URL hxxps://cryptomac[.]dev/download/grabber[.]zip，该地址用于从远端下载名为 grabber 的二阶段窃密载荷；密码与账户信息由第一阶段程序收集后回传，二阶段 grabber 再执行钥匙串、浏览器 Cookie 和文件窃取（[同族参考] AMOS 系先获取密码、再下载 grabber 的动态链；[实测字节] 仅能证实 URLSession 类与远端 zip 地址的静态存在，外传协议 POST/JSON 的具体格式未从静态明文解出）。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- 内层 Mach-O 的 ObjC methods 暴露 OpenDirectory 密码链：recordWithRecordType:name:attributes:error: 与 verifyPassword:error:（框架列表含 OpenDirectory），直接证明“弹密码框并校验真实登录密码”的能力
+- 导入符号 _OBJC_CLASS_$_NSTask 与 ObjC 方法 launchAndReturnError:（配合 setStandardError:），具备用 NSTask 执行系统命令的能力
+- CodeDirectory：signing_id=Team-Apps.TheUnarchiver、adhoc=true、certs=[]、entitlements=[]，即没有开发者证书、没有公证、没有权限声明（可走 Gatekeeper 右键绕过路径）
+- DMG Info.plist：bundle_id=Team-Apps.TheUnarchiver 而 bundle_name=CryptoTrade（显示名与内部包名不符），dmg.has_bg_image=true；内嵌 URL hxxps://cryptomac[.]dev/download/grabber[.]zip
+
+> **静态 vs 动态边界诚实声明**：本地字节与符号表直接证实了 OpenDirectory 密码校验链、NSTask 命令执行能力、adhoc 无证书签名、包名冒充与远端 grabber.zip 地址；但 Swift 二进制中的弹窗逐字文案、图标资源和窃取文件清单在编译期未以明文留存（high_value_strings 为空、无 decrypted 产物），因此弹窗文案与二阶段窃密流程以 AMOS/Poseidon 同族动态行为的参考方式补齐，并已逐条标注 [同族参考]。
+<!-- HARMONYOS_REPRO_END -->

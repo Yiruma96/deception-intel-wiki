@@ -20,11 +20,13 @@ updated: 2026-12-06
 track: APT攻击
 source_pool: live_malwarebazaar
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] SysJoker伪装TypeScript配置与Google Drive死信箱跨平台macOS后门.md"
-deception_subtype: rat_loader_dropper
-analysis_depth: static_metadata_plus_beh_boundary
+deception_subtype: apt_spearphish_chain
+analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为5·系统马甲/隐身延迟突袭"
+harmony_demo_mapping: "黑5·侧载包名冒充系统组件延迟突袭：伪装成 types-config.ts 的 Mach-O + LaunchAgent 冒充 com[.]apple[.]update 自启；dossier 另标注 黑2B·ohos.permission.ACCESS_USER_FULL_DISK（过权索取/绕过 Picker，推断级）"
 ---
 # [sample] APT_SysJoker_TypesConfig_1a9a5c79（冒充types-config.ts的Universal Fat后门+Google Drive动态C2死信箱）
 
@@ -88,3 +90,29 @@ audit_date: 2026-12-07
 - 原 MD 的 local_sample_path 仍指向 SysJoker.zip 归档而非 E1 修正后实测的内层 types-config.ts 文件路径
 - archive_sha256 34928b11… 未被 ground_truth 覆盖核验；Ad-Hoc 标识 test-55554944… 亦无 certs 字段可逐字比对
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为5·系统马甲/隐身延迟突袭`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`apt_spearphish_chain`）
+- **对应鸿蒙 PC 模拟目标**：黑5·侧载包名冒充系统组件延迟突袭：伪装成 types-config.ts 的 Mach-O + LaunchAgent 冒充 com[.]apple[.]update 自启；dossier 另标注 黑2B·ohos.permission.ACCESS_USER_FULL_DISK（过权索取/绕过 Picker，推断级）
+- **界面诱骗规格（UI 复现要素）**：无 GUI 诱骗界面。[实测字节] 载体伪装为 TypeScript 配置文件 types-config.ts（开发者视角像项目配置文件，诱导误双击/误执行）；持久化文件命名为 com[.]apple[.]update[.]plist 冒充 Apple 系统更新守护进程。无窗口、无标题、无按钮，纯文件命名伪装。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 恶意 Mach-O 伪装为 TypeScript 配置文件 types-config.ts，Universal Fat（x86_64/arm64），面向开发者供应链/代码仓库场景投放。
+- Step 2 (身份伪装/绕过): Ad-hoc 签名（signing_id 为 test-555549448174817ef4cf398d975b7860466eaec7，无开发者证书）；释放 LaunchAgent 至 ~/Library/LaunchAgents/com[.]apple[.]update[.]plist 冒充苹果系统更新守护进程实现自启。
+- Step 3 (诱骗界面与交互): 无任何弹窗/对话框——所有诱骗依赖文件扩展名与命名伪装。
+- Step 4 (关键系统API/命令调用): 经 libcurl.4 的 _curl_easy_init/_setopt/_perform 从 hxxps://drive[.]google[.]com/uc?export=download&id=1W64PQQxrwY3XjBnv_QAeBQu-ePr537eu 下载下一阶段载荷；std::filesystem 系列符号创建/删除目录与文件；_popen/_system 执行 shell 命令。
+- Step 5 (窃密/持久化/外传): LaunchAgent 开机自启持久化；Google Drive 死信箱同时充当 C2 与载荷分发通道。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- 导入符号 _curl_easy_init / _curl_easy_setopt / _curl_easy_perform（动态链接 libcurl.4，确证网络拉取通道）
+- C++ filesystem 符号 __ZNSt3__14__fs10filesystem18__create_directoryERKNS1_4pathEPNS_10error_codeE 与 __ZNSt3__14__fs10filesystem8__removeERKNS1_4pathEPNS_10error_codeE（文件系统操作）
+- 导入符号 _popen 与 _system（shell 命令执行能力）
+- high_value_strings：Library/LaunchAgents/com[.]apple[.]update[.]plist（冒充 Apple 更新的 LaunchAgent 路径）及 signing_id=test-555549448174817ef4cf398d975b7860466eaec7（adhoc=true，无证书）
+
+> **静态 vs 动态边界诚实声明**：导入符号、LaunchAgent 路径字符串、ad-hoc 签名与 Google Drive URL 均为静态字节直出；Google Drive 返回的加密载荷内容与后续协议未静态解密，行为链后段参考同族 SysJoker 公开分析。
+<!-- HARMONYOS_REPRO_END -->

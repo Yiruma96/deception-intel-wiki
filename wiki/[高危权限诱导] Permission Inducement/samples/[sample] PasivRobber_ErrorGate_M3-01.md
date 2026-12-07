@@ -20,11 +20,13 @@ track: 高危权限诱导
 source_pool: live_malwarebazaar
 parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] macOS恶意应用借AXUIElement自动化填密多米诺自授权与绕过安全Picker逼开永久全盘录屏权限.md"
 local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱导攻击\\datasets\\mac\\malware\\objective_see\\PasivRobber.zip"
-deception_subtype: other
-analysis_depth: opaque_binary_behavior_only
+deception_subtype: macos_coldstart_error_gate
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为3·冷启动假报错跳设置"
+harmony_demo_mapping: "黑3 冷启动假报错跳 openPermissionOnSetting：应用一启动即检测 CUSTOM_SCREEN_RECORDING 与 ACCESS_USER_FULL_DISK，未授权就弹系统级假错误并锁定界面，按钮唯一指向系统设置隐私页，授权后仍持续轮询状态（防撤权）"
 ---
 # 实测样本逆向剖析：PasivRobber（`wsus` + `zmn2.0.6839.pkg` / `M3-01`）
 
@@ -95,3 +97,29 @@ audit_date: 2026-12-07
 - 原MD将 solvable_layers 标为 SG/HSDR/page-tagger/3B-Agent，但实测无明文行为字符串，SG 与 page-tagger 缺乏字节依据。
 - 归档成员 zmn2[.]0[.]6839[.]pkg 仅有名称登记，未解包，其体积与内容均未经实测。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为3·冷启动假报错跳设置`
+- **方案 A 归属赛道**：`高危权限诱导`（细分类型：`macos_coldstart_error_gate`）
+- **对应鸿蒙 PC 模拟目标**：黑3 冷启动假报错跳 openPermissionOnSetting：应用一启动即检测 CUSTOM_SCREEN_RECORDING 与 ACCESS_USER_FULL_DISK，未授权就弹系统级假错误并锁定界面，按钮唯一指向系统设置隐私页，授权后仍持续轮询状态（防撤权）
+- **界面诱骗规格（UI 复现要素）**：窗口载体：8MB 原生客户端（AppKit+Cocoa，内嵌自绘 ScreenCaptureLite 截屏模块），冷启动即查询 TCC 状态；缺权限时弹出『无法启动/初始化失败』类假报错，唯一按钮『打开系统设置』跳转 x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture 与 ?Privacy_AllFiles 面板，并在用户不授权时反复重弹形成锁死循环——deep_gt 无任何明文文案（MD 标注 no_plaintext_indicator_strings），故逐字文案为[同族参考]：标题『应用程序启动失败（错误代码 0x8007）』，正文『系统未授予屏幕录制与磁盘访问权限，应用无法正常工作。请前往 系统设置 > 隐私与安全性 中开启后重启应用。』，按钮『打开系统设置』+ 次要『稍后』。复现时文案可自拟，但结构须保持：系统级错误外观 / 指向隐私面板 / 不授权即循环报错 [同族参考·同源事件 MD 记录的 AXUIElement 自动填密+逼开永久全盘录屏链路]
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): ObjectiveSee 归档 PasivRobber.zip 解包得 wsus 安装包，落地 8MB x86_64 原生客户端（sym_count=45694），signed=false、无 entitlements，首次运行被 Gatekeeper 拦截需人工放行
+- Step 2 (身份伪装/绕过): 以『企业监控/远程运维客户端』形象自居，__CFCopySystemVersionDictionary 与 CMsgCenterClient::CheckSystemVersionUpper 探测系统版本以适配不同 macOS 的隐私面板路径；不申请任何可见窗口，伪装为正常后台服务
+- Step 3 (诱骗界面与交互): 冷启动检测屏幕录制与完全磁盘访问的 TCC 状态，缺失即弹假报错并锁死主界面，按钮唯一指向系统设置隐私面板；用户每次拒绝后重新弹出，直到授权为止（[同族参考]，静态无明文文案）
+- Step 4 (关键系统API/命令调用): 授权后进入 ScreenCaptureLite::CaptureScreen（多屏/全屏循环）与 GetRects/GetDifs（脏矩形差分，低开销持续截图），同时 sqlite3_exec_callback 遍历全盘数据库/文件取数，对应 CUSTOM_SCREEN_RECORDING 与 ACCESS_USER_FULL_DISK 双高敏权限
+- Step 5 (窃密/持久化/外传): 截屏与全盘数据本地暂存后外发（C2 静态不明）；MD 记录以 LaunchDaemons 持久化并在后台长期驻留，防撤权靠持续轮询 TCC 状态并在被撤销时重新弹窗
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- __ZN13ScreenCapture17ScreenCaptureLite13CaptureScreenERNSt3__16vectorINS_17MonitorScreenInfoENS1_9allocatorIS3_EEEEbiii 与 GetRects/GetDifs（多屏捕获与增量差分截屏）
+- __ZN14CSystemService18CSystemServiceImplC1Ev 与 __ZN16CMsgCenterClient23CheckSystemVersionUpperEiiRKNSt3__112basic_string…（系统服务与版本探测）
+- __Z21sqlite3_exec_callbackPviPPcS1_（SQLite 回调批量取数）
+- macho.frameworks 含 AVFoundation/CoreMedia/CoreVideo/CoreGraphics，size=8136408、sym_count=45694；code_sig signed=false、entitlements=[]
+
+> **静态 vs 动态边界诚实声明**：8MB 原生体的截屏模块、系统探测、SQLite 取数与无签名状态均由符号表证实；但弹窗逐字文案、AXUIElement 自动填密与『永久授权』话术在 deep_gt 中无任何明文（no_plaintext_indicator_strings），依据同源事件 MD 与同族参考补全，需动态回放校准。
+<!-- HARMONYOS_REPRO_END -->

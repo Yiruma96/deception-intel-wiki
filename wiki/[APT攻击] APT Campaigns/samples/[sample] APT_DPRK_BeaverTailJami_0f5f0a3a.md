@@ -25,6 +25,8 @@ analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "对应鸿蒙 PC 模拟目标：侧载仿冒 Jami 视频会议应用（仿包名/仿图标），并在后台读取浏览器用户配置与凭据类文件后外传；以 ohos.permission.ACCESS_USER_FULL_DISK 过度索取作为演示点，复现假面试场景下的仿冒会议 App 投递链。"
 ---
 # [sample] APT_DPRK_BeaverTailJami_0f5f0a3a（朝鲜假面试冒充Jami视频客户端盗取login.keychain-db+自动pip装包downloader.py）
 
@@ -89,3 +91,29 @@ audit_date: 2026-12-07
 - MD 的 SG 行声称 UPX 加壳、com.apple.* 同形/伪造标识与签名链核验，实测 bin_certs 为空且无对应字符串证据，属超出字节事实的推断。
 - MD 所称 InvisibleFerret 跨阶段衔接、假面试语境与归档密码 infect3d，均未在本次 ground_truth 中出现，无法做字节级验证。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`apt_spearphish_chain`）
+- **对应鸿蒙 PC 模拟目标**：对应鸿蒙 PC 模拟目标：侧载仿冒 Jami 视频会议应用（仿包名/仿图标），并在后台读取浏览器用户配置与凭据类文件后外传；以 ohos.permission.ACCESS_USER_FULL_DISK 过度索取作为演示点，复现假面试场景下的仿冒会议 App 投递链。
+- **界面诱骗规格（UI 复现要素）**：窗口载体：Qt 原生窗口冒充 Jami 视频会议客户端（[实测字节] macho.runtimes=Qt，frameworks 含 AppKit/IOKit/Metal/OpenGL）；品牌图标与名称沿用 Jami（[MD记载]）。逐字文案：本节选静态明文中未见任何弹窗字符串（high_value_strings 仅为浏览器/keychain 路径），无法直接给出原文；依 BeaverTail 同族动态行为参考——启动或加入会议时弹出假报错/假更新提示（如『无法加入会议，需要安装更新/编解码组件』），诱导用户运行终端命令或下载更新包（[同族参考]）。按钮设计：主按钮『更新/安装』＋关闭（[同族参考]）。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 在假面试招聘场景（DPRK 惯用套路）中，向受害者发送仿冒 Jami 视频会议客户端的安装包/下载链接；本地样本为解包后的 Jami 仿冒可执行体（Mach-O x86_64、Qt 运行时）。
+- Step 2 (身份伪装/绕过): 二进制 code_sig.signed=false、无证书与 Entitlements、无公证；依赖用户右键『打开/仍要打开』或手动放行绕过 Gatekeeper，以知名视频会议软件外观降低戒心。
+- Step 3 (诱骗界面与交互): 呈现仿 Jami 会议界面；同族样本会在启动/加入会议时抛出假报错或假更新提示，诱导执行终端命令下载更新包（静态节选无该文案，[同族参考]）。
+- Step 4 (关键系统API/命令): 二进制明文字符串实测硬编码 Chrome/Brave 用户数据目录与 login[.]keychain-db 路径，运行期据此读取浏览器配置与钥匙串数据库；MD 记载配套 downloader.py 经 pip 自动装包拉起后续载荷（[MD/同族参考]，本二进制 api_symbols 为空、无符号级证据）。
+- Step 5 (窃密/持久化/外传): 将 keychain 与浏览器凭据打包回传至 hxxp://95[.]164[.]17[.]24:1224，并可按指令下载后续载荷；持久化细节静态未见。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- Mach-O x86_64，ncmds=29、sym_count=173，runtimes=[Qt]，frameworks 含 AGL/AppKit/DiskArbitration/IOKit/Metal/OpenGL
+- code_sig：signed=false、adhoc=false，entitlements=[]、certs=[]（未签名裸二进制）
+- high_value_strings 实测含 'Google/Chrome/User Data'、'Google/Chrome'、'Application Support/BraveSoftware/Brave-Browser'、'login[.]keychain-db'
+- urls 实测 C2：hxxp://95[.]164[.]17[.]24:1224
+
+> **静态 vs 动态边界诚实声明**：浏览器凭据/钥匙串路径与 C2 由二进制明文字符串直接证实；但假报错/更新弹窗原文、pip 安装 downloader.py 的脚本细节与持久化方式不在静态明文中（api_symbols/objc_methods 为空），相关交互按 BeaverTail 同族动态行为标注参考。
+<!-- HARMONYOS_REPRO_END -->

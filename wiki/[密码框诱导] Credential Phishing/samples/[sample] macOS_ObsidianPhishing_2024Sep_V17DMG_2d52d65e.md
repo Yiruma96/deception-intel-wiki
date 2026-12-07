@@ -23,6 +23,8 @@ analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A·ArkUI 假系统密码框（DMG 拖拽安装后启动即弹原生样式密码框，实测 osascript 与“Please enter”字符串）；安装载体侧映射黑5·侧载 DMG 伪装成 Obsidian v1.7 官方包（版本号策略不同，机制同构）"
 ---
 # [sample] macOS_ObsidianPhishing_2024Sep_V17DMG_2d52d65e（2024-09-09 假冒知识库神器Obsidian_v.1.7.malware.dmg：4.27MB无公证DMG精准瞄准科研与研发人员窃取本地笔记与密码）
 
@@ -84,3 +86,29 @@ audit_date: 2026-12-07
 - platform 标注 macOS/DMG 非规范值且缺 taxonomy/parent 字段（对应 E8 初筛标记），需归一为 macOS 并补全。
 - archive_sha256（a757d7a5…）无法由 ground_truth（仅 dmg sha256）核实；ground_truth 唯一 URL 为 Apple plist DTD 样板（hxxp://www[.]apple[.]com/DTDs/PropertyList-1[.]0[.]dtd），非恶意外链，且未提取到任何 C2，报告不得补写网络 IOC。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A·ArkUI 假系统密码框（DMG 拖拽安装后启动即弹原生样式密码框，实测 osascript 与“Please enter”字符串）；安装载体侧映射黑5·侧载 DMG 伪装成 Obsidian v1.7 官方包（版本号策略不同，机制同构）
+- **界面诱骗规格（UI 复现要素）**：窗口载体：DMG（has_bg_image=true，拖入 Applications 引导背景图）挂载后启动的 Obsidian 仿冒 App；运行期 osascript display dialog 弹系统原生密码框，静态直出 "osascript -e 'di" 片段与 “Please enter” 字符串 [实测字节]；按钮默认 好/取消；完整文案截断，补全部分 [同族参考]。此样本与 v2.10 变体同日投毒，区别仅在伪造版本号（v1.7）与 ad-hoc 签名标识。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1（投递与入口）：4.27MB DMG（解压后同为 3,602,432 字节）以假冒 Obsidian_v.1.7.malware.dmg 精准投向科研/研发用户，挂载后背景图引导拖拽安装（has_bg_image 实测）。
+- Step 2（身份伪装/绕过）：内层 Mach-O ad-hoc 签名（signing_id='setup-55554944205ceac0c2213458a409379d8ea22334'，entitlements 仅 com.apple.application-identifier，certs=[]），无公证，需右键“仍要打开”绕过 Gatekeeper；品牌伪装 Obsidian。
+- Step 3（诱骗界面与交互）：启动即经 osascript display dialog 弹“Please enter …”原生密码框索取系统密码（脚本片段与字符串实测，完整文案截断）。
+- Step 4（关键系统 API/命令调用）：导入 _system 与 _popen 通过管道执行 osascript 并回读用户输入；Mach-O 含 x86_64 双副本+arm64 通用构建。
+- Step 5（窃密/外传）：凭据、钥匙串与浏览器钱包扩展数据外传（MD/同族参考；回传端点静态未现）。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- dmg.scripts 实测："osascript -e 'di"（display dialog 调用，尾部截断）
+- high_value_strings 实测：'osascript'、'Please enter\b'（dmg_strings 同步出现）
+- inner_machos 实测导入 _system、_popen（外调 osascript 回读输入）
+- code_sig 实测：signing_id='setup-55554944205ceac0c2213458a409379d8ea22334'、adhoc=true、entitlements=['com.apple.application-identifier']、certs=[]；dmg.has_bg_image=true
+
+> **静态 vs 动态边界诚实声明**：密码框的 osascript 调用证据、'Please enter' 字符串、二进制导入与 ad-hoc 签名均为 DMG 内层静态直读；完整弹窗文案与外传端点因脚本截断/未提取而缺失，按同族行为补全并标注参考，未冒充静态直出。
+<!-- HARMONYOS_REPRO_END -->

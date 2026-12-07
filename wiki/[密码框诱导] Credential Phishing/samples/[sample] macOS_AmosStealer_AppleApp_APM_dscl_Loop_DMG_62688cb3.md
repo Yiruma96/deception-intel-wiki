@@ -22,6 +22,8 @@ analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A（ArkUI CustomDialog 假系统密码框）：非系统包名弹出 UserIAM 风格的「系统升级」索密模态框，隐藏输入回显，仅保留「继续」按钮，并用本地凭据校验 API 循环验证真伪；配套黑2B 全盘文件遍历外传演示"
 ---
 # macOS AmosStealer AppleApp.dmg（经典 Apple_partition_map + dscl 密码框循环与 C2 91[.]103[.]252[.]213 实样）
 
@@ -86,3 +88,29 @@ audit_date: 2026-12-07
 - 原 MD 称「解压 1,172 KB」，实测 decompressed_size 为 1,802,752 字节（约 1,720 KiB），体积口径不符。
 - front-matter 的 archive_sha256（895b4a04…）与 first_seen 2023-10-01 均未出现在 ground_truth 中，属外部情报字段，无法本地复核。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A（ArkUI CustomDialog 假系统密码框）：非系统包名弹出 UserIAM 风格的「系统升级」索密模态框，隐藏输入回显，仅保留「继续」按钮，并用本地凭据校验 API 循环验证真伪；配套黑2B 全盘文件遍历外传演示
+- **界面诱骗规格（UI 复现要素）**：【实测字节】窗口载体为 osascript 原生 display dialog（LOTL，非自绘框架），标题话术起于 Required System Upgrade，正文要求输入 passphrase，输入框带 hidden answer 属性（密文回显）；【同族参考】AMOS 家族典型完整版为 Required App Helper. Please enter the password to start recording Zoom Meeting.，按钮区仅保留 Continue 并屏蔽 Cancel，输入错误后无限重弹。DMG 带 has_bg_image=true 的自定义背景图，用作「把 App 拖到 Applications」的视觉引导
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 分发 AppleApp.dmg（外层 UDIF + 经典 Apple_partition_map），压缩包内可执行名 AppleApp 直接冒充苹果官方应用名，DMG 内置自定义背景图引导用户双击安装，绕过用户对来源的怀疑
+- Step 2 (身份伪装/绕过): 内层 Mach-O 三切片（x86_64/arm64）signed=false、无证书无 Entitlements，首次双击必然被 Gatekeeper 拦截，样本依此引导用户右键→打开（右键打开 DMG 绕过路径），再以「Required System Upgrade」话术把签名缺失合理化为升级流程
+- Step 3 (诱骗界面与交互): osascript -e display dialog 弹出原生系统级对话框，要求输入登录口令，hidden answer 使输入不可见，用户失败或取消后脚本循环重弹，直到交出密码
+- Step 4 (关键系统API/命令调用): 用 dscl . authonly 校验提交的口令是否为真实账户密码，通过后再以 security CLI 从 login.keychain-db 提取钥匙串条目；Mach-O 导入 _popen 与 _tcc 符号，用于执行子进程与探测 TCC 相关状态
+- Step 5 (窃密/持久化/外传): 同族脚本把 ~/fg 建为暂存目录，遍历 txt/rtf/doc/docx/xlx/key/wallet/jpg/png/web3 扩展名与 Google/Chrome 数据目录做复制，打包后回传 C2（MD 记录的完整 C2 需以样本原字节复核）
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- dmg.scripts 静态解密直出：osascript -e 'display dialog "Required System Upgrade[.] Please enter passphrase for"（假系统升级索密话术，原样字节）
+- dmg.scripts 静态解密直出：osascript -e 'set destinationFolderPath to (path to home folder as text) & "fg:"... set extensionsList to {"txt","rtf","doc","docx","xlx","key","wallet","jpg","png","web3"} ... tell application "Finder"'（文件搜集清单）
+- inner_machos[].api_symbols = [_popen, _tcc]；high_value_strings 含 hidden answer、Google/Chrome/、login[.]keychain-db
+- code_sig = {signed: false, adhoc: false, signing_id: "", entitlements: [], certs: []}；dmg.has_bg_image = true，decompressed_bytes = 1,802,752
+
+> **静态 vs 动态边界诚实声明**：密码框话术、文件搜集清单、keychain 路径与 Finder 遍历逻辑均由 DMG 内脚本静态解密后直接读出，属字节级实证；但 C2 域名与完整回传链在本次节选中仅表现为截断字符串，无法纯静态还原完整 URL，故外传步骤以样本 MD 记录与 AMOS 同族行为补充标注。
+<!-- HARMONYOS_REPRO_END -->

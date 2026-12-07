@@ -17,11 +17,13 @@ coercion_mechanisms: ["none_verifiable_opaque_payload"]
 evasion_techniques: ["universal_fat_binary", "no_extractable_behavior_strings", "unsigned_binary"]
 solvable_layers: ["HSDR", "3B-Agent"]
 parent_page: "wiki/[其他用户行为诱骗] Other User-Action Deception/[总览] 其他用户行为诱骗样本清单（非权限且非密码框类社工投递）.md"
-deception_subtype: other
+deception_subtype: silent_infostealer_dropper
 analysis_depth: opaque_binary_behavior_only
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "无 UI 静默载荷对照组：鸿蒙侧以 ohos.net.http multipart 表单上传模拟 libcurl 外传，以本地文件遍历采集模拟 _popen/_system，全程无弹窗——作为'无诱骗界面'基线，与黑1A 密码框样本对照"
 ---
 # macOS 2025-10 极简 66KB Universal Fat 原生 libcurl 表单窃密载荷实样（b9ef067f）
 
@@ -86,3 +88,29 @@ audit_date: 2026-12-07
 - 报告所述 libcurl 表单外发、multipart HTTP、staged credential exfiltration、native-no-shell-spawn 与 66KB stripped C++ 等结论，均无 ground_truth 字符串或反汇编证据支撑，本次无法复现
 - 报告标题及「密码框诱导」赛道归属所蕴含的诱骗 UI 行为，在样本中无可验证痕迹，应降级为来源池推断
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`其他用户行为诱骗`（细分类型：`silent_infostealer_dropper`）
+- **对应鸿蒙 PC 模拟目标**：无 UI 静默载荷对照组：鸿蒙侧以 ohos.net.http multipart 表单上传模拟 libcurl 外传，以本地文件遍历采集模拟 _popen/_system，全程无弹窗——作为'无诱骗界面'基线，与黑1A 密码框样本对照
+- **界面诱骗规格（UI 复现要素）**：静态边界内无任何可还原的诱骗 UI：窗口载体、标题、文案、按钮均为空（[实测字节] high_value_strings 与 urls 均为空数组）；[同族参考] 2025 年此类原生小体积窃密载荷运行期无可视界面，诱饵发生在投递侧（伪造软件更新/破解工具/文档图标），用户双击后静默驻留采集——复现时 UI 环节置空，仅保留'双击运行'入口模拟
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): MalwareBazaar 2025-10-25 收录，Universal Fat Mach-O（x86_64+arm64）以 .curl 扩展名落地（unpacked 实测路径）；具体投递载体（DMG/PKG/邮件）静态不可见
+- Step 2 (身份伪装/绕过): 无代码签名（signed=false，无 certs/entitlements），符号表仅 31 项、无 runtime 记录，属天然'去身份'静默载荷
+- Step 3 (诱骗界面与交互): 静态边界内无任何诱骗 UI 证据——high_value_strings 与 urls 均为空，无窗口标题/文案/按钮字符串；[同族参考] 该类载荷通常借伪造软件更新/破解工具诱饵由用户双击运行，运行期无可视窗
+- Step 4 (关键系统API/命令调用): 导入 libcurl.4 的 _curl_easy_init/_curl_easy_setopt/_curl_easy_reset/_curl_easy_perform/_curl_easy_cleanup 完成表单 POST；同时导入 _popen 与 _system 用于 shell 采集管道
+- Step 5 (窃密/持久化/外传): 采集结果经 libcurl 表单上传至 C2——端点 URL 编译期加密静态不可见；无持久化符号证据
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- api_symbols 实测: `_curl_easy_init` `_curl_easy_setopt` `_curl_easy_reset` `_curl_easy_perform` `_curl_easy_cleanup`（唯一框架依赖 libcurl.4）
+- api_symbols 实测: `_popen` 与 `_system`（命令执行采集能力）
+- archs=[x86_64, arm64] Universal Fat，sym_count=31，code_sig signed=false（无 certs/entitlements）
+- high_value_strings=[]、urls=[]（零明文 C2 与诱骗文案）
+
+> **静态 vs 动态边界诚实声明**：libcurl 外传 API 与 system/popen 由导入符号表直证；但所有 URL、诱骗文案与具体采集逻辑位于编译期加密/剥离数据中，静态不可见，行为链仅按'无窗静默窃密'给出——未引用任何同族弹窗行为。
+<!-- HARMONYOS_REPRO_END -->

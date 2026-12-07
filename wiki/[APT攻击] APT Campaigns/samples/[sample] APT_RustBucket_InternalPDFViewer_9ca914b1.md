@@ -20,11 +20,13 @@ updated: 2026-12-06
 track: APT攻击
 source_pool: live_malwarebazaar
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT38 BlueNoroff伪装加密新闻PDF诱饵与zshenv持久化定向渗透macOS.md"
-deception_subtype: apt_spearphish_chain
-analysis_depth: opaque_binary_behavior_only
+deception_subtype: macos_stealth_system_masquerade
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为5·系统马甲/隐身延迟突袭"
+harmony_demo_mapping: "黑5·系统马甲：在鸿蒙 PC 上侧载一个伪装成系统「PDF 查看器」的应用（bundleName 仿冒系统组件，对应 macOS 的 com.apple.pdfViewer 身份），应用冷启动后延迟释放 Rust 载荷，并通过后台任务常驻；可选叠加黑1A ArkUI 假系统弹窗（同族参考）作为诱骗界面。"
 ---
 # [sample] APT_RustBucket_InternalPDFViewer_9ca914b1（朝鲜BlueNoroff假内部PDF阅读器AppleScript→Rust三阶段macOS APT）
 
@@ -90,3 +92,29 @@ audit_date: 2026-12-07
 - MD 所述 `RustBucket/Stage_3`、Universal Fat Rust 三阶段、`/users/shared/1...` 暂存目录、`av_surveillance / browser_or_wallet_theft / dns_or_proxy_hijack` 静态命中与 `CFBundleIdentifier=com.apple.ScriptEditor.id.asc` 均未在 ground_truth 出现；23 项成员只覆盖 Stage 1 与 Stage 2。
 - MD 称载荷为 x86_64 且无签名，但取证仅见 cafebabe 胖二进制与 Stage 2 的 `_CodeSignature/CodeResources`，架构与签名状态无法确证；归档包 33119747… 及 5,073,379 字节亦未被本地取证验证。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为5·系统马甲/隐身延迟突袭`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`macos_stealth_system_masquerade`）
+- **对应鸿蒙 PC 模拟目标**：黑5·系统马甲：在鸿蒙 PC 上侧载一个伪装成系统「PDF 查看器」的应用（bundleName 仿冒系统组件，对应 macOS 的 com.apple.pdfViewer 身份），应用冷启动后延迟释放 Rust 载荷，并通过后台任务常驻；可选叠加黑1A ArkUI 假系统弹窗（同族参考）作为诱骗界面。
+- **界面诱骗规格（UI 复现要素）**：窗口载体：AppKit 应用及 _CFUserNotificationDisplayAlert 系统级警示框（符号实测）。身份伪装：CodeDirectory signing_id 实测为 com.apple.pdfViewer，冒充苹果 PDF 阅读器，显示名 Internal PDF Viewer，按钮沿用系统默认样式。逐字文案：因 high_value_strings 为空、编译期无明文可读，按 RustBucket/BlueNoroff 同族公开行为复刻（如「PDF 无法打开，请安装预览组件」类诱导继续操作）。[身份伪装·实测字节] [弹窗文案·同族参考]
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 定向鱼叉投递附带 Internal PDF Viewer 应用包（AppleScript applet 三阶段链的第一阶段），以「内部 PDF 文档查看器」名义诱导受害者双击打开。
+- Step 2 (身份伪装/绕过): 应用为 ad-hoc 签名，但 CodeDirectory signing_id 实测为 com.apple.pdfViewer，冒充苹果系统 PDF 组件；Entitlements 含 com.apple.security.app-sandbox 与 com.apple.security.get-task-allow，保留调试与注入面。
+- Step 3 (诱骗界面与交互): 经 AppKit/CFUserNotification 展示警示框（_CFUserNotificationDisplayAlert 导入符号实测），具体文案因加密无法静态读取，按同族行为为「PDF 无法打开/需安装预览组件」诱导用户放行后续流程。
+- Step 4 (关键系统API/命令调用): 以 NSTask（_OBJC_CLASS_$_NSTask 实测）拉起 shell/脚本完成载荷落地，配合 setAttributes:ofItemAtPath:error: 与 writeToFile:options:error: 写盘并设置文件属性，为下一阶段做准备。
+- Step 5 (窃密/持久化/外传): 三阶段链最终释放 Rust 后门并建立持久化与 C2 回连；本 Mach-O 静态明文 URL/高价值字符串为空，C2 与外传细节位于加密 Rust 载荷阶段，无法由该二进制静态直接证实。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- LC_SYMTAB 导入 _CFUserNotificationDisplayAlert（具备系统级警示框/假弹窗能力）
+- LC_SYMTAB 导入 _OBJC_CLASS_$_NSTask（拉起子进程/脚本执行）
+- CodeDirectory signing_id＝com.apple.pdfViewer，ad-hoc 签名，冒充苹果 PDF 阅读器系统身份
+- Entitlements＝com.apple.security.app-sandbox + com.apple.security.get-task-allow
+
+> **静态 vs 动态边界诚实声明**：Mach-O 符号表、签名身份与 Entitlements 均由本地字节直接证实；但 high_value_strings 为空，弹窗逐字文案与 C2 无法纯静态还原，相关环节已标注 RustBucket 同族动态参考。
+<!-- HARMONYOS_REPRO_END -->

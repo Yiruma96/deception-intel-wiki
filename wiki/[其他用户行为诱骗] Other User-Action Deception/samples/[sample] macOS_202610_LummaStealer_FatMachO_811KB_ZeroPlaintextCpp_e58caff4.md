@@ -21,6 +21,8 @@ analysis_depth: opaque_binary_behavior_only
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: RECLASSIFY_SUBTRACK
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "静默文件收割载荷（无 UI）：在鸿蒙 PC 上遍历用户目录与沙箱可读路径，复制到临时目录打包外传，对应 macOS std::__fs::filesystem 递归枚举/复制/清理链；不映射黑1A/黑2B（样本无任何弹窗或权限提示静态信号）"
 ---
 # macOS 2026-10 LummaStealer（首次入库 macOS 跨平台版本）811 KB C++ Fat Mach-O（零明文编译期全加密 + 无 Entitlements 实样）
 
@@ -75,3 +77,29 @@ audit_date: 2026-12-07
 - MD 声称跨平台窃密功能与假安装包/ClickFix 诱导，ground_truth 无 URL、无 UI 密码串，功能归属不可静态复核
 - 归入[密码框诱导]但缺乏任何密码框层面的实测证据
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`其他用户行为诱骗`（细分类型：`silent_infostealer_dropper`）
+- **对应鸿蒙 PC 模拟目标**：静默文件收割载荷（无 UI）：在鸿蒙 PC 上遍历用户目录与沙箱可读路径，复制到临时目录打包外传，对应 macOS std::__fs::filesystem 递归枚举/复制/清理链；不映射黑1A/黑2B（样本无任何弹窗或权限提示静态信号）
+- **界面诱骗规格（UI 复现要素）**：无静态 UI：objc_classes/objc_methods/frameworks 全空，无 AppKit/WebKit 代码面，无弹窗或权限提示字符串。诱骗只存在于样本外投递环节（同族 Lumma 常见破解软件/仿冒安装器分发）[同族动态行为参考]；复现时诱骗由投递页或安装器承担，载荷端保持静默，禁止把同族弹窗文案写成该样本实测
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 裸 Fat Mach-O（811,040 字节，deep_gt 记录 macho.arch=x86_64，MD 记录为 x86/arm64 通用），无 DMG/PKG/脚本容器，投递载体静态不可见；同族经破解软件或仿冒安装包分发 [同族参考]
+- Step 2 (身份伪装/绕过): 未见静态冒名或签名证据；零明文字符串加 C++ 静态链接外壳降低静态检出，运行时行为不可见
+- Step 3 (诱骗界面与交互): 无。样本不弹任何界面；投递页若存在诱骗文案属样本外环节 [同族参考]
+- Step 4 (关键系统API/命令调用): libc++ std::__fs::filesystem 递归目录遍历（recursive_directory_iterator）、__copy_file、__create_directories、__temp_directory_path、__remove_all，形成「枚举用户文件→复制到临时目录→清理痕迹」的窃密前置链
+- Step 5 (窃密/持久化/外传): 推断将复制的浏览器/钱包/凭据文件打包外传；deep_gt 无 URL 与网络明文字符串，C2 与外传协议为静态边界 [同族参考]
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- Mach-O x86_64，811,040 字节，ncmds=18，sym_count=149
+- 导入符号密集出现 std::__fs::filesystem：recursive_directory_iterator、directory_iterator、__copy_file、__remove_all、__create_directories、__temp_directory_path
+- objc_classes=[]、objc_methods=[]、frameworks=[]、runtimes=[]，无 GUI/脚本弹窗代码面
+- high_value_strings=[]、urls=[]，编译期全量字符串加密，静态无任何 C2/文案
+
+> **静态 vs 动态边界诚实声明**：静态仅直证 C++ 文件系统收割外壳（遍历/复制/删除/临时目录）与零明文特征；无任何 UI、权限或脚本弹窗信号，故不归入密码框或权限诱导。窃密目标、外传协议与投递诱饵来自 Lumma 家族公开行为，均标注 [同族参考]。
+<!-- HARMONYOS_REPRO_END -->

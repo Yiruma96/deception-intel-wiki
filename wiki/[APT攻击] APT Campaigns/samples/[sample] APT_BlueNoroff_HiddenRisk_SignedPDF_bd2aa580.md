@@ -18,11 +18,13 @@ analyzed_at: 2026-12-07
 wave: overnight-wave-24
 track: APT攻击
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT38 BlueNoroff伪装加密新闻PDF诱饵与zshenv持久化定向渗透macOS.md"
-deception_subtype: apt_spearphish_chain
-analysis_depth: opaque_binary_behavior_only
+deception_subtype: ui_fake_password_modal
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A ArkUI 假系统密码框（仿 macOS 解锁/授权弹窗）；载体为伪装成加密研报阅读器的侧载 .app（可叠黑5 包名冒充与黑2B 全盘访问）"
 ---
 # [sample] APT_BlueNoroff_HiddenRisk_SignedPDF_bd2aa580（朝鲜BlueNoroff 2024-2025 HiddenRisk行动：有效签名Avantis Regtech+假比特币研报.app+Google Drive真PDF掩护）
 
@@ -84,3 +86,29 @@ audit_date: 2026-12-07
 - 报告 solvable_layers 含 SG，但样本无明文证书与行为字符串，SG 静态层在当前取证深度下不可命中，层划分与实测不符。
 - 报告 `local_sample_path` 指向 unpacked 目录，而实测文件名仅为 `growth`（无扩展名），.app 外层结构未在 ground_truth 中体现。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A ArkUI 假系统密码框（仿 macOS 解锁/授权弹窗）；载体为伪装成加密研报阅读器的侧载 .app（可叠黑5 包名冒充与黑2B 全盘访问）
+- **界面诱骗规格（UI 复现要素）**：窗口载体：伪装成加密货币/比特币研报阅读器的 .app（MD 所述 Avantis Regtech 签名待复核）。[实测字节] 导入 CFUserNotificationDisplayAlert，可弹原生系统风格对话框；[静态边界] 无明文标题/文案/按钮；[同族参考] 以『研报已加密，请输入密码查看』为由索取密码，并用 Google Drive 打开真实 PDF 降低戒心；应用图标伪装为 PDF/研报文档
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 定向投递伪装成加密货币研报的 .app，配合 Google Drive 上的真实 PDF 链接作掩护，诱使目标打开
+- Step 2 (身份伪装/绕过): MD 称以 Avantis Regtech 的有效开发者签名获取信任；但 deep_gt 对本 Mach-O 显示 signed=false、无证书，疑为剥离的内层二进制，需复核外层 .app 与公证状态
+- Step 3 (诱骗界面与交互): 通过 CFUserNotificationDisplayAlert 弹原生风格对话框索取密码（逐字文案静态不可见；[同族参考] 以解密研报为名），同时打开真 PDF 制造正常阅读假象
+- Step 4 (关键系统API/命令调用): curl_easy_* 外联下载/上传，posix_spawn/popen 执行命令，dlopen 加载模块，sysctl/sysctlbyname 采集环境指纹
+- Step 5 (窃密/持久化/外传): 拉取二阶段载荷并回传凭据；[同族参考] BlueNoroff 行动层面使用 zshenv/LaunchAgent 持久化，本样本静态未见持久化代码
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- 导入符号 _CFUserNotificationDisplayAlert（CoreFoundation 原生对话框）
+- 导入符号 _curl_easy_init/_curl_easy_setopt/_curl_easy_perform（HTTP 下载与外传）
+- 导入符号 _posix_spawn/_popen/_dlopen 与 _sysctlbyname（命令执行、动态加载、环境指纹）
+- code_sig.signed=false、certs/entitlements 为空，sym_count=149 且无明文 URL/高价值字符串（与 MD 所称有效签名冲突，待复核）
+
+> **静态 vs 动态边界诚实声明**：原生弹窗能力、HTTP 外联与命令执行由导入符号表直接证实；弹窗逐字文案、假密码语义与『Avantis Regtech 有效签名』未能在本 deep_gt 复现（字符串为空、signed=false），依据 HiddenRisk 档案（archive_name_match，PWD_DIALOG）与公开报告标注同族参考，签名矛盾建议回查外层 .app。
+<!-- HARMONYOS_REPRO_END -->

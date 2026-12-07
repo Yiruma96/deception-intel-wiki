@@ -20,11 +20,13 @@ updated: 2026-12-06
 track: APT攻击
 source_pool: live_malwarebazaar
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT28 XAgent macOS跨平台间谍木马窃取Firefox密码与TCC监控.md"
-deception_subtype: silent_infostealer_dropper
+deception_subtype: macos_tcc_permission_abuse
 analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为2C·过权索取键盘监听"
+harmony_demo_mapping: "黑2C 键盘监听（ohos.permission.HOOK_KEY_EVENT）为主；叠加黑2A 屏幕录制（ohos.permission.CUSTOM_SCREEN_RECORDING）与黑4 CONTROL_DEVICE 级联（对应 root 授权与远程文件控制）"
 ---
 # [sample] APT_APT28_XAgent_2a854997（APT28 macOS间谍框架六维能力全开：TCC+辅助功能+截屏+Firefox密码SQL+仿苹果C2）
 
@@ -90,3 +92,29 @@ audit_date: 2026-12-07
 - 原 MD 引用的 `Password FROM moz_logins WHERE timePasswordChanged/1000 BETWEEN ? AND ?` SQL 语句未出现在 ground_truth 字符串中，仅有 `getFirefoxPassword` 方法与 PasswordFirefox 模块路径可证。
 - 原 MD 标注的 `infect3d / infected` 压缩包口令未在 ground_truth 中体现。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为2C·过权索取键盘监听`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`macos_tcc_permission_abuse`）
+- **对应鸿蒙 PC 模拟目标**：黑2C 键盘监听（ohos.permission.HOOK_KEY_EVENT）为主；叠加黑2A 屏幕录制（ohos.permission.CUSTOM_SCREEN_RECORDING）与黑4 CONTROL_DEVICE 级联（对应 root 授权与远程文件控制）
+- **界面诱骗规格（UI 复现要素）**：没有自绘诱骗界面。[实测字节] 首次运行时通过 AXIsProcessTrustedWithOptions 触发系统『辅助功能』授权提示，Keylogger 类将自身加入辅助功能列表，用户需在系统设置中手动勾选；AuthorizationExecuteWithPrivileges 可能触发真实系统管理员密码框（非伪造）。无自定义标题/文案/按钮；投递诱饵邮件与文档文案静态不可见，属同族参考
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): APT28 定向鱼叉邮件投递 XAgent 植入体（目标为外交/社会活动人士）；本 deep_gt 仅覆盖植入体本体，投递载体与邮件原文不可见
+- Step 2 (身份伪装/绕过): 植入体无可见签名信息，常驻后通过 _NSWorkspaceDidActivateApplicationNotification 监听前台应用切换，针对浏览器/文档类目标触发采集
+- Step 3 (诱骗界面与交互): 仅请求真实系统辅助功能授权（AXIsProcessTrustedWithOptions），无假密码框；用户授权后全程静默，无可见窗口
+- Step 4 (关键系统API/命令调用): CGEventTapCreate/CGEventTapEnable 全局键盘监听，CGDisplayCreateImage 截屏，AuthorizationExecuteWithPrivileges 提权，sqlite3_* 读取 Firefox 密码库，NSTask/popen 执行命令
+- Step 5 (窃密/持久化/外传): FileSystem 模块提供远程文件上传/下载/删除/执行，Password/ScreenShot 类回收凭据与屏幕，经仿 Apple 域名 C2 外传（域名本批 deep_gt 未给出，属同族参考）
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- _CGEventTapCreate / _CGEventTapEnable 与 -[Keylogger setAccessibilityApplication]（全局键盘监听与辅助功能自注册）
+- _AXIsProcessTrustedWithOptions（辅助功能信任检查）与 _AuthorizationExecuteWithPrivileges（管理员权限执行）
+- _CGDisplayCreateImage（屏幕截图）与 _sqlite3_bind_int/_sqlite3_close（Firefox 密码库读取）
+- ObjC 类 Keylogger/ScreenShot/Password，源码路径 /Users/kazak/Desktop/Project/XAgentOSX/XAgentOSX/Source/Modules/FileSystem/（开发者路径未剥离）
+
+> **静态 vs 动态边界诚实声明**：键盘监听、截屏、辅助功能、管理员授权与远程文件管理均由导入符号/ObjC 方法名直接证实；本批 deep_gt 节选在中途截断，urls/code_sig/high_value_strings 未完整给出，C2 仿冒域名、投递邮件与持久化落地路径按公开 APT28 XAgent 报告标注同族参考。
+<!-- HARMONYOS_REPRO_END -->

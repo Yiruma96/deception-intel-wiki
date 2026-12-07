@@ -25,6 +25,8 @@ analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A ArkUI 假系统密码框：用 CustomDialog 复刻 AppleScript 原生模态密码框（标题/图标冒充系统设置、hidden answer 输入、循环校验）；后台 do shell script 文件搜集与打包对应 AMOS Stage-2 窃密链。"
 ---
 # [sample] AMOS_RandomizedAppleScript_397ee604（37KB 20位随机数字标识符混淆AppleScript假密码框与sudo提权窃密）
 
@@ -86,3 +88,29 @@ audit_date: 2026-12-07
 - 原 MD 称『20 位随机数字标识符』，实测标识符为 1 位字母类型前缀（f/v/p）+19 位数字、共 20 字符，并非纯数字。
 - frontmatter 的 `archive_sha256`（ea811f53…）未在 ground_truth 中复算，仅解包内 .scpt 的 SHA-256 获字节级校验。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A ArkUI 假系统密码框：用 CustomDialog 复刻 AppleScript 原生模态密码框（标题/图标冒充系统设置、hidden answer 输入、循环校验）；后台 do shell script 文件搜集与打包对应 AMOS Stage-2 窃密链。
+- **界面诱骗规格（UI 复现要素）**：窗口载体：由 osascript 调起的原生 AppleScript 模态对话框（非 Flutter/Qt 自绘）；标题伪装为「System Preferences / 系统设置」，配系统 caution/note 图标；正文以「需要管理员密码以安装/更新应用助手」为由索要本机密码；输入框为 hidden answer（圆点回显）；按钮仅保留「好/OK」，取消被剥离或点击后循环重弹，密码错误再次弹出直至正确。随机化标识符与 run script 拼接为[实测字节]；display dialog 逐字文案未在 deep_gt 节选中展开，标注[同族参考·AMOS 常见模板]，请以样本内实际字符串为准。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 37KB 明文 .scpt 样本（pt_dossier 记录原始文件名 clickfix.scpt，父事件指向 AMOS 2025 ClickFix 分发）经假应用/DMG 或 ClickFix 诱导落地，用户双击后由 osascript/Script Editor 执行[档案+实测文本]。
+- Step 2 (身份伪装/绕过): 脚本把函数与参数全部替换为 20 位随机数字标识符（如 f6683471307722975187、p7538807408459727334），并用 run script 在运行时以空串+return 拼接函数定义，规避静态规则[实测字节]。
+- Step 3 (诱骗界面与交互): 弹出标题冒充「System Preferences」的原生 AppleScript 密码框，hidden answer 输入，取消被剥离或循环重弹，输错再次弹出直至通过[同族参考·AMOS 模板]。
+- Step 4 (关键系统API/命令): 以 do shell script 执行 mkdir -p、open for access/read/write 文件操作；密码经 sudo -S 或 dscl . -authonly 本地校验（同族参考），并递归枚举钥匙串、浏览器与钱包目录。
+- Step 5 (窃密/持久化/外传): 打包 Login.keychain、Chrome/Safari 凭据、14 类加密钱包文件，压缩后经 curl 外传 C2；节选未含 URL/域名，端点与持久化细节按 AMOS 同族参考，不外推。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- `osascript -e 'run script ... on f6683471307722975187(p7538807408459727334)'`：以 run script 运行时拼接 AppleScript 函数体
+- 20 位随机数字标识符函数/参数：f6683471307722975187、p7538807408459727334、f5514001053103614489
+- `do shell script` + `mkdir -p` 与 `open for access`/`read` 文件读写辅助函数
+- `f7532721802067955932`、`f4294799967762003810`：反转字符串定位最后一个 / 以截取目录或文件名的路径处理函数
+
+> **静态 vs 动态边界诚实声明**：脚本本体为明文 AppleScript，随机化标识符、run script 拼接及文件/Shell 辅助函数均由 deep_gt 文本直接证实；deep_gt 节选未包含 display dialog 逐字文案、sudo 校验命令与 C2，故假密码框具体措辞、提权校验和外传端点标注为 AMOS/pt_dossier 同族动态参考，未冒充静态字节直出。pt_dossier 的 mapped_behaviors 标为 1B，但本样本实测载体是 osascript 原生对话框，按静态证据归 1A，1B 仅作页面档案参考。
+<!-- HARMONYOS_REPRO_END -->

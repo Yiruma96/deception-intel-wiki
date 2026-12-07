@@ -20,11 +20,13 @@ updated: 2026-12-06
 track: APT攻击
 source_pool: live_malwarebazaar
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT38 BlueNoroff伪装加密新闻PDF诱饵与zshenv持久化定向渗透macOS.md"
-deception_subtype: apt_spearphish_chain
+deception_subtype: macos_a11y_domino_antirevoke
 analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为4·设备控制级联自授权/防撤权"
+harmony_demo_mapping: "黑4 CONTROL_DEVICE 级联自授权/防撤权：dyld 注入对应鸿蒙侧进程注入/自授权链路，配套安装根证书、辅助功能与截屏自授权；可叠加黑2A CUSTOM_SCREEN_RECORDING、黑2C HOOK_KEY_EVENT"
 ---
 # [sample] APT_BlueNoroff_AirmonDyldInject_ad21af75（朝鲜BlueNoroff 20MB全栈套件：InjectWithDyld+根证书+辅助功能+截屏+osascript七维全中）
 
@@ -89,3 +91,29 @@ audit_date: 2026-12-07
 - 签名声明不可验证：原 MD 称存在 Ad-Hoc 签名 id=InjectWithDyldAmd64-5555…，而 ground_truth 的 bin_certs 为空，无法确认签名身份或临时签名属性。
 - solvable_layers 保留 SG 缺乏字节依据，应按零信任原则剔除。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为4·设备控制级联自授权/防撤权`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`macos_a11y_domino_antirevoke`）
+- **对应鸿蒙 PC 模拟目标**：黑4 CONTROL_DEVICE 级联自授权/防撤权：dyld 注入对应鸿蒙侧进程注入/自授权链路，配套安装根证书、辅助功能与截屏自授权；可叠加黑2A CUSTOM_SCREEN_RECORDING、黑2C HOOK_KEY_EVENT
+- **界面诱骗规格（UI 复现要素）**：二进制本体无自绘 UI 与明文文案。[MD 样本路径] 内层文件名为 baseapp-icloud，冒充 iCloud 基础应用以降低戒心；scheduledTimer 延迟触发。[档案同族参考] 同套件含 osascript 假系统密码框（BlueNoroff.zip 档案 PWD_DIALOG 信号），本 Mach-O 无弹窗原文，UI 文案需按同族另拟并明确标注
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): BlueNoroff 定向投递伪装成 iCloud/系统基础组件的 .app 套件（BlueNoroff.zip），诱导目标运行；本样本为其中内层 Mach-O（baseapp-icloud）
+- Step 2 (身份伪装/绕过): adhoc 签名且带 get-task-allow 便于调试/注入，无 Developer ID 公证；Swift fat 二进制（x86_64+arm64），依赖用户右键打开绕过 Gatekeeper
+- Step 3 (诱骗界面与交互): 本体无窗口；[档案同族参考] 套件其它组件以 osascript 弹假系统密码框，并引导开启辅助功能/屏幕录制权限，形成级联自授权
+- Step 4 (关键系统API/命令调用): 以 dyld 注入方式将代码注入目标进程（档案名 AirmonDyldInject），libswiftXPC 进程间通信，scheduledTimer 定时延迟执行；配套安装根证书实施流量劫持
+- Step 5 (窃密/持久化/外传): 长期驻留，截屏/键盘监听/文件窃取并回传（档案行为 1A/2/4）；本二进制无字符串，C2 与落地路径不可见
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- code_sig.signed=true（adhoc），signing_id=base-5555494494eb18274d9b3c6692a6f3dbb621af1e，entitlements=[com.apple.application-identifier, com.apple.security.get-task-allow]
+- runtimes=[Swift]，frameworks 含 libswiftXPC/libswiftIOKit/libswiftDispatch（XPC 通信），archs=[x86_64, arm64]
+- objc_methods=[scheduledTimerWithTimeInterval:repeats:block:]（延迟/定时执行）
+- api_symbols 仅见 __swift_stdlib_operatingSystemVersion 与 pthread_mutexattr_* 原语，high_value_strings/urls 为空（低可见度，能力靠注入与套件其它组件）
+
+> **静态 vs 动态边界诚实声明**：adhoc 签名/get-task-allow、Swift+XPC 框架与定时器方法由 Mach-O 直接证实；dyld 注入、根证书、辅助功能/截屏与 osascript 假密码框来自 BlueNoroff.zip 档案（archive_name_match，A11Y_DOMINO/PWD_DIALOG/TCC_PERM 信号）与公开报告，属同族参考；本 Mach-O 无明文字符串，注入目标与弹窗原文无法静态读出。
+<!-- HARMONYOS_REPRO_END -->

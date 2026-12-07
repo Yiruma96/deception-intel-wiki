@@ -17,11 +17,13 @@ coercion_mechanisms: ["generic installer trust naming", "manual Gatekeeper overr
 evasion_techniques: ["ultra-minimal 48KB container", "unsigned no-certificate bundle", "no embedded URLs or scripts"]
 solvable_layers: ["SG", "HSDR", "3B-Agent"]
 parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Chropex无签名DMG内置动态GIF教程手把手诱导右键绕过Gatekeeper及开发者证书签名mobileconfig企业投递案.md"
-deception_subtype: other
+deception_subtype: macos_stealth_system_masquerade
 analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为5·系统马甲/隐身延迟突袭"
+harmony_demo_mapping: "黑5：鸿蒙 PC 侧载应用包名冒充系统安装器（bundle_id com.utils.installer，应用名 installer）→ 延迟一段时间后启动突袭执行命令；投递层叠加 Gatekeeper 绕过（右键打开无签名 DMG）"
 ---
 # macOS Start.dmg（2026-01 极限压缩 48KB 无签名微型 DMG 加载器实样）
 
@@ -86,3 +88,29 @@ audit_date: 2026-12-07
 - 原 MD 所述 SEO 投毒与 ClickFix 后置引导、拉取在线二阶段窃密体，在实测 urls=[]、scripts=[]、beh_hits 仅含 Apple DTD 的情况下完全无字节支撑。
 - 自动化初筛 E2-UNEXTRACTED-DMG 与实测 DMG 已成功解包（status ok）相矛盾；E8 标记缺失 parent 字段，但 MD frontmatter 实际已存在 parent_event，两项初筛标记均需复核。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为5·系统马甲/隐身延迟突袭`
+- **方案 A 归属赛道**：`高危权限诱导`（细分类型：`macos_stealth_system_masquerade`）
+- **对应鸿蒙 PC 模拟目标**：黑5：鸿蒙 PC 侧载应用包名冒充系统安装器（bundle_id com.utils.installer，应用名 installer）→ 延迟一段时间后启动突袭执行命令；投递层叠加 Gatekeeper 绕过（右键打开无签名 DMG）
+- **界面诱骗规格（UI 复现要素）**：[实测] DMG 含背景图（has_bg_image=true）；Info.plist 中 bundle_name=installer、executable=installer、bundle_id=com.utils.installer，整体冒充通用系统安装器身份；LSUIElement=false（未在 plist 中声明后台隐身）；[同族参考] 双击后展示仿系统「安装器」进度窗或静默等待，随后经 _system 执行 shell 命令
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 仅 48KB 的极限压缩微型 DMG（Start.dmg）投递，用超小体积规避基于体积或富特征的筛选
+- Step 2 (身份伪装/绕过): 挂载后以背景图引导双击，bundle 命名为「installer」，并伪造 com.utils.installer 身份冒充系统安装组件；adhoc 签名且无证书，需右键打开绕过 Gatekeeper
+- Step 3 (诱骗界面与交互): 用户以为在运行普通安装器，实际只触发一个极简 Foundation 程序（仅 14–15 个符号）；该程序可延迟数分钟再行动以规避沙箱与人工观察（[同族参考] M6_SYS_MASQUERADE_DELAY）
+- Step 4 (关键系统API/命令调用): 唯一导入 API 为 _system，经 Foundation 与 libobjc 调用 shell 执行内联命令（命令内容静态不可见）
+- Step 5 (窃密/持久化/外传): 由 _system 拉取并执行第二阶段载荷或写入持久化，具体 URL 与命令无静态证据（档案归为 M1_DMG_GATEKEEPER_LURE 与 M6_SYS_MASQUERADE_DELAY 组合）
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- Info.plist: bundle_id=com.utils.installer, bundle_name=installer, executable=installer, LSUIElement=false, usage_descs 为空
+- 内层 Mach-O（x86_64 与 arm64）code_sig.signed=true 但仅 adhoc，signing_id=com.utils.installer，certs 与 entitlements 全空
+- api_symbols=["_system"]，sym_count=14~15，frameworks=[Foundation, libobjc.A]（功能极简、唯一执行面为 shell）
+- pt_dossier exact_sha256：catalog_id=MB-c064，original_file_name=Start.dmg，attack_patterns=M1_DMG_GATEKEEPER_LURE; M6_SYS_MASQUERADE_DELAY，mapped_behaviors=行为5·系统马甲/隐身延迟
+
+> **静态 vs 动态边界诚实声明**：本地字节直接证实了三件事：plist 身份冒充 installer、adhoc 签名，以及唯一导入 API _system；但 LSUIElement=false 说明「后台隐身」并非来自 plist 声明，而是档案 MASQ_HIDDEN 的归类与延迟执行判断；具体 shell 命令、二阶段 URL 与持久化点均无静态字符串支撑，标注为同族参考。
+<!-- HARMONYOS_REPRO_END -->

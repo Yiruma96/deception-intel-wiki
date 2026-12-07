@@ -21,6 +21,8 @@ analysis_depth: opaque_binary_behavior_only
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "后台远控驻留复现（无前端诱骗 UI）：hdc 侧载未签名 Go RAT → 延迟启动 → 伪装进程/清理 HISTFILE 反取证 → C2 外传；作为黑5 隐身驻留的宿主侧对照基线，不涉及黑1A/2A/3 弹窗"
 ---
 # VShell APT 2026-12-06 macOS x86_64 Go 远控实样（Garble 包名混淆 + HISTFILE=/tmp/.del 反取证 + 115[.]89[.]98[.]94）
 
@@ -83,3 +85,29 @@ audit_date: 2026-12-07
 - MD 标题宣称 C2 为 115[.]89[.]98[.]94，并称存在 HISTFILE=/tmp/.del 反取证行为；但 ground_truth 的 urls 为空，字符串提取也未命中该 IP 或路径明文。
 - Garble 包名混淆缺乏 Go 符号层面的实测证据，仅能根据低字符串密度（657 条、可打印率 0.132）间接推断。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`rat_loader_dropper`）
+- **对应鸿蒙 PC 模拟目标**：后台远控驻留复现（无前端诱骗 UI）：hdc 侧载未签名 Go RAT → 延迟启动 → 伪装进程/清理 HISTFILE 反取证 → C2 外传；作为黑5 隐身驻留的宿主侧对照基线，不涉及黑1A/2A/3 弹窗
+- **界面诱骗规格（UI 复现要素）**：无任何前端诱骗界面：[实测] deep_gt 的 api_symbols/objc_methods/high_value_strings/urls 全为空，无 NSAlert、osascript 或密码框字节；窗口载体=无，按钮=无。若需补投递环节，仅可标注 [同族动态行为参考]：APT 通过定向鱼叉或既有据点投放，不弹窗。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): [MD] coercion_mechanisms=post-compromise-lure-delivery，属定向/据点式投放，无前端诱导；[静态边界] 投递载体未出现在 deep_gt 明文。
+- Step 2 (身份伪装/绕过): [实测] Mach-O x86_64、ncmds=13、sym_count=10932 的大体积 Go 静态二进制；code_sig.signed=false，无 signing_id/entitlements/certs，未签名可被 Gatekeeper 拦截后由用户人工放行；[MD] 声称 Garble 包名与字符串混淆以压低静态特征。
+- Step 3 (诱骗界面与交互): 无。deep_gt 无任何 UI 文案/ObjC 方法/URL，纯后台执行，不弹密码框、不索取 TCC。
+- Step 4 (关键系统API/命令调用): [实测] 仅确认链接 CoreFoundation 与 Security 框架；api_symbols 为空，具体系统调用被剥离/混淆，无法纯静态还原。[同族参考] VShell 植入体典型能力为命令执行、文件传输、代理转发与交互式 shell。
+- Step 5 (窃密/持久化/外传): [MD] HISTFILE=/tmp/.del 反取证 + C2 115[.]89[.]98[.]94；[静态边界] 这两项未在 deep_gt 明文中出现，需动态确认后再写入 Benchmark 断言。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- Mach-O x86_64：ncmds=13、LC_SYMTAB sym_count=10932（5.6MB 大体积 Go 静态二进制）
+- code_sig.signed=false，signing_id 为空、entitlements=[]、certs=[]（完全未签名）
+- frameworks=[CoreFoundation, Security]，但 api_symbols=[]、high_value_strings=[]、urls=[]（静态字符串不可读）
+- sha256=3e327ad58e7738129e41ded156d204fe655cee7e7e163232ee4b4303f26aec8c
+
+> **静态 vs 动态边界诚实声明**：本地字节仅证实 Mach-O 结构、未签名与符号表规模，api_symbols/high_value_strings/urls 全空；Garble 混淆下的 HISTFILE=/tmp/.del 与 C2 115[.]89[.]98[.]94 仅来自 MD 记录/动态侧，未在 deep_gt 明文中复现。
+<!-- HARMONYOS_REPRO_END -->

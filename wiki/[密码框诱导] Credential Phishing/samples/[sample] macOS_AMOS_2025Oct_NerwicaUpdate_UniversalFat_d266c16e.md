@@ -19,10 +19,12 @@ wave: overnight-wave-34
 track: 密码框诱导
 parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Atomic macOS Stealer AMOS 2025演进新增持久化后门与ClickFix分发.md"
 deception_subtype: ui_fake_password_modal
-analysis_depth: opaque_binary_behavior_only
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A·ArkUI 假系统密码框：用 ArkUI CustomDialog/半模态承载「macOS 需要您的密码以完成更新」，TextInput(type=InputType.Password) 隐藏回显，点「好」后经 ohos.permission.INTERNET 走 HTTPS 外传；与黑2A/2B/2C 权限弹窗样本分开建卡，避免评测口径混淆。"
 ---
 # [sample] macOS_AMOS_2025Oct_NerwicaUpdate_UniversalFat_d266c16e（2025-10-09 AMOS被黑站点nerwica[.]org投递update双架构实样：479KB C++ Universal Fat+Ad-Hoc setup签名）
 
@@ -82,3 +84,29 @@ audit_date: 2026-12-07
 - nerwica[.]org 投递域名与 2025-10-09 捕获时间不在本地取证 JSON 中。
 - 原报告一方面称完全脱去静态明文关键字，一方面仍将 SG 列为可解层，二者自相矛盾。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A·ArkUI 假系统密码框：用 ArkUI CustomDialog/半模态承载「macOS 需要您的密码以完成更新」，TextInput(type=InputType.Password) 隐藏回显，点「好」后经 ohos.permission.INTERNET 走 HTTPS 外传；与黑2A/2B/2C 权限弹窗样本分开建卡，避免评测口径混淆。
+- **界面诱骗规格（UI 复现要素）**：窗口载体：[同族参考] AMOS 惯用 osascript 的 display dialog … with hidden answer 弹出原生框，或内嵌 NSAlert + NSSecureTextField；[实测字节] 本期仅证实 `_system` 导入（可派生 osascript/shell 子进程），high_value_strings 为空，无任何逐字文案可读。建议复刻版式：标题栏与图标伪装为「软件更新 / 系统设置」的 Apple 风格样式；正文「macOS 需要您的登录密码以完成更新，请输入以继续」；单行隐藏回显密码输入框；按钮「好」（默认高亮）与「取消」；关闭按钮置灰禁止跳过。以上逐字文案全部为 [同族参考·AMOS]，落地前须在沙箱动态抓取真实字符串校准，不得冒充静态直出。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 裸 Mach-O（Universal Fat，x86_64+arm64，479,320 B）直接下载执行，无 DMG/PKG 外层（deep_gt dmg=null、xar_pkg=null）；据 wiki 档案记录以黑站点 nerwica[.]org 的 update 名义分发，此域名为档案元数据而非 deep_gt 静态提取。
+- Step 2 (身份伪装/绕过): code_sig 完全无签名（signed=false、adhoc=false、certs=[]、entitlements=[]），无公证链，依赖用户右键「打开」或 xattr -d com.apple.quarantine 实现 Gatekeeper 侧载放行，文件名 update 冒充系统/应用更新。
+- Step 3 (诱骗界面与交互): [同族动态行为参考·AMOS] 启动即弹隐藏回显的原生密码框，声称安装更新需管理员密码；用户输入后明文落入进程内存并经管道喂给提权/收集命令。
+- Step 4 (关键系统API/命令调用): [实测字节] `_system` 导入证实具备 libSystem 命令执行能力，用于派生 osascript（弹框与 sudo -S 喂密码）及 shell 收集链；[同族参考] 随后读浏览器配置(Login Data/Cookies)、security find-generic-password 取钥匙串、遍历钱包扩展目录。
+- Step 5 (窃密/持久化/外传): [同族动态行为参考] 打包 zip 后经 HTTPS POST 外传 C2 或 Telegram Bot API；AMOS 2025 演进线另投放 LaunchAgent 持久化后门（其父事件档案记录的新增能力），本期样本静态不可见。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- Mach-O Universal Fat：archs=[x86_64, arm64]，size=479,320 B，ncmds=17，LC_SYMTAB sym_count=31
+- api_symbols 仅提取出 `_system`（libSystem 进程/命令执行入口）
+- code_sig：signed=false、adhoc=false、entitlements=[]、certs=[]（无开发者证书与公证痕迹）
+- high_value_strings=[]、urls=[]、objc_classes=[]、objc_methods=[]（无任何 UI/网络明文）
+
+> **静态 vs 动态边界诚实声明**：静态侧仅能证实 Universal Fat 结构、`_system` 导入与完全无签名；UI 文案、C2 域名与窃密清单在二进制内无明文（high_value_strings/urls 全空），疑为编译期字符串加密或剥离，故弹框链路一律以 [同族动态行为参考·AMOS] 标注，非静态字节直出。
+<!-- HARMONYOS_REPRO_END -->

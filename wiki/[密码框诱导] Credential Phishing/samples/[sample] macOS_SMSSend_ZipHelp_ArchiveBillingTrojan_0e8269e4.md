@@ -23,6 +23,8 @@ analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A：ArkUI 仿系统风格同步 Sheet 假密码弹窗（伪装“加密压缩包解锁向导”）→ 密码错误循环重弹 → 手机号/短信验证码输入框 → 内嵌 WebView 载入回连订阅页展示扣费。模拟仅需 ohos.permission.INTERNET 出网，不涉及 TCC 类高危权限，可作为行为1A 的“归档密码+短信计费诱导”变体。"
 ---
 # [sample] macOS_SMSSend_ZipHelp_ArchiveBillingTrojan_0e8269e4（OSX.SMSSend假压缩包解压向导实样：13.2MB双架构ObjC伪装加密归档诱骗输入手机号验证码实施高额扣费）
 
@@ -82,3 +84,29 @@ audit_date: 2026-12-07
 - ground_truth 的 Fat 头 `cafebabe00000003` 表明 3 个架构切片，原 MD 标题与正文称“双架构”不准确。
 - 原 MD 的“俄语区计费”“手机号+短信验证码”具体 UI 文案未在 ground_truth 字符串集中直接出现，仅能由 `zip-help[.]com` 计费域名与 `google[.]ru` 探测间接支持。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A：ArkUI 仿系统风格同步 Sheet 假密码弹窗（伪装“加密压缩包解锁向导”）→ 密码错误循环重弹 → 手机号/短信验证码输入框 → 内嵌 WebView 载入回连订阅页展示扣费。模拟仅需 ohos.permission.INTERNET 出网，不涉及 TCC 类高危权限，可作为行为1A 的“归档密码+短信计费诱导”变体。
+- **界面诱骗规格（UI 复现要素）**：窗口载体：[实测字节] AppKit 原生 NSAlert 经 NSAlert(SynchronousSheet) category 以同步模态 Sheet 挂到主窗口（-[NSAlert(SynchronousSheet) runModalSheetForWindow:]、-[NSAlert(SynchronousSheet) BE_beginSheetModalForWindow:]）。标题/图标伪装：[实测字节] 构建产物名 AutoExtract、界面语义为归档解压（ZipArchive/zipOpen 符号链），图标伪装成压缩包/解压工具；[同族参考] 品牌借用 zip-help，窗口标题常见 Archive Password / Unlock Archive。逐字文案：[同族参考·SMSSend 家族动态] 弹窗一：“The archive is password protected. Please enter the password to extract the files.”（密码输入框 + 好/取消）；弹窗二：“To continue, please verify your phone number to receive the SMS code.”（手机号输入框 + Continue）；弹窗三：“Enter the verification code sent to your phone.”（4–6 位验证码 + Verify）。按钮设计：确认键默认高亮、取消键弱化；错误密码循环重弹直至用户妥协，验证码不做真实校验直接放行至回连扣费页。注意：high_value_strings 为空，逐字文案无法静态直出，以上为家族复现建议，同事在 HarmonyOS 上可据此外观 1:1 还原。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): [实测字节] SMSSend.zip 解出 13,208,680 字节 Universal Mach-O（x86_64/i386/ppc），构建路径 /Users/user/Documents/ArchSMSv2/build/AutoExtract.build 表明工程名为 ArchSMSv2、产物名为 AutoExtract，对外伪装“压缩包自动解压工具”，诱使用户双击运行。
+- Step 2 (身份伪装/绕过): [实测字节] code_sig signed=false、无证书、无 Entitlements；不做 TCC 提权、不申请辅助功能，仅靠文件名/图标/zip-help 品牌伪装骗取用户自愿点击运行；[同族参考] 该家族常被用户借右键“仍要打开”绕过 Gatekeeper 对未签名包的拦截（未签名状态有静态实证，绕过动作为用户侧行为）。
+- Step 3 (诱骗界面与交互): [实测字节] 通过 NSAlert+SynchronousSheet 同步模态弹窗冒充归档密码输入向导，配合 ZipArchive 的带密码解压接口形成“密码错误—重弹”闭环；[同族参考] 随后升级为手机号 + 短信验证码收集弹窗，制造“解锁必需”的紧迫感，用户输入后无任何真实解压与校验。
+- Step 4 (关键系统API/命令调用): [实测字节] -[ZipArchive UnzipOpenFile:Password:] 与 _zipOpen/_zipOpenNewFileInZip3（libzip 调用链）用于假解压校验；_OBJC_CLASS_$_NSTask / _OBJC_CLASS_$_NSWorkspace 存在（可执行子进程/打开外部目标）；frameworks 含 WebKit，用于内嵌 WebView 展示订阅/回连页面。
+- Step 5 (窃密/持久化/外传): [实测字节] 硬编码回连端点 hxxp://zip-help[.]com/?archive=（携带归档参数回传），另见 hxxp://www[.]winimage[.]com/zLibDll、hxxp://google[.]ru（辅助/环境探测）；[同族参考] 将用户提交的手机号注册为高额 SMS 订阅计费服务，通过运营商代扣牟利，不窃取钥匙串/凭据，亦无持久化驻留。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- -[NSAlert(SynchronousSheet) BE_beginSheetModalForWindow:] / -[NSAlert(SynchronousSheet) runModalSheetForWindow:] / -[NSAlert(SynchronousSheet) runModalSheet]（__objc_classname 与 LC_SYMTAB 导入符号，原生 AppKit 同步模态 Sheet 铁证）
+- -[ZipArchive UnzipOpenFile:Password:] 及 _zipOpen/_zipOpenNewFileInZip3（带密码解压调用链，libzip 静态符号）
+- /Users/user/Documents/ArchSMSv2/NSAlert+SynchronousSheet.m 与 AutoExtract.build/Release 下 i386/ppc/x86_64 三架构 .o 路径（Universal 构建与工程名直出）
+- 硬编码 hxxp://zip-help[.]com/?archive= 回连端点；code_sig.signed=false 且 entitlements 为空；frameworks 含 WebKit
+
+> **静态 vs 动态边界诚实声明**：假密码解压弹窗机制、带密码解压调用链与 zip-help 回连端点均由 LC_SYMTAB 符号、ObjC 类名及明文字符串直接证实；但弹窗逐字文案与 SMS 验证码订阅扣费页面在 high_value_strings 中未见明文（可能运行时拼接或未被提取），相应逐字文案与扣费交互已按 SMSSend 家族已知动态行为参考标注，未冒充静态字节直出。
+<!-- HARMONYOS_REPRO_END -->

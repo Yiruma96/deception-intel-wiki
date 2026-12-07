@@ -18,11 +18,13 @@ analyzed_at: 2026-12-07
 wave: overnight-wave-24
 track: 高危权限诱导
 parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] OSX.VSearch借搜索推广伪造影音工具安装器骗取管理员提权植入PrivilegedHelper守护进程案.md"
-deception_subtype: other
-analysis_depth: deep_byte_verified
+deception_subtype: macos_stealth_system_masquerade
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为5·系统马甲/隐身延迟突袭"
+harmony_demo_mapping: "黑5·侧载包名冒充系统组件延迟突袭（以 RossetaInfra 拼写混淆冒用 Apple Rosetta 系统组件信任身份）+ 静默浏览器搜索劫持流量改写"
 ---
 # [sample] macOS_JSCoreRunner_RossetaTyposquat_63098c56（JSCoreRunner临时签名Universal Fat劫持器：codesign_id拼写混淆RossetaInfra冒充Apple Rosetta）
 
@@ -84,3 +86,29 @@ audit_date: 2026-12-07
 - 样本归类为[高危权限诱导]，但 ground_truth 行为字符串仅显示搜索查询劫持与第三方跳转域名，未见任何权限请求、授权弹窗或诱导文案证据，赛道归属存疑。
 - archive_sha256 33acf49d... 与 family OSX.JSCoreRunner、parent_event 家族归属均未出现在 ground_truth，无法核对。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为5·系统马甲/隐身延迟突袭`
+- **方案 A 归属赛道**：`高危权限诱导`（细分类型：`macos_stealth_system_masquerade`）
+- **对应鸿蒙 PC 模拟目标**：黑5·侧载包名冒充系统组件延迟突袭（以 RossetaInfra 拼写混淆冒用 Apple Rosetta 系统组件信任身份）+ 静默浏览器搜索劫持流量改写
+- **界面诱骗规格（UI 复现要素）**：无自绘诱骗窗口、无假密码框。[实测字节] 诱骗载体为组件身份命名混淆 + 静默流量劫持：二进制内硬编码『Google/Chrome』浏览器宿主占位符，通过 libcurl 访问 hxxps://%s/search?utn=%s&q= 与 hxxps://themanualfinder[.]com/pxlpkg 模板，运行期以 _posix_spawn/_system 拉起子进程。[命名/metadata 依据] 样本以『RossetaInfra』拼写混淆冒充 Apple Rosetta（系统翻译组件），利用用户/系统对 Rosetta 组件的低戒心；deep_gt 的 code_sig 显示该二进制实际未签名（signed=false，certs=[]）。鸿蒙复现建议：不做弹窗，做包名/签名域冒名 + 后台静默改写浏览器搜索入口。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 无代码签名 Universal Fat Mach-O（x86_64+arm64，156544 字节）作为搜索劫持 payload 从 Objective-See 样本池落地，链接 ApplicationServices/CoreFoundation/IOKit/Security/libcurl。
+- Step 2 (身份伪装/绕过): 以『RossetaInfra』拼写混淆冒用 Apple Rosetta 系统组件身份，降低用户与审查警觉；无有效签名证书链（signed=false）。
+- Step 3 (诱骗界面与交互): 无任何 UI 弹窗或授权请求，用户无感知；劫持发生在浏览器搜索请求层，将搜索流量静默重定向至推广/恶意站点。
+- Step 4 (关键系统API/命令调用): libcurl 的 curl_easy_init/curl_easy_setopt/curl_easy_perform 发起请求；posix_spawn（含 file_actions_addopen/init/destroy）派生进程；_system 执行 shell 命令。
+- Step 5 (窃密/持久化/外传): 通过 hxxps://%s/nt?utn=%s 与 hxxps://%s/search?utn=%s&q= 模板注入 utn 追踪 ID 劫持搜索，并从 hxxps://themanualfinder[.]com/pxlpkg 拉取下一阶段载荷。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- 导入 API: _curl_easy_init / _curl_easy_setopt / _curl_easy_perform / _posix_spawn / _system（LC_SYMTAB 直出）
+- URL 模板明文: hxxps://%s/search?utn=%s&q= / hxxps://%s/nt?utn=%s / hxxps://themanualfinder[.]com/pxlpkg
+- high_value_strings: 'Google/Chrome'（浏览器宿主占位符）
+- code_sig: signed=false，certs=[]（无证书链、无签名 ID）
+
+> **静态 vs 动态边界诚实声明**：搜索重定向、curl 请求、posix_spawn/_system 派生与 URL 模板均为符号表与明文字符串实测；但『RossetaInfra 冒充 Apple Rosetta』来自样本命名/metadata，deep_gt 中该二进制 code_sig 为未签名（无 signing_id），故身份冒名环节标注为命名依据，不作为签名实证。
+<!-- HARMONYOS_REPRO_END -->

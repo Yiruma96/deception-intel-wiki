@@ -23,6 +23,8 @@ analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_VERIFIED
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A：ArkUI CustomDialog 伪造「系统偏好设置」密码框（UserIAM 认证宿主伪造）——非系统包名弹出、苹果系统图标、隐藏输入、30 秒超时；对应鸿蒙 PC 上诱导用户输入锁屏或账号密码。"
 ---
 # [sample] macOS_AMOS_ClearFake_CompromisedSiteUpdateDMG_a40d6530（ClearFake水坑跨平台分流AMOS实样Update.dmg：1.91MB假浏览器更新磁盘映像诱导Mac访客挂载窃密）
 
@@ -82,3 +84,31 @@ audit_date: 2026-12-07
 - ClearFake 按 UA 分流及“浏览器/根证书紧急更新”浮层属于投递侧 Web 行为，ground_truth 仅覆盖 DMG 载荷字节，无法验证该 Web 层叙事。
 - 原 MD 将 page-tagger 列为可解层，但 ground_truth 不含网页文本或截图，page-tagger 的可解性未被样本字节支持。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A：ArkUI CustomDialog 伪造「系统偏好设置」密码框（UserIAM 认证宿主伪造）——非系统包名弹出、苹果系统图标、隐藏输入、30 秒超时；对应鸿蒙 PC 上诱导用户输入锁屏或账号密码。
+- **界面诱骗规格（UI 复现要素）**：窗口载体：osascript display dialog（原生脚本模态框）[实测字节]。标题伪装："System Preferences"；图标伪装："System:Library:CoreServices:CoreTypes[.]bundle:Contents:Resources:ToolbarAdvanced[.]icns"（苹果系统图标）[实测字节]。逐字文案："macOS needs to access System settings             %s             
+
+Please enter your password[.]"。输入框：default answer "" + hidden answer（密文输入）；按钮：系统默认 Cancel/OK；超时：giving up after 30（30 秒后自动放弃）；%s 为动态应用名占位符 [实测字节]。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): ClearFake 被入侵站点弹出假浏览器更新，投递 1.91 MB 的 Update.dmg；DMG 解包 3,248,640 字节并带背景图，挂载后伪装成更新盘。
+- Step 2 (身份伪装/绕过): DMG 内为 Swift+AppKit 应用；以「系统偏好设置」标题和苹果 ToolbarAdvanced 图标弹出原生对话框，借系统身份降低戒心。
+- Step 3 (诱骗界面与交互): osascript 弹出 hidden answer 密码框，文案称 macOS 需访问系统设置并要求输入密码；30 秒超时、默认空答案，%s 注入应用名。
+- Step 4 (关键系统API/命令调用): Mach-O 导入 _OBJC_CLASS_$_NSTask（具备拉起 shell 能力）、libcurl.4（HTTP 外传能力）与 std::filesystem recursive_directory_iterator（递归遍历用户目录收集文件）。
+- Step 5 (窃密/持久化/外传): 按 MD attack_surface 标注收集钥匙串/钱包/浏览器凭据并走 raw IP HTTP 回传；静态 JSON 截断处未给出实际端点，标注[同族动态行为参考]。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- dmg.scripts[0] 直接给出完整 osascript：display dialog "macOS needs to access System settings ... Please enter your password[.]"，with title "System Preferences"、with icon file "...ToolbarAdvanced[.]icns"、hidden answer、giving up after 30。
+- 内层 Mach-O（x86_64，ncmds=38，sym_count=1022）导入 _OBJC_CLASS_$_NSTask 与 libcurl.4，具备命令执行与 HTTP 通信能力。
+- 导入 __ZNSt3__14__fs10filesystem28recursive_directory_iteratorC1ERKNS1_4pathENS1_17directory_optionsEPNS_10error_codeE 等符号，具备递归文件遍历能力。
+- DMG 元数据：status=ok、decompressed_bytes=3248640、has_bg_image=true；内层 Mach-O runtimes=[Swift]、frameworks 含 AppKit/Foundation。
+
+> **静态 vs 动态边界诚实声明**：假密码框的原文、标题、图标、hidden answer 与 30 秒超时均由 DMG 脚本明文字节直接证实；密码提交后的具体窃密文件清单与 C2 端点未在截断的静态 JSON 中出现，按 AMOS 家族与 MD attack_surface 标注为同族动态参考。
+<!-- HARMONYOS_REPRO_END -->

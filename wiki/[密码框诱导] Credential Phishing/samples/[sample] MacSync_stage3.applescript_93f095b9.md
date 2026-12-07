@@ -24,6 +24,8 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A：ArkUI 置顶原生模态假「系统设置」密码框（循环校验）+ 黑2B 终端全盘访问引导窗，按钮深链跳 openPermissionOnSetting；对应 ohos 原生 Dialog 冒充系统组件 + Want 跳转设置页。"
 ---
 # [深度样本剖析] MacSync 2026-11 三阶段全链路源码深剖（`93f095b96d96` · AppleScriptObjC 原生 `NSAlert` × TCC 全盘深链 × Ledger/Trezor `app.asar` 本地篡改四合一）
 
@@ -121,3 +123,29 @@ codesign -f -s - "/Applications/Ledger Live.app"
 - MD 头部 package 字段写作 "stage3_93f095b96d96.applescript"（sha256 截断），与磁盘实际文件名 93f095b96d962f0ace7fe7327f849a9a9d8d401ba63ff3df79b5e4a0c238a7cd.applescript 不一致，存在命名规范缺陷。
 - 初筛标记 E8-MISSING-TAXONOMY-FIELDS 显示该样本原有元数据缺少分类学必填项，需按统一 schema 回填后方可入库比对。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A：ArkUI 置顶原生模态假「系统设置」密码框（循环校验）+ 黑2B 终端全盘访问引导窗，按钮深链跳 openPermissionOnSetting；对应 ohos 原生 Dialog 冒充系统组件 + Want 跳转设置页。
+- **界面诱骗规格（UI 复现要素）**：窗口载体：[实测字节] AppleScript 直接 'use framework "AppKit"' 并配合 AppleScriptObjC 渲染置顶原生模态窗（样本为 106016 字节 AppleScript 主体，经 osascript 执行）；伪装：System Preferences/系统设置图标与面板样式；标题 [同族参考·档案行为边界] 'System Preferences'；文案参考 [同族参考] 'macOS needs your password to continue.'；SecureTextField + 'OK'，校验失败无限循环；成功后弹 [同族参考·档案行为边界] 'Terminal needs Full Disk Access' 引导窗，按钮 'Open System Settings' 跳系统设置深链。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 前两阶段 loader 落地 stage3 AppleScript（106016 字节），由受害机 osascript 解析执行。
+- Step 2 (身份伪装/绕过): AppleScript 引入 Foundation/AppKit 框架构建原生置顶窗口，冒充 System Preferences 系统组件身份，规避浏览器/终端信任边界。
+- Step 3 (诱骗界面与交互): 假系统密码弹窗循环校验，密码输入成功后 [同族参考·档案] 弹出 'Terminal needs Full Disk Access' 引导窗，诱导授予完全磁盘访问。
+- Step 4 (关键系统API/命令调用): 静态解出的 ruby 辅助脚本注释直引 SecKeychainItemSetAccessWithPassword（Apple 文档称 'it will not prompt the user'）静默导出 login.keychain ACL；AppleScript 侧用 'do shell script "/usr/bin/mdls -name kMDItemFSSize -raw "' 枚举文件尺寸。
+- Step 5 (窃密/持久化/外传): 收集文件/钱包数据后向 hxxp://sandiegopartybusrentals[.]com/curl/28a0700d... 外传；[同族参考·档案] 替换 Ledger/Trezor 的 app.asar 并重签，热窃助记词。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- text_preview 逐字可见 'use AppleScript version "2[.]4"'、'use framework "Foundation"'、'use framework "AppKit"' 与 'do shell script "/usr/bin/mdls -name kMDItemFSSize -raw "'。
+- decrypted 片段含 '# SPI: SecKeychainItemSetAccessWithPassword — Apple: "it will not prompt the user[.]"' 与 'Open login[.]keychain genp decrypt/export ACL using the keychain password[.]'。
+- decrypted 中提取出 C2：hxxp://sandiegopartybusrentals[.]com/curl/28a0700d864a15f5bc551accd41342c59d881f7051555f3ca3a3a5403301628b。
+- 样本为 106016 字节 AppleScript 明文，函数体含 filesizer/mkdir/writeText/readwrite 等文件枚举与写盘例程。
+
+> **静态 vs 动态边界诚实声明**：AppleScript 主体、AppKit 框架引用、Keychain SPI 注释与 C2 URL 均为静态字节实证；但弹窗逐字文案、无限循环与全盘访问引导的具体交互来自档案行为边界与同族报告，未在 deep_gt 中逐字直出，已标注 [同族参考]。
+<!-- HARMONYOS_REPRO_END -->

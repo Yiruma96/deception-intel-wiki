@@ -23,6 +23,8 @@ analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A·ArkUI 假系统密码框（DMG 拖拽安装后启动即弹的原生样式密码框，实测 osascript 脚本与“Please enter”字符串）；安装载体侧映射黑5·侧载 DMG 伪装成 Obsidian v2.10 官方安装包突袭"
 ---
 # [sample] macOS_ObsidianPhishing_2024Sep_FabricatedV210DMG_46ed397a（2024-09-09 同日并行投毒Obsidian_v.2.10.dmg：5.03MB无公证DMG虚构超前大版本号诱骗老用户抢先升级窃密）
 
@@ -84,3 +86,29 @@ audit_date: 2026-12-07
 - MD 所载 MalwareBazaar 标签 `dmg, macos, obsidian_phishing`、原始文件名 `Obsidian_v.2.10.dmg`、首捕日期 2024-09-09、`archive_sha256` 与同日姐妹样本 `2d52d65e` 均无法在 ground_truth 中验证。
 - MD 断言“无代码签名/未公证镜像”：`certs: []` 仅支持“未检出证书”，公证状态无法由该静态 JSON 确认，表述需收敛。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A·ArkUI 假系统密码框（DMG 拖拽安装后启动即弹的原生样式密码框，实测 osascript 脚本与“Please enter”字符串）；安装载体侧映射黑5·侧载 DMG 伪装成 Obsidian v2.10 官方安装包突袭
+- **界面诱骗规格（UI 复现要素）**：窗口载体：DMG（has_bg_image=true，经典 .background 拖入 Applications 引导图）挂载后启动的 Obsidian 仿冒 App；运行期由 osascript display dialog 弹出系统原生密码框——静态直出脚本前缀 "osascript -e 'di"（display dialog 被截断）与窗口字符串 “Please enter”（带退格控制符 \b）[实测字节]；按钮为系统默认 好/取消；完整文案被截断，按同族补全为“Please enter … password …”类句式 [同族参考]。图标/名称为 Obsidian 官方品牌伪装。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1（投递与入口）：5.03MB DMG（UDIF 解压后 3,602,432 字节）以虚构超前版本号 Obsidian_v.2.10.dmg 于仿冒渠道投毒，挂载后凭背景图引导用户把 App 拖入 Applications（has_bg_image 实测）。
+- Step 2（身份伪装/绕过）：App 内层 Mach-O 为 ad-hoc 签名（signing_id='setup-55554944906ab095050839c585d128ec81692f81'，entitlements 仅 com.apple.application-identifier，certs=[]），无公证，需右键“仍要打开”绕过 Gatekeeper；产品名/图标伪装 Obsidian 品牌。
+- Step 3（诱骗界面与交互）：启动后经 osascript display dialog 弹“Please enter …”原生密码框索取系统密码（脚本片段与字符串实测，完整文案截断）。
+- Step 4（关键系统 API/命令调用）：Mach-O 导入 _system 与 _popen，通过 popen 管道执行 osascript 并回读用户输入（两个 x86_64 副本+一个 arm64 副本均为同一 signing_id 构建）。
+- Step 5（窃密/外传）：凭据、钥匙串、Safari 数据与浏览器钱包扩展数据外传（MD/同族参考；回传端点未在静态提取中出现）。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- dmg.scripts 实测："osascript -e 'di"（display dialog 调用脚本，尾部截断）
+- high_value_strings 实测：'osascript'、'Please enter\b'
+- inner_machos 实测导入 _system、_popen（执行 osascript 并经管道回读密码输入）
+- code_sig 实测：signing_id='setup-55554944906ab095050839c585d128ec81692f81'、adhoc=true、entitlements=['com.apple.application-identifier']、certs=[]；dmg.has_bg_image=true，decompressed_bytes=3,602,432
+
+> **静态 vs 动态边界诚实声明**：osascript 调用脚本、'Please enter' 字符串、_system/_popen 导入及 ad-hoc 签名标识均为 DMG 内层静态直读；display dialog 完整文案与外传服务器地址在提取时被截断或未出现，相关补全按同族行为标注参考，不冒充静态字节直出。
+<!-- HARMONYOS_REPRO_END -->

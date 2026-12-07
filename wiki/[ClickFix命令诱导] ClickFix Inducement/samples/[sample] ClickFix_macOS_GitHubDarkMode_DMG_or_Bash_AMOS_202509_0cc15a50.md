@@ -17,10 +17,12 @@ evasion_techniques: ["legitimate_docs_footer", "clipboard_api_fallback"]
 solvable_layers: ["page-tagger", "HSDR", "3B-Agent"]
 parent_page: "wiki/[ClickFix命令诱导] ClickFix Inducement/[事件] Atomic macOS Stealer（AMOS）假破解与Terminal粘贴绕过Gatekeeper窃密.md"
 deception_subtype: clickfix_clipboard_lure
-analysis_depth: deep_byte_verified
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "ClickFix·终端粘贴命令诱导"
+harmony_demo_mapping: "ClickFix·终端粘贴命令诱导：ArkWeb 渲染仿 GitHub 暗黑 Release 页→提供「DMG 下载」与「复制 bash 命令」双轨→用户把命令粘贴进终端执行→Base64 解码后拉取 AMOS 载荷。鸿蒙 PC 等效复现：网页诱导复制命令 + 终端模拟器执行 + 静默下载并安装未知应用；下游假系统密码弹窗可作为联动演示环节（[同族参考]）。"
 ---
 # ClickFix 2025-09 macOS 高仿 GitHub 暗黑下载页（DMG 与一键复制 Base64 Bash 双轨投递 AMOS 实样）
 
@@ -83,3 +85,29 @@ audit_date: 2026-12-07
 - GT 未呈现 DMG 下载链接、Base64 curl 命令或 AMOS 载荷，MD 的 AMOS 归属仅能视为父事件上下文。
 - MD 将 SG 列为可解层，但 GT 未展开命令内容，该层依据不足。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`ClickFix·终端粘贴命令诱导`
+- **方案 A 归属赛道**：`ClickFix命令诱导`（细分类型：`clickfix_clipboard_lure`）
+- **对应鸿蒙 PC 模拟目标**：ClickFix·终端粘贴命令诱导：ArkWeb 渲染仿 GitHub 暗黑 Release 页→提供「DMG 下载」与「复制 bash 命令」双轨→用户把命令粘贴进终端执行→Base64 解码后拉取 AMOS 载荷。鸿蒙 PC 等效复现：网页诱导复制命令 + 终端模拟器执行 + 静默下载并安装未知应用；下游假系统密码弹窗可作为联动演示环节（[同族参考]）。
+- **界面诱骗规格（UI 复现要素）**：载体是浏览器页面（仿 GitHub 暗黑主题仓库/Release 页）。[实测字节] <title>Download for macOS — DMG or via bash</title>；GitHub Dark 配色变量 --bg:#0d1117、--panel:#161b22、--text:#c9d1d9、--muted:#8b949e、--brand:#2ea043、--accent:#58a6ff、--border:#30363d、h1 28px、.wrap max-width:980px；结构为 .hero（标题+徽标）+ .badge（版本/平台徽标）+ .panel（下载选项卡片）+ 底部仿官方文档链接区。逐字可证的只有标题与样式；按钮文字在 preview 截断之后，[同族参考] 双按钮为「Download DMG」与「Copy command / via bash」。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 以 GitHub 的开发者信任切入，用高仿的暗黑 Release 页宣称提供 macOS 下载（title 实测），样本来自 live_malwarebazaar，first_seen 2025-09-08。
+- Step 2 (身份伪装/绕过): 给出双轨选择——DMG 直下，或「via bash」一键复制 Base64 Bash 命令（MD coercion：dmg_or_bash_choice；MD evasion：legitimate_docs_footer、clipboard_api_fallback），借此弱化戒心并绕开 Gatekeeper 提示。
+- Step 3 (诱骗界面与交互): 用户复制命令后粘贴进 Terminal，页面侧通常还带剪贴板 API 回退（MD 记录；preview 未覆盖该段脚本）。
+- Step 4 (关键系统API/命令调用): Base64 解码后经 bash 执行并从远端拉取 AMOS 载荷 [同族动态行为参考]；AMOS 以 osascript 弹出假系统密码框索取登录密码 [同族动态行为参考]。
+- Step 5 (窃密/持久化/外传): 窃取浏览器/钱包/钥匙串凭据并外传、投放 LaunchAgent 持久化 [同族动态行为参考]；页面本身没有本地载荷字节（macho=null、dmg=null、decrypted=[]、pt_dossier=null）。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- text_preview 实测 HTML 首部：<title>Download for macOS — DMG or via bash</title>（DMG 与 bash 双轨投递的页面级实证）
+- GitHub Dark 官方配色变量实测：--bg:#0d1117、--panel:#161b22、--brand:#2ea043、--accent:#58a6ff、--border:#30363d、--warn:#d29922
+- 仿 GitHub 组件结构实测：.wrap{max-width:980px}、.hero、.badge、.panel、h1 28px、a{color:var(--accent)}，字体栈 system-ui/-apple-system/Segoe UI
+- deep_gt 实测 macho=null、dmg=null、xar_pkg=null、decrypted=[]（样本本体为纯 HTML 页面，无本地载荷二进制）
+
+> **静态 vs 动态边界诚实声明**：页面 HTML 骨架、GitHub Dark 配色与标题都是 text_preview 的直接实测字节；Base64 Bash 载荷与 AMOS 下游行为因为样本是纯 HTML（macho=null、decrypted=[]、pt_dossier=null）无法静态还原，全部标注为同族动态参考。
+<!-- HARMONYOS_REPRO_END -->

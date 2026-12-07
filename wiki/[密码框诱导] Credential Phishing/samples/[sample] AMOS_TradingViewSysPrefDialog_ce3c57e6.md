@@ -21,10 +21,12 @@ track: 密码框诱导
 source_pool: live_malwarebazaar
 parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Atomic macOS Stealer AMOS 2025演进新增持久化后门与ClickFix分发.md"
 deception_subtype: ui_fake_password_modal
-analysis_depth: static_metadata_plus_beh_boundary
+analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A ArkUI 假系统密码框：CustomDialog 标题冒充「System Preferences」、TradingView 图标、hidden answer 输入与循环校验；对应二进制内 NSTask→osascript 构造路径，后台钥匙串/浏览器目录遍历对应窃密链。"
 ---
 # [sample] AMOS_TradingViewSysPrefDialog_ce3c57e6（实测二进制直出Trading View假System Preferences密码弹窗AppleScript全文）
 
@@ -88,3 +90,29 @@ audit_date: 2026-12-07
 - 原 MD 宣称 Ad-Hoc 签名 `id=huy-55554944…`，ground_truth 的 `bin_certs` 为空，签名身份未获字节级验证。
 - 原 MD 的 `local_sample_path` 仍指向 AtomicStealer.zip 归档，未采用 E1 修正后的解包内 `Trading View` 实体；归档级 SHA-256/体积亦未在 ground_truth 中复算。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A ArkUI 假系统密码框：CustomDialog 标题冒充「System Preferences」、TradingView 图标、hidden answer 输入与循环校验；对应二进制内 NSTask→osascript 构造路径，后台钥匙串/浏览器目录遍历对应窃密链。
+- **界面诱骗规格（UI 复现要素）**：窗口载体：790KB x86_64 Mach-O（AppKit+Swift）运行后经 NSTask 调 osascript 弹出原生 AppleScript 对话框[实测符号]；标题伪装「System Preferences」，正文以「TradingView 需要修改系统设置/安装助手，请输入本机密码」为由索要管理员密码[同族参考措辞]；输入框 hidden answer，按钮仅「好」，取消被移除或重弹，密码错误循环直至通过；图标使用系统 note/caution 与 TradingView 应用图标。MD 标题称该 AppleScript 全文为二进制直出，但 deep_gt 节选未展开 high_value_strings，逐字英文请以样本内字符串为准，此处不代拟。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 790KB x86_64 Mach-O 伪装 TradingView 应用（ObjectiveSee 档案），经假下载页/DMG 或广告诱导用户运行[MD+档案]。
+- Step 2 (身份伪装/绕过): AppKit/Swift 应用外壳降低怀疑；运行后不直接弹窗，而由 NSTask 调 osascript 构造 AppleScript 对话框，标题冒充系统设置[实测符号+MD]。
+- Step 3 (诱骗界面与交互): 假 System Preferences 密码框以 hidden answer 索要管理员密码，取消被剥离或循环重弹，密码错误继续弹出直至通过[MD+同族参考]。
+- Step 4 (关键系统API/命令): NSTask 执行 osascript/shell；keychain() 读取钥匙串；systeminfo() 采集主机指纹；recursive_directory_iterator 递归遍历 Chrome/Safari/钱包目录[实测符号]。
+- Step 5 (窃密/持久化/外传): 打包钥匙串、浏览器 Cookie/凭据与加密钱包，压缩后 HTTP 外传 C2；节选未含 URL/域名，端点按 AtomicStealer 同族参考。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- `_OBJC_CLASS_$_NSTask`：调用 osascript/shell 的进程执行入口
+- `__Z8keychainv`：钥匙串读取函数
+- `__Z10systeminfov`：主机指纹采集函数
+- `__ZNSt3__14__fs10filesystem28recursive_directory_iterator...`：递归遍历浏览器/钱包目录
+
+> **静态 vs 动态边界诚实声明**：Mach-O 符号表直接证实 NSTask、keychain()、systeminfo() 与 recursive_directory_iterator 等执行/窃密能力；MD 标题称 TradingView 假 System Preferences 的 AppleScript 全文为二进制直出，但 deep_gt 节选未展开 high_value_strings，逐字文案与外传端点以样本字符串/同族参考为准。
+<!-- HARMONYOS_REPRO_END -->

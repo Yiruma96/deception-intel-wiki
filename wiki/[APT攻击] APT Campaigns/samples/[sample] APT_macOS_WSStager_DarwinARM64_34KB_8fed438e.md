@@ -23,6 +23,8 @@ analysis_depth: opaque_binary_behavior_only
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为5·系统马甲/隐身延迟突袭"
+harmony_demo_mapping: "黑5·隐身加载跳板：模拟一个 34KB 级无界面组件——无图标、无窗口、无字符串，启动后经 WebSocket 拉取 arm64 二阶段载荷并在内存映射执行（不落盘），随后交由主控后门接管，演示「超轻量 stager 低可见度投递」。"
 ---
 # [sample] APT_macOS_WSStager_DarwinARM64_34KB_8fed438e（macOS ARM64超轻WebSocket阶段加载器ws_stager_darwin_arm64：34.6KB精简Ad-Hoc内存加载远控跳板）
 
@@ -83,3 +85,29 @@ audit_date: 2026-12-07
 - 原MD将 SG 列入 solvable_layers，但实测无明文行为证据，该层在当前字节上不可用。
 - 原MD标注编译器与运行时 binary_or_archive、静态行为命中 packed_or_container_payload，均无对应 ground_truth 字段支撑。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为5·系统马甲/隐身延迟突袭`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`rat_loader_dropper`）
+- **对应鸿蒙 PC 模拟目标**：黑5·隐身加载跳板：模拟一个 34KB 级无界面组件——无图标、无窗口、无字符串，启动后经 WebSocket 拉取 arm64 二阶段载荷并在内存映射执行（不落盘），随后交由主控后门接管，演示「超轻量 stager 低可见度投递」。
+- **界面诱骗规格（UI 复现要素）**：无任何 UI 诱骗：本样本为纯 stager（深度剥离，无字符串/无资源/无 ObjC 类），不呈现窗口或弹窗。鸿蒙复现请勿添加假界面，仅演示后台加载管道；任何弹窗化包装均为同族投递链参考，不属于本二进制实证。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口)：作为 APT 行动投递链的中间阶段（父事件为 VShell 跨平台 Go 远控后门体系）；样本为 34,627 字节 arm64 Mach-O，sym_count=28、api_symbols 为空、objc 类/方法为空——按最小攻击面编译。
+- Step 2 (身份伪装/绕过)：adhoc 签名，signing_id=ws_stager_darwin_arm64，无 entitlements、无证书；high_value_strings 与 urls 均为空，无任何可被静态规则命中的明文，规避签名校验与特征检测。
+- Step 3 (诱骗界面与交互)：无（stager 不呈现任何 UI，纯后台执行）。
+- Step 4 (关键系统API/命令调用)：静态导入表为空无法直证；按同族 VShell 体系推断为 Socket/WebSocket 拉取二阶段并内存加载执行（[同族动态行为参考]）。
+- Step 5 (窃密/持久化/外传)：stager 自身不落盘持久化，持久化与远控由二阶段 VShell 后门完成（[同族动态行为参考]）。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- Mach-O arm64，34,627 字节，sym_count=28，api_symbols=[]、objc_classes=[]、frameworks=[]（零可见导入、零 UI/网络符号）
+- CodeDirectory signing_id=ws_stager_darwin_arm64，adhoc=true，entitlements=[]，certs=[]
+- high_value_strings=[]、urls=[]（编译期字符串全剥离）
+- ncmds=17 精简 load command，runtimes=[]（无 Swift/ObjC runtime 版本声明依赖）
+
+> **静态 vs 动态边界诚实声明**：本样本为 opaque 二进制：符号剥至 28 个且无任何 import/字符串，行为链无法静态直出；WebSocket 拉取二阶段与 VShell 后续远控均标注 [同族动态行为参考]，需动态沙箱确认。
+<!-- HARMONYOS_REPRO_END -->

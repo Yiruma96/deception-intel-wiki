@@ -19,10 +19,12 @@ wave: overnight-wave-24
 track: APT攻击
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT28 OSX.Komplex与定向监控CDDS及CallMe针对macOS外交与社会活动人士的间谍行动.md"
 deception_subtype: apt_spearphish_chain
-analysis_depth: opaque_binary_behavior_only
+analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为4·设备控制级联自授权/防撤权"
+harmony_demo_mapping: "黑4·设备控制级联自授权/防撤权：登录项持久化（LSSharedFileList）+ 向系统进程发送 AppleEvent 的设备级控制，对应鸿蒙 CONTROL_DEVICE 级联授权与登录自启防撤权演示"
 ---
 # [sample] APT_Tibet_MacKontrol_Backdoor_d60f61f1（Tibet APT定向macOS后门MacKontrol.B：伪装.dmg后缀的Universal Fat可执行体与持久化远控）
 
@@ -85,3 +87,29 @@ audit_date: 2026-12-07
 - MD 的 solvable_layers 含 SG，但该 Mach-O 无任何明文行为字符串，SG 层不成立
 - MD 的 archive_sha256 与密码归档信息未在 ground_truth 中提供对应核验项，无法证实
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为4·设备控制级联自授权/防撤权`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`apt_spearphish_chain`）
+- **对应鸿蒙 PC 模拟目标**：黑4·设备控制级联自授权/防撤权：登录项持久化（LSSharedFileList）+ 向系统进程发送 AppleEvent 的设备级控制，对应鸿蒙 CONTROL_DEVICE 级联授权与登录自启防撤权演示
+- **界面诱骗规格（UI 复现要素）**：无 GUI 诱骗界面。[实测字节] 唯一伪装点是文件名 MacKontrol.dmg——实际是 ppc+i386 Universal Fat Mach-O 可执行体，双击即直接运行；无窗口标题/图标/文案。若要视觉还原，仅需 Finder 中呈现 .dmg 磁盘镜像外观并模拟双击直跑。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 文件名 MacKontrol.dmg，实为 ppc+i386 Universal Fat Mach-O 原生可执行体（后缀伪装成磁盘镜像）。
+- Step 2 (身份伪装/绕过): 完全未签名（signed=false、adhoc=false、无证书、无 entitlements），依赖 .dmg 后缀与 MacKontrol 名称诱导用户直接双击运行。
+- Step 3 (诱骗界面与交互): 无弹窗/无对话框，以磁盘镜像外观欺骗用户双击执行。
+- Step 4 (关键系统API/命令调用): LSSharedFileListCreate/LSSharedFileListInsertItemURL + kLSSharedFileListSessionLoginItems 将自身注册为会话登录项；__Z29SendAppleEventToSystemProcessm（SendAppleEventToSystemProcess）向系统进程发送 Apple Event 实现设备级控制；_system$UNIX2003 执行 shell 命令；_sysctl 获取系统信息。
+- Step 5 (窃密/持久化/外传): 登录项 + ~/Library/LaunchAgents/ 路径字符串构成双持久化；等待远程控制指令（C2 地址未出现在静态字符串中）。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- 导入符号 _LSSharedFileListInsertItemURL 与 _kLSSharedFileListSessionLoginItems / _kLSSharedFileListItemLast（登录项持久化 APIs）
+- 导入符号 __Z29SendAppleEventToSystemProcessm（SendAppleEventToSystemProcess，向系统进程发送 AppleEvent 的设备控制能力）与 kPSNOfSystemProcess
+- 导入符号 _system$UNIX2003 与 _sysctl（命令执行与系统信息采集）
+- code_sig.signed=false、无证书无 entitlements（未签名裸二进制）；high_value_strings 含 Library/LaunchAgents/
+
+> **静态 vs 动态边界诚实声明**：LSSharedFileList 系列登录项 API、SendAppleEventToSystemProcess 符号、未签名状态与 LaunchAgents 路径字符串均为静态字节直出；C2 地址与远控指令为运行时下发（不在符号/字符串表中），对应环节参考同族 MacKontrol 公开分析。
+<!-- HARMONYOS_REPRO_END -->

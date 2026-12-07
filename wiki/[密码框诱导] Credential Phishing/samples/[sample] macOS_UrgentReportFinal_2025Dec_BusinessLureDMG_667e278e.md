@@ -23,6 +23,8 @@ analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "鸿蒙 PC 上的黑1A·ArkUI 假系统密码框演示：侧载一个伪装成『PDF 查看器』的应用（包名与图标仿 JTI.PDF-viewer），启动后立即用 ArkUI CustomDialog 渲染仿『系统偏好设置』的密码框（caution 图标、密文 TextInput、30 秒倒计时自动关闭），文案沿用实测英文诱饵；应用内用 Ability 调用或 hdc 命令模拟 osascript 与 NSTask 执行链，把用户输入、mock 钥匙串导出（对应 dumpKeychainPasswords）和目录文件抓取（对应 tempFolder-32555443/FileGrabber）用 encryptionKey 加密，再以 HTTP POST 发送到本地 mock C2；同时演示静音与延迟弹窗的反侦察节奏。"
 ---
 # [sample] macOS_UrgentReportFinal_2025Dec_BusinessLureDMG_667e278e（2025-12-08 商务紧急报告伪装DMG实样Urgent_report_final.dmg：2.83MB借文档命名封装可执行磁盘映像实施办公鱼叉）
 
@@ -84,3 +86,29 @@ audit_date: 2026-12-07
 - 原 MD 称『无代码签名/未公证』，ground_truth 的 certs 为空仅能支持『未提取到证书』，公证（notarization）状态并未被核验。
 - beh_hits 中的 hxxp://www[.]apple[.]com/DTDs/PropertyList-1[.]0[.]dtd 是 plist 标准 DTD 声明，属良性样板文本，不应计入恶意 IOC。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：鸿蒙 PC 上的黑1A·ArkUI 假系统密码框演示：侧载一个伪装成『PDF 查看器』的应用（包名与图标仿 JTI.PDF-viewer），启动后立即用 ArkUI CustomDialog 渲染仿『系统偏好设置』的密码框（caution 图标、密文 TextInput、30 秒倒计时自动关闭），文案沿用实测英文诱饵；应用内用 Ability 调用或 hdc 命令模拟 osascript 与 NSTask 执行链，把用户输入、mock 钥匙串导出（对应 dumpKeychainPasswords）和目录文件抓取（对应 tempFolder-32555443/FileGrabber）用 encryptionKey 加密，再以 HTTP POST 发送到本地 mock C2；同时演示静音与延迟弹窗的反侦察节奏。
+- **界面诱骗规格（UI 复现要素）**：【窗口载体】由 osascript display dialog 生成的原生脚本对话框，在伪装成 PDF 查看器的应用打开『紧急报告』时弹出；投递载体是带自定义背景图的 DMG（has_bg_image=true），用户拖拽图标即可安装。应用身份为 bundle_id=JTI.PDF-viewer、bundle_name=PDF.viewer。【标题与图标】[实测字节] 标题冒充 "System Preferences"，图标 icon caution（黄色警告三角）。【逐字文案】[实测字节] "To launch the application, you need to update the system settings \n\nPlease enter your password[.]"；密码输入框为 hidden answer（密文回显），giving up after 30（30 秒无操作自动关闭），按钮为 display dialog 默认的 OK / Cancel。【反侦察伴生动作】[实测字节] 弹窗期间执行 set volume with output muted 静音系统音量，结束后用 set volume without output muted 恢复。【同族参考】[同族动态行为参考] 密码输错时，应用会用 verifyPassword 校验后重弹，并叠加『密码错误/重试』提示；部分变体在得手后再叠加假的系统设置或 TCC 授权弹窗。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): [实测字节] 以商务紧急报告命名 Urgent_report_final.dmg（2.83MB）作为鱼叉投递文件；DMG 解压后为 3.91MB，含背景图（has_bg_image=true），挂载后显示 PDF.viewer.app（Info.plist bundle_id=JTI.PDF-viewer、executable=PDF.viewer、LSUIElement=false），借『双击查看紧急报告』的心理诱导用户运行。
+- Step 2 (身份伪装/绕过): [实测字节] 应用以 PDF 文档查看器身份运行，把高危凭据索取伪装成『系统设置更新』；假弹窗标题直接冒充 "System Preferences"，并配 caution 图标，从而规避用户对第三方应用索要密码的警觉（DMG 拖拽安装本身会弱化 Gatekeeper 的心理防线，这是同族常见旁路，非本样本独有实证）。
+- Step 3 (诱骗界面与交互): [实测字节] 由 osascript display dialog 弹出 hidden answer 假系统密码框，文案要求『To launch the application, you need to update the system settings…Please enter your password[.]』，30 秒超时自动关闭，期间执行 set volume with output muted 静音以掩盖异常；用户提交后由 -[System verifyPassword:password:] 校验（[同族动态行为参考] 失败则重弹）。
+- Step 4 (关键系统API/命令调用): [实测字节] -[System executeAppleScript:] 与 -[System runAppleScriptWithPath] 驱动 osascript，_OBJC_CLASS_$_NSTask 派生进程执行命令；-[System getMacOSPassword] 取用户密码、-[System dumpKeychainPasswords] 导出钥匙串、-[System collectSystemInfoWithCompletion:] 采集系统指纹、-[System getIP:] 取出口 IP、-[System fileGrabWithCompletion:] 将目标文件抓取到脚本创建的 tempFolder-32555443/FileGrabber 目录。
+- Step 5 (窃密/持久化/外传): [实测字节] 收集到的数据经 -[System initWithEncryptionKey:] / _encryptionKey（配合 _SYSTEM_PASS 常量保存主密码）加密后落盘；[同族动态行为参考] 加密包随后经 HTTP(S) POST 回传 C2，收尾执行 set volume without output muted 恢复音量；本样本的 C2 域名与具体外传协议因编译期字符串加密，未能在当前节选中静态读出。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- DMG 内 osascript 脚本文本直出：display dialog "To launch the application, you need to update the system settings \n\nPlease enter your password[.]" with title "System Preferences" with icon caution default answer "" giving up after 30 with hidden answer
+- Mach-O ObjC 符号：-[System getMacOSPassword]、-[System verifyPassword:password:]、-[System dumpKeychainPasswords]、_SYSTEM_PASS
+- Mach-O ObjC 符号/导入：-[System executeAppleScript:]、-[System runAppleScriptWithPath]、-[System fileGrabWithCompletion:]、_OBJC_CLASS_$_NSTask（frameworks：Foundation/AppKit/CoreFoundation）
+- DMG Info.plist 身份：bundle_id=JTI.PDF-viewer、bundle_name=PDF.viewer、LSUIElement=false；DMG has_bg_image=true；脚本含 'set volume with output muted' 及 baseFolderName=tempFolder-32555443 / FileGrabber 目录创建
+
+> **静态 vs 动态边界诚实声明**：弹窗原文、静音与恢复音量脚本、FileGrabber 抓取目录、NSTask/executeAppleScript/getMacOSPassword/dumpKeychainPasswords/collectSystemInfo/fileGrab 等符号以及 Info.plist 中的伪装身份，均由静态字节直接证实；而 C2 外传协议与域名、回传时序、password[.] 之后的后续诱骗弹窗，因编译期字符串加密或未暴露于符号表，无法从当前节选静态还原，故按 Atomic/Poseidon osascript 假密码框集群的动态行为以[同族动态行为参考]补齐。
+<!-- HARMONYOS_REPRO_END -->

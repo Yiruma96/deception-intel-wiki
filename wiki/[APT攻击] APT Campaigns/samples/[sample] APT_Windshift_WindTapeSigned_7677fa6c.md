@@ -19,10 +19,12 @@ wave: overnight-wave-21
 track: APT攻击
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Windshift组织WindTape与WindTail滥用自定义URL协议与合法开发者签名定向渗透macOS案.md"
 deception_subtype: apt_spearphish_chain
-analysis_depth: opaque_binary_behavior_only
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为5·系统马甲/隐身延迟突袭"
+harmony_demo_mapping: "黑5·系统马甲/隐身延迟突袭：有效开发者签名 + 系统服务名 `lsd` 的侧载应用，写登录项后延迟拉起子进程/下载二阶段（对应鸿蒙侧伪装系统组件包名 + 登录自启后延迟突袭）"
 ---
 # [sample] APT_Windshift_WindTapeSigned_7677fa6c（Windshift APT有效签名WindTape/lsd.app：Developer ID Caren Van+自定义URL协议绕过交互驻留）
 
@@ -84,3 +86,29 @@ audit_date: 2026-12-07
 - MD「静态高敏行为命中」三项（app_data_harvest, browser_or_wallet_theft, installer_or_dmg_wrapper）在实测字符串抽取中均无支撑，疑为初筛标签继承而非本地取证所得。
 - 有效签名链、78,704 字节体积与 SHA-256 与实测一致，元数据层面无矛盾。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为5·系统马甲/隐身延迟突袭`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`apt_spearphish_chain`）
+- **对应鸿蒙 PC 模拟目标**：黑5·系统马甲/隐身延迟突袭：有效开发者签名 + 系统服务名 `lsd` 的侧载应用，写登录项后延迟拉起子进程/下载二阶段（对应鸿蒙侧伪装系统组件包名 + 登录自启后延迟突袭）
+- **界面诱骗规格（UI 复现要素）**：无静态可证的前端诱骗界面：[实测] high_value_strings=[]、无 NSAlert/osascript/密码框文案；pt_dossier 虽标 行为1A/PWD_DIALOG，但 sanitized_dialogs 为空且仅 archive_name_match，[同族参考] 只能参考 Windshift 的鱼叉投递链（仿冒文档/自定义 URL scheme 唤起），不得据此虚构假密码框原文。窗口载体=无独立诱骗窗。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): [实测] 78,704 字节、AppKit 已签名应用 `lsd`；[MD] Windshift 定向鱼叉，借自定义 URL 协议/仿冒文档触发。
+- Step 2 (身份伪装/绕过): [实测] 持有 Apple Developer ID 签名，signing_id=`lock.com.lsd`，证书为 `Developer ID Application: Caren Van (4F9G49SUXB)`；有效签名使其绕过 Gatekeeper 拦截，二进制名 `lsd` 冒充系统服务。
+- Step 3 (诱骗界面与交互): [实测] 无弹窗字符串；AppKit 代理方法 applicationWillHide:/applicationDidHide:/applicationWillUnhide: 支持窗口静默隐藏；[静态边界] pt_dossier 的行为1A 断言无字节支撑。
+- Step 4 (关键系统API/命令调用): [实测] _LSSharedFileListCreate/_LSSharedFileListInsertItemURL/_kLSSharedFileListSessionLoginItems 写登录项；_OBJC_CLASS_$_NSTask 起子进程；sendSynchronousRequest:returningResponse:error: 同步 HTTP 下载。
+- Step 5 (窃密/持久化/外传): [实测] 登录项自启 + NSTask 执行；[同族参考] 作为下载器后续拉取 WindTail 等二阶段载荷。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- code_sig：signed=true、signing_id=`lock.com.lsd`、cert=`Developer ID Application: Caren Van (4F9G49SUXB)`
+- api_symbols：_LSSharedFileListCreate/_LSSharedFileListInsertItemURL/_kLSSharedFileListSessionLoginItems（登录项持久化）
+- api_symbols：_OBJC_CLASS_$_NSTask + objc `sendSynchronousRequest:returningResponse:error:`（子进程与同步下载）
+- objc_methods：applicationWillHide:/applicationDidHide:/applicationWillUnhide:（AppKit 静默驻留代理）
+
+> **静态 vs 动态边界诚实声明**：签名、LSSharedFileList 登录项、NSTask 与同步下载均为字节级实证；样本无任何弹窗/密码框明文，pt_dossier（archive_name_match）所称行为1A 无 sanitized_dialogs 支撑，故诱骗原文留空并标注边界（按方案A 保留 APT 赛道）。
+<!-- HARMONYOS_REPRO_END -->

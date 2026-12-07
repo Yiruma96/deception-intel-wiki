@@ -23,6 +23,8 @@ analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "APT 后台窃密型（无 UI 诱骗）：在鸿蒙 PC 上模拟“静默键盘记录 + HTTP 定时外传 + 开机自启驻留”链路——用后台任务/StaticSubscriberExtensionAbility 效仿 LaunchAgents 自启，用输入监听能力效仿 KeyLogger，重点检验端侧对无弹窗静默远控的检出能力，不需要还原任何界面"
 ---
 # [sample] APT_IceFog_PrxlA_MacBackdoor_a771a127（卡巴斯基披露东亚供应链定向APT IceFog/PrxlA 32KB精简macOS后门：精准快打窃密）
 
@@ -85,3 +87,29 @@ audit_date: 2026-12-07
 - 唯一实测行为字符串 `hxxp://mandiant[.]com` 未被报告提及，属证据链遗漏；该域名指向知名安全厂商站点，样本内真实角色（引用/诱饵/C2 伪装）无法静态定论，报告不应据此推断任何外联行为。
 - parent_event 误挂 APT28 `OSX.Komplex` 事件，无证据表明与 IceFog/PrxlA 家族关联；归档 SHA-256 `24d4259c...` 亦无法由 ground_truth（仅含主载荷哈希）核验。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`apt_spearphish_chain`）
+- **对应鸿蒙 PC 模拟目标**：APT 后台窃密型（无 UI 诱骗）：在鸿蒙 PC 上模拟“静默键盘记录 + HTTP 定时外传 + 开机自启驻留”链路——用后台任务/StaticSubscriberExtensionAbility 效仿 LaunchAgents 自启，用输入监听能力效仿 KeyLogger，重点检验端侧对无弹窗静默远控的检出能力，不需要还原任何界面
+- **界面诱骗规格（UI 复现要素）**：无诱骗界面[实测字节边界]：符号表中不存在 NSAlert/NSRunAlertPanel/osascript 等弹窗 API，受害端交互为零；仅见 NSApplication 生命周期回调（applicationWillHide:/applicationDidHide:/applicationWillUnhide:/applicationDidUnhide:）与 NSWorkspace，疑似用于感知用户是否活跃以择机执行敏感动作。投递诱饵（鱼叉邮件附件）在二进制内无对应文案，可按 [同族参考] 复刻：伪装成 PDF/文档附件的定向邮件，不含任何界面。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 针对东亚政府/供应链目标的定向鱼叉邮件或水坑投递 [同族动态行为参考·卡巴斯基 icefog.pdf]，落地为单个无签名 x86_64 Mach-O（32KB 精简后门）。
+- Step 2 (身份伪装/绕过): code_sig.signed=false、无证书、无 Entitlements（完全未签名）；以 AppKit 应用外壳运行，通过 applicationWillHide/applicationDidHide 等委托回调监听用户活跃状态，降低人工发现概率。
+- Step 3 (诱骗界面与交互): 无弹窗、无密码框、零用户交互[实测字节]——benchmark 中不应还原任何 UI。
+- Step 4 (关键系统API/命令调用): ObjC 类 KeyLogger 及 keyLogger 方法实施键盘记录；_popen 执行 shell 命令；_OBJC_CLASS_$_NSWorkspace 打开/枚举文件与应用；写入 Library/LaunchAgents 路径实现登录自启。
+- Step 5 (窃密/持久化/外传): UploadFile:fname:fdata: 与 SimplePostHttp/PostHttp 将键盘记录和文件分包经 HTTP POST 回传 C2；样本唯一 URL 为 hxxp://mandiant[.]com，疑为诱饵/反分析字符串而非真实 C2。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- Mach-O 导入符号 _OBJC_CLASS_$_NSWorkspace 与 _popen
+- ObjC 类 KeyLogger 及方法 keyLogger、UploadFile:fname:fdata:、SimplePostHttp:Error:、GetHttp:PostData:Error:
+- 高价值字符串 Library/LaunchAgents（开机自启持久化路径）
+- 代码签名：signed=false，signing_id 为空，无 Entitlements/证书
+
+> **静态 vs 动态边界诚实声明**：键盘记录类/方法名、HTTP 上传接口、LaunchAgents 持久化路径与未签名属性均由本地 Mach-O 符号表与字符串直出实证；C2 域名与投递诱饵细节未出现在静态明文中，以 [同族动态行为参考] 标注。pt_dossier 的“行为4”映射为档案级推断，静态证据实为后台记录与远控，未见 TCC 级联/防撤权调用。
+<!-- HARMONYOS_REPRO_END -->

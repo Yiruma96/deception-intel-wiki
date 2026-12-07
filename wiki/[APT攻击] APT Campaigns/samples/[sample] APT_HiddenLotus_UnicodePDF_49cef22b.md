@@ -20,11 +20,13 @@ updated: 2026-12-06
 track: APT攻击
 source_pool: live_malwarebazaar
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] OceanLotus APT32 双扩展名文档与假macOS办公包定向渗透.md"
-deception_subtype: apt_spearphish_chain
+deception_subtype: macos_stealth_system_masquerade
 analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为5·系统马甲/隐身延迟突袭"
+harmony_demo_mapping: "黑5·系统马甲/隐身延迟突袭：鸿蒙 PC 模拟侧载 HAP 将 bundleName 伪装成系统组件（对应伪造的 com.apple.files 包标识），配置后台无图标常驻（对应 LSUIElement），用户双击『PDF 文档』正常打开后延迟启动后台窃密模块"
 ---
 # [sample] APT_HiddenLotus_UnicodePDF_49cef22b（APT32越南定向鱼叉：Unicode同形字.pℾf假PDF扩展名+有效苹果开发者签名）
 
@@ -92,3 +94,29 @@ audit_date: 2026-12-07
 - MD 称签名「有效」，ground_truth 仅给出证书主体字符串及 CRL/OCSP 校验 URL，无吊销状态或校验结论，有效性未经实测确认。
 - MD 将 U+213E 描述为「视觉酷似字母 d」，该码位实为双线 gamma（ℾ），字节层仅能确认存在非 ASCII 同形字符（E2 84 BE），视觉近似属渲染层主观推断。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为5·系统马甲/隐身延迟突袭`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`macos_stealth_system_masquerade`）
+- **对应鸿蒙 PC 模拟目标**：黑5·系统马甲/隐身延迟突袭：鸿蒙 PC 模拟侧载 HAP 将 bundleName 伪装成系统组件（对应伪造的 com.apple.files 包标识），配置后台无图标常驻（对应 LSUIElement），用户双击『PDF 文档』正常打开后延迟启动后台窃密模块
+- **界面诱骗规格（UI 复现要素）**：诱饵文件名『Lê Thu Hà (HAEDC)』，扩展名以 U+213E（"ℾ"）同形字符伪造 PDF（[实测字节] 样本落地文件名直证）；因扩展名非法，Finder 以文档/空白图标显示，用户误以为 PDF（[同族动态行为参考] OceanLotus/APT32 手法）。运行侧无主窗口：pt_dossier has_lsuielement=true、detected_static_signals=['MASQ_HIDDEN']，即后台无 Dock 图标隐身；bundle 标识签名直出为 com.apple.files，CPU 名称/进程显示冒充 Apple 文件系统组件（[实测字节] signing_id）。复现建议：ArkUI 或系统壳层显示假 PDF 缩略图与『双击打开文档』场景，程序主体保持无窗口后台态。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 针对越南语人员的定向邮件/即时消息投递，附件名『Lê Thu Hà (HAEDC)』+ U+213E 同形扩展名，伪装成 PDF 文档（[实测字节] 文件名 + [同族参考] 投递链路）
+- Step 2 (身份伪装/绕过): 使用有效第三方 Developer ID 证书签名（Developer ID Application: Daniele Wong (J6DX2J9UCA)），并将 CodeDirectory signing_id 伪造为 com.apple.files 冒充 Apple 系统组件；LSUIElement 后台隐身不显示 Dock 图标（[实测字节] 签名与 Info.plist 属性）
+- Step 3 (诱骗界面与交互): 用户双击『PDF』后程序无窗口启动（同族参考：部分变体会弹最小化窗口或假文档处理提示），降低暴露面
+- Step 4 (关键系统API/命令): _CFURLGetFileSystemRepresentation 解析自身/附件真实路径 → _dlopen 动态加载 → _popen/_system 执行 shell 命令下载下一阶段载荷（[实测字节] 导入符号）
+- Step 5 (窃密/持久化/外传): 释放并常驻后台，窃取文档/凭据外传并保持潜伏（具体 C2 与持久化细节参考 OceanLotus/APT32 同族报告）
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- CodeDirectory signing_id = 'com.apple.files'（伪造 Apple 系统组件包标识）
+- 签名证书为第三方 Developer ID Application: Daniele Wong (J6DX2J9UCA)，非 Apple 官方签名（开发者 ID 信任滥用）
+- 导入 _CFURLGetFileSystemRepresentation / _dlopen / _popen / _system（路径解析、动态加载与 shell 命令执行）
+- pt_dossier has_lsuielement = true、detected_static_signals = ['MASQ_HIDDEN']（后台隐身、无 Dock 图标）
+
+> **静态 vs 动态边界诚实声明**：Developer ID 证书主体、伪造的 com.apple.files 包标识、LSUIElement 隐身属性与 system/popen/dlopen 导入均为静态字节及 plist 直证；但具体 C2 域名与 shell 下载命令未出现在明文（可能运行时拼接或二次下载），后段行为参考 OceanLotus/APT32 公开同族分析。
+<!-- HARMONYOS_REPRO_END -->

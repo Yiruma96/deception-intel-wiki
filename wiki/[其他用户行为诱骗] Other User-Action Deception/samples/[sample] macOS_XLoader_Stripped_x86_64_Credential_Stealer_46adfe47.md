@@ -22,6 +22,8 @@ analysis_depth: opaque_binary_behavior_only
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "静默驻留对照组：模拟键盘事件采集（对照键盘记录）与浏览器/凭据文件读取后外传，无弹窗；用于对照有 UI 的密码框诱导样本"
 ---
 # macOS XLoader（124KB 深度去符号 x86_64 Mach-O 凭据窃取与键盘记录实样）
 
@@ -87,3 +89,28 @@ audit_date: 2026-12-07
 - bin_certs=[] 显示无内嵌签名证书链（未签名或 ad-hoc），原报告未记录该签名状态这一可实证事实。
 - 「深度去符号」表述无法由魔数单独证实（符号表有无未在 ground_truth 中给出），应降级为推断口径。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`其他用户行为诱骗`（细分类型：`silent_infostealer_dropper`）
+- **对应鸿蒙 PC 模拟目标**：静默驻留对照组：模拟键盘事件采集（对照键盘记录）与浏览器/凭据文件读取后外传，无弹窗；用于对照有 UI 的密码框诱导样本
+- **界面诱骗规格（UI 复现要素）**：[实测字节] 无任何明文弹窗/文案（deep_gt 全空）；[同族参考] XLoader/FormBook 投递侧借伪造办公文档（PDF/Word 图标）或伪装合法软件安装器诱导打开，运行期无假密码框——现有 MD 定性为凭据窃取+键盘记录，复现时 UI 仅保留'双击伪文档'投递载体，无弹窗交互
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): MalwareBazaar 2021-08-02 收录，127,824 字节 x86_64 Mach-O；[同族参考] XLoader/FormBook 以伪造办公文档/软件安装器诱饵分发
+- Step 2 (身份伪装/绕过): 无签名、无证书、LC_SYMTAB 仅 4 个符号（深度去符号），刻意抹除身份与行为指纹
+- Step 3 (诱骗界面与交互): deep_gt 无任何明文 UI 字符串，静态无法证实任何弹窗/诱骗界面；现有 MD 的'凭据窃取与键盘记录'定性不含假密码框行为证据
+- Step 4 (关键系统API/命令调用): api_symbols 为空、无框架依赖记录，具体系统调用纯静态不可定位；[同族参考] XLoader macOS 版以键盘事件监听/劫持 + 浏览器凭据数据库（Keychain/Cookie/自动填充）读取为核心
+- Step 5 (窃密/持久化/外传): 窃取数据经加密 C2 信道外传，字符串表无明文端点；持久化机制静态不可见
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- Mach-O x86_64，ncmds=14、LC_SYMTAB sym_count=4（深度去符号）
+- code_sig: signed=false，certs=[] entitlements=[]
+- frameworks=[]、api_symbols=[]、objc_classes/methods=[]、high_value_strings=[]、urls=[]（全空静态指纹）
+
+> **静态 vs 动态边界诚实声明**：仅 Mach-O 头、4 个符号与'无签名/无明文'可作静态铁证；XLoader 家族的键盘记录与凭据窃取链为 [同族动态行为参考]，弹窗环节无任何静态证据，故不归入密码框诱导。
+<!-- HARMONYOS_REPRO_END -->

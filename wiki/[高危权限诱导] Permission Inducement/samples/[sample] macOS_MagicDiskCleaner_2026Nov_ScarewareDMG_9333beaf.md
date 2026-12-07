@@ -18,11 +18,13 @@ analyzed_at: 2026-12-07
 wave: overnight-wave-35
 track: 高危权限诱导
 parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Advanced Mac Cleaner借虚假系统故障诱导安装并故意报出数百项虚构风险恐吓用户付费解锁案.md"
-deception_subtype: other
+deception_subtype: macos_tcc_permission_abuse
 analysis_depth: opaque_binary_behavior_only
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为2B·过权索取全盘访问"
+harmony_demo_mapping: "黑2B：ArkUI 还原「Magic Disk Cleaner」磁盘清理主界面 → 虚假扫描后弹出「立即授权深度扫描」→ 触发鸿蒙等价的全盘文件访问授权（ohos.permission.ACCESS_USER_FULL_DISK 或文件管理全量访问能力）；可叠加黑3 的「冷启动假磁盘报错 → 跳转设置页」作为同族补充"
 ---
 # [sample] macOS_MagicDiskCleaner_2026Nov_ScarewareDMG_9333beaf（2026-11-10 最新假磁盘清理实样Magic Disk Cleaner 5.0.2.dmg：6.63MB无公证DMG诱骗开启磁盘权限与凭据窃密）
 
@@ -85,3 +87,29 @@ audit_date: 2026-12-07
 - 原 MD 声称『无代码签名 / 未公证镜像』，ground_truth 未包含 codesign 或公证校验结果，签名状态未经验证。
 - archive_sha256 与本地加密归档包路径未在 ground_truth 中出现，无法交叉核验。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为2B·过权索取全盘访问`
+- **方案 A 归属赛道**：`高危权限诱导`（细分类型：`macos_tcc_permission_abuse`）
+- **对应鸿蒙 PC 模拟目标**：黑2B：ArkUI 还原「Magic Disk Cleaner」磁盘清理主界面 → 虚假扫描后弹出「立即授权深度扫描」→ 触发鸿蒙等价的全盘文件访问授权（ohos.permission.ACCESS_USER_FULL_DISK 或文件管理全量访问能力）；可叠加黑3 的「冷启动假磁盘报错 → 跳转设置页」作为同族补充
+- **界面诱骗规格（UI 复现要素）**：[同族参考，无静态字节] 窗口载体：双击挂载一个无公证 DMG 后出现的应用图标；标题伪装：Magic Disk Cleaner 5.0.2，图标仿 macOS 磁盘工具，使用拟物化硬盘加闪电或扫帚的造型；逐字文案（取自 FakeCleaner 与 Advanced Mac Cleaner 家族同族行为，非本样本字节）：首屏「发现 37 项系统垃圾与磁盘错误」→ 扫描进度条 →「您的 Mac 存在严重风险，请立即修复」→ 按钮为「Scan」「Clean Now」「Fix All」，其中关闭按钮延迟出现或置灰 → 付费墙「升级到 Pro 以移除全部威胁」。授权引导页描述仿系统「需要访问您的磁盘以完成深度清理」，按钮为「打开系统设置」「允许」
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 6.63MB 无公证 DMG 以「Magic Disk Cleaner 5.0.2」名义分发，双击挂载后显示应用图标，诱导用户拖拽安装并首次运行（无签名、无 Apple 公证，需用户右键打开，这一步即构成 Gatekeeper 点击绕过）
+- Step 2 (身份伪装/绕过): 应用命名与图标冒充正规磁盘清理与优化工具，利用「系统垃圾、磁盘错误」的恐惧心理建立可信度；DMG 采用 LZFSE 压缩块以逃避静态体积与字符串筛选
+- Step 3 (诱骗界面与交互): 展示虚假扫描结果（数百项虚构的垃圾或风险项）以恐吓用户，再以「深度扫描需要磁盘完全访问」为由弹出授权引导（[同族参考]）
+- Step 4 (关键系统API/命令调用): 引导用户前往系统设置的「完全磁盘访问」或「文件和文件夹」面板（[同族参考] x-apple.systempreferences:com.apple.preference.security 跳转；具体 API 因 LZFSE 不可见），部分变体同时以 TCC 查询判断授权状态
+- Step 5 (窃密/持久化/外传): 获得磁盘读取能力后收集用户文件与凭据信息，并以付费激活为名索取支付信息或外传数据（[同族参考]；C2 域名与上传路径因压缩块无法静态还原）
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- sha256=9333beaf83988db3f419449ffe60f112b0c46f133add07e6c946fa37b38ccb7b，与档案记录一致，文件在盘可复核
+- size=6,633,192 字节，单个 DMG 容器
+- dmg.status=unsupported:['0x80000007']，decompressed_bytes=0，plists、scripts、inner_machos、dmg_strings 全部为空 —— 证实内层为 LZFSE 压缩块，静态不可展开
+- deep_gt.macho=null（未提取到可分析的 Mach-O，签名与 Entitlements 均无静态证据）
+
+> **静态 vs 动态边界诚实声明**：本地字节只能证实一个 6.63MB 的 LZFSE（0x80000007）压缩 DMG 存在，内层应用、弹窗原文、授权请求与 C2 均无法纯静态还原；扫描恐吓文案与「全盘访问」授权引导来自 FakeCleaner/Advanced Mac Cleaner 同族动态参考，已逐条标注，非本样本字节直出。
+<!-- HARMONYOS_REPRO_END -->

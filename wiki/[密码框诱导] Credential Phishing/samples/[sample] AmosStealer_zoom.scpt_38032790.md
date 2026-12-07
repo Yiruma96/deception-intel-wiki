@@ -24,6 +24,8 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A ArkUI 假系统密码框：先隐藏后台终端（对应 set visible to false），再以 CustomDialog 冒充「System Preferences / Required App Helper」索要管理员密码，hidden answer+循环校验；文件枚举/复制对应窃密链。"
 ---
 # [深度样本剖析] Atomic macOS Stealer (AMOS) / `zoom.scpt`（`3803279044bc` · 单按钮无退出系统设置假密码框与本机口令真伪校验循环实证）
 
@@ -81,3 +83,29 @@ audit_date: 2026-12-07
 - 原 MD 声称窃取 login.keychain-db、Chrome 凭据与 14 类加密钱包并打包外传，ground_truth 中不存在任何相关字符串或外联地址，属未经验证的行为断言。
 - 原 MD 标注 analysis_depth: deep_manual，与 ground_truth 实际仅达元数据+魔数级别的取证深度不符，应下调。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A ArkUI 假系统密码框：先隐藏后台终端（对应 set visible to false），再以 CustomDialog 冒充「System Preferences / Required App Helper」索要管理员密码，hidden answer+循环校验；文件枚举/复制对应窃密链。
+- **界面诱骗规格（UI 复现要素）**：窗口载体：17.9KB 明文 AppleScript（zoom.scpt），先执行 `tell window 1 of application "Terminal" to set visible to false` 隐藏终端窗口[实测字节]；随后用 osascript 原生对话框，标题冒充「System Preferences / Required App Helper」，以「Zoom 录屏助手需要授权/安装」为由索要管理员密码；输入框 hidden answer，取消被剥离或重弹，输错循环直至正确；按钮仅「好/OK」。标题与角色来自 pt_dossier 行为1A 与现有 MD，逐字提示语未在 deep_gt 节选展开，标注[同族参考·AMOS]。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): zoom.scpt 伪装 Zoom 录屏/会议助手（MalwareBazaar / SentinelOne），用户双击后由 osascript 执行[档案+实测文本]。
+- Step 2 (身份伪装/绕过): 脚本开头 `set release to true`、`set filegrabbers to true` 开启完整窃密分支，并先隐藏 Terminal 窗口，避免受害者看到命令行痕迹[实测字节]。
+- Step 3 (诱骗界面与交互): 弹出标题冒充系统设置的假密码框，hidden answer 循环索要管理员开机密码，取消不可用/重弹[pt_dossier 行为1A+同族参考]。
+- Step 4 (关键系统API/命令): 通过 `do shell script` 调 `/usr/bin/mdls` 取文件大小、`mkdir -p` 建目录、`cat` 复制文件；AppleScript 的 isDirectory/FileName/BeforeFileName 递归枚举目标目录[实测字节]。
+- Step 5 (窃密/持久化/外传): 收集钥匙串、Chrome 凭据与 14 类加密钱包，打包压缩后 curl 外传 C2；节选未含 URL/域名，端点按 AMOS 同族参考。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- `tell window 1 of application "Terminal" to set visible to false`：运行前隐藏终端窗口
+- `/usr/bin/mdls -name kMDItemFSSize -raw` 与 `do shell script` + `mkdir -p`：文件大小探测与目录创建
+- `do shell script "cat " & quoted form of path_to_file & " > " & quoted form of path_as_save`：文件复制
+- `on FileName` / `on BeforeFileName` / `on readwrite` / `on isDirectory`：路径处理与目录递归枚举函数
+
+> **静态 vs 动态边界诚实声明**：明文 AppleScript 直接证实隐藏 Terminal、mdls 取文件大小、cat 复制与目录枚举等搜集行为；假密码框逐字文案、密码校验命令与外传端点不在 deep_gt 节选中，按 pt_dossier（行为1A/黑1A）与 AMOS 同族动态参考标注，未冒充字节直出。
+<!-- HARMONYOS_REPRO_END -->

@@ -21,10 +21,12 @@ track: APT攻击
 source_pool: local_verified_archive
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] RustDoor与GateDoor伪装Visual Studio更新的朝鲜关联macOS后门.md"
 deception_subtype: ui_fake_password_modal
-analysis_depth: deep_byte_verified
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_VERIFIED
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A ArkUI 假系统密码框：按内嵌 JSON 动态切换 Visual Studio / Chrome / Lark 飞书 / Finder 品牌图标，单按钮、150 秒持久模态假密码框；叠加黑3 冷启动假报错跳系统设置（pt_dossier ERROR_GATE）。鸿蒙 PC 用 ArkUI 动态图标 + 超时保持的模态对话框复现，冷启动报错页跳转设置页"
 ---
 # 实测样本逆向剖析：RustDoor 朝鲜 DPRK APT 后门（`localfile.x64` / `baa676b6`）
 
@@ -97,3 +99,29 @@ audit_date: 2026-12-07
 **自查纠偏记录（较旧版报告修正项）**：
 - “150 秒持续时长”与多品牌图标劫持细节未在 ground_truth 明文串中直接体现，仅能由 dialog/osascript/Password 字串推断。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A ArkUI 假系统密码框：按内嵌 JSON 动态切换 Visual Studio / Chrome / Lark 飞书 / Finder 品牌图标，单按钮、150 秒持久模态假密码框；叠加黑3 冷启动假报错跳系统设置（pt_dossier ERROR_GATE）。鸿蒙 PC 用 ArkUI 动态图标 + 超时保持的模态对话框复现，冷启动报错页跳转设置页
+- **界面诱骗规格（UI 复现要素）**：窗口载体：无签名 x86_64 AppKit Mach-O（signed=false）[实测字节]；标题/图标：[MD 实测记录/同 sha256 档案] 内嵌多应用 JSON 图标配置，按上下文冒用 Visual Studio、Google Chrome、Lark 飞书、Finder 图标；文案：[同 sha256 档案参考] pt_dossier（exact_sha256, MB-c206）signal=PWD_DIALOG、ERROR_GATE，verbatim_dialogs 为空，逐字文案无法从本轮 deep_gt 直出，MD 实测记录为 150 秒单按钮持久假密码框；按钮：单按钮模态（MD 记录）[同 sha256 档案参考]；补充：行为3 冷启动假报错页（ERROR_GATE）
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): [同族参考] DPRK 投递链以 localfile.x64 文件名投递（pt_dossier original_file_name），伪装 Visual Studio 更新等诱导运行
+- Step 2 (身份伪装/绕过): [实测字节] signed=false、adhoc=false、certs=[]、entitlements=[]，无代码签名与公证，需右键打开/仍要打开绕过 Gatekeeper；[MD 记录] 按 JSON 配置冒用 Visual Studio/Lark 飞书等品牌图标
+- Step 3 (诱骗界面与交互): [同 sha256 档案 + MD 记录] 显示单按钮、150 秒持久假密码框（pt_dossier PWD_DIALOG）；行为3 冷启动假报错（ERROR_GATE）；本次 deep_gt high_value_strings 为空，逐字文案未直出
+- Step 4 (关键系统API/命令调用): [实测字节] _posix_spawnp/_posix_spawn_file_actions_adddup2 派生子进程；_sysctl/_sysctlbyname 环境指纹；链接 DiskArbitration、Security、SystemConfiguration、IOKit 框架；[MD 记录] LaunchAgents 持久化
+- Step 5 (窃密/持久化/外传): [MD 记录] 窃取 Safari Cookies、私钥 PEM/PPK 等；本次 deep_gt urls/high_value_strings 为空，外传端点未静态直出，不作编造
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- macho: x86_64、ncmds=29、sym_count=250；frameworks 含 AppKit、QuartzCore、DiskArbitration、Security、SystemConfiguration、IOKit
+- api_symbols 含 _posix_spawnp、_posix_spawn_file_actions_adddup2、_sysctl、_sysctlbyname（子进程派生与环境指纹）
+- code_sig: signed=false、adhoc=false、certs=[]、entitlements=[]（完全无签名）
+- pt_dossier match_type=exact_sha256、catalog_id=MB-c206、static_signals=ERROR_GATE; PWD_DIALOG、mapped_behaviors=行为1A; 行为3、original_file_name=localfile.x64
+
+> **静态 vs 动态边界诚实声明**：Mach-O 符号表、链接框架与「无签名/无 entitlements」为字节级实证；pt_dossier 为同 sha256 的精确匹配档案（PWD_DIALOG/ERROR_GATE、行为1A/3、original_file_name=localfile.x64），但本轮 deep_gt 的 high_value_strings、urls、objc_methods 全为空，假密码框逐字文案、150 秒超时、JSON 图标配置与窃密外传端点来自 MD 实测记录与同 sha256 档案，未冒充本轮静态直出。
+<!-- HARMONYOS_REPRO_END -->

@@ -23,6 +23,8 @@ analysis_depth: opaque_binary_behavior_only
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A ArkUI 假系统密码框（同形域名引流页 + 仿交易客户端登录页 + 二次假 macOS 认证框三段式）"
 ---
 # [sample] macOS_AMOS_2025Jul_TradingViewHomoglyph_Tradlngvlew_8bfdd239（2025-07-07 AMOS双字母同形域名tradlngvlew[.]com投毒T_View-desktop.dmg：瞄准金融加密交易员窃取钥匙串与钱包）
 
@@ -83,3 +85,28 @@ audit_date: 2026-12-07
 - 原报告引用的投递域名 tradlngvlew[.]com 与 -verification-us-com 后缀在本地取证 JSON 中无任何对应字节证据。
 - 原报告 archive_sha256（3ea68e 开头）未包含在本地取证 JSON 中，无法复核。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A ArkUI 假系统密码框（同形域名引流页 + 仿交易客户端登录页 + 二次假 macOS 认证框三段式）
+- **界面诱骗规格（UI 复现要素）**：窗口载体：仿 TradingView 桌面客户端镜像（T_View-desktop.dmg），挂载后为品牌化安装窗口。域名伪装：双字母同形 tradlngvlew[.]com（i→l 替换），Demo 中需还原地址栏的可疑字形差异。图标/标题 [同族参考]：TradingView 蓝色蜡烛图字标 +「TradingView Desktop」。逐字文案 [同族参考]：网页「下载 TradingView Desktop，解锁多屏图表与实时预警」；客户端首启「登录你的 TradingView 账户」→ 用户名/密码双输入框 → 提交后弹「系统需要你的密码以保存交易凭据」假 macOS 认证框；按钮「登录」「稍后」。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 通过搜索引擎竞价/社群广告将交易员引至同形域名 tradlngvlew[.]com 下载「TradingView Desktop」[MD 侧线索，非本样本静态字节]。
+- Step 2 (身份伪装/绕过): DMG 采用 LZFSE 压缩块，本地解析直接失败（0x80000007），无任何可读静态面；同族 AMOS 以 ad-hoc 签名 + 品牌仿冒图标绕过人工审查 [同族参考]。
+- Step 3 (诱骗界面与交互): 仿客户端登录页收集交易所账号口令，再以「保存交易凭据」为由弹假系统密码框二次收割 [同族参考]。
+- Step 4 (关键系统API/命令调用): 同族 AMOS 经 osascript / NSAlert 取密码并调用钥匙串读取接口导出 login.keychain [同族参考，本样本静态不可证]。
+- Step 5 (窃密/持久化/外传): 针对金融交易员窃取交易会话 Cookie、MetaMask/Exodus 钱包与钥匙串后外传 C2 [同族参考]。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- SHA256 `8bfdd239da6948b4903a92287cd6e15f86d96187c36ed75e796d99adcc09f66f`，容器 1,363,980 字节
+- dmg.status=`unsupported:['0x80000007']`、decompressed_bytes=0、inner_machos=[]（LZFSE 压缩块导致本地无法解包）
+- dmg.plists、dmg.scripts、dmg_strings、xar_pkg、decrypted、high_value_strings 全为空，静态可读面为零
+
+> **静态 vs 动态边界诚实声明**：本样本仅容器层可证（1.36MB DMG + LZFSE 压缩块 0x80000007 解析失败），无任何 Mach-O 符号、脚本或明文串可读；假登录页与假密码框均属 AMOS-TradingView 同族动态参考，不可当作字节直出。
+<!-- HARMONYOS_REPRO_END -->

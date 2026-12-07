@@ -23,6 +23,8 @@ analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为5·系统马甲/隐身延迟突袭"
+harmony_demo_mapping: "黑5·系统马甲/隐身延迟突袭：把回连脚本包装成 `apple.*` 命名的 LaunchAgent 伪装系统组件（等效鸿蒙侧伪装系统服务包名 + 开机自启），静默常驻并回连 C2"
 ---
 # [sample] APT_WildPressure_GuardPython_1448f34f（卡巴斯基披露中东工业APT WildPressure跨平台Python植入体Guard.py：61KB源码与LaunchAgents驻留）
 
@@ -84,3 +86,29 @@ audit_date: 2026-12-07
 - MD 的 solvable_layers 仅列 SG/HSDR，缺 3B-Agent 端侧模型层，需在诚实分层中补足。
 - 哈希、体积（61,283 字节）、明文 Python 脚本形态与实测完全一致，元数据层面无矛盾。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为5·系统马甲/隐身延迟突袭`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`rat_loader_dropper`）
+- **对应鸿蒙 PC 模拟目标**：黑5·系统马甲/隐身延迟突袭：把回连脚本包装成 `apple.*` 命名的 LaunchAgent 伪装系统组件（等效鸿蒙侧伪装系统服务包名 + 开机自启），静默常驻并回连 C2
+- **界面诱骗规格（UI 复现要素）**：无前端诱骗界面：[实测] 61KB 明文 Python 源码与解密后的 launchd plist 直出，未见 osascript/NSAlert/假密码框逻辑；伪装点在持久化层——plist Label 为 `apple[.]scriptzxy[.]plist`，冒充 Apple 系统组件（[实测] 解密 plist 字节）；窗口载体=无，按钮=无。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): [实测] 61,283 字节 Python2 源码 Guard.py（macho=null、无签名），APT 定向投放；无 UI 诱骗环节。
+- Step 2 (身份伪装/绕过): [实测] 解密后的 launchd plist 将 Label 设为 `apple[.]scriptzxy[.]plist`，以 Apple 命名伪装系统组件；纯脚本载荷规避二进制检测。
+- Step 3 (诱骗界面与交互): 无。源码 text_preview 可读，未见弹窗、密码框或 TCC 索取逻辑。
+- Step 4 (关键系统API/命令调用): [实测] import subprocess/ssl/urllib2/urllib/platform/threading；按 platform.system() 分支（Windows 走 _winreg/ctypes，macOS/Linux 走 urllib2）；SIGTERM=15 做线程生命周期管理。
+- Step 5 (窃密/持久化/外传): [实测] 通过 LaunchAgents plist（apple 马甲）实现登录自启；[同族参考] Guard.py 后续回连 C2、执行 shell 命令与上传/下载文件（C2 地址位于源码后段，本批次节选未覆盖）。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- decrypted(base64_or_gzip) plist 明文：Label=`apple[.]scriptzxy[.]plist`，ProgramArguments 启动植入体
+- text_preview 明文 Python2：import urllib2/ssl/subprocess/threading/platform，跨平台后门源码
+- macho=null，无 Mach-O、无签名/Entitlements（纯脚本载荷）
+- 源码含 SIGTERM=15 与 import xml.etree.ElementTree（SubElement/XML/tostring），与解密出的 plist 相呼应
+
+> **静态 vs 动态边界诚实声明**：Python 源码与解密 plist 均为明文直出，属字节级实证（deep_byte_verified）；C2 域名/IP 与完整命令集在 61KB 源码后段，本批次节选未含，外传细节仅以 [同族参考] 标注。
+<!-- HARMONYOS_REPRO_END -->

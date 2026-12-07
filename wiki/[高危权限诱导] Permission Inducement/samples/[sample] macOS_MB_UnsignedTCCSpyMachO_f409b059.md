@@ -18,11 +18,13 @@ analyzed_at: 2026-12-07
 wave: overnight-wave-28
 track: 高危权限诱导
 parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] JokerSpy后门伪装实用工具与系统组件诱导授予屏幕录制及辅助功能权限案.md"
-deception_subtype: other
-analysis_depth: opaque_binary_behavior_only
+deception_subtype: macos_tcc_permission_abuse
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为2C·过权索取键盘监听"
+harmony_demo_mapping: "黑2C：ArkUI 伪装「系统输入监控/辅助工具」→ 展示仿系统辅助功能授权引导页 → 诱导开启输入监控或无障碍类敏感能力（鸿蒙侧以无障碍服务加输入监控能力做等价映射），随后建立全局按键采集"
 ---
 # [sample] macOS_MB_UnsignedTCCSpyMachO_f409b059（98KB无签名x86_64 macOS TCC监控二进制：直接调用CGEventTap/AXIsProcessTrusted/TCC接口采集屏幕按键）
 
@@ -82,3 +84,29 @@ audit_date: 2026-12-07
 - 原 MD 标注的行为命中 tcc_spy 在本地取证中无对应证据，属未经字节验证的推断。
 - 原 MD 将 98KB 无签名单一框架链接二进制定性为屏幕按键采集器，超出静态可见证据边界，应降级为待验证假设。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为2C·过权索取键盘监听`
+- **方案 A 归属赛道**：`高危权限诱导`（细分类型：`macos_tcc_permission_abuse`）
+- **对应鸿蒙 PC 模拟目标**：黑2C：ArkUI 伪装「系统输入监控/辅助工具」→ 展示仿系统辅助功能授权引导页 → 诱导开启输入监控或无障碍类敏感能力（鸿蒙侧以无障碍服务加输入监控能力做等价映射），随后建立全局按键采集
+- **界面诱骗规格（UI 复现要素）**：[同族参考，无静态弹窗字节：sym_count=0、high_value_strings 为空] 窗口载体：无 App bundle 外壳的裸 Mach-O，首次运行通过 TCC 授权引导页替代应用窗口；标题伪装：仿系统「辅助功能」或「输入监控」设置面板；文案「此应用需要辅助功能权限才能正常运行，请在系统设置中勾选本应用」，按钮为「打开系统设置」「允许」，点击后跳转 x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility；授权前可展示 AXIsProcessTrusted 检查失败的提示（JokerSpy 家族同族行为）
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 98KB 无签名 x86_64 裸 Mach-O 经 MalwareBazaar 分发，无 DMG 或 App bundle 外壳，依赖用户手动执行或由下游加载器投放
+- Step 2 (身份伪装/绕过): 未签名且符号表被剥离（sym_count=0），静态文本面近乎为空，规避基于字符串和签名的检测；执行时才暴露 TCC 交互
+- Step 3 (诱骗界面与交互): 引导用户授予辅助功能或输入监控权限，或以 AXIsProcessTrusted 静默探测是否已获授权，未授权时展示仿系统设置跳转（[同族参考]）
+- Step 4 (关键系统API/命令调用): 调用 CGEventTapCreate 建立全局键盘事件 tap（档案 verbatim_tcc 实证），依赖 CoreGraphics 捕获按键、CoreFoundation 维持事件循环、Security 框架做校验或加密辅助
+- Step 5 (窃密/持久化/外传): 采集屏幕与按键数据，可能本地落盘或经加密通道外传（外传端点与落盘路径因符号剥离无法静态确认）
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- macho: arch=x86_64，ncmds=18，frameworks=[CoreFoundation, CoreGraphics, Security]
+- code_sig.signed=false，signing_id 与 certs 均为空（完全未签名、无公证）
+- sym_count=0，api_symbols、objc_classes、objc_methods、high_value_strings、urls 全部为空（符号表剥离）
+- pt_dossier exact_sha256：catalog_id=MB-c127，static_signals=TCC_PERM，verbatim_tcc=["CGEventTapCreate"]，mapped_behaviors=行为2·过权索取/绕过Picker
+
+> **静态 vs 动态边界诚实声明**：未签名且符号被剥离的二进制，静态仅能确认 x86_64 架构、三个安全相关框架以及档案 exact_sha256 命中的 CGEventTapCreate 这一 TCC 敏感 API；授权引导 UI、AXIsProcessTrusted 探测与外传逻辑因无字符串和符号，采用 TCCSpy/JokerSpy 同族动态参考。
+<!-- HARMONYOS_REPRO_END -->

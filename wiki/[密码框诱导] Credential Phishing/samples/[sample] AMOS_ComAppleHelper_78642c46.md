@@ -20,10 +20,12 @@ track: 密码框诱导
 source_pool: live_malwarebazaar
 parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Atomic macOS Stealer AMOS 2025演进新增持久化后门与ClickFix分发.md"
 deception_subtype: ui_fake_password_modal
-analysis_depth: opaque_binary_behavior_only
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A·ArkUI 假系统密码框，窗口身份直接冒充 Apple 系统助手（com.apple.helper）；可结合黑5 系统马甲技巧，在弹窗左上角使用 Apple 官方风格的系统图标与“系统助手”称谓"
 ---
 # [sample] AMOS_ComAppleHelper_78642c46（2026-12-06 6.83MB伪造com.apple.helper标识+大块Base64密文段Universal Fat）
 
@@ -84,3 +86,28 @@ audit_date: 2026-12-07
 - 原 MD 标题所称『大块 Base64 密文段』在 ground_truth 中无段级/熵值证据支撑，仅可确认 fat 头与 6.83 MB 体积。
 - 原 MD solvable_layers 含 SG，与不透明 Fat Mach-O 的实际可解边界不符；E8 提示 source_pool/parent 字段缺失，需回填元数据。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A·ArkUI 假系统密码框，窗口身份直接冒充 Apple 系统助手（com.apple.helper）；可结合黑5 系统马甲技巧，在弹窗左上角使用 Apple 官方风格的系统图标与“系统助手”称谓
+- **界面诱骗规格（UI 复现要素）**：窗口载体：AMOS 家族惯用 osascript display dialog/原生 NSAlert 弹假系统密码框[同族参考]；二进制 UPX 加壳，逐字文案无静态实证[静态边界]；标题建议拟为“系统助手（System Helper）需要验证您的身份”，图标用系统偏好设置/钥匙串样式，文案参考家族惯用“请输入您的 macOS 密码以允许此操作”，单行密码框+“好”/“取消”按钮；关键还原点：冒充 com.apple.helper 标识让用户误以为是 Apple 官方组件，弹窗连续出现两次以提高“真实性”[同族参考]
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 经 AMOS 分发链（ClickFix/假软件页面/恶意广告）投递，用户解包运行 6.8MB 通用胖二进制[parent_event 行为记录]
+- Step 2 (身份伪装/绕过): ad-hoc 签名且 signing_id 伪造为 com.apple.helper，直接冒用 Apple 官方命名空间；仅链接 CoreServices 框架减少特征暴露[实测]
+- Step 3 (诱骗界面与交互): 弹假系统密码框索取登录口令，输入后假装“验证中”再重弹一次以强化真实性[同族参考]
+- Step 4 (关键系统API/命令调用): 处于 UPX 加密边界，api_symbols 为空无法静态列出；同族已知经 osascript/shell 调用访问钥匙串与浏览器数据库[同族参考]
+- Step 5 (窃密/持久化/外传): 窃取钥匙串、浏览器 Cookie/密码、加密货币钱包与文件，加密压缩后回传 C2，并可通过 LaunchAgent 持久化[同族参考]
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- code_sig.signing_id = com.apple.helper（adhoc=true）——直接冒用 Apple 命名空间[实测]
+- runtimes 含 UPX_PACKED，api_symbols/objc_methods/high_value_strings 全空——壳内全部符号/字符串不可读[实测]
+- frameworks 仅 CoreServices、archs=x86_64+arm64、size=6825904[实测]
+
+> **静态 vs 动态边界诚实声明**：“com.apple.helper”伪签名、仅链接 CoreServices 与 UPX 壳事实由静态元数据直接证实；假密码框交互与窃密链路处于 UPX 加密边界内，按 AMOS 家族已知动态行为标注 [同族参考]。
+<!-- HARMONYOS_REPRO_END -->

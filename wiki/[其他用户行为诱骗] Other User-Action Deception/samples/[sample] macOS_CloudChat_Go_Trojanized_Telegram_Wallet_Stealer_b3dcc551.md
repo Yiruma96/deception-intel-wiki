@@ -22,6 +22,8 @@ analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: RECLASSIFY_SUBTRACK
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "其他社工投递：鸿蒙 PC 模拟伪装成 Telegram 的第三方 IM 客户端，静默轮询剪贴板（替换加密币地址）、调用 ip-api 定位并回传 C2 hxxp://45[.]77[.]179[.]89，全程无系统级权限诉求"
 ---
 # macOS CloudChat（Objective-See 5.47MB Go 木马化 Telegram 客户端窃密与剪贴板劫持实样）
 
@@ -83,3 +85,29 @@ Objective-See 收录的 `CloudChat`（5.47 MB `x86_64` Go Mach-O，应用包 `CF
 **自查纠偏记录（较旧版报告修正项）**：
 - MD 声称木马化 Telegram 客户端诱饵与剪贴板劫持，但 GT 仅见 Security.framework 路径，无 UI 或 URL 明文可核
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`其他用户行为诱骗`（细分类型：`silent_infostealer_dropper`）
+- **对应鸿蒙 PC 模拟目标**：其他社工投递：鸿蒙 PC 模拟伪装成 Telegram 的第三方 IM 客户端，静默轮询剪贴板（替换加密币地址）、调用 ip-api 定位并回传 C2 hxxp://45[.]77[.]179[.]89，全程无系统级权限诉求
+- **界面诱骗规格（UI 复现要素）**：窗口载体：仿 Telegram 的即时通讯客户端主窗口（Objective-See 语料「CloudChat」）[同族参考]；标题/图标：CloudChat 自有品牌，不冒充苹果系统身份；诱骗交互：正常登录页与聊天页，用户自行输入 Telegram 手机号与验证码（凭据落入攻击者），无假系统密码框、无 TCC 弹窗；静态 high_value_strings 仅剩 libc 错误串，界面文案不可字节级还原
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 以「CloudChat」即时通讯客户端名义分发（Objective-See 语料），宿主 App 加载 5.6MB Go dylib libCloudchat.dylib
+- Step 2 (身份伪装/绕过): deep_gt 证实 adhoc 签名（signing_id=libCloudchat-55554944172f1050b40b3e9e8dc5d893046482d0），以 dylib 寄生形态规避正常 App 外观审查
+- Step 3 (诱骗界面与交互): 展示可正常使用的聊天界面，用户在木马客户端内完成 Telegram 账号登录，凭据直接交给攻击者（[同族参考]）
+- Step 4 (关键系统API/命令调用): Go 运行时实测调用 crypto/x509 系统根证书校验（SecTrustSettingsPolicy）、sysctl 环境探测；剪贴板轮询（clipjson 相关串）并请求 hxxp://ip-api[.]com/json 做地理定位
+- Step 5 (窃密/持久化/外传): 窃取 Telegram 会话/钱包/钥匙串数据并向 C2 hxxp://45[.]77[.]179[.]89/static/ 回传，同时替换剪贴板加密币地址（具体文件清单与替换逻辑为家族动态参考）
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- code_sig.signing_id = libCloudchat-55554944172f1050b40b3e9e8dc5d893046482d0，adhoc=true，无证书无 Entitlements
+- Go 符号 8095 个，含 crypto/x509.internal.macos.SecTrustSettingsPolicy（系统根证书校验）
+- URL 实测：hxxp://45[.]77[.]179[.]89/static/ 与 hxxp://ip-api[.]com/json
+- Mach-O x86_64 dylib，链接 CoreFoundation / Security 框架
+
+> **静态 vs 动态边界诚实声明**：Go 符号表、adhoc 签名与 C2/定位 URL 为本地字节实测；Telegram/钱包/钥匙串窃取的具体文件清单、登录界面文案与剪贴板替换逻辑属 CloudChat 家族动态参考，静态不可见（api_symbols 多为 Go 运行时样板符号）。
+<!-- HARMONYOS_REPRO_END -->

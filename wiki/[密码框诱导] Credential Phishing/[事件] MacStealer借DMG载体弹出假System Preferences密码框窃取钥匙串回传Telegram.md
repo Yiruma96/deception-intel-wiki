@@ -38,5 +38,4 @@ Uptycs 与 Objective-See 披露以 Telegram Bot 为回传通道的 MacStealer �
 ### 实测在野样本逆向剖析（直接挂载）
 - [[samples/[sample] macOS_SMSSend_ZipHelp_ArchiveBillingTrojan_0e8269e4|[sample] macOS_SMSSend_ZipHelp_ArchiveBillingTrojan_0e8269e4（OSX.SMSSend假压缩包解压向导实样：13.2MB双架构ObjC伪装加密归档诱骗输入手机号验证码实施高额扣费）]]（`sha256:0e8269e42512` · 本地实样已落盘）
 - [[samples/[sample] macOS_MacDefender_FakeAVScareware_feb61676|[sample] macOS_MacDefender_FakeAVScareware_feb61676（OSX.MacDefender/MacSecurity经典假杀毒恐吓软体：LSUIElement隐身+弹色情页恐吓套取信用卡）]]（`sha256:feb61676d645` · 本地实样已落盘）
-- [[samples/[sample] macOS_MacSweeper_FakeCleanerPwd_8886e98b|[sample] macOS_MacSweeper_FakeCleanerPwd_8886e98b（MacSweeper流氓清理软件：以清理系统缓存为由诱导输入管理员密码并强推付费）]]（`sha256:8886e98ba9d8` · 本地实样已落盘）
 - [MacStealer (`genovaw.com` / `2a3a49a0`) — 2026-09 与MacSync同源MaaS脚本框架实证(远程dynamic管道osascript+osalogging.zip)实测逆向](samples/[sample]%20MacStealer_genovaw_zsh_2a3a49a0.md)

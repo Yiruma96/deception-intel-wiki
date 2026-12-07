@@ -25,6 +25,8 @@ analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A ArkUI 假系统密码框：标题/图标冒充 macOS 系统弹窗，单个掩码密码输入框，OK/Cancel 按钮；用户提交后模拟 osascript 管道采集（popen 执行 security/keychain 命令）与凭据外传"
 ---
 # [sample] MacStealer_AppleAppOsascript_c802c94d（785KB Universal Fat伪造AppleApp临时签名调用osascript假密码框链）
 
@@ -86,3 +88,29 @@ audit_date: 2026-12-07
 - MD 将其定性为“osascript 假密码框链”，但静态仅命中 `osascript -e '`，没有任何弹窗文案或 System Preferences 字符串，因此诱导 UI 的具体内容无法证实。
 - MD 的 archive_sha256 与 local_sample_path 指向归档层，而 E1 已将其修正为解包后的内层 .macho，因此归档层哈希无法核对。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A ArkUI 假系统密码框：标题/图标冒充 macOS 系统弹窗，单个掩码密码输入框，OK/Cancel 按钮；用户提交后模拟 osascript 管道采集（popen 执行 security/keychain 命令）与凭据外传
+- **界面诱骗规格（UI 复现要素）**：窗口载体：[实测字节] 'osascript' 字符串证实经 AppleScript 解释器驱动原生对话框；标题/图标：[同族参考 AMOS/MacStealer] 标题伪装 macOS 系统（如要求输入密码以允许更改），配系统设置齿轮/锁图标；逐字文案：[同族参考] 以解锁钥匙串/允许系统更改为由索要登录密码；输入框：[同族参考] 单个掩码输入框（display dialog ... with hidden answer），按钮 OK
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 785,424 字节 Universal Fat Mach-O（x86_64+arm64），parent_event 关联 2025 年 AMOS 演进/ClickFix 分发事件；[同族参考] AMOS 生态常经伪造安装包或 ClickFix 终端粘贴链投递
+- Step 2 (身份伪装/绕过): adhoc 临时签名，signing_id 为 'AppleApp-55554944e1c39825c0b73c5eb392cc62f56da7c9'——以 'AppleApp' 命名冒充苹果应用；但 certs=[] 且 entitlements=[]，无真实苹果证书链
+- Step 3 (诱骗界面与交互): 实测字符串仅 'osascript'，证实借 AppleScript 解释器弹原生对话框；[同族参考 AMOS/MacStealer] osascript display dialog 弹出冒充系统的密码框（标题伪装 macOS、以解锁钥匙串为由、input hidden answer 掩码输入、OK 按钮）
+- Step 4 (关键系统API/命令调用): _popen 负责执行 shell 管道（[同族参考] 用于调用 osascript 及后续 security/keychain 采集命令）；__ZNSt3__120__throw_system_errorEiPKc 表明二进制由 C++ libc++ 编写（std::system_error 异常路径，常见于标准库文件系统/线程操作）
+- Step 5 (窃密/持久化/外传): 窃取钥匙串、浏览器凭据与本地文件后外传；C2 端点因编译期加密静态不可见（urls 为空），具体外传协议需动态确认
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- code_sig 实测: signed=true / adhoc=true，signing_id=`AppleApp-55554944e1c39825c0b73c5eb392cc62f56da7c9`，certs=[] entitlements=[]
+- high_value_strings=[`osascript`]（唯一明文行为字符串）
+- api_symbols 实测: `_popen` 与 `__ZNSt3__120__throw_system_errorEiPKc`，sym_count=991
+- archs=[x86_64, arm64]，785,424 字节 Universal Fat Mach-O
+
+> **静态 vs 动态边界诚实声明**：adhoc 签名标识 'AppleApp-' 与 'osascript' 字符串为字节直证；osascript 实际脚本正文因编译期加密/最小字符串足迹未能读出，假密码框逐字文案与按钮设计基于 [同族动态行为参考]（AMOS/MacStealer）标注。
+<!-- HARMONYOS_REPRO_END -->

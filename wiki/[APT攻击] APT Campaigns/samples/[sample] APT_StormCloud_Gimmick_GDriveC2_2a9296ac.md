@@ -19,10 +19,12 @@ wave: overnight-wave-24
 track: APT攻击
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] SysJoker伪装TypeScript配置与Google Drive死信箱跨平台macOS后门.md"
 deception_subtype: rat_loader_dropper
-analysis_depth: static_metadata_plus_beh_boundary
+analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为5·系统马甲/隐身延迟突袭"
+harmony_demo_mapping: "黑5：在鸿蒙 PC 上侧载伪装成 CorelDRAW 图形工具的应用，后台静默驻留，用系统云盘 API（替代 Google Drive）做隐蔽 C2，定时上传窃取文件并清理痕迹。"
 ---
 # [sample] APT_StormCloud_Gimmick_GDriveC2_2a9296ac（Storm Cloud APT跨平台macOS后门Gimmick：Universal Fat+滥用Google Drive API作为隐蔽C2隧道）
 
@@ -85,3 +87,29 @@ audit_date: 2026-12-07
 - parent_event 挂载至 SysJoker 母页，而本样本家族为 Gimmick/Storm Cloud，属跨家族误挂载
 - archive_sha256 858ef82c… 未被 ground_truth 覆盖核验
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为5·系统马甲/隐身延迟突袭`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`rat_loader_dropper`）
+- **对应鸿蒙 PC 模拟目标**：黑5：在鸿蒙 PC 上侧载伪装成 CorelDRAW 图形工具的应用，后台静默驻留，用系统云盘 API（替代 Google Drive）做隐蔽 C2，定时上传窃取文件并清理痕迹。
+- **界面诱骗规格（UI 复现要素）**：载体：伪装为 CorelDRAW 办公图形工具的 Universal Fat 二进制（本地路径名 CorelDRAW）；无诱骗弹窗——静态未见对话框 API 或相关文案，安装后即静默。持久化文件 com.CorelDRAW.va.plist 冒充正版组件。[实测字节]
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 730,896 字节 Universal Fat Mach-O，以 CorelDRAW 命名伪装图形设计工具投递给目标用户。
+- Step 2 (身份伪装/绕过): ad-hoc 签名 signing_id＝mac_g-555549445cd8df8d99113f7e80441e2f666a6787；持久化 plist 命名 com.CorelDRAW.va，冒充正版 CorelDRAW 组件降低排查怀疑。
+- Step 3 (诱骗界面与交互): 静态无 UI 诱骗（无弹窗符号/字符串），以「办公工具即开即用」降低戒心，运行后无可感知窗口。
+- Step 4 (关键系统API/命令调用): _system/_popen 实测执行 shell；经 launchctl load/unload -w 写入 Library/LaunchDaemons 与 Library/LaunchAgents 实现持久化；AES128DecryptWithKey:decryptData: 解密配置；JSONObjectWithData:options:error: 解析 Drive API 响应。
+- Step 5 (窃密/持久化/外传): 滥用 Google Drive v2/v3 API（files 列举/上传/回收站）作死信箱 C2，checkDriveFailUploadTask/startTimerUploadDrive 定时上传，经 cgi1.apnic.net 查询公网 IP 做主机指纹，下发指令由 httpDownFile:resultBlock: 落地。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- high_value_strings 实测：Library/LaunchDaemons/com[.]CorelDRAW[.]va[.]plist、Library/LaunchAgents/com[.]CorelDRAW[.]va[.]plist、launchctl load/unload -w %s
+- ObjC 方法实测：AES128DecryptWithKey:decryptData:、uploadFileWithCreds:item:succed:fail:、checkDriveFailUploadTask、startTimerUploadDrive、_drive_accessToken
+- URLs 实测：hxxps://www[.]googleapis[.]com/drive/v3/files、hxxps://www[.]googleapis[.]com/upload/drive/v3/files?uploadType=multipart、hxxp://cgi1[.]apnic[.]net/cgi-bin/my-ip[.]php
+- LC_SYMTAB 导入 _system/_popen/_sysctl/_sysctlbyname；signing_id＝mac_g-555549445cd8df8d99113f7e80441e2f666a6787（ad-hoc）
+
+> **静态 vs 动态边界诚实声明**：持久化、云 C2、加解密与外传逻辑全部由明文字符串与 ObjC 方法字节直证；该二进制本身无诱骗弹窗，诱饵阶段（CorelDRAW 伪装）依据文件名与 StormCloud 家族报告，属行为边界补充。
+<!-- HARMONYOS_REPRO_END -->

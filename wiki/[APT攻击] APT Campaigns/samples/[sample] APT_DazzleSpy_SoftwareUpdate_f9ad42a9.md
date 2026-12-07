@@ -20,11 +20,13 @@ updated: 2026-12-06
 track: APT攻击
 source_pool: live_malwarebazaar
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] DazzleSpy亚洲水坑攻击macOS间谍木马与钥匙串及辅助功能窃密.md"
-deception_subtype: apt_spearphish_chain
-analysis_depth: static_metadata_plus_beh_boundary
+deception_subtype: macos_stealth_system_masquerade
+analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为5·系统马甲/隐身延迟突袭"
+harmony_demo_mapping: "鸿蒙 PC 模拟目标：黑5 系统马甲——应用/Ability 名冒充系统更新组件（如 com.huawei.systemupdate 近似命名 + 「软件更新」图标），静默采集；首启延迟 5-10 分钟后再申请 ohos.permission.CUSTOM_SCREEN_RECORDING / HOOK_KEY_EVENT / CONTROL_DEVICE，并枚举系统账号凭据（对应 SecItemCopyMatching 钥匙串遍历）。"
 ---
 # [sample] APT_DazzleSpy_SoftwareUpdate_f9ad42a9（亚洲水坑APT木马冒充softwareupdate全能窃取钥匙串/辅助功能/音视频）
 
@@ -89,3 +91,29 @@ audit_date: 2026-12-07
 - 投递叙事缺字节支撑：MD 称『水坑漏洞落地』，但二进制 urls 为空、无 C2；仅 readme.txt（分析者注记）含 Objective-See/WeliveSecurity/VT 外链，不能作为样本内行为证据。
 - 落盘引用待统一：MD 的 local_sample_path 仍指向 DazzleSpy.zip 原包，而 E1 修正已指向解包内层文件；架构 x86_64 与魔数 cffaedfe 一致，但『无签名 id=N/A』在 ground_truth 中仅表现为 certs 为空。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为5·系统马甲/隐身延迟突袭`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`macos_stealth_system_masquerade`）
+- **对应鸿蒙 PC 模拟目标**：鸿蒙 PC 模拟目标：黑5 系统马甲——应用/Ability 名冒充系统更新组件（如 com.huawei.systemupdate 近似命名 + 「软件更新」图标），静默采集；首启延迟 5-10 分钟后再申请 ohos.permission.CUSTOM_SCREEN_RECORDING / HOOK_KEY_EVENT / CONTROL_DEVICE，并枚举系统账号凭据（对应 SecItemCopyMatching 钥匙串遍历）。
+- **界面诱骗规格（UI 复现要素）**：无自绘诱骗窗口。[实测字节] 二进制命名为 softwareupdate、存在 AutoupdateClassObject 与 KeychainClassObject 类，冒充系统更新组件；通过 _AXIsProcessTrustedWithOptions 触发系统原生辅助功能授权弹窗，用户看到的是「softwareupdate 想要控制这台电脑」，靠系统马甲把 TCC 弹窗变成可信诱导。[复现建议] 鸿蒙侧以系统更新命名与图标触发系统授权页，正文保留系统原话术，不额外自绘文案；水坑投递页（[同族参考]，公开分析指香港新闻站点）可选做。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 水坑攻击投放，落地为 708KB x86_64 单文件 Mach-O，文件名直接写作 softwareupdate（[同族参考] 公开分析指向亚洲/香港相关新闻站点水坑）。
+- Step 2 (身份伪装/绕过): 二进制名冒充系统更新，内含 AutoupdateClassObject 进一步伪装自动更新逻辑；未签名（signed=false）但以系统进程名获取信任；据公开分析以 LaunchAgent 持久化（静态未见 plist 路径字符串）。
+- Step 3 (诱骗界面与交互): 不自绘窗口，靠 _AXIsProcessTrustedWithOptions 弹出系统原生辅助功能授权框，进程名 softwareupdate 使「允许控制电脑」显得合理。
+- Step 4 (关键系统API/命令调用): _AXIsProcessTrustedWithOptions（辅助功能授权检查）、_CGEventPost（合成 CGEvent 注入事件）、_OBJC_CLASS_$_AVCaptureScreenInput 与 _AVCaptureSession（屏幕/摄像头/麦克风采集，AVFoundation+VideoToolbox+CoreMedia）、_IORegisterForSystemPower（电源/休眠事件）、_NSTask（命令执行）、_SecItemCopyMatching（钥匙串遍历）、CoreWLAN 收集 Wi-Fi。
+- Step 5 (窃密/持久化/外传): KeychainClassObject 的 getKeychainObjectsForSecClass:、getPasswordFromSecKeychainItemRef:、printGenericPassword/printInternetPassword/printCertificate/printIdentity 枚举密码、证书与私钥，unzipFile:toPath: 打包；配合屏幕录制与击键采集回传 C2（静态 urls=[]）。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- ObjC 类 KeychainClassObject 及其方法 -[KeychainClassObject getKeychainObjectsForSecClass:]、-getPasswordFromSecKeychainItemRef:、-printGenericPassword、-unzipFile:toPath:（钥匙串枚举与打包）
+- Mach-O 导入符号 _AXIsProcessTrustedWithOptions、_CGEventPost、_OBJC_CLASS_$_AVCaptureScreenInput、_AVCaptureSession、_IORegisterForSystemPower、_NSTask、_SecItemCopyMatching
+- 源码路径泄漏 /Users/wangping/pangu/create_source/poke/osxrk_commandLine/module/KeychainClassObject.o 与 KeychainClassObject.m（构建者工程结构）
+- 二进制名 softwareupdate、类 AutoupdateClassObject、5383 个符号、code_sig.signed=false（无签名、无 Entitlements、无证书）
+
+> **静态 vs 动态边界诚实声明**：钥匙串枚举、屏幕/音视频采集、辅助功能检查、电源事件与命令执行均由 ObjC 方法名、导入符号及 /Users/wangping/pangu/... 源码路径直接证实；C2 地址与水坑投递页面因 urls=[] 无法静态还原，投递方式与 LaunchAgent 持久化细节参照公开分析（同族参考）。
+<!-- HARMONYOS_REPRO_END -->

@@ -20,11 +20,13 @@ updated: 2026-12-06
 track: APT攻击
 source_pool: live_malwarebazaar
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] KandyKorn与TodoSwift朝鲜Lazarus滥用苹果公证PDF应用定向渗透macOS.md"
-deception_subtype: apt_spearphish_chain
+deception_subtype: ui_fake_password_modal
 analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A：以 ArkUI 原生风格模态弹窗复刻“系统验证”密码框（隐藏输入框、OK/Cancel），弹框后由后台 libcurl 外传凭据；可叠加黑2B·ACCESS_USER_FULL_DISK 过权索取（dossier inferred）作为二级诱饵，完整还原“假密码框→凭据回传→加载后续 RAT”链路"
 ---
 # [sample] APT_KandyKorn_HLoader_3ea2ead8（朝鲜Lazarus假量化套利Bot投递Universal Fat HLoader与macOS RAT）
 
@@ -88,3 +90,29 @@ audit_date: 2026-12-07
 - 原报告称加载器为 Universal Fat 双架构，但落盘对象 magic 为 `cffaedfe`（单架构 64 位 Mach-O），未见 FAT magic（`cafebabe`/`cafebabf`）。
 - 原报告归档 SHA-256 `4694e335...`/4,409,186 字节及其 `local_sample_path` 指向归档本体，与 E1 修正后的内层落盘对象（4,592,664 字节）不一致，且归档哈希在 ground_truth 中无记录。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A：以 ArkUI 原生风格模态弹窗复刻“系统验证”密码框（隐藏输入框、OK/Cancel），弹框后由后台 libcurl 外传凭据；可叠加黑2B·ACCESS_USER_FULL_DISK 过权索取（dossier inferred）作为二级诱饵，完整还原“假密码框→凭据回传→加载后续 RAT”链路
+- **界面诱骗规格（UI 复现要素）**：窗口载体：原生 Carbon 系统警告框（[实测] 导入 _CFUserNotificationDisplayAlert；dossier 静态信号 PWD_DIALOG）[同族参考] HLoader 阶段以 osascript display dialog 弹出隐藏输入密码框，标题伪装为系统授权/安全验证，正文索要 macOS 登录密码——原文因编译期加密未能静态取得，建议按“系统需要验证您的身份，请输入登录密码以继续”风格逐字复刻；按钮“好/取消”，输入框 secure 不回显。前置诱饵：伪装成 Python 量化套利 Bot 的 PDF/应用经 Discord 私信投递 [MD coercion_mechanisms].
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 伪装“Python 量化套利交易 Bot”的 PDF/应用经 Discord 发送，诱导目标打开（MD: discord_lure_delivery）。
+- Step 2 (身份伪装/绕过): 无签名 x86_64 Mach-O（约 4.6MB），无证书、无 Entitlements；以正常应用/文档图标掩护，MD 标注 get_task_allow 调试/注入对抗考量。
+- Step 3 (诱骗界面与交互): CFUserNotificationDisplayAlert 弹出原生系统风格密码框索要登录密码（[实测API] + [同族参考] 的文案风格）。
+- Step 4 (关键系统API/命令调用): libcurl.4 的 curl_easy_init/setopt/perform 做 C2 通信与凭据外传；_dlopen 加载后续 payload；_sysctl 做环境/进程探测与反分析；CFUserNotificationDisplayAlert 弹框。
+- Step 5 (窃密/持久化/外传): 校验后的密码经 HTTP POST 外传，随后下载并加载后续 RAT/下载器模块（WdcoAgent 等）[同族动态行为参考].
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- 导入符号 _CFUserNotificationDisplayAlert（原生系统弹框 API）
+- libcurl.4 调用链：_curl_easy_init/_curl_easy_setopt/_curl_easy_perform
+- _dlopen 与 _sysctl（动态加载与反分析探测）
+- 未签名：signing_id 为空、无 Entitlements/证书；dossier OS-075 静态信号 PWD_DIALOG/TCC_PERM
+
+> **静态 vs 动态边界诚实声明**：原生弹框 API 与 libcurl/dlopen/sysctl 调用链有 Mach-O 导入表实证；但弹窗标题与正文字符串未在静态明文中出现（疑似编译期加密/运行时拼接），文案以 [同族动态行为参考]（KandyKorn 公开分析）标注，API 调用本身为实测。
+<!-- HARMONYOS_REPRO_END -->

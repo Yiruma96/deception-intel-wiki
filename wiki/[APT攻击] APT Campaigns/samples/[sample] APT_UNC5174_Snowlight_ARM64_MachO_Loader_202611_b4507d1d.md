@@ -15,13 +15,15 @@ local_archive_path: "c:\\my_huawei\\端安全检测智能体\\无障碍权限诱
 attack_surface: ["macOS-ARM64-APT-C2-Loader", "raw-socket-HTTP-C2"]
 coercion_mechanisms: ["developer-server-lure"]
 evasion_techniques: ["33KB-minimal-native-loader", "custom-HTTP-C2-query-template"]
-solvable_layers: ["SG", "HSDR", "3B-Agent"]
+solvable_layers: ["HSDR", "3B-Agent"]
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] VShell 跨平台Go远控后门macOS与Linux定向渗透及持久化驻留.md"
 deception_subtype: rat_loader_dropper
-analysis_depth: static_metadata_plus_beh_boundary
+analysis_depth: opaque_binary_behavior_only
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_VERIFIED
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "APT 极简 C2 stager 投递：鸿蒙后台进程拉起裸 Mach-O 批次载荷并完成 C2 回连（无 UI，对应后台服务拉起与网络回连演示）"
 ---
 # UNC5174 Snowlight（2026-11 33KB ARM64 Mach-O macOS 极简原生 C2 加载器实样）
 
@@ -80,3 +82,28 @@ audit_date: 2026-12-07
 - SHA-256 b4507d1d… 与 MD 一致；34,627 B 的样本经 magic cffaedfe 确认为 ARM64 Mach-O 极简加载器。
 - 样本可打印率仅 0.059、共有 56 条字符串，唯一的行为串为 GET /?a=%s&h=%s&t=%s&p=%d HTTP/1[.]1 裸套接字 HTTP C2 请求模板（无主机名明文）。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`rat_loader_dropper`）
+- **对应鸿蒙 PC 模拟目标**：APT 极简 C2 stager 投递：鸿蒙后台进程拉起裸 Mach-O 批次载荷并完成 C2 回连（无 UI，对应后台服务拉起与网络回连演示）
+- **界面诱骗规格（UI 复现要素）**：无 UI 诱骗界面。[静态边界] 33KB 裸二进制不含任何界面字符串；同族 UNC5174 Snowlight 活动以开发者/服务器运维相关诱饵投递 [同族参考]，演示时可将 stager 作为第二阶段载荷由前置投递物静默拉起，无需实现任何弹窗。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 33KB（34,627 字节）ARM64 Mach-O 裸二进制（.bin 命名），为 APT 定向投递中的第一阶段 stager。
+- Step 2 (身份伪装/绕过): Ad-hoc 签名，signing_id 自命名 ws_stager_darwin_arm64，暴露其 stager 用途；无 entitlements、无证书。
+- Step 3 (诱骗界面与交互): 无 UI、无字符串；纯后台执行，不依赖用户交互。
+- Step 4 (关键系统API/命令调用): sym_count 仅 28 且未解析到任何导入 API 符号，推断采用自定义 raw socket / HTTP C2 查询模板 [同族参考]。
+- Step 5 (窃密/持久化/外传): 作为 Snowlight 远控框架一级加载器回连 C2 拉取后续模块 [同族参考]。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- code_sig.signing_id=ws_stager_darwin_arm64，adhoc=true，无证书无 entitlements（自命名 stager 的 ad-hoc 签名）
+- Mach-O 结构实证：arm64、size=34,627 字节（约 33KB）、ncmds=17、sym_count=28（极简加载器体量）
+- 无导入 API 符号、无 high_value_strings、无 URL（编译期混淆/最小化的静态边界证据）
+
+> **静态 vs 动态边界诚实声明**：纯静态只能确证文件结构（33KB/arm64/28 符号/17 加载命令）与自命名的 stager 签名；无符号、无字符串、无 URL，全部行为链（C2 回连、载荷拉取）依赖同族 UNC5174 Snowlight 动态报告。
+<!-- HARMONYOS_REPRO_END -->

@@ -21,10 +21,12 @@ track: APT攻击
 source_pool: live_malwarebazaar
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] KandyKorn与TodoSwift朝鲜Lazarus滥用苹果公证PDF应用定向渗透macOS.md"
 deception_subtype: apt_spearphish_chain
-analysis_depth: static_metadata_plus_beh_boundary
+analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "APT 签名应用社工投递：鸿蒙侧载应用伪装为文档阅读器并展示 PDF 诱饵，后台以等价 NSTask 机制拉起下载的载荷并回连 C2"
 ---
 # [sample] APT_ToDoSwift_BitcoinPDF_f1b3ce96（2024-07 朝鲜BlueNoroff有效香港开发者签名SwiftUI假比特币研报PDF应用）
 
@@ -90,3 +92,29 @@ audit_date: 2026-12-07
 - MD 的 archive_sha256、Info.plist 的 CFBundleIdentifier=None/LSUIElement=None 及'展示真实诱饵 PDF'的具体行为在 ground_truth 中无对应核验项
 - 朝鲜 BlueNoroff 归属与'静默从 buy2x[.]com 拉取后门'的结论仅由 URL 字符串推断，ground_truth 未提供代码级行为证据
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`apt_spearphish_chain`）
+- **对应鸿蒙 PC 模拟目标**：APT 签名应用社工投递：鸿蒙侧载应用伪装为文档阅读器并展示 PDF 诱饵，后台以等价 NSTask 机制拉起下载的载荷并回连 C2
+- **界面诱骗规格（UI 复现要素）**：载体为 SwiftUI 窗口应用 TodoTasks（bundle signing_id=MasaMatsu.TodoTasks），对外宣称是比特币价格研报 PDF 文档。[实测字节] 有效香港开发者证书签名，可过 Gatekeeper/公证；[同族参考] 应用启动后展示 PDF 文档内容作为诱饵界面，文档阅读器外观与 TodoTasks 命名不符是识别点。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 伪装成比特币价格研报 PDF 的 SwiftUI 文档应用（TodoTasks.app），由朝鲜 BlueNoroff 钓鱼分发。
+- Step 2 (身份伪装/绕过): 使用有效签名 Developer ID Application: Leap World Hongkong Limited (TL684RWA2X)，可绕过 Gatekeeper/公证检查。
+- Step 3 (诱骗界面与交互): 应用启动后展示 PDF 文档内容作为诱饵 [同族动态行为参考]；bundle 名 TodoTasks 与所宣称文档用途存在命名错位。
+- Step 4 (关键系统API/命令调用): 导入 NSTask 与 NSWorkspace（launchAndReturnError:）拉起子进程执行下载的恶意载荷；CoreData/SwiftUI 仅作诱饵界面支撑。
+- Step 5 (窃密/持久化/外传): 从 hxxps://drive[.]usercontent[.]google[.]com/download?id=1xflBpAVQrwIS3UQqynb8iEj6gaCIXczo 下载载荷，C2 为 hxxp://buy2x[.]com/OcMySY5QNkY/ABcTDInKWw/4SqSYtx%2B/EKfP7saoiP/BcA%3D%3D。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- 证书 Developer ID Application: Leap World Hongkong Limited (TL684RWA2X)，signing_id=MasaMatsu.TodoTasks，adhoc=false（有效开发者签名）
+- ObjC 方法 launchAndReturnError: 与导入类 _OBJC_CLASS_$_NSTask / _OBJC_CLASS_$_NSWorkspace（拉起子进程执行载荷）
+- URL 字符串 hxxp://buy2x[.]com/OcMySY5QNkY/ABcTDInKWw/4SqSYtx%2B/EKfP7saoiP/BcA%3D%3D（C2）
+- URL 字符串 hxxps://drive[.]usercontent[.]google[.]com/download?id=1xflBpAVQrwIS3UQqynb8iEj6gaCIXczo（载荷分发）
+
+> **静态 vs 动态边界诚实声明**：Developer ID 证书、NSTask/NSWorkspace 符号与 buy2x[.]com / Google Drive URL 均为静态字节直出；加密 C2 会话内容与 PDF 诱饵展示交互无法纯静态还原，标注同族 KandyKorn/TodoSwift 动态参考。
+<!-- HARMONYOS_REPRO_END -->

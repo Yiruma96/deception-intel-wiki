@@ -20,11 +20,13 @@ updated: 2026-12-06
 track: APT攻击
 source_pool: live_malwarebazaar
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] GreenLambert Longhorn跨平台macOS持久植入与钥匙串凭据窃取.md"
-deception_subtype: rat_loader_dropper
+deception_subtype: other
 analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为4·设备控制级联自授权/防撤权"
+harmony_demo_mapping: "黑4·设备控制级联：鸿蒙 PC 演示后台常驻服务（映射 ohos.permission.CONTROL_DEVICE 级联场景）直接枚举系统凭据存储、指挥后续载荷执行，并模拟 LaunchDaemon 式开机自启守护以演示『防卸载/防撤权』的持久化对抗"
 ---
 # [sample] APT_GreenLambert_GrowlHelper_af7c3954（Longhorn APT冒充GrowlHelper直接调用Security框架检索钥匙串口令）
 
@@ -89,3 +91,29 @@ audit_date: 2026-12-07
 - 「dns_or_proxy_hijack」与「外联 8080 端口」缺乏运行时或直接字符串证据：8080 仅出现在 hxxp://%s:8080 等 URL 格式串中，代理与 DNS 劫持为推断。
 - 未说明 readMe.txt 为公开分析链接集合（Objective-See、Securelist、奇安信及 VirusTotal 哈希页），属归属线索而非样本能力，易与样本行为混淆。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为4·设备控制级联自授权/防撤权`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`other`）
+- **对应鸿蒙 PC 模拟目标**：黑4·设备控制级联：鸿蒙 PC 演示后台常驻服务（映射 ohos.permission.CONTROL_DEVICE 级联场景）直接枚举系统凭据存储、指挥后续载荷执行，并模拟 LaunchDaemon 式开机自启守护以演示『防卸载/防撤权』的持久化对抗
+- **界面诱骗规格（UI 复现要素）**：本样本无任何用户交互窗口（[实测字节] 导入 _SecKeychainSetUserInteractionAllowed，用于控制/屏蔽钥匙串交互提示，属静默读取路径）。欺骗点在文件与进程命名：样本落地名为 GrowlHelper（[实测字节] 样本文件名直证），冒充第三方良性通知助手 Growl 的辅助进程。复现时无需 UI 还原，只需以相同进程名/目录形态常驻后台，Windows 风格图标设为通用可执行图标即可。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): Longhorn/GreenLambert APT 定向投递后落地为名为 GrowlHelper 的 Mach-O（投递载体细节来自公开同族分析，[同族动态行为参考]）
+- Step 2 (身份伪装/绕过): 无签名 i386 二进制（[实测字节] code_sig.signed=false，无 Entitlements/证书），以 GrowlHelper 进程名冒充良性通知组件
+- Step 3 (诱骗界面与交互): 无 UI；通过 _SecKeychainSetUserInteractionAllowed 抑制钥匙串授权弹窗，实现静默凭据访问（[实测字节] 导入符号）
+- Step 4 (关键系统API/命令): 以 SecKeychainSearchCreateFromAttributes / SecKeychainFindInternetPassword / SecKeychainItemCopyAttributesAndData 枚举并读取 Internet 口令；_dlopen/_execve 执行后续载荷；_sysctl 采集主机信息（[实测字节] 全部导入符号）
+- Step 5 (窃密/持久化/外传): 向 Library/LaunchDaemons 与 Library/LaunchAgents 写入持久化（[实测字节] high_value_strings），经 'hxxp://%s:%d%s%s' 等格式串在运行时拼接 C2 地址回传钥匙串凭据
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- 导入 _SecKeychainSearchCreateFromAttributes / _SecKeychainFindInternetPassword / _SecKeychainItemCopyAttributesAndData（Security.framework 定向检索并读取钥匙串口令）
+- 导入 _SecKeychainSetUserInteractionAllowed（控制钥匙串用户交互提示，静默访问凭据）
+- high_value_strings: 'Library/LaunchDaemons' 与 'Library/LaunchAgents'（开机自启持久化路径）
+- unsigned i386 Mach-O（signed=false、无 Entitlements/证书）+ _dlopen/_execve/_sysctl 导入（动态加载、进程执行与主机侦察）
+
+> **静态 vs 动态边界诚实声明**：无签名属性、Security.framework 钥匙串 API、LaunchDaemons/LaunchAgents 路径及 dlopen/execve/sysctl 均由符号表与导入表直证；但 C2 地址由 'hxxp://%s:%d%s%s' 等格式串在运行时拼接、无明文域名，载荷后续行为参考 Objective-See 对 Longhorn/GreenLambert 的同族公开分析。
+<!-- HARMONYOS_REPRO_END -->

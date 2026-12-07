@@ -21,10 +21,12 @@ track: APT攻击
 source_pool: live_malwarebazaar
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] 朝鲜Lazarus与Slow Pisces跨代macOS行动（Dacls、WatchCat、GMERA、BotKing与RNStealer）.md"
 deception_subtype: rat_loader_dropper
-analysis_depth: deep_byte_verified
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "对应鸿蒙 PC 模拟目标：其他社工投递——用「加密交易」应用作为外壳诱导安装并常驻；启动后注册后台守护任务，模拟 C2 远程命令执行与文件外传。可选权限面：按 pt_dossier（archive_name_match）推断的 ohos.permission.ACCESS_USER_FULL_DISK 增加全盘读取演示，但须标注为同族档案参考，并非本样本静态直出。"
 ---
 # [sample] APT_Lazarus_WatchCat_3bb96bfa（朝鲜Lazarus 19KB超轻量macOS加密交易后门WatchCat）
 
@@ -89,3 +91,29 @@ audit_date: 2026-12-07
 - SG/HSDR 均标注“直接命中”，但原报告所依据的 com.apple.* 伪造、TCC/钥匙串读取、osascript 假密码框与 UPX 加壳在实测字符串中均未出现，因此命中判断超出了证据边界。
 - 归档 SHA-256 `2919072...` 未被 ground_truth 覆盖，无法核验；写入磁盘的文件扩展名标为 zip，但 magic 为 cffaedfe（Mach-O），这是因为 E1 指向解包内层后，元数据口径没有同步更新。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`rat_loader_dropper`）
+- **对应鸿蒙 PC 模拟目标**：对应鸿蒙 PC 模拟目标：其他社工投递——用「加密交易」应用作为外壳诱导安装并常驻；启动后注册后台守护任务，模拟 C2 远程命令执行与文件外传。可选权限面：按 pt_dossier（archive_name_match）推断的 ohos.permission.ACCESS_USER_FULL_DISK 增加全盘读取演示，但须标注为同族档案参考，并非本样本静态直出。
+- **界面诱骗规格（UI 复现要素）**：窗口载体：伪装成加密货币交易 App（[同族参考] WatchCat 家族以假加密交易应用投递；deep_gt 未提供 DMG/PKG/Info.plist，无法静态还原应用包结构）。标题/图标：使用加密货币、行情交易类名称与图标（[同族参考]）。逐字文案：静态未提取到任何 UI 字符串（objc_classes/objc_methods 为空，high_value_strings 仅有 launchctl/LaunchDaemons 路径），本样本没有实测弹窗原文；复现时建议使用中性「实时行情」「登录账户」「开始交易」文案，并明确标注为非实测。按钮：设计「登录/开始交易」按钮，点击后进入无真实功能的行情页以维持进程；不弹假系统密码框、不弹 TCC 权限框（静态无此证据）。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): WatchCat.zip 解包得到 66,848 字节的 x86_64 Mach-O，以「加密交易应用」名义诱导用户手动运行；deep_gt 中 dmg=null、xar_pkg=null，入口为裸二进制或应用包内可执行文件，无 DMG/PKG 安装外壳证据。
+- Step 2 (身份伪装/绕过): 二进制采用 ad-hoc 签名（signing_id=watchcat-55554944bdc1c0e9500333a1ae7998ec7158fe7d，adhoc=true，certs=[]），携带 com.apple.security.get-task-allow、temporary-exception.files.absolute-path.read-only、temporary-exception.mach-lookup.global-name 三项 Entitlements；无开发者 ID/公证，降低 Gatekeeper 拦截门槛。
+- Step 3 (诱骗界面与交互): 静态无 ObjC 类/方法、无 UI 文案，无法证明存在弹窗；[同族动态行为参考] 以假加密交易界面维持用户信任并让进程常驻；pt_dossier（archive_name_match）另将其映射为行为2/行为4，并标注 TCC_PERM，但本样本未提取到 TCC 提示或假密码框字符串，复现时须标注为档案参考。
+- Step 4 (关键系统API/命令调用): 导入 _popen 执行 shell 命令，_curl_easy_init/_curl_easy_setopt/_curl_easy_perform/_curl_easy_cleanup 建立 HTTP C2 与文件上传/下载；高价值字符串 'launchctl load %s > /dev/null 2>&1 &' 与 'Library/LaunchDaemons/%s' 表明写入 LaunchDaemon plist 并加载为开机自启守护进程。
+- Step 5 (窃密/持久化/外传): 通过 libcurl 回连 C2（静态 urls=[]，未提取到 URL/域名，推测运行时配置或加密），由 popen 执行远程下发的 shell 命令并外传文件；LaunchDaemon 提供持久化。远程 shell 命令集与文件窃取范围属于家族动态参考，并非静态直出。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- Mach-O 导入符号：_popen、_curl_easy_init、_curl_easy_setopt、_curl_easy_perform、_curl_easy_cleanup（shell 执行 + HTTP C2/文件传输）
+- CodeDirectory signing_id=watchcat-55554944bdc1c0e9500333a1ae7998ec7158fe7d，adhoc=true，certs=[]（ad-hoc 签名，无开发者证书）
+- Entitlements：com.apple.security.get-task-allow、com.apple.security.temporary-exception.files.absolute-path.read-only、com.apple.security.temporary-exception.mach-lookup.global-name
+- 高价值字符串：'launchctl load %s > /dev/null 2>&1 &' 与 'Library/LaunchDaemons/%s'（LaunchDaemon 持久化）
+
+> **静态 vs 动态边界诚实声明**：本地字节直接证实：libcurl/popen 导入、LaunchDaemons 持久化字符串、ad-hoc signing_id 与 Entitlements；未能静态证实：无 ObjC/UI 字符串、无 URL/域名（urls=[]）、无 DMG/PKG/Info.plist；结合 66KB 体积与无 UI 符号，推测该 Mach-O 为假加密交易 App 内的后门载荷，外层界面壳未随 deep_gt 提供。因此假加密交易界面、远程命令集以及 pt_dossier 中的行为2/行为4（TCC_PERM、ACCESS_USER_FULL_DISK 推断）均标注为同族档案参考，复现时不得当作本样本实测字节。
+<!-- HARMONYOS_REPRO_END -->

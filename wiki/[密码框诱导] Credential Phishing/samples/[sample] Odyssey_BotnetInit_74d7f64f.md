@@ -20,10 +20,12 @@ track: 密码框诱导
 source_pool: live_malwarebazaar
 parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Odyssey与MacSync窃密器结合ClickFix与SwiftUI假弹窗接管macOS窃密市场.md"
 deception_subtype: ui_fake_password_modal
-analysis_depth: opaque_binary_behavior_only
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A·ArkUI 假系统密码框 + 轻量 loader 链：小体积伪『初始化组件』后台执行命令，实时读取用户输入"
 ---
 # [sample] Odyssey_BotnetInit_74d7f64f（Odyssey轻量206KB Universal Fat载荷：botnet-5555临时签名+_popen加密执行）
 
@@ -85,3 +87,29 @@ audit_date: 2026-12-07
 - 原报告称全串加密、仅暴露 `_popen` 符号，但 ground_truth 行为字符串提取为空（bin_beh=[]），该符号与加密策略描述缺乏字节支撑。
 - 原报告 solvable_layers 标注 SG 属过度声张：不透明 Fat Mach-O 无任何明文文本可供 SG 静态层判定。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A·ArkUI 假系统密码框 + 轻量 loader 链：小体积伪『初始化组件』后台执行命令，实时读取用户输入
+- **界面诱骗规格（UI 复现要素）**：载体：osascript 前台假密码框（display dialog with hidden answer）[同族参考]。伪装：以『系统初始化/安全组件』类命名降低警惕，进程无窗口标题图标装饰，借系统原生弹窗外观。文案按『输入登录密码以继续』语义（逐字原文静态不可读，需按同族参考自拟），输入隐藏、OK/Cancel 双按钮。[实测字节] 仅证实 206KB 轻量载荷带 `_popen` 导入，弹窗本身不可由符号表直接证明。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 206,128 字节 Universal Fat 小载荷作为 Odyssey 链路的 botnet 初始化/二段加载器被下载执行（MD 记录 2025-05-12 在野）。
+- Step 2 (身份伪装/绕过): CodeDirectory 为 botnet-555549440a17737a33cb353cb53d88a9955232a0 的临时 ad-hoc 签名，无证书、无 entitlements；双架构 x86_64+arm64 保证机型覆盖。
+- Step 3 (诱骗界面与交互): 运行时弹出假 macOS 系统密码框索取登录密码 [同族参考]；80 个符号中含编译期加密的解密/拼装逻辑，明文弹窗字符串未落入字符串表。
+- Step 4 (关键系统API/命令调用): LC_SYMTAB 可见 `_popen`（执行命令并读回 stdout），推断用于调起 osascript 并把用户输入的密码读回父进程 [同族参考]。
+- Step 5 (窃密/持久化/外传): 捕获凭据后回传并由上游加载下一阶段模块；urls=[]、high_value_strings=[]，C2 地址不可静态直证 [同族参考]。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- CodeDirectory signing_id = botnet-555549440a17737a33cb353cb53d88a9955232a0，adhoc=true、certs=[]、entitlements=[]
+- LC_SYMTAB 导入 `_popen`（命令执行 + 读回输出，与窃取用户输入的回传形态一致）
+- sym_count=80、ncmds=17、Universal Fat x86_64+arm64、size=206,128
+- urls=[] 与 high_value_strings=[]：无任何明文 URL/域名或行为字符串
+
+> **静态 vs 动态边界诚实声明**：`_popen` 导入与 botnet- 临时签名是静态可证的硬锚点；具体 osascript 命令与弹窗文案经编译期加密未落明文，弹窗表现与二段加载行为按 Odyssey 同族参考标注，未当作静态字节直出。
+<!-- HARMONYOS_REPRO_END -->

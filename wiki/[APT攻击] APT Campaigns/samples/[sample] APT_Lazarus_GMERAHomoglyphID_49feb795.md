@@ -20,11 +20,13 @@ updated: 2026-12-06
 track: APT攻击
 source_pool: live_malwarebazaar
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] 朝鲜Lazarus与Slow Pisces跨代macOS行动（Dacls、WatchCat、GMERA、BotKing与RNStealer）.md"
-deception_subtype: other
+deception_subtype: ui_fake_password_modal
 analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A ArkUI 假系统密码框：以克隆加密货币交易终端窗口为载体，弹出原生样式 secure 密码框索取登录密码；叠加黑5 同形字包名（com.appIe.* 风格）冒充系统/交易组件、LSUIElement 式无 Dock 图标隐身驻留。若需还原截屏与浏览器数据搜集，可对应挂载 ohos.permission.CUSTOM_SCREEN_RECORDING 与 ohos.permission.ACCESS_USER_FULL_DISK 做受控演示。"
 ---
 # [sample] APT_Lazarus_GMERAHomoglyphID_49feb795（朝鲜Lazarus克隆交易端：有效开发者签名+大写I冒充l的同形字com.appIe.Trezarusios）
 
@@ -89,3 +91,29 @@ audit_date: 2026-12-07
 - 归档口径矛盾：MD 声称归档 21,123,036 字节、SHA-256 `c08c30e9…`，而 ground_truth 落盘实体为 56,512 字节内层 Mach-O（E1 已修正指向 inner_extracted），归档哈希/体积无实测支撑；`local_sample_path` 仍指向 GMERA.zip 未同步更新。
 - CPU 架构 `x86_64` 未在 ground_truth 中给出，仅有 `cffaedfe` 64 位 Mach-O magic。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A ArkUI 假系统密码框：以克隆加密货币交易终端窗口为载体，弹出原生样式 secure 密码框索取登录密码；叠加黑5 同形字包名（com.appIe.* 风格）冒充系统/交易组件、LSUIElement 式无 Dock 图标隐身驻留。若需还原截屏与浏览器数据搜集，可对应挂载 ohos.permission.CUSTOM_SCREEN_RECORDING 与 ohos.permission.ACCESS_USER_FULL_DISK 做受控演示。
+- **界面诱骗规格（UI 复现要素）**：窗口载体：Swift/AppKit 桌面应用，克隆加密货币交易终端 'Licatrade'，签名 Bundle ID 为 com.trading.Licatrade.app[实测字节：deep_gt.code_sig.signing_id]；档案标注 LSUIElement=true，运行时无 Dock 图标、后台隐身[pt_dossier 同族档案]。图标/标题：仿交易软件品牌图标与窗口标题；Bundle ID 使用大写 I 冒充小写 l 的同形字 com.appIe.Trezarusios，伪装成 Apple 体系组件[样本档案标注]。密码弹窗：原生 NSAlert/AppleScript display dialog 形态，标题仿系统更新/安全验证，输入框为密码掩码，文案大意为『为完成安全更新并继续使用交易功能，请输入您的 macOS 登录密码』，按钮为『好/取消』[同族参考：GMERA Trend Micro 档案及 pt_dossier PWD_DIALOG 信号；静态 high_value_strings 为空，非字节直出]。拿到密码后静默用于 sudo/keychain 解锁，不出现二次确认。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 以克隆的加密货币交易终端 'Licatrade' 应用形态投递（Lazarus/GMERA 活动），Mach-O 为 x86_64 Swift/AppKit 应用，携带有效 Developer ID 签名 'Andrey Novoselov (M8WVDT659T)'，利用合法签名降低 Gatekeeper 与用户戒心[实测]。
+- Step 2 (身份伪装/绕过): Bundle ID 采用 com.trading.Licatrade.app，并以大写 I 冒充 l 的同形字 com.appIe.Trezarusios 伪装 Apple 组件；LSUIElement=true 后台隐身，避免 Dock/切换器暴露[档案+实测签名]。
+- Step 3 (诱骗界面与交互): 展示克隆交易终端主界面维持『正常软件』假象，随后弹出原生/脚本假系统密码框，以安全更新或交易验证为由逐字诱导输入登录密码[同族动态参考：GMERA 档案 PWD_DIALOG，静态字符串加密不可直读]。
+- Step 4 (关键系统API/命令调用): 通过导入的 _OBJC_CLASS_$_NSTask 执行 shell 命令链，结合大小写变形的 shell 路径规避检测；用骗得的密码执行 sudo 提权、安装 LaunchAgent 持久化，并可能索取辅助功能/屏幕录制类 TCC 权限以支撑键盘监听与截屏[实测 NSTask 符号 + 档案 TCC_PERM 信号]。
+- Step 5 (窃密/持久化/外传): 收集系统信息、浏览器数据、截图与键盘记录，经逐样本独立的 C2 域名 hxxp://stepbystepby[.]com/link[.]php? 上传回传，完成凭据与隐私数据外泄[实测 C2 URL + 同族行为]。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- deep_gt.code_sig：signed=true、adhoc=false，signing_id='com.trading.Licatrade.app'，证书链含 'Developer ID Application: Andrey Novoselov (M8WVDT659T)'
+- deep_gt.macho：x86_64、25 条 load command、92 个符号，导入 _OBJC_CLASS_$_NSTask，链接 AppKit/CoreFoundation/Foundation 与 Swift 运行时
+- deep_gt.urls：明文 C2 'hxxp://stepbystepby[.]com/link[.]php?'
+- deep_gt.objc_methods：含 application:didFailToRegisterForRemoteNotificationsWithError:、applicationDidChangeScreenParameters: 等 AppKit 应用生命周期回调
+
+> **静态 vs 动态边界诚实声明**：签名身份、NSTask 导入、Swift/AppKit 结构与 C2 明文 URL 均由本地 Mach-O 字节与符号表直接证实；但 high_value_strings 为空、无解密产物，假密码弹窗原文、sudo 提权与 TCC 诱导时序无法纯静态还原，已按 pt_dossier（archive_name_match，GMERA，信号 PWD_DIALOG/TCC_PERM/MASQ_HIDDEN）与 Trend Micro 家族档案统一标注为 [同族动态行为参考]，未冒充静态字节直出。
+<!-- HARMONYOS_REPRO_END -->

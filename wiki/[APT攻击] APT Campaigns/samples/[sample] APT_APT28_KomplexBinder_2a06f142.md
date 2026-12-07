@@ -20,11 +20,13 @@ updated: 2026-12-06
 track: APT攻击
 source_pool: live_malwarebazaar
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT28 OSX.Komplex与定向监控CDDS及CallMe针对macOS外交与社会活动人士的间谍行动.md"
-deception_subtype: apt_spearphish_chain
+deception_subtype: macos_stealth_system_masquerade
 analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为5·系统马甲/隐身延迟突袭"
+harmony_demo_mapping: "黑5 系统马甲/隐身延迟突袭：在鸿蒙 PC 上把持久化组件的包名和进程名伪装成系统更新组件，并延迟拉起（macOS 的 apple_update.plist 对应鸿蒙的系统更新类包名）；可选叠加黑2B ACCESS_USER_FULL_DISK，演示后续文档搜集"
 ---
 # [sample] APT_APT28_KomplexBinder_2a06f142（APT28 macOS首阶段PDF捆绑加载器Komplex与LaunchAgents持久驻留）
 
@@ -89,3 +91,29 @@ audit_date: 2026-12-07
 - 原报告遗漏同包第二 Mach-O 组件 Komplex/kextd（227b7fe4…，89,116 字节）与 readme.txt，双组件链条未展开。
 - 原报告 SG 层「直接命中」所引用的 TCC/钥匙串/钱包/UPX 特征在实测字符串与证书字段中均不存在，属未验证推断。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为5·系统马甲/隐身延迟突袭`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`macos_stealth_system_masquerade`）
+- **对应鸿蒙 PC 模拟目标**：黑5 系统马甲/隐身延迟突袭：在鸿蒙 PC 上把持久化组件的包名和进程名伪装成系统更新组件，并延迟拉起（macOS 的 apple_update.plist 对应鸿蒙的系统更新类包名）；可选叠加黑2B ACCESS_USER_FULL_DISK，演示后续文档搜集
+- **界面诱骗规格（UI 复现要素）**：没有自绘弹窗；入口是 PDF 捆绑诱饵：用户双击后，系统预览会全屏打开诱饵 PDF，恶意 .app 在后台执行，前台只看到文档阅读界面，没有按钮。[静态边界] deep_gt 的 high_value_strings/urls 为空，诱饵标题、文件名与图标资源均无明文；[同族参考] 按 APT28 定向人群（外交/社会活动人士）拟定地缘政治主题 PDF，图标伪装为 PDF/文档图标
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 通过鱼叉邮件或定向链接投递捆绑包（ZIP/DMG 内含恶意 .app 与诱饵 PDF），用户双击后同时打开 PDF 并执行载荷（payload_binding_decoy_lure）。[同族参考] 邮件正文静态不可见
+- Step 2 (身份伪装/绕过): Mach-O 未签名也未公证（signed=false、无 signing_id/entitlements），首次运行依赖用户右键打开绕过 Gatekeeper；持久化 plist 以 apple_update 命名冒充 Apple 系统更新（该命名来自 MD/同族报告，deep_gt 无字符串）
+- Step 3 (诱骗界面与交互): 前台仅展示诱饵 PDF，无安全警告与按钮；恶意逻辑静默释放并执行第二阶段，用户无感知
+- Step 4 (关键系统API/命令调用): 通过 NSTask 与 system() 创建子进程，执行内嵌 shell 脚本，dlopen 动态加载后续模块；脚本明文未在静态提取中出现
+- Step 5 (窃密/持久化/外传): 写入 ~/Library/LaunchAgents/apple_update.plist 实现登录自启并定时回连下载 Komplex 后续载荷；C2 与 plist 内容静态不可见
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- 导入符号 _OBJC_CLASS_$_NSTask（子进程创建）
+- 导入符号 _system 与 _dlopen（命令执行与运行时动态加载）
+- code_sig.signed=false，signing_id 为空、entitlements/certs 为空（未签名未公证）
+- 框架 CoreFoundation/Foundation/libobjc.A，x86_64、ncmds=17、sym_count=484
+
+> **静态 vs 动态边界诚实声明**：进程执行/动态加载能力与未签名状态由 Mach-O 符号表及签名结构直接证实；内嵌 shell 脚本、LaunchAgent plist 明文、诱饵 PDF 原文与 C2 因 high_value_strings/urls 为空无法静态还原，均标注同族参考（Komplex 档案 archive_name_match；Unit42 报告 hxxp://researchcenter[.]paloaltonetworks[.]com/2016/09/unit42-sofacys-komplex-os-x-trojan/）。
+<!-- HARMONYOS_REPRO_END -->

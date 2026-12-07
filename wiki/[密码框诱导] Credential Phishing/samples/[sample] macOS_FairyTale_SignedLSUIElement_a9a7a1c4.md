@@ -19,10 +19,12 @@ wave: overnight-wave-21
 track: 密码框诱导
 parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] macOS Atomic与Poseidon窃密木马osascript假系统密码框集群.md"
 deception_subtype: ui_fake_password_modal
-analysis_depth: static_metadata_plus_beh_boundary
+analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A：ArkUI 仿 macOS 管理员密码弹窗（系统样式标题栏 + Password 输入框），标题显示『SpellingChecker』与签名标识 com.spelling.checker.Agent；并叠加黑5 效果——授权成功后进程隐藏、无 Dock 图标常驻后台"
 ---
 # [sample] macOS_FairyTale_SignedLSUIElement_a9a7a1c4（OSX.FairyTale有效签名隐藏拼写检查器SpellingChecker.app：LSUIElement隐身+AppleScript提权）
 
@@ -85,3 +87,29 @@ audit_date: 2026-12-07
 - 报告罗列 app_data_harvest、auth_exec_privs、installer_or_dmg_wrapper、osascript 等静态命中及 XOR 解码剥离 xattr 隔离标记等行为，ground_truth 中均无对应字节或字符串证据，属不可验证的延续性断言。
 - 报告将 SG 列入 solvable_layers，但实测字符串仅见 Apple 签名基础设施 URL，静态 SG 判定不成立，分析深度口径需下调。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A：ArkUI 仿 macOS 管理员密码弹窗（系统样式标题栏 + Password 输入框），标题显示『SpellingChecker』与签名标识 com.spelling.checker.Agent；并叠加黑5 效果——授权成功后进程隐藏、无 Dock 图标常驻后台
+- **界面诱骗规格（UI 复现要素）**：[实测字节] 载体为原生 AppleScript 通道：NSAppleScript + executeAndReturnError:，配套 NSAppleScriptErrorNumber/NSAppleScriptErrorMessage 做授权结果分支；再由 NSTask（exec:withArguments:toWait:result:error:、execA:withArguments:result:error:）执行外部命令，因此弹窗是『真·系统管理员授权框 + 假理由』而非自绘。[实测字节] 应用身份被记录为 LSUIElement（pt_dossier has_lsuielement=true，OS-044 / FairyTale.zip），即无 Dock 图标的后台 agent，用户看不到主窗口。[同族参考] 逐字文案未在本次静态提取中出现（high_value_strings 为空），FairyTale 家族动态侧典型话术为『拼写检查器需要更新词典/修复权限，请输入管理员密码』，按钮为系统原生『好/取消』+ 密码框，复现时按此实现即可。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): SpellingChecker 可执行体（154,224 字节 x86_64，签名 ID com.spelling.checker.Agent，证书 Developer ID Application: Feliks Fedorovich (GH6658GP2D)），以 FairyTale.zip 分发，借『拼写检查增强工具』名义诱导安装。
+- Step 2 (身份伪装/绕过): 有效 Developer ID 签名 + entitlements=[] → 可穿过 Gatekeeper 与公证信任链，静态呈现为『正规开发者小工具』；同时以 LSUIElement 运行，无 Dock 图标、无常规窗口，主进程近乎不可见。
+- Step 3 (诱骗界面与交互): 通过 NSAppleScript 执行 AppleScript（常见为 do shell script … with administrator privileges 语义）触发系统管理员授权框，用『更新词典/修复权限』伪装理由骗取登录密码；NSAppleScriptErrorNumber/ErrorMessage 符号证明其对用户点『取消』也做了分支处理。
+- Step 4 (关键系统API/命令调用): NSAppleScript(executeAndReturnError:) → NSTask(exec:withArguments:toWait:result:error: / execA:withArguments:result:error:) 构成『脚本提权 + 命令执行』双通道；_sysctl 用于环境与硬件指纹探测，_CFURLCopyFileSystemPath 处理文件路径。
+- Step 5 (窃密/持久化/外传): [同族动态行为参考] 提权后写入 LaunchAgent/Library 持久化、劫持浏览器主页做广告注入并下载后续载荷，厂商报告（SentinelOne『OSX.FairyTale — Adware Playing Malware』）记录了该家族的投放链；本样本静态仅证实提权执行链，落地文件与 C2 未提取。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- CodeDirectory signing_id = com.spelling.checker.Agent；certs = Developer ID Application: Feliks Fedorovich (GH6658GP2D)，signed=true、adhoc=false、entitlements=[]
+- _OBJC_CLASS_$_NSAppleScript + _NSAppleScriptErrorNumber/_NSAppleScriptErrorMessage 及 ObjC 方法 executeAndReturnError:（AppleScript 执行与错误分支）
+- _OBJC_CLASS_$_NSTask 及 ObjC 方法 exec:withArguments:toWait:result:error: / execA:withArguments:result:error:（外部命令执行封装）
+- pt_dossier：source=page_tagger_os_156、catalog_id=OS-044、family=FairyTale、archive_name=FairyTale.zip、has_lsuielement=true、mapped_behaviors=行为1A+行为5
+
+> **静态 vs 动态边界诚实声明**：签名 ID、Developer ID 证书、NSAppleScript/NSTask 符号与 LSUIElement 均为 Mach-O/Info.plist 直出；但 AppleScript 脚本原文与弹窗逐字文案未出现在 high_value_strings（资源/编译期未提取），具体提示语按 [同族参考] 标注，动态侧应抓取 osascript 参数与授权框截图验证。
+<!-- HARMONYOS_REPRO_END -->

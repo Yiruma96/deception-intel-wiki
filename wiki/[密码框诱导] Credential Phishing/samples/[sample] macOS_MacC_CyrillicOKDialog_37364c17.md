@@ -23,6 +23,8 @@ analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A ArkUI 假系统密码框（外观叠加黑3 冷启动假报错）：stop 图标 + 西里尔“ОК”按钮的假“应用已损坏”对话框，正文由模拟下载接口（GET /api/download/applescript）下发，用户输入的密码 POST 回 mock 上报接口。"
 ---
 # [sample] macOS_MacC_CyrillicOKDialog_37364c17（Mac.c窃密加载器：假系统不兼容+西里尔字母ОК停止图标密码窗与云端AppleScript）
 
@@ -84,3 +86,29 @@ audit_date: 2026-12-07
 - 原 MD 的 mdls 文件体积筛选、钥匙串与钱包数据打包在 bin_beh 中无对应字面量，属未经字节验证的推断。
 - bin_certs 为空，原 MD 的 Ad-Hoc 签名标识 loader_arm64.out 无法复核。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A ArkUI 假系统密码框（外观叠加黑3 冷启动假报错）：stop 图标 + 西里尔“ОК”按钮的假“应用已损坏”对话框，正文由模拟下载接口（GET /api/download/applescript）下发，用户输入的密码 POST 回 mock 上报接口。
+- **界面诱骗规格（UI 复现要素）**：窗口载体：osascript 的 display dialog（实测字符串“display dialog”），图标 with icon stop（实测片段），按钮为西里尔字母“ОК”（实测片段 buttons {“ОК”}，U+041E/U+041A，与拉丁 OK 视觉近似用于冒充系统按钮）；标题/正文由云端 AppleScript 动态下发，本地仅见模板尾部。同族参考文案：假“应用与 macOS 不兼容/已损坏，请输入登录密码以修复重装”，附 hidden answer 密码输入[同族参考]。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 50,096B universal Mach-O（archs=[x86_64, arm64]，实测），未签名（实测），以 Mac.c 应用/广告件外壳投放。
+- Step 2 (身份伪装/绕过): 借 osascript 调系统窗口服务器，弹窗天然具备系统外观；stop 图标 + 西里尔“ОК”冒充苹果原生错误提示（实测字符串）。
+- Step 3 (诱骗界面与交互): 冷启动式假报错（不兼容/损坏）导向重新输入系统密码；真实文案模板位于云端下发的 AppleScript，属动态获取[静态边界]。
+- Step 4 (关键系统API/命令调用): 唯一原生导入符号 _system（实测）用于执行 osascript（实测字符串）；按现有 MD 记录以 curl 拉取远端脚本并管道给 osascript 执行（curl_pipe_to_osascript，MD记录）。
+- Step 5 (窃密/持久化/外传): 收集输入的密码与主机信息，向 hxxps://kgogowfwef[.]live/api/report/applescript?tag=release 回传（实测 URL），/tmp 下 zip 打包暂存（MD记录）。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- high_value_strings：osascript / "display dialog" / System Preferences\" with icon stop buttons {\"ОК\"}（西里尔字母按钮）
+- 唯一原生导入符号 _system（以 shell 调 osascript 执行脚本）
+- C2 双端点：hxxps://kgogowfwef[.]live/api/download/applescript?tag=release 与 hxxps://kgogowfwef[.]live/api/report/applescript?tag=release
+- code_sig：signed=false，adhoc=false，entitlements=[]，certs=[]；archs=[x86_64, arm64]
+
+> **静态 vs 动态边界诚实声明**：stop 图标、西里尔“ОК”按钮、display dialog 调用与 C2 端点均为静态字节直证；但完整诱骗正文与是否附带密码输入由云端下发的 AppleScript 决定，无法纯静态还原，文案层标注同族参考。
+<!-- HARMONYOS_REPRO_END -->

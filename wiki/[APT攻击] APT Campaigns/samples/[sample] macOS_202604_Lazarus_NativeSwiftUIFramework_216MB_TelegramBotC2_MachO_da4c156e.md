@@ -21,6 +21,8 @@ analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_VERIFIED
 audit_date: 2026-12-07
+behavior_5class: "行为1B·自绘框架假密码框"
+harmony_demo_mapping: "黑1B ArkUI 自绘假系统密码框：用 ArkUI TextInput(type=Password) + 系统风格 AlertDialog（仿 CFUserNotificationDisplayAlert 系统授权外观）+ SF Symbols 风格图标，复刻 \"Enter your password to allow this.\" 密码索取框；用户提交后 JSON POST 到模拟的 Telegram Bot API 端点（hxxps://api[.]telegram[.]org/bot）外传"
 ---
 # macOS 2026-04 朝鲜 Lazarus 原生 SwiftUI 图形界面 APT 载荷（全库首例 2.16 MB Swift 5 + SwiftUI.framework + Telegram Bot API C2 macOS 二进制实样）
 
@@ -74,3 +76,29 @@ audit_date: 2026-12-07
 **自查纠偏记录（较旧版报告修正项）**：
 - has_pwd_input=false 与假密码弹窗的定性存在表面冲突：提取器未识别自绘 SwiftUI 输入控件，但 _isPasswordFocused/_passwordAttempts/correctPassword 字符串证明密码输入逻辑确实存在。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1B·自绘框架假密码框`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1B ArkUI 自绘假系统密码框：用 ArkUI TextInput(type=Password) + 系统风格 AlertDialog（仿 CFUserNotificationDisplayAlert 系统授权外观）+ SF Symbols 风格图标，复刻 "Enter your password to allow this." 密码索取框；用户提交后 JSON POST 到模拟的 Telegram Bot API 端点（hxxps://api[.]telegram[.]org/bot）外传
+- **界面诱骗规格（UI 复现要素）**：窗口载体：原生 SwiftUI + AppKit arm64 应用（adhoc 签名 TeamApp_vmp-55554944...，无 entitlements）[实测字节]；标题/图标：SwiftUI Image(systemName:) 加载系统 SF Symbols 图标伪装系统身份[实测字节符号]；输入框：_OBJC_CLASS_$_NSSecureTextField 掩码输入[实测字节]；弹窗：_CFUserNotificationDisplayAlert 系统风格授权弹窗[实测字节]；逐字文案："Enter your password to allow this."[实测字节 high_value_strings]；按钮：CFUserNotificationDisplayAlert 的系统默认按钮（OK/Cancel 风格）[实测字节 API，按钮文本未直出]
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): [同族参考] 朝鲜 Lazarus 投递链诱导运行 2.16 MB arm64 Swift Mach-O；本 deep_gt 无父级投递字节，入口环节为家族参考
+- Step 2 (身份伪装/绕过): [实测字节] code_sig signed=true 但 adhoc=true、certs=[]、entitlements=[]，signing_id=TeamApp_vmp-55554944ef5067a25e9334268602c5416f4e4f09；无开发者证书与公证，需右键打开/绕过 Gatekeeper 后运行
+- Step 3 (诱骗界面与交互): [实测字节] SwiftUI Image(systemName:) 系统图标 + NSSecureTextField 掩码输入 + CFUserNotificationDisplayAlert 系统风格弹窗，显示 "Enter your password to allow this."，诱导用户输入登录密码
+- Step 4 (关键系统API/命令调用): [实测字节] JSONObjectWithData:options:error: / dataWithJSONObject:options:error: 组织 JSON；high_value_strings 与 urls 直出 hxxps://api[.]telegram[.]org/bot 凭据回传端点；_dlopen 预留动态库加载；control:didFailToFormatString:errorDescription: 等为输入校验回调
+- Step 5 (窃密/持久化/外传): [实测字节] 凭据经 Telegram Bot API（hxxps://api[.]telegram[.]org/bot）外传；持久化与后续加载内容无静态字符串证据，未做推测
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- _OBJC_CLASS_$_NSSecureTextField + _$s7SwiftUI5ImageV10systemNameACSS_tcfC（原生 SwiftUI 自绘密码输入框与系统图标）
+- _CFUserNotificationDisplayAlert + high_value_strings "Enter your password to allow this."（系统风格授权弹窗与逐字诱骗文案）
+- urls 含 hxxps://api[.]telegram[.]org/bot（Telegram Bot API C2 端点）
+- code_sig: adhoc=true、signing_id=TeamApp_vmp-55554944ef5067a25e9334268602c5416f4e4f09、entitlements=[]、certs=[]（无公证证书的 ad-hoc 自签名）
+
+> **静态 vs 动态边界诚实声明**：Mach-O 符号表与高价值字符串直出 NSSecureTextField、CFUserNotificationDisplayAlert、SwiftUI systemName 与 Telegram Bot API URL，假密码框载体、逐字文案与 C2 端点均为字节级实证；Telegram bot token、具体 JSON 字段名、持久化与后续加载内容未在静态提取中出现，未做推测；pt_dossier 为 null，无同族档案补充。
+<!-- HARMONYOS_REPRO_END -->

@@ -7,7 +7,7 @@ track: 密码框诱导
 source: Objective-See / Elastic Security Labs / MalwareBazaar
 first_seen: "2024-11 / 2026-12"
 analyzed_at: 2026-12-06
-analysis_depth: static_metadata_plus_beh_boundary
+analysis_depth: deep_byte_verified
 ui_self_check: "受害者在 macOS 上运行伪装为软件安装包的 Banshee Stealer 后，木马静默关闭系统提示音并每 30 秒循环弹出标题冒充 System Preferences 的假密码框，经本机目录认证验真后窃取钥匙串、浏览器 Cookie 与 8 类加密钱包。"
 local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\无障碍权限诱导攻击\\\\datasets\\\\mac\\\\malware\\\\objective_see\\\\Banshee.zip"
 sample_on_disk: true
@@ -23,6 +23,8 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A·ArkUI CustomDialog 假系统密码框（标题 System Preferences）+ mock「osascript 服务」承载 display dialog/do shell script 语义；后台演示钥匙串与浏览器配置读取，可挂黑2B·ohos.permission.ACCESS_USER_FULL_DISK 增强过权场景"
 ---
 # [深度样本剖析] Banshee Stealer / `install_setup_v1.2.0.dmg`（`5aac4d558554` · 30 秒高频死循环假系统密码框 × 静音掩护与 TCC 重置实证）
 
@@ -78,3 +80,29 @@ audit_date: 2026-12-07
 - 原 MD 引入的 2026-12-03 在野变体 `Chrome_6.53_f3309b78a408.macho` 不在本归档 19 个成员之列，ground_truth 中不存在该文件。
 - 原 MD 标注 analysis_depth=deep_manual，但 ground_truth 仅给出 ZIP 成员名与载荷元数据、未提供源码内容提取结果，深度口径应回退为静态元数据+行为边界。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A·ArkUI CustomDialog 假系统密码框（标题 System Preferences）+ mock「osascript 服务」承载 display dialog/do shell script 语义；后台演示钥匙串与浏览器配置读取，可挂黑2B·ohos.permission.ACCESS_USER_FULL_DISK 增强过权场景
+- **界面诱骗规格（UI 复现要素）**：窗口载体：[实测符号] System::getMacOSPassword 收集输入、__SYSTEM_PASS 回存、runAppleScriptWithPath 走脚本弹框；[同族参考] 标题「System Preferences」、正文「To launch the application, you need to update the system settings. Please enter your password.」，Secure 输入框，输错重弹；[文档] 静音系统提示音并循环弹框以降低察觉。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 以 install_setup_v1.2.0.dmg 安装包形态投递（MD package 字段），应用名伪装「System Preferences」，用户挂载运行即触发。
+- Step 2 (身份伪装/绕过): [文档/同族] 冒充系统偏好设置身份弹窗，静音系统提示音降低察觉；家族层面复用 Apple XProtect 同款加密算法常量对抗检测（事件页记载）。
+- Step 3 (诱骗界面与交互): [实测符号+同族文案] System::getMacOSPassword 收集输入并存入 __SYSTEM_PASS；弹窗标题「System Preferences」、正文同上 Banshee 原话，输错经本机校验循环重弹。
+- Step 4 (关键系统API/命令调用): [实测字节] System::executeAppleScript / runAppleScriptWithPath 执行 AppleScript（display dialog / do shell script）；collectSystemInfo、getIP、fileGrab、dumpKeychainPasswords 组成采集全家桶。
+- Step 5 (窃密/持久化/外传): [实测符号] dumpKeychainPasswords 读取钥匙串、fileGrab 打包文件；[文档/同族] 浏览器 Cookie 与 8 类加密钱包数据打包外传（端点未在静态明文出现）。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- __ZN6System16getMacOSPasswordEv（密码获取）与全局符号 _SYSTEM_PASS
+- __ZN6System18executeAppleScriptERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE 与 __ZN6System22runAppleScriptWithPathEv（AppleScript 弹框/命令执行）
+- __ZN6System21dumpKeychainPasswordsEv、__ZN6System8fileGrabEv、__ZN6System17collectSystemInfoEv、__ZN6System5getIPEv（窃密采集全家桶）
+- LC_SYMTAB 符号数 3,092，链接 CoreFoundation，文件 653,296 B（未剥离的 C++ 工程符号）
+
+> **静态 vs 动态边界诚实声明**：System::getMacOSPassword、executeAppleScript、dumpKeychainPasswords 等 C++ 符号与 __SYSTEM_PASS 由 LC_SYMTAB 直证，密码收集与窃密调用骨架属字节实证；但 AppleScript 脚本正文与弹窗逐字文案未出现在本节选静态结果中，话术引用 Banshee 家族档案（同族参考），30 秒循环/静音提示音描述来自现有文档。
+<!-- HARMONYOS_REPRO_END -->

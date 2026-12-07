@@ -23,6 +23,8 @@ analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "其他社工投递：文件类型伪装双击执行（模拟『.dmg/图片文档』图标但实体为可执行 Mach-O），无权限弹窗，直接落地并远程拉取二阶段"
 ---
 # [sample] macOS_Revir_FakeImageDMGDropper_b1e52289（OSX.Revir/Imuler伪装图像与DMG文档双载体诱点执行并拉取二阶段后门）
 
@@ -84,3 +86,29 @@ audit_date: 2026-12-07
 - 原 MD 称伪装图像/文档图标与“双载体”，ground_truth 仅证实 `.dmg` 扩展名与 Mach-O 魔数错配（无 koly 尾部、fs_info 为空），图标与诱饵内容无字节证据。
 - 原 MD 未说明二阶段载荷不可见的取证边界；`archive_sha256` 在本批 ground_truth 中无对应核验项。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`其他用户行为诱骗`（细分类型：`rat_loader_dropper`）
+- **对应鸿蒙 PC 模拟目标**：其他社工投递：文件类型伪装双击执行（模拟『.dmg/图片文档』图标但实体为可执行 Mach-O），无权限弹窗，直接落地并远程拉取二阶段
+- **界面诱骗规格（UI 复现要素）**：[实测字节] 无自绘窗口、无文案、无按钮：188,951 字节 i386 Mach-O 被命名为『Revir.dmg』并配文档图标，用户双击即由 Finder 直接执行。[同族参考] Revir/Imuler 变体亦伪装为 .jpg 图片经聊天工具传播，诱导点开。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 压缩包解出名为 Revir.dmg 的文件，诱导用户当作磁盘映像/文档双击。
+- Step 2 (身份伪装/绕过): 扩展名与图标伪装为 DMG，实际为 i386 Mach-O；无代码签名（signed=false、无证书），链接 Cocoa。
+- Step 3 (诱骗界面与交互): 无任何弹窗或授权请求，双击即静默执行，纯文件类型欺骗。
+- Step 4 (关键系统API/命令调用): 仅导入 _system$UNIX2003，通过 system() 执行 shell 命令完成落地与拉起二阶段。
+- Step 5 (窃密/持久化/外传): 向实测 URL hxxp://tarmu[.]narod[.]ru/cdmax 拉取二阶段后门并执行；持久化与窃密细节受符号表精简限制，归为同族参考。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- i386 Mach-O，LC_SYMTAB 45 个符号，仅导入 _system$UNIX2003，链接 Cocoa 框架
+- code_sig signed=false，无 signing_id、无证书、无 entitlements
+- urls 实测提取 hxxp://tarmu[.]narod[.]ru/cdmax
+- 文件 188,951 字节，.dmg 扩展名与 Mach-O 魔数不符（类型伪装实证）
+
+> **静态 vs 动态边界诚实声明**：类型伪装、i386 无签名与远程下载 URL 均由本地字节直接证实；pt_dossier 标注的 TCC_PERM/行为2 在静态 tcc_strings 中无对应证据（i386 老样本），故按静态实证归入纯社工投递，档案映射仅作同族参考。
+<!-- HARMONYOS_REPRO_END -->

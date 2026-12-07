@@ -25,6 +25,8 @@ analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A：ArkUI 假系统密码框配合“密码换二阶段”服务端门控——模拟 pwd 参数提交后服务端才下发二阶段脚本；同族档案另建议补做黑1B WebView/Canvas 自绘变体以覆盖 UTG 空文本盲区"
 ---
 # [sample] MacSync_NativeCurlDynamicPwd_f80ff072（8.9KB极简C原生MacSync加载器：实证/dynamic?txd=&pwd=传密换取二阶段脚本）
 
@@ -87,3 +89,29 @@ audit_date: 2026-12-07
 - 原 MD 的 archive_sha256（a6dff89c…）在 ground_truth 中无对应实算值，无法验证。
 - ground_truth 中未见任何假密码弹窗 UI 明文（如 display dialog / hidden answer），“假密码弹窗”仅由 `| osascript` 管道与 `pwd=%s` 参数间接推断，二阶段 AppleScript 内容不在本地。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A：ArkUI 假系统密码框配合“密码换二阶段”服务端门控——模拟 pwd 参数提交后服务端才下发二阶段脚本；同族档案另建议补做黑1B WebView/Canvas 自绘变体以覆盖 UTG 空文本盲区
+- **界面诱骗规格（UI 复现要素）**：加载器本体 8.9KB、无资源无图标，不自绘 UI，而是借用 `osascript` 拉起系统风格密码框（弹窗归属系统脚本宿主，可信度高）[osascript 字符串实测]；文案为 MacSync 常见“输入 Mac 密码以继续安装/解锁”系统口吻 + 密码输入框 + 确定按钮[同族参考，二阶段脚本服务端下发、本地不可见]；交互要点：密码与机器指纹在同一请求中提交，密码错误时服务端返回失败页/重弹，形成“验证失败请重试”的真实感[同族参考]
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 投递 8.9KB 极简 x86_64 Mach-O（单文件、8936 字节），伪装成安装器/工具，靠体积小与无资源躲过粗粒度扫描。
+- Step 2 (身份伪装/绕过): 二进制未签名（signed=false、无 CodeDirectory signing_id、无 entitlements、无证书），运行后靠 osascript 借用系统脚本进程外观弹出密码框，规避“可疑 App 请求密码”的直觉警觉。
+- Step 3 (诱骗界面与交互): 调 osascript 显示假系统密码对话框，收集用户输入的登录密码；用户确认后进入网络回连。
+- Step 4 (关键系统API/命令调用): `api_symbols` 仅 `_system`，链接 `libcurl.4`；通过 `_system` 执行 osascript/shell，通过 libcurl 访问 C2：先 `hxxps://%s/gate` 上线，再向 `hxxps://%s/dynamic?txd=%s` 提交主机指纹。
+- Step 5 (窃密/持久化/外传): 将密码拼入 `hxxps://%s/dynamic?txd=%s&pwd=%s` 外传，服务端校验通过后以 `osascript` 管道执行下发的二阶段窃密脚本，后续收割浏览器凭据、钥匙串与加密钱包。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- urls：`hxxps://%s/dynamic?txd=%s`、`hxxps://%s/dynamic?txd=%s&pwd=%s`、`hxxps://%s/gate`
+- api_symbols `_system` + frameworks `libcurl.4`（shell/osascript 执行通道与 HTTP 外传通道）
+- high_value_strings `osascript`（原生脚本弹窗调用的二进制证据）
+- code_sig：signed=false、adhoc=false、signing_id 为空、entitlements 与 certs 均为空（未签名裸 Mach-O）
+
+> **静态 vs 动态边界诚实声明**：域名模板拼接方式、pwd 外传参数、osascript 与 libcurl 依赖均为字节实证；但 `%s` 主机名运行时才落地、二阶段脚本由服务端下发无法静态读取，弹窗逐字文案来自同族参考（pt_dossier 为 family_reference_only），故分析深度定为元数据+行为边界。
+<!-- HARMONYOS_REPRO_END -->

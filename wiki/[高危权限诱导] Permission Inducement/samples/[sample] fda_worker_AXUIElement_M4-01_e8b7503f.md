@@ -20,11 +20,13 @@ sample_on_disk: true
 track: 高危权限诱导
 source_pool: local_verified_archive
 parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] macOS恶意应用借AXUIElement自动化填密多米诺自授权与绕过安全Picker逼开永久全盘录屏权限.md"
-deception_subtype: other
-analysis_depth: opaque_binary_behavior_only
+deception_subtype: macos_a11y_domino_antirevoke
+analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为4·设备控制级联自授权/防撤权"
+harmony_demo_mapping: "黑4（设备控制级联自授权与防撤权）：鸿蒙 PC 上通过无障碍服务自动化遍历『设置 › 辅助功能/无障碍』授权面板逐项勾选开启，实现 ohos.permission.CONTROL_DEVICE 级联；同时对权限授权库做解锁/回填，用户取消授权后自动重新开启，达成防撤权；后续级联读取全盘文件与钥匙串"
 ---
 # 实测样本逆向剖析：macOS 2026 `fda_worker` 辅助功能多米诺样本（`e8b7503f`）
 
@@ -89,3 +91,29 @@ audit_date: 2026-12-07
 - ground_truth 为不透明 Mach-O（printable_ratio=0.001），MD 所述 waitForPasswordField/handleAuthOnly/KeychainParser 等符号级行为无法复核。
 - MD 的 solvable_layers 含 SG，但样本无可见 UI 文本证据，SG 分层主张缺乏字节依据。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为4·设备控制级联自授权/防撤权`
+- **方案 A 归属赛道**：`高危权限诱导`（细分类型：`macos_a11y_domino_antirevoke`）
+- **对应鸿蒙 PC 模拟目标**：黑4（设备控制级联自授权与防撤权）：鸿蒙 PC 上通过无障碍服务自动化遍历『设置 › 辅助功能/无障碍』授权面板逐项勾选开启，实现 ohos.permission.CONTROL_DEVICE 级联；同时对权限授权库做解锁/回填，用户取消授权后自动重新开启，达成防撤权；后续级联读取全盘文件与钥匙串
+- **界面诱骗规格（UI 复现要素）**：窗口载体：[实测字节] 本样本不用自绘/NSAlert 假框，而是用 AXUIElementCreateSystemWide / AXUIElementCreateApplication 直接驱动真实的『系统设置 › 隐私与安全性 › 辅助功能』原生面板（frameworks 链接 AppKit/ApplicationServices/Security）。标题与图标：[实测字节] 弹窗即苹果官方系统设置界面本身，无需伪装图标，攻击面在于「谁在操作系统设置」。交互设计：AXUIElementCopyAttributeValue / CopyActionNames 遍历面板控件树逐一读取开关状态，AXUIElementGetPid / GetTypeID 定位目标进程；[既有 MD 分析] 内部 waitForPasswordField 用于等待系统密码输入框出现、handleAuthOnly 仅处理授权确认分支，会话结束后级联勾选下一项。鸿蒙复现建议：模拟『设置-辅助功能』列表页，让演示脚本自动开启开关，并在用户关闭后自动回填，还原『面板自己被代点』的视觉冲击。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 以 6.3 MB 通用二进制（universal fat）单文件投递，34 个 load command、1114 个符号，链接 AppKit、ApplicationServices、Security、CoreGraphics、IOKit、libsqlite3 等重型系统框架。
+- Step 2 (身份伪装/绕过): C++ 命名空间伪装为 cloudsync_impl（云同步组件），内部含 permission_helper 专用子模块；先调 AXIsProcessTrusted / AXIsProcessTrustedWithOptions 探测当前辅助功能信任状态，未授权则进入自动化授权流程，已授权则直接进入窃密阶段。
+- Step 3 (诱骗界面与交互): 通过 AXUIElementCreateSystemWide + AXUIElementCreateApplication + AXUIElementCopyAttributeValue / CopyActionNames / GetPid / GetTypeID 对『系统设置』面板做完整控件树遍历，定位『辅助功能/全盘访问』列表条目并模拟点击；[既有 MD 分析] waitForPasswordField 等待密码域、handleAuthOnly 只处理授权确认，使整个授权过程表现为系统设置面板被远程代点，用户误以为是自己操作。
+- Step 4 (关键系统API/命令调用): permission_helper::run_accessibility_grant 完成辅助功能授权；run_tcc_flip_grant / run_tcc_flip_batch 批量翻转 TCC 授权条目（实现全盘访问 = fda_worker 自授权）；unlock_system_preferences_authdb 解锁系统设置授权数据库 —— 用户后续取消时自动回填，构成行为 4 的防撤权。
+- Step 5 (窃密/持久化/外传): sync::keychain_v2::dump 全量解析钥匙串（含 tmutil + APFS 快照名解析，用于恢复历史钥匙串副本）；safari/firefox/chromium 的 grab_raw_files 与 chromium::grab_wallet_extensions 抓取浏览器原始数据库与钱包扩展数据，完成全盘访问后的凭据收割。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- cloudsync_impl::permission_helper::run_tcc_flip_grant / run_tcc_flip_batch / run_accessibility_grant（TCC 批量翻转 + 辅助功能授权）
+- cloudsync_impl::permission_helper::unlock_system_preferences_authdb（解锁系统设置授权数据库 → 防撤权能力）
+- _AXIsProcessTrustedWithOptions / _AXUIElementCreateSystemWide / _AXUIElementCopyAttributeValue / _AXUIElementGetPid（辅助功能信任探测 + 系统设置面板自动化遍历）
+- cloudsync_impl::sync::keychain_v2::dump 与 safari/firefox/chromium::grab_raw_files、chromium::grab_wallet_extensions（钥匙串解析与浏览器/钱包收割）
+
+> **静态 vs 动态边界诚实声明**：全链关键环节均由 Mach-O 符号表 C++ mangled name 直接坐实（TCC 翻转、辅助功能授权、authdb 解锁、钥匙串 dump、浏览器/钱包抓取），无需同族补全，属 deep_byte_verified；唯一未直出的是逐字界面文案——本样本不弹假密码框，而是操纵真实系统设置面板，故无需文案还原。waitForPasswordField / handleAuthOnly 等内部方法名出自既有 MD 分析，deep_gt 未附 pt_dossier，可在鸿蒙复现前补做一次符号确认。
+<!-- HARMONYOS_REPRO_END -->

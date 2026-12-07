@@ -31,4 +31,3 @@ Moonlock于2026年11月底结合Trend Micro对106个轮换恶意主机名的追�
 - [Threat Actors Abuse Google Ads & claude.ai Shared Chat for AI Developer Tool Malvertising - Trend Micro](https://www.trendmicro.com/en_us/research/26/f/claudeai-shared-chat-abused-in-malvertising.html)
 
 ### 实测在野样本逆向剖析（直接挂载）
-- [[samples/[sample] macOS_AMOS_2026Jan_FakeChatGPTAtlas_DMG_13894d94|[sample] macOS_AMOS_2026Jan_FakeChatGPTAtlas_DMG_13894d94（2026-01-19 AMOS蹭OpenAI智能体浏览器热度仿冒ChatGPT_Atlas.dmg：266KB无公证DMG诱骗右键绕过Gatekeeper并弹密码框窃密）]]（`sha256:13894d9441c7` · 本地实样已落盘）

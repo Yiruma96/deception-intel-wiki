@@ -18,11 +18,13 @@ analyzed_at: 2026-12-07
 wave: overnight-wave-35
 track: 高危权限诱导
 parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] InstallCore与SilverInstaller像素级仿冒苹果原生安装向导并提供右键绕过图示捆绑投毒案.md"
-deception_subtype: other
-analysis_depth: opaque_binary_behavior_only
+deception_subtype: macos_gatekeeper_dmg_bypass
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "Gatekeeper·DMG侧载安装绕过"
+harmony_demo_mapping: "对应鸿蒙 PC『侧载绕过+仿系统安装向导』演示：用 ArkUI 复刻 DMG 挂载窗口（背景图+App 图标+Applications 快捷方式），并复现 Gatekeeper『右键打开/仍要打开』的绕过话术；鸿蒙侧等价防线是外部来源应用安装与纯净模式拦截，Playbook 诱导用户关闭纯净模式或允许未知来源以侧载 HAP 来对应；侧载后弹出仿系统对话框诱导授权（行为2/3 的鸿蒙等价：敏感 ohos.permission 弹窗 + openPermissionOnSetting 跳转）。"
 ---
 # [sample] macOS_ViaCrackSite_ApplicationV11_DMG_08ff8a65（2024-02-14 盗版破解站投毒application_v1.1.dmg实样：662KB无公证通用安装镜像诱导绕过拦截投放窃密木马）
 
@@ -83,3 +85,29 @@ audit_date: 2026-12-07
 - 文件首 8 字节为 fd377a585a000000（XZ 容器特征魔数），与解析器报告的 UDIF(0x2)+LZFSE(0x80000008) 组合并存，提示封装链路存在异常或非标准头部，需在报告中显式标注该取证边界。
 - 体积 661,658 字节与 SHA-256 08ff8a65… 均与原 MD 一致，样本同一性成立，但不足以支撑行为定性。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`Gatekeeper·DMG侧载安装绕过`
+- **方案 A 归属赛道**：`高危权限诱导`（细分类型：`macos_gatekeeper_dmg_bypass`）
+- **对应鸿蒙 PC 模拟目标**：对应鸿蒙 PC『侧载绕过+仿系统安装向导』演示：用 ArkUI 复刻 DMG 挂载窗口（背景图+App 图标+Applications 快捷方式），并复现 Gatekeeper『右键打开/仍要打开』的绕过话术；鸿蒙侧等价防线是外部来源应用安装与纯净模式拦截，Playbook 诱导用户关闭纯净模式或允许未知来源以侧载 HAP 来对应；侧载后弹出仿系统对话框诱导授权（行为2/3 的鸿蒙等价：敏感 ohos.permission 弹窗 + openPermissionOnSetting 跳转）。
+- **界面诱骗规格（UI 复现要素）**：窗口载体：DMG 挂载后的 Finder 安装窗口，含背景图（has_bg_image=true，[实测字节]），典型『拖入 Applications』布局（[实测字节] 仅证实背景图存在，具体布局属 DMG 通用范式推断）。[同族参考] 父事件为像素级仿 Apple 原生安装向导：居中 App 图标、向下箭头、Applications 文件夹快捷方式、右下『继续/安装』高亮按钮，并附右键→『打开』→『仍要打开』的 Gatekeeper 绕过图示与文案；破解站下载页以『application_v1.1 破解版』名义诱导。安装后如弹 osascript 对话框（字符串实测存在，内容未提取），可仿系统权限/管理员确认样式；逐字文案须动态沙箱抓取后定稿，不得按本报告臆造。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口)：2024-02-14 盗版破解站以『破解应用』名义分发 662KB 的 application_v1.1.dmg（sha256 08ff8a65…70c4，archive e9b16813…d238b），来源 MalwareBazaar_MacLocal；DMG 可正常解包（decompressed_bytes=3,228,160，含 3 个内层 Mach-O）[实测]。
+- Step 2 (身份伪装/绕过)：内层 App 为 adhoc 临时签名（signed=true、adhoc=true、certs=[]、entitlements=[]），无公证身份，双击必然触发 Gatekeeper『无法验证开发者』拦截；按父事件同族手法，投放页/安装向导提供右键『打开』→『仍要打开』的绕过图示，引导用户手动放行 [绕过动作属同族参考，签名事实为实测]。
+- Step 3 (诱骗界面与交互)：挂载 DMG 后显示带背景图的 Finder 安装窗口（has_bg_image=true [实测]），以拖拽安装范式引导将 App 放入『应用程序』；[同族参考] 父事件为像素级仿冒 Apple 原生安装向导，配合破解站页面营造『正版安装』观感，并利用用户已主动绕过 Gatekeeper 的心理惯性继续点按。
+- Step 4 (关键系统API/命令调用)：内层 Mach-O（x86_64×2+arm64）导入 _system 与 __ZNSt3__120__throw_system_errorEiPKc，字符串表含『osascript』[实测]，具备调用 shell 与 AppleScript 弹出系统级对话框/执行命令的能力；因无任何 Entitlements，无法绕过 TCC 静默读取保护数据，后续需借 osascript 对话框或安装向导诱导用户授予权限/输入凭据 [脚本内容未静态提取，机制为同族参考]。
+- Step 5 (窃密/持久化/外传)：静态明文未见 C2——urls 仅为 Adobe XMP 命名空间（hxxp://ns[.]adobe[.]com/…、hxxp://purl[.]org/…）[实测]；按 MD 标题与父事件定性为盗版站投放的窃密木马（InstallCore/SilverInstaller 同族），后续链为安装后窃取浏览器数据/钥匙串并外传 [同族参考]；该环节为 LZFSE/载荷内部未解包造成的静态盲区，需动态沙箱回放补全后才能写入鸿蒙 PC Benchmark 的 Step 5。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- 代码签名：signed=true、adhoc=true、signing_id=AppleApp-55554944921dafde5e6e3433bfff0bff1a247c0b、certs=[]、entitlements=[]（无公证/无权限声明）
+- 内层 Mach-O LC_SYMTAB 导入符号：_system 与 __ZNSt3__120__throw_system_errorEiPKc（sym_count 339/340）
+- 字符串表双处命中：high_value_strings 与 dmg_strings 均含『osascript』
+- DMG 结构：status=ok、decompressed_bytes=3,228,160、has_bg_image=true、内层 3 个 Mach-O（x86_64×2+arm64）；urls 仅 Adobe XMP 命名空间，无 C2
+
+> **静态 vs 动态边界诚实声明**：外层 DMG 结构、内层符号表与签名信息均为本地字节静态实测（adhoc 签名、_system/osascript 符号、背景图、三架构切片）；但安装向导/弹窗逐字文案、osascript 脚本内容及窃密外传 C2 因 LZFSE 压缩与载荷内部未解包无法纯静态还原（attack_surface 标注 lzfse_compressed_dmg / payload_interior_unverified），相关 UI 与后续行为链已标注[同族参考]，需动态沙箱补全（pt_dossier MB-c090 映射『行为2·过权索取/绕过』，该字段文本截断，仅作同族定性参考）。
+<!-- HARMONYOS_REPRO_END -->

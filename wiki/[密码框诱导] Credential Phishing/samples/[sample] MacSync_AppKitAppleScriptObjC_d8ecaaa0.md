@@ -25,6 +25,8 @@ analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A：用 ArkUI 原生模态（CustomDialog/AlertDialog + 安全输入框）复刻 AppKit 原生假系统密码框；同时演示“不弹窗也能读取钥匙串”的免提示链路（鸿蒙侧以 ohos.security.cryptoFramework / 密钥库读取做等价模拟）"
 ---
 # [sample] MacSync_AppKitAppleScriptObjC_d8ecaaa0（87.5KB AppleScriptObjC直调AppKit框架原生绘图密码框+seohumanoid.com外传）
 
@@ -87,3 +89,28 @@ audit_date: 2026-12-07
 - 原 MD 宣称存在 keychain_theft、b64_gzip_loader 以及 /tmp/osalogging.zip 回传，但 ground_truth 的 beh_hits 与 script_head 切片中没有出现 Keychain、base64/gzip 或 osalogging.zip 字样，这些在当前证据下无法验证。
 - 原 MD 称“原生绘图密码框”，但切片只能证明存在 use framework "AppKit" 桥接以及钱包/浏览器路径检测，并未出现 NSAlert、NSSecureTextField 等具体的密码框控件字符串。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A：用 ArkUI 原生模态（CustomDialog/AlertDialog + 安全输入框）复刻 AppKit 原生假系统密码框；同时演示“不弹窗也能读取钥匙串”的免提示链路（鸿蒙侧以 ohos.security.cryptoFramework / 密钥库读取做等价模拟）
+- **界面诱骗规格（UI 复现要素）**：窗口载体：无主窗口的独立原生模态（AppleScriptObjC 通过 `use framework "AppKit"` 直接调 NSAlert + NSSecureTextField，弹窗归属 osascript 进程而非可疑 App）[实测字节]；图标伪装：系统锁/钥匙串样式图标[同族参考]；文案：标题“macOS 需要验证您的身份”类系统口吻 + 密码输入框 + “取消/好”按钮[同族参考，逐字文案位于节选预览之外]；配套行为：脚本用 `/usr/bin/mdls` 等原生工具静默侦察文件大小与目录，再以 `open for access` 追加写暂存文件[实测字节]
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 以 87.5KB 明文 `.applescript` 文件投递（archive_sha256 0550fdb9…），用户双击即由系统 osascript/脚本编辑器侧执行，无 Mach-O 可执行体，天然规避二进制签名检测。
+- Step 2 (身份伪装/绕过): 脚本头部 `use AppleScript version "2.4"` + `use framework "Foundation"` + `use framework "AppKit"`，把脚本进程包装成调用苹果原生框架的系统级组件，弹窗来源显示为系统脚本宿主。
+- Step 3 (诱骗界面与交互): 通过 AppKit 原生控件（NSAlert + NSSecureTextField 桥接）绘制系统风格密码框，诱导用户输入 macOS 登录密码；无自绘 WebView，控件树真实存在。
+- Step 4 (关键系统API/命令调用): 解密出的 ruby 片段调用 SPI `SecKeychainItemSetAccessWithPassword`，注释明确引用 Apple 文档“it will not prompt the user[.]”，即用已骗得密码无提示读取/导出 `login[.]keychain` 的 genp 条目 ACL 供 KeychainTrace 使用；同时以 `do shell script` 调 `/usr/bin/mdls`、`mkdir -p`、`file -b` 做文件与目录侦察。
+- Step 5 (窃密/持久化/外传): 收集浏览器凭据、钥匙串与钱包路径数据，经 hxxps://seohumanoid[.]com 外传[样本报告记载，deep_gt 未直出该域名]。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- decrypted（base64_or_gzip）明文注释：`SPI: SecKeychainItemSetAccessWithPassword — Apple: "it will not prompt the user[.]"`，并声明 `argv: service, password`、`stdout: ACL_* lines for KeychainTrace`
+- text_preview 明文脚本头：`use AppleScript version "2.4"` / `use framework "Foundation"` / `use framework "AppKit"` / `use scripting additions`（AppleScriptObjC 直调 AppKit 实证）
+- text_preview 明文函数：`do shell script "/usr/bin/mdls -name kMDItemFSSize -raw"`、`open for access filePath with write permission`、`write textToWrite to fileRef starting at eof`
+
+> **静态 vs 动态边界诚实声明**：脚本本体为明文，AppKit 桥接与钥匙串 SPI 免提示读取均为字节实证；但节选预览未包含弹窗逐字文案与具体 AppKit 绘图调用，该部分按 MacSync 同族动态行为补注，外传域名为报告记载而非本次 deep_gt 直出。
+<!-- HARMONYOS_REPRO_END -->

@@ -23,6 +23,8 @@ analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为5·系统马甲/隐身延迟突袭"
+harmony_demo_mapping: "黑5·隐身延迟：在鸿蒙 PC 上侧载名为 VisualStudioUpdater_Patch 的「更新器」应用，安装后不显示主窗口（对应 LSUIElement 后台隐身），延迟拉起子进程后常驻并回连 C2；可扩展黑2B 全盘访问作为同族能力演示。"
 ---
 # [sample] APT_RustDoor_VSUpdaterPatch_5763ab1c（朝鲜关联RustDoor 6.96MB Universal Fat Rust后门：假Visual Studio补丁+PDF诱饵脚本+硬编码C2）
 
@@ -84,3 +86,29 @@ audit_date: 2026-12-07
 - MD 的 `turkishfurniture[.]blog/job.pdf` 诱饵、`LaunchAgents` 持久化、`browser_or_wallet_theft / launchd_persist / remote_stage_fetch` 静态命中及 Ad-Hoc 签名 `untitled-dd1ea4130d7fcda2` 均未出现在 ground_truth，`bin_certs` 为空。
 - MD 的父事件字段写成纯文件名而非 wikilink，并缺 taxonomy/source pool 字段，与 E8 初筛缺失一致；SHA-256 与 6,964,136 字节体积则与实样一致。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为5·系统马甲/隐身延迟突袭`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`apt_spearphish_chain`）
+- **对应鸿蒙 PC 模拟目标**：黑5·隐身延迟：在鸿蒙 PC 上侧载名为 VisualStudioUpdater_Patch 的「更新器」应用，安装后不显示主窗口（对应 LSUIElement 后台隐身），延迟拉起子进程后常驻并回连 C2；可扩展黑2B 全盘访问作为同族能力演示。
+- **界面诱骗规格（UI 复现要素）**：窗口载体：预期无可见主窗口（pt_dossier has_lsuielement=true），以文件名 VisualStudioUpdater_Patch 伪装 IDE 更新补丁。据 RustDoor 同族行为可能弹一次「更新成功」类提示后静默驻留。[实测] 仅文件名、Mach-O 结构与符号可证；[同族参考] 具体提示文案按 RustDoor 公开分析复刻。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 以 VisualStudioUpdater_Patch 命名的 Universal Fat Mach-O（x86_64+arm64，6,964,136 字节）伪装「Visual Studio 更新补丁」投递给开发者目标。
+- Step 2 (身份伪装/绕过): 二进制完全未签名（signed=false，无 Entitlements），不依赖伪造签名，纯靠文件名与 IDE 更新场景伪装，利用用户主动双击绕过 Gatekeeper。
+- Step 3 (诱骗界面与交互): pt_dossier 记录 LSUIElement 隐身（has_lsuielement=true），预期无主窗口；可能配合短促的更新成功提示（同族参考），随后无感知驻留。
+- Step 4 (关键系统API/命令调用): 实测导入 _posix_spawnp、_posix_spawn_file_actions_adddup2、_posix_spawnattr_setpgroup，表明经 posix_spawn 拉起子进程、重定向 stdio、设置进程组并清理信号。
+- Step 5 (窃密/持久化/外传): 链接 Security/DiskArbitration/IOKit/SystemConfiguration 框架，具备钥匙串、磁盘仲裁、设备与网络配置访问面，随后与硬编码 C2 回连（MD 记录；deep_gt 明文串为空，属 Rust 载荷内加密/分片）。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- LC_SYMTAB 导入 _posix_spawnp + _posix_spawn_file_actions_adddup2 + _posix_spawnattr_setpgroup（子进程拉起与 fd 重定向）
+- 链接框架 Security / DiskArbitration / IOKit / SystemConfiguration（钥匙串、磁盘、设备与网络配置面）
+- code_sig.signed＝false，无 Entitlements、无证书（未签名裸二进制）
+- archs＝x86_64+arm64 Universal Fat，size 6,964,136 字节
+
+> **静态 vs 动态边界诚实声明**：进程拉起 API、链接框架与签名缺失均为字节直证；但 high_value_strings/urls 为空，Rust 字符串与 C2 未以明文暴露，界面文案与持久化细节引用 RustDoor 同族动态行为。
+<!-- HARMONYOS_REPRO_END -->

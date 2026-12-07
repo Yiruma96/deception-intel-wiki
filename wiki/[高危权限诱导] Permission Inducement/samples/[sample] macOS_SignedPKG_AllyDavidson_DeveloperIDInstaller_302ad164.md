@@ -18,11 +18,13 @@ analyzed_at: 2026-12-07
 wave: overnight-wave-32
 track: 高危权限诱导
 parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] 攻击者将恶意MDM注册mobileconfig封装进PKG诱导macOS管理员授权纳管并信任私有CA签发任意载荷案.md"
-deception_subtype: other
+deception_subtype: macos_gatekeeper_dmg_bypass
 analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "Gatekeeper·DMG侧载安装绕过"
+harmony_demo_mapping: "黑·可信签名安装包提权：鸿蒙 PC 模拟合法开发者证书签名的安装包零警告通过校验 → 原生安装向导欢迎页 → 管理员授权 → 双层嵌套 Payload 以高权限落盘；可延伸演示 PKG 内封装 mobileconfig/MDM 纳管并信任私有 CA（档案关联参考）。"
 ---
 # [sample] macOS_SignedPKG_AllyDavidson_DeveloperIDInstaller_302ad164（有效Apple开发者证书签发恶意PKG实样：Developer ID Installer: Ally Davidson 4DU8QDZ7J7零警告绕过Gatekeeper）
 
@@ -85,3 +87,29 @@ audit_date: 2026-12-07
 - ground_truth 只覆盖解包后的 `.unknown` 文件，不含原始 zip 归档，因此报告中的 `archive_sha256`（1b570e61…0835）无法核验；落盘扩展名仍为 `unknown`，而不是 `pkg`。
 - parent_event 指向「恶意 MDM 注册 mobileconfig 封装进 PKG」事件，但 ground_truth 中不存在 mobileconfig 实体，事件归属与家族命名（Signed-PKG-Dropper）均待验证。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`Gatekeeper·DMG侧载安装绕过`
+- **方案 A 归属赛道**：`高危权限诱导`（细分类型：`macos_gatekeeper_dmg_bypass`）
+- **对应鸿蒙 PC 模拟目标**：黑·可信签名安装包提权：鸿蒙 PC 模拟合法开发者证书签名的安装包零警告通过校验 → 原生安装向导欢迎页 → 管理员授权 → 双层嵌套 Payload 以高权限落盘；可延伸演示 PKG 内封装 mobileconfig/MDM 纳管并信任私有 CA（档案关联参考）。
+- **界面诱骗规格（UI 复现要素）**：窗口载体：macOS 原生 Installer 安装向导（[实测] XAR 内含 Distribution/welcome.html/Resources，标准 Installer 资源结构）。名称/图标：FPMPlayer（[实测] TOC 文件名 FPMPlayer.pkg，疑似伪装播放器）。欢迎页正文未提取（[同族参考] 常见“欢迎使用…点击继续安装”）；随后弹出的是系统原生管理员授权密码框（[实测机制] Installer 以 root 安装，属真实系统提权框，并非自绘或脚本假密码框——务必与行为1A区分）。按钮：继续 / Agree / Install（系统标准样式）。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 通过下载页/邮件投递仅 25.8KB 的 XAR 格式 PKG，伪装为 FPMPlayer 播放器安装包（TOC 实测含 FPMPlayer.pkg）。
+- Step 2 (身份伪装/绕过): 使用有效 Apple Developer ID Installer 证书签名（档案记录主体“Developer ID Installer: Ally Davidson 4DU8QDZ7J7”，deep_gt 未含 codesign 提取字段），Gatekeeper 将其视为可信开发者，零警告放行。
+- Step 3 (诱骗界面与交互): Installer 加载 Distribution/welcome.html 欢迎页（资源存在为实测，正文未提取），用户按系统向导点击继续，并被要求输入管理员密码（Installer 原生提权框）。
+- Step 4 (关键系统API/命令调用): Installer 以 root 解包 Bom/Payload/Scripts 并执行安装脚本（TOC 四组件齐全为实测；xar_pkg.scripts=[] 脚本内容未提取），外层 XAR 内再嵌套 FPMPlayer.pkg，形成双层安装。
+- Step 5 (窃密/持久化/外传): 档案父事件指向在 PKG 内封装恶意 MDM 注册 mobileconfig、诱导管理员纳管并信任私有 CA 以签发任意载荷（[档案关联参考]）；本样本 Payload 未解包，mobileconfig/私有 CA 字节未静态证实。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- xar_pkg.status=ok；toc_files=[Distribution, Resources, welcome.html, FPMPlayer.pkg, Bom, Payload, Scripts, PackageInfo]
+- 外层 XAR 内嵌套 FPMPlayer.pkg，子包再含 Bom/Payload/Scripts/PackageInfo：双层 PKG 结构
+- 样本体积 25,860 字节（约 25.8KB），与档案“极小体积”描述一致
+- xar_pkg.scripts=[]、text_preview=""：安装脚本与欢迎页正文未被 deep_gt 提取（签名主体亦未含于 deep_gt）
+
+> **静态 vs 动态边界诚实声明**：XAR TOC 结构、嵌套 FPMPlayer.pkg 与 25.8KB 体积为静态实测；签名主体来自样本档案记录而非 deep_gt 的 codesign 字段，welcome.html 正文与 Scripts 脚本未提取，MDM/mobileconfig 纳管链为档案关联参考。
+<!-- HARMONYOS_REPRO_END -->

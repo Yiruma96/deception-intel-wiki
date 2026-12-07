@@ -23,6 +23,8 @@ analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "APT多阶段侧载冒充演练（黑5·身份伪装 + APT链）：用ArkUI/ArkWeb构建『商业协同讨论文档』外壳App（等价Tauri+WKWebView），复用合法企业签名证书冒充正规厂商（等价TANGENT TECHNOLOGIES / Team 4JD8PRGDX9）；脚本执行以ohos.ability/childProcess等价NSAppleScript+osascript；剪贴板用@ohos.pasteboard等价NSPasteboard；凭据读取用@ohos.security.asset等价SecKeychainItem；启动后以等价SCNetworkReachability做网络探测再回连C2拉二阶段。"
 ---
 # [sample] APT_Lazarus_RustyAttr_ValidDevID_TauriXattr_176e8a5a（朝鲜Lazarus RustyAttr重磅实样：持有合法企业Apple开发者签名TANGENT TECHNOLOGIES 4JD8PRGDX9+Tauri/Rust伪造商业协同讨论文档+osascript/Keychain/钱包）
 
@@ -85,3 +87,29 @@ audit_date: 2026-12-07
 - MD 声称静态命中 osascript、keychain、wallet 及 Rust Cargo 痕迹（core-foundation-0.9.4、ipnet-2.9.0），但 ground_truth 的 bin_beh 仅有 Security[.]framework 一条，无对应字符串证据。
 - MD 声称通过 xattr 扩展属性隐藏恶意脚本、诱饵名为「Discussion Points for Synergy Exploration」，ground_truth 仅见 AwesomeTemplate 单文件实体，未提供 xattr 或 .app Bundle 结构证据。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`apt_spearphish_chain`）
+- **对应鸿蒙 PC 模拟目标**：APT多阶段侧载冒充演练（黑5·身份伪装 + APT链）：用ArkUI/ArkWeb构建『商业协同讨论文档』外壳App（等价Tauri+WKWebView），复用合法企业签名证书冒充正规厂商（等价TANGENT TECHNOLOGIES / Team 4JD8PRGDX9）；脚本执行以ohos.ability/childProcess等价NSAppleScript+osascript；剪贴板用@ohos.pasteboard等价NSPasteboard；凭据读取用@ohos.security.asset等价SecKeychainItem；启动后以等价SCNetworkReachability做网络探测再回连C2拉二阶段。
+- **界面诱骗规格（UI 复现要素）**：[实测字节]窗口载体：Rust/Tauri应用，Mach-O直接链接AppKit+WebKit（框架列表实测），即原生窗口内嵌WebView渲染的文档外观界面，非原生NSAlert/密码框。[实测字节]应用带合法企业Apple开发者签名（TANGENT TECHNOLOGIES，Team 4JD8PRGDX9），对外呈现为可信厂商发布的文档工具。[同族参考]Lazarus RustyAttr/KandyKorn同族以『商业协同讨论文档/会议纪要』为标题伪装：单窗口文档编辑器式布局，含『打开文档/继续查看/查看批注』类按钮，无密码输入框；诱导用户双击运行并点击文档入口后静默执行脚本。具体标题与逐字文案本次静态节选未直出，复现时以『文档协作』语义为准并需回样本Web前端资源二次提取校准。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 以Tauri/Rust打包的macOS .app（解包内层文件AwesomeTemplate，x86_64 Mach-O，约20.4MB体积膨胀载荷）作为『商业协同讨论文档』定向投递（邮件/即时通讯），图标与文件名伪装成普通办公文档应用。
+- Step 2 (身份伪装/绕过): 应用持有合法企业Apple开发者ID签名（TANGENT TECHNOLOGIES，Team 4JD8PRGDX9），借签名/公证信任降低Gatekeeper拦截；Tauri外壳+WebKit渲染正规厂商文档工具外观。[同族/推断]文件名中的TauriXattr提示其可能配合扩展属性(xattr)处理以规避『来自互联网』隔离标记，此点需动态验证。
+- Step 3 (诱骗界面与交互): WebView内渲染伪造的商业协同讨论文档/会议纪要页面，诱导用户『打开文档/继续查看批注』；全程无假密码框，核心诱骗点为『这是一份需要打开的业务文档』[同族参考]。
+- Step 4 (关键系统API/命令调用): 通过objc2绑定调用NSAppleScript执行osascript脚本；用NSPasteboard clearContents/writeObjects读写系统剪贴板（可作标记/注入）；用SCNetworkReachability+SCNetworkService做网络可达性探测后回连配置的C2 [能力由符号表证实，脚本正文与C2地址未静态直出]。
+- Step 5 (窃密/持久化/外传): 经security_framework SecKeychainItem读取钥匙串凭据，结合家族已知的浏览器/加密钱包数据收集目标打包外传；Lazarus家族常见LaunchAgent持久化与后续载荷下发 [同族动态行为参考].
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- Mach-O x86_64，31条加载命令、25,682个符号，导入`_OBJC_CLASS_$_NSAppleScript`及`objc2_app_kit`生成的Rust绑定 → 具备调用AppleScript/osascript的代码路径
+- `_NSPasteboardTypeString`与`objc2_app_kit::__NSPasteboard`的`clearContents`/`writeObjects`绑定符号 → 可清空并写入系统剪贴板
+- Rust `security_framework::os::macos::keychain_item::SecKeychainItem`的Drop实现符号 → 运行时必访问Keychain条目
+- `system_configuration::network_configuration::SCNetworkService`/`SCNetworkInterface`与`SCNetworkReachability`绑定符号，且链接SystemConfiguration/Security/WebKit框架 → 网络配置探测与外联能力
+
+> **静态 vs 动态边界诚实声明**：Mach-O符号表、导入API与框架链接（NSAppleScript/剪贴板/Keychain/网络可达性）均由deep_gt字节级证实；但伪造文档界面的逐字文案、osascript脚本正文、二阶段载荷与C2端点因本次静态节选未提供对应字符串/解密结果而无法纯静态还原，故UI细节与后续窃密外传链明确标注为[同族动态行为参考]，未冒充为静态字节直出。
+<!-- HARMONYOS_REPRO_END -->

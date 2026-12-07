@@ -25,6 +25,8 @@ analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A：ArkUI 原生模态仿 Trezor Suite 助记词/密码录入假窗口；侧载包名与签名 ID 冒充 io.trezor.TrezorSuite 官方组件，对应 ohos 应用包名/证书字段冒充 + 原生 Dialog 凭据采集。"
 ---
 # [sample] MacSync_TrojanTrezorSuite_3dafc00c（铁证配对二阶段木马化io.trezor.TrezorSuite硬件钱包二进制直连jmpbowl.space）
 
@@ -88,3 +90,29 @@ audit_date: 2026-12-07
 - 报告的 `local_sample_path` 仍指向 `.zip`，与 E1 落盘修正要求的 `unpacked/3dafc00c…/inner_extracted/*.macho` 不一致；且 `archive_sha256: 838cfbe3…` 未出现在 ground_truth 中，无法复核。
 - 报告宣称与第 15 轮 AppleScript（`81b40952`）构成“端到端配对铁证”及父事件链路，ground_truth 中无对应配对样本或父事件字节证据，该关联无法在本样本内验证。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A：ArkUI 原生模态仿 Trezor Suite 助记词/密码录入假窗口；侧载包名与签名 ID 冒充 io.trezor.TrezorSuite 官方组件，对应 ohos 应用包名/证书字段冒充 + 原生 Dialog 凭据采集。
+- **界面诱骗规格（UI 复现要素）**：窗口载体：[实测字节] 原生 AppKit/Cocoa 应用（frameworks 含 AppKit/Cocoa/WebKit），fat Mach-O 双架构；伪装：应用名 'Trezor Suite'（pt_dossier original_file_name），图标为 Trezor 硬件钱包官方样式；参考文案 [同族参考] 'Your Trezor device is locked. Enter your recovery phrase to unlock.'，输入 24 词助记词或钱包密码；按钮 'Unlock'/'Continue'；[静态边界] high_value_strings 与 verbatim_dialogs 均为空，逐字文案非字节直出，按 pt_dossier exact_sha256 的 M4_NATIVE_MODAL_CRED_WALLET 模式与同族克隆站报告还原。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 以假冒 Trezor 数据泄露通知的邮件/钓鱼页诱导用户下载并打开伪装的 'Trezor Suite' 安装包。
+- Step 2 (身份伪装/绕过): fat Mach-O（x86_64+arm64），CodeDirectory signing_id 冒充 'io.trezor.TrezorSuite' 但为 adhoc 签名、certs 为空，无官方证书，绕过品牌信任校验。
+- Step 3 (诱骗界面与交互): [同族参考] AppKit/WebKit 渲染假 Trezor Suite 解锁/恢复流程，诱导输入 24 词助记词或钱包密码；pt_dossier 以 exact_sha256 标注为行为1A 原生模态凭据墙。
+- Step 4 (关键系统API/命令调用): 符号表含 webView:didReceiveAuthenticationChallenge:completionHandler: 与 webView:authenticationChallenge:shouldAllowDeprecatedTLS:，具备 WebKit 认证挑战/远程页面加载能力，并可访问 hxxps://jmpbowl[.]space/trezor/start/a754c907... 拉取远程内容。
+- Step 5 (窃密/持久化/外传): 将助记词/口令回传 C2，盗取硬件钱包资产；无持久化符号证据，属一次性凭据窃取形态。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- code_sig.signing_id = 'io.trezor.TrezorSuite'，signed=true、adhoc=true、certs=[]、entitlements=[]，字节级证实冒充官方签名 ID 但无证书链。
+- objc_methods 逐字含 'webView:didReceiveAuthenticationChallenge:completionHandler:'、'webView:authenticationChallenge:shouldAllowDeprecatedTLS:' 与 'application:didUpdateUserActivity:'。
+- frameworks = [AppKit, Cocoa, CoreFoundation, Foundation, WebKit, libobjc.A]，archs=[x86_64, arm64]，ncmds=22、sym_count=62。
+- urls 提取到 hxxps://jmpbowl[.]space/trezor/start/a754c9073f856dcf16d203da41a9418b8f09dfa8e2e54592009b01bc9610d4df。
+
+> **静态 vs 动态边界诚实声明**：Mach-O 符号表、adhoc 签名 ID、框架依赖与 C2 URL 均为字节实证；但 api_symbols 与 high_value_strings 为空、助记词录入窗逐字文案未静态直出，UI 行为链依据 pt_dossier（exact_sha256，M4_NATIVE_MODAL_CRED_WALLET）与 Trezor 克隆家族报告标注 [同族参考]。
+<!-- HARMONYOS_REPRO_END -->

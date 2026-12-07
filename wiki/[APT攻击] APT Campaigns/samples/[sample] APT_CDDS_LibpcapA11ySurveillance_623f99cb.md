@@ -20,11 +20,13 @@ updated: 2026-12-06
 track: APT攻击
 source_pool: live_malwarebazaar
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT28 OSX.Komplex与定向监控CDDS及CallMe针对macOS外交与社会活动人士的间谍行动.md"
-deception_subtype: other
+deception_subtype: apt_spearphish_chain
 analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为4·设备控制级联自授权/防撤权"
+harmony_demo_mapping: "鸿蒙 PC 模拟目标：黑4 级联提权——连续申请 ohos.permission.CUSTOM_SCREEN_RECORDING + ohos.permission.HOOK_KEY_EVENT + ohos.permission.ACCESS_USER_FULL_DISK，并演示「权限开关被强制改写/防撤权」（对应 launchctl unload -w / load -w 覆盖 disabled 状态）；后台服务名伪装为 com.UserAgent.va（对应 com[.]UserAgent[.]va[.]plist）。"
 ---
 # [sample] APT_CDDS_LibpcapA11ySurveillance_623f99cb（定向macOS监控框架集成libpcap抓包+辅助功能+屏幕击键采集）
 
@@ -88,3 +90,29 @@ audit_date: 2026-12-07
 - 原报告表头写归档体积 4,675,001 字节，实测核心载荷 CDDS/client 为 2,816,772 字节，归档与内层载荷体积口径混用；archive_sha256 537d…7085 在 ground_truth 中无法验证。
 - E1 元数据将扩展名记为 zip，实测 magic 为 cffaedfe（x86_64 Mach-O），文件类型标注不一致。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为4·设备控制级联自授权/防撤权`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`apt_spearphish_chain`）
+- **对应鸿蒙 PC 模拟目标**：鸿蒙 PC 模拟目标：黑4 级联提权——连续申请 ohos.permission.CUSTOM_SCREEN_RECORDING + ohos.permission.HOOK_KEY_EVENT + ohos.permission.ACCESS_USER_FULL_DISK，并演示「权限开关被强制改写/防撤权」（对应 launchctl unload -w / load -w 覆盖 disabled 状态）；后台服务名伪装为 com.UserAgent.va（对应 com[.]UserAgent[.]va[.]plist）。
+- **界面诱骗规格（UI 复现要素）**：无自绘诱骗窗口。[实测字节] 一串 909 个符号中未见 NSAlert/osascript 明文，sanitized_dialogs 与 tcc_strings 均为空；可实测的「伪装」仅限 LaunchAgent plist 名 com[.]UserAgent[.]va[.]plist 冒充系统 UserAgent 服务。[同族参考] 按 Objective-See 公开分析，CDDS 依赖 macOS 原生辅助功能授权弹窗（用户看到的系统弹窗即诱骗载体）+ 跳转系统设置的引导文案来拿到屏幕/击键权限；复现时可做「录制屏幕与键盘以便同步」的引导页，但需标注为同族参考而非字节直出。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): APT 定向投放 2.8MB x86_64 单文件 implant（909 符号、未签名），与 CDDS 监控框架配套的 client 端。
+- Step 2 (身份伪装/绕过): 注册 LaunchAgent 并命名为 com[.]UserAgent[.]va[.]plist，冒充系统 UserAgent 服务；用 launchctl unload -w 与 launchctl load -w 强制覆盖 disabled 状态，实现防撤权式自启。
+- Step 3 (诱骗界面与交互): 无独立 UI，借用系统原生授权弹窗与「系统设置」跳转完成权限获取（[同族参考]，静态未见 PWD_DIALOG 原文）。
+- Step 4 (关键系统API/命令调用): _system 执行命令；pthread_mutex 系列保障多线程采集同步；集成 libpcap 抓包，并做屏幕截图与击键采集（MD/公开分析）。
+- Step 5 (窃密/持久化/外传): 采集屏幕、击键、网络流量后经自研客户端-服务端协议回传（静态 urls=[]）；通过 LaunchAgent 常驻实现长期监控。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- 高价值字符串 launchctl unload -w 与 launchctl load -w（强制覆盖 disabled 状态，防撤权式重载）
+- 持久化路径 Library/LaunchAgents/com[.]UserAgent[.]va[.]plist（伪装系统 UserAgent 服务）
+- Mach-O 导入符号 _system 与 _pthread_mutexattr_init/_pthread_mutexattr_settype（命令执行与多线程采集）
+- x86_64、909 个符号、code_sig.signed=false（未签名、无 Entitlements、无证书）
+
+> **静态 vs 动态边界诚实声明**：_system 命令执行、launchctl -w 防撤权与 com[.]UserAgent[.]va[.]plist 伪装为字节级实证；但 page-tagger 档案标注的 PWD_DIALOG/A11Y_DOMINO 在本次静态中无对应明文（sanitized_dialogs 与 tcc_strings 均为空），辅助功能/密码框环节只能按 Objective-See 公开分析作同族参考。
+<!-- HARMONYOS_REPRO_END -->

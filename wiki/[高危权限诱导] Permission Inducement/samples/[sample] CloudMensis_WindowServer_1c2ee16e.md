@@ -15,7 +15,7 @@ platform: macOS
 source_pool: local_objective_see
 parent_page: "wiki/[高危权限诱导] Permission Inducement/[APT] CloudMensis伪装macOS系统WindowServer探测十五项TCC隐私权限并持续截屏键盘监听.md"
 parent_event: "wiki/[高危权限诱导] Permission Inducement/[APT] CloudMensis伪装macOS系统WindowServer探测十五项TCC隐私权限并持续截屏键盘监听.md"
-deception_subtype: other
+deception_subtype: macos_tcc_permission_abuse
 attack_surface: ["macOS_persistence_masquerade", "cloud_storage_exfiltration", "shell_script_execution"]
 coercion_mechanisms: ["spoofed_apple_system_identity"]
 evasion_techniques: ["xattr_quarantine_clear", "apple_named_launch_agents", "legitimate_cloud_c2"]
@@ -23,6 +23,8 @@ solvable_layers: ["SG", "HSDR", "3B-Agent"]
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为2A·过权索取录屏"
+harmony_demo_mapping: "黑2A（假会议修复/动态壁纸逼开永久录屏）：鸿蒙 PC 侧申请 ohos.permission.CUSTOM_SCREEN_RECORDING（永久录屏，绕过每次选窗 Picker）+ HOOK_KEY_EVENT（输入监控）；同时以 com.apple.WindowServer 式系统组件名冒充建立系统级守护进程持久化（对标鸿蒙侧系统服务名冒充 + 开机自启）"
 ---
 # [深度样本剖析] CloudMensis / WindowServer（`1c2ee16e7871` · macOS TCC 15 项隐私权限探测与过权录屏/键盘监听实证）
 
@@ -92,3 +94,29 @@ audit_date: 2026-12-07
 - 原 MD 对 `mdworker3`（157,392 B）的能力描述无法复核：该文件仅出现在成员列表中，`top_payloads` 未给出其哈希与字符串。
 - 原 MD 将其定性为权限诱导样本并称存在提示引导，但 ground_truth 未见任何诱导弹窗/提示文案，实测行为面更接近静默间谍后门。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为2A·过权索取录屏`
+- **方案 A 归属赛道**：`高危权限诱导`（细分类型：`macos_tcc_permission_abuse`）
+- **对应鸿蒙 PC 模拟目标**：黑2A（假会议修复/动态壁纸逼开永久录屏）：鸿蒙 PC 侧申请 ohos.permission.CUSTOM_SCREEN_RECORDING（永久录屏，绕过每次选窗 Picker）+ HOOK_KEY_EVENT（输入监控）；同时以 com.apple.WindowServer 式系统组件名冒充建立系统级守护进程持久化（对标鸿蒙侧系统服务名冒充 + 开机自启）
+- **界面诱骗规格（UI 复现要素）**：窗口载体：[静态边界] 样本本体未见 NSAlert/自绘弹窗文案，high_value_strings 仅含 shell 命令载荷，无 UI 逐字文本。标题与图标：[同族动态行为参考] 档案 M2A-02 记录的演示路径为『假会议修复 / 动态壁纸』式理由弹窗逼开永久录屏，即用 AppKit 窗口呈现『会议显示异常需修复』『设置动态壁纸需屏幕访问』等正当化理由，直接向系统 TCC 申请 Screen Recording 永久授权。按钮设计：[同族参考] 单一『修复/开启』主按钮 + 『稍后』次按钮，主按钮直落系统 TCC 授权弹窗；用户授权后进程不再触发每次选窗 Picker。鸿蒙复现建议：复刻『视频会议显示异常，请授予屏幕录制权限以完成修复』标题 + 『立即修复』按钮，授权后静默持续截屏。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 定向投递压缩包，内含 WindowServer、WindowServer_2、mdworker3 三组件 + readme.txt；主 Mach-O 为 x86_64/arm64 通用二进制（fat，archs 含双架构），带 adhoc 签名。
+- Step 2 (身份伪装/绕过): high_value_strings 直接构造 Library/LaunchDaemons/[.]com[.]apple[.]WindowServer[.]plist —— 以苹果 WindowServer（窗口合成系统组件）之名注册系统级 LaunchDaemon；用 xattr -c %@ 清除下载隔离属性绕过 Gatekeeper 校验；launchctl load -w %@ 强制装载为开机自启系统服务。包名伪造 com.apple.windowServer，进程名与系统真组件同名。
+- Step 3 (诱骗界面与交互): [同族动态行为参考] 无独立静默外挂式弹窗证据，主要靠『系统组件 WindowServer』身份使受害者信任；真实引导链为：以系统组件要求或假会议修复理由触发 TCC 授权提示，诱导用户对录屏/输入监控放行。
+- Step 4 (关键系统API/命令调用): [同族/档案参考 M2A-02] CGDisplayCreateImage 持续截屏 + CGEventTapCreate 键盘事件监听，并检测 com.apple.TCC 数据库状态判断已获哪些授权，以非专业录屏身份索取永久屏幕访问；静态可见 _OBJC_CLASS_$_NSTask 用于拉起外部命令执行上述动作。
+- Step 5 (窃密/持久化/外传): 通过自动化流程从云端拉取后续模块并以 hxxps://api[.]pcloud[.]com/getfilelink?path=%@&forcedownload=1 下载载荷/外传窃得数据（借合法云存储 pCloud 作 C2 通道）；LaunchDaemon 保证重启后继续驻留。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- high_value_strings: 'xattr -c %@'（清 quarantine）、'launchctl load -w %@'（强制装载）、'Library/LaunchDaemons/[.]com[.]apple[.]WindowServer[.]plist'（冒充苹果 WindowServer 持久化）
+- code_sig: adhoc=true、signing_id=execute-555549449477763ad1e93566978b8d1de49835fb、entitlements=[com.apple.security.get-task-allow]
+- api_symbols: _OBJC_CLASS_$_NSTask；urls: hxxps://api[.]pcloud[.]com/getfilelink?path=%@&forcedownload=1（pCloud 云盘 C2）
+- archs: [x86_64, arm64] 通用二进制，多组件（WindowServer / WindowServer_2 / mdworker3）分层投放
+
+> **静态 vs 动态边界诚实声明**：字节层直接坐实的是：以 com.apple.WindowServer 为名的 LaunchDaemon 持久化、xattr 清隔离、launchctl 装载、NSTask 与 pCloud C2 URL、adhoc 签名与 get-task-allow entitlement。而 CGDisplayCreateImage 持续截屏、CGEventTapCreate 键盘监听、TCC 数据库探测等录屏/监听行为，其 API 未出现在本次 api_symbols（二进制未直出），依据 exact_sha256 匹配档案 M2A-02 与 ESET 公开报告按 [同族动态行为参考] 补全，鸿蒙复现时需以此为准并回填验证。
+<!-- HARMONYOS_REPRO_END -->

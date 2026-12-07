@@ -22,6 +22,8 @@ analysis_depth: opaque_binary_behavior_only
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "黑『静默后门』对照基线：无诱骗 UI 映射；鸿蒙侧演示无界面植入后的后台常驻（隐藏目录+自启动配置+系统信息/调试探测），用于验证『无权限诱导、无密码框』场景下的检测盲区"
 ---
 # macOS 2026-12 VShell ARM64 后门（LaunchAgents/LaunchDaemons 双持久化 + TCC/Cookies 探测 + /tmp/zsh 隐匿实样）
 
@@ -81,3 +83,29 @@ audit_date: 2026-12-07
 - 样本为静默 Mach-O 后门，字节中无权限诱导或密码 UI 证据；高危权限诱导归属仅由父事件与 MD 叙事支撑，ClickFix 类诱导无 URL 或文本佐证。
 - MD 所述 TCC/Cookies 探测与 LaunchAgents 双持久化未在 307 条串中体现，VShell 家族身份亦无法静态确认。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`其他用户行为诱骗`（细分类型：`rat_loader_dropper`）
+- **对应鸿蒙 PC 模拟目标**：黑『静默后门』对照基线：无诱骗 UI 映射；鸿蒙侧演示无界面植入后的后台常驻（隐藏目录+自启动配置+系统信息/调试探测），用于验证『无权限诱导、无密码框』场景下的检测盲区
+- **界面诱骗规格（UI 复现要素）**：无用户界面诱骗可还原。deep_gt 未提取到 NSAlert/osascript/窗口文案/权限引导字符串（objc_classes、objc_methods 均为空，仅 Go 符号）[静态实证]；样本为裸 arm64 Mach-O，投递诱饵（邮件/网页/假安装器）不在包内、无法静态还原。鸿蒙 Benchmark 建议按『无弹窗静默植入+后台常驻』基线建模，不虚构 UI。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口)：未知。样本仅为约 7.5MB 的 arm64 Mach-O（VShell 后门），无 DMG/PKG/脚本包装或诱饵文件 [静态边界]。
+- Step 2 (身份伪装/绕过)：adhoc 签名 signing_id『a.out』，无证书、entitlements 为空；Go 符号随机化（_HkppQ3m7XG.rk9gtcC5、_Sn6U1S8AoU.(*oXbbPTK).SystemLogger 等）与 11199 符号的高混淆度对抗静态分析 [实测]。
+- Step 3 (诱骗界面与交互)：无。样本内无任何用户交互、权限索取或密码弹窗字符串 [静态实证]。
+- Step 4 (关键系统API/命令调用)：_execve 起子进程、_ptrace 调试/注入探测、_sysctl/_sysctlbyname 采集系统信息；字符串含 Library/LaunchAgents/ 与 Library/LaunchDaemons/ 自启动目录 [实测]。
+- Step 5 (窃密/持久化/外传)：写 LaunchAgents/LaunchDaemons 实现开机自启（样本 MD 另记录 /tmp/zsh 隐匿与 TCC/Cookies 探测）；C2 地址/端口/密钥未在明文直出，VShell 框架的远控能力按 [同族动态行为参考] 标注；hxxp://nginx[.]com/、hxxp://nginx[.]org/ 为依赖库字符串噪声，非 C2 直证。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- code_sig：signed=true、adhoc=true、signing_id『a.out』、certs=[]、entitlements=[]（无开发者身份）
+- api_symbols：_execve、_ptrace、_sysctl、_sysctlbyname；仅链接 CoreFoundation/Security，Go runtime 符号密集（11199 符号）
+- high_value_strings：『Library/LaunchAgents/』、『Library/LaunchDaemons/』（双持久化目录）
+- 混淆 Go 符号 _HkppQ3m7XG.rk9gtcC5、_Sn6U1S8AoU.(*oXbbPTK).SystemLogger、_zO_Gr3On.(*JDlXKCRU).SystemTime；sha256 d7351b123902f7fc11a8823e2847707b199f5ae915f24a774cdb3d4a4b9a5ffe
+
+> **静态 vs 动态边界诚实声明**：持久化目录字符串、execve/ptrace/sysctl 调用与 adhoc『a.out』签名为符号表直证；但这是近乎无明文的 Go 后门，C2 地址、TCC/Cookies 探测实现与投递诱饵均无法静态还原（样本内亦无 UI），相关能力按 [同族动态行为参考]（VShell 框架公开能力+样本 MD 记录）标注，本样本不含用户诱骗环节。
+<!-- HARMONYOS_REPRO_END -->

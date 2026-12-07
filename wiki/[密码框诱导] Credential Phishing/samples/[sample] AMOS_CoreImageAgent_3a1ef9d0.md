@@ -18,10 +18,12 @@ track: 密码框诱导
 source_pool: local_verified_archive
 parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Atomic macOS Stealer AMOS 2025演进新增持久化后门与ClickFix分发.md"
 deception_subtype: ui_fake_password_modal
-analysis_depth: opaque_binary_behavior_only
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A·ArkUI 假系统密码框，配合黑5 系统马甲：以“CoreImage Agent”式 Apple 守护进程命名与版本号（CoreImageAgent-1.4.137）冒充系统图形组件，弹窗标题用系统组件更新口吻"
 ---
 # [sample] AMOS (`CoreImageAgent-1.4.137` / `3a1ef9d0`) 2026-12-06 6.7 MB 通用胖二进制 Mach-O 仿冒 Apple 系统守护进程逆向剖析
 
@@ -69,3 +71,28 @@ audit_date: 2026-12-07
 - MD 将 SG、page-tagger 列入 solvable_layers，但本件为不透明非网页二进制，静态不可解，应降为行为观测
 - MD 缺 source_pool 与标准 parent_page 字段（E8 标记）
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A·ArkUI 假系统密码框，配合黑5 系统马甲：以“CoreImage Agent”式 Apple 守护进程命名与版本号（CoreImageAgent-1.4.137）冒充系统图形组件，弹窗标题用系统组件更新口吻
+- **界面诱骗规格（UI 复现要素）**：窗口载体：AMOS 家族惯用 osascript display dialog/原生假系统密码框[同族参考]；二进制全字符串 Base64 混淆，无任何明文文案[静态边界]；标题建议拟为“CoreImage Agent 需要更新，请输入系统密码”，图标用 Apple 图形/系统设置风图标，文案参考家族惯用“系统组件需要您的 macOS 密码以完成更新”，密码输入框+“继续”/“稍后”按钮；建议加入仿系统更新的“正在配置…”进度文案[同族参考]
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 经 AMOS 2025 分发链（ClickFix 粘贴命令/假软件下载）投递 6.7MB 胖二进制，命名 CoreImageAgent-1.4.137 伪装系统图形组件[parent_event 行为记录]
+- Step 2 (身份伪装/绕过): ad-hoc 签名并伪造 signing_id=CoreImageAgent-1.4.137，采用与 Apple 守护进程一致的“名称-版本号”格式；不链接任何框架、无 ObjC 方法暴露[实测]
+- Step 3 (诱骗界面与交互): 弹伪装系统组件更新的假密码框索取登录口令，失败循环重弹[同族参考]
+- Step 4 (关键系统API/命令调用): 全字符串 Base64 混淆 + 无框架链接，api_symbols 为空无法静态列举；同族已知经 osascript/shell 读取钥匙串与浏览器数据[同族参考]
+- Step 5 (窃密/持久化/外传): 窃取钥匙串、Safari/Chrome Cookie 与自动填充、加密钱包文件，打包外传 C2 并尝试持久化[同族参考]
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- code_sig.signing_id = CoreImageAgent-1.4.137（adhoc=true）——仿 Apple CoreImage 框架守护进程命名格式[实测]
+- macho.frameworks=[]、api_symbols=[]、objc_methods=[]、high_value_strings=[]——全字符串 Base64 混淆致静态零明文[实测]
+- archs=x86_64+arm64 通用胖二进制、size=6710672、ncmds=17[实测]
+
+> **静态 vs 动态边界诚实声明**：“CoreImageAgent-1.4.137”伪签名、无框架链接及全字符串混淆（静态零明文）由本地字节直接证实；假密码框载体、逐字文案与窃密命令均因全量 Base64 混淆无法纯静态还原，全部标注 [同族参考]。
+<!-- HARMONYOS_REPRO_END -->

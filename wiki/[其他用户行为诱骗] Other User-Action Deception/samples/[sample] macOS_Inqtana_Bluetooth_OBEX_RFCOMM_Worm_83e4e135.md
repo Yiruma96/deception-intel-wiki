@@ -18,10 +18,12 @@ evasion_techniques: ["proximity cross-device propagation", "legacy Java Bluetoot
 solvable_layers: ["HSDR", "3B-Agent"]
 parent_page: "wiki/[其他用户行为诱骗] Other User-Action Deception/[总览] 其他用户行为诱骗样本清单（非权限且非密码框类社工投递）.md"
 deception_subtype: other
-analysis_depth: static_metadata_plus_beh_boundary
+analysis_depth: opaque_binary_behavior_only
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "黑其他社工投递（蓝牙近场）：鸿蒙 PC 模拟 Bluetooth OBEX 文件推送 → 系统蓝牙接收/配对提示 → 用户接受后写入自启动项并向周边设备继续扩散（ohos.permission.ACCESS_BLUETOOTH），复现近场跨设备蠕虫传播链"
 ---
 # macOS Inqtana / Niqtana（660KB 蓝牙 OBEX/RFCOMM 近场蠕虫与 Launchd 驻留实样）
 
@@ -84,3 +86,28 @@ Objective-See 收录的历史标志性 macOS 蓝牙近场蠕虫 `Inqtana`（`Niq
 - ui_pwd_hits 中的 password/passwd 来自 javax/obex/PasswordAuthentication 等 OBEX 认证 API 类名，并非用户密码框（has_pwd_input=false），不能误标为凭据钓鱼。
 - MD 标题所述 Launchd 驻留与蓝牙传输诱导未在 interesting_strings 摘录中出现，持久化与诱骗环节缺乏直接字节证据。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`其他用户行为诱骗`（细分类型：`other`）
+- **对应鸿蒙 PC 模拟目标**：黑其他社工投递（蓝牙近场）：鸿蒙 PC 模拟 Bluetooth OBEX 文件推送 → 系统蓝牙接收/配对提示 → 用户接受后写入自启动项并向周边设备继续扩散（ohos.permission.ACCESS_BLUETOOTH），复现近场跨设备蠕虫传播链
+- **界面诱骗规格（UI 复现要素）**：窗口载体：macOS 原生蓝牙配对/文件交换系统对话框（样本无自绘 UI）；[同族参考] 系统级「蓝牙文件传输请求」「是否接受来自 XX 设备的文件」提示，用户点击接受即完成投递；[静态边界] 无任何静态字节可提取弹窗文本（macho/dmg/scripts/decrypted 全空），全部基于家族档案推断
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 已感染主机在蓝牙覆盖范围内广播，向邻近 Mac 发起 OBEX 文件推送
+- Step 2 (身份伪装/绕过): 利用旧版 Mac OS X Java 蓝牙栈 RFCOMM/OBEX 处理缺陷近场传播，借助设备配对信任关系避开常规下载渠道 [同族动态行为参考]
+- Step 3 (诱骗界面与交互): 系统原生蓝牙配对/文件接收对话框，用户接受传输即感染（样本无自绘界面，静态层不可见任何文案）
+- Step 4 (关键系统API/命令调用): Java RFCOMM 通道 + OBEX 协议推送载荷；落盘后写入启动项/Launchd 实现自启 [同族动态行为参考，与 MD 标题及 pt_dossier 家族档案一致]
+- Step 5 (窃密/持久化/外传): 以受感染主机为新源头向周边蓝牙设备继续扩散（跨设备级联传播）；无凭据窃取/数据外传证据
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- deep_gt 中 macho=null、dmg=null、xar_pkg=null、decrypted=[]、text_preview=''：660KB 样本内无任何 Mach-O/plist/脚本级静态字节可供读取
+- pt_dossier 匹配级别仅为 archive_name_match（catalog_id=OS-067、archive_name='Inqtana (Niqtana).zip'），detected_static_signals=[]、tcc_strings=[]、sanitized_dialogs=[]
+- pt_dossier 标记 has_lsuielement=false、has_system_masquerade=false，mapped_behaviors='行为4·设备控制级联/防撤权'（档案归档级映射，非字节验证）；厂商分析索引 hxxp://virus[.]wikidot[.]com/inqtana
+
+> **静态 vs 动态边界诚实声明**：本样本二进制层零信号（macho/dmg/脚本/解密结果全空），完整行为链来自 pt_dossier 的 archive_name_match（非 exact_sha256 匹配）与 2006 年公开家族分析，全部为同族动态行为参考，无一字节被静态直证。
+<!-- HARMONYOS_REPRO_END -->

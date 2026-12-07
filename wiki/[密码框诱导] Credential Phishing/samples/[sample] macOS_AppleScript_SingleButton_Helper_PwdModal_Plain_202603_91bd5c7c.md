@@ -22,6 +22,8 @@ analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "鸿蒙 PC 按行为 1A 复现 ArkUI 假系统密码框：单按钮「Continue」、隐藏输入、150 秒自动消失、dscl authonly 校验失败死循环；收尾叠加一条直连 IP HTTP 外传链路（hxxp://172[.]94[.]9[.]250）模拟窃密回传。"
 ---
 # macOS 2026-03 明文 AppleScript 单按钮假密码框窃密实样（xxx89413 / C2 172[.]94[.]9[.]250）
 
@@ -88,3 +90,29 @@ ClickFix 终端粘贴或无签名 DMG 触发 `osascript -e` -> 弹出无取消�
 - 原MD标题称 SingleButton 单按钮，但 beh_hits 中 buttons { 列表被截断，按钮数量无法验证。
 - 原MD提及同日 50.8 KB 多态混淆样，ground_truth 中无对应实体，无法验证。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：鸿蒙 PC 按行为 1A 复现 ArkUI 假系统密码框：单按钮「Continue」、隐藏输入、150 秒自动消失、dscl authonly 校验失败死循环；收尾叠加一条直连 IP HTTP 外传链路（hxxp://172[.]94[.]9[.]250）模拟窃密回传。
+- **界面诱骗规格（UI 复现要素）**：[实测字节] osascript display dialog 完整原文：标题「Application wants to install helper」，正文「Required Application Helper. Please enter device password to continue.」，default answer ""、with hidden（隐藏输入）、按钮仅 {"Continue"}、default button "Continue"、giving up after 150（150 秒后自动关闭）、无 Cancel 按钮；图标使用自定义 imagePath 冒充应用安装助手。单按钮设计使用户只能确认或等待超时，形成强制输入闭环。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1（投递与入口）：xxx89413.zip 解包得到无扩展名脚本 xxx89413，7,626 字节明文 AppleScript，经 osascript 执行。
+- Step 2（身份伪装/绕过）：标题「Application wants to install helper」+ 自定义 icon imagePath 冒充应用安装助手，仅「Continue」单按钮且无 Cancel，降低用户戒心。
+- Step 3（诱骗界面与交互）：display dialog 正文「Required Application Helper. Please enter device password to continue.」，default answer ""、with hidden、giving up after 150；输入被隐藏，超时后自动关闭并重弹。
+- Step 4（关键系统API/命令调用）：通过 do shell script 执行 dscl . authonly，并使用 quoted form of username/password 防止注入；repeat with currentItem in fileList 遍历文件。
+- Step 5（窃密/持久化/外传）：直连 hxxp://172[.]94[.]9[.]250 以 HTTP 外传浏览器凭据、Keychain 与钱包数据（C2 来自现有 MD 记录，deep_gt 未列 URL，已单独标注）。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- 完整 display dialog 原文：标题「Application wants to install helper」/ 正文「Required Application Helper. Please enter device password to continue.」/ with hidden / 单按钮 Continue / giving up after 150
+- sanitized_dialogs 实测：dscl . authonly 与 quoted form of username、quoted form of password_entered
+- sanitized_dialogs 实测：repeat with currentItem in fileList 文件遍历与 do shell script 执行链
+- pt_dossier.match_type=exact_sha256，catalog_id=MB-c063，attack_patterns=M3_OSASCRIPT_FAKE_PWD_LOOP; M4_NATIVE_MODAL_CRED_WALLET
+
+> **静态 vs 动态边界诚实声明**：display dialog 原文、with hidden、单按钮/150 秒超时、dscl . authonly 与文件遍历命令均来自 deep_gt 的实测/解密脚本字段，属字节级实证；C2 hxxp://172[.]94[.]9[.]250 来自现有 MD 记录而非 deep_gt，已单独标注。
+<!-- HARMONYOS_REPRO_END -->

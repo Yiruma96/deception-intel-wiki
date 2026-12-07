@@ -21,10 +21,12 @@ track: APT攻击
 source_pool: live_malwarebazaar
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] APT28 OSX.Komplex与定向监控CDDS及CallMe针对macOS外交与社会活动人士的间谍行动.md"
 deception_subtype: apt_spearphish_chain
-analysis_depth: deep_byte_verified
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "鸿蒙 PC 模拟目标：无 UI 后台「通讯录备份助手」+ ohos.permission.READ_CONTACTS（对应 AddressBook 框架）；用静态订阅/服务卡片实现双路径开机自启（对应 LaunchAgents 与 LaunchDaemons），服务名伪装为 systm；命令执行通道以 @ohos.process / 系统命令模拟 popen/system，接收模拟 C2 指令。"
 ---
 # [sample] APT_CallMe_AddressBookSpy_c4b6845e（44KB定向macOS间谍载荷直连AddressBook与Security框架窃取通讯录与凭据）
 
@@ -89,3 +91,29 @@ audit_date: 2026-12-07
 - 报告中的归档 SHA-256（0fcb4a0b…）未在 ground_truth 中复核；实测落盘对象 actual_sha256 为 c4b6845e…，与 E1-HASH-MISMATCH 落盘修正一致，归档与内层载荷的哈希/体积对应关系需重写。
 - 母页挂接 APT28（OSX.Komplex 线）缺少本地证据：readme 仅指向 Intego 关于『针对西藏活动人士的定向攻击』博文，未提供 APT28 归属字节或链接，归属关系属不可验证推断。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`apt_spearphish_chain`）
+- **对应鸿蒙 PC 模拟目标**：鸿蒙 PC 模拟目标：无 UI 后台「通讯录备份助手」+ ohos.permission.READ_CONTACTS（对应 AddressBook 框架）；用静态订阅/服务卡片实现双路径开机自启（对应 LaunchAgents 与 LaunchDaemons），服务名伪装为 systm；命令执行通道以 @ohos.process / 系统命令模拟 popen/system，接收模拟 C2 指令。
+- **界面诱骗规格（UI 复现要素）**：无诱骗窗口。[实测字节] 234 个符号与全部 high_value_strings 中未见 NSAlert、osascript、SecureTextField、密码框相关明文，也无 LSUIElement 键；唯一「伪装」是持久化项命名 systm 与 library/LaunchAgents、Library/LaunchDaemons 目录字符串。[复现建议] 鸿蒙 Demo 做成无界面常驻应用：首启仅触发系统原生联系人授权弹窗（对应 AddressBook），不伪造密码框；投递环节用鱼叉邮件+附件卡片呈现（[同族/公开报道参考]，Intego 曾报道其针对藏人活动人士）。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 定向鱼叉邮件/链接投递 44KB i386 Mach-O 单文件，无签名、无公证（[公开报道参考] 靶向藏人活动人士；静态无投递载体）。
+- Step 2 (身份伪装/绕过): 极小原生二进制规避检测面；持久化项统一命名为 systm 并同时写入用户级与系统级 launchd 目录，名称近似系统组件以降低警觉。
+- Step 3 (诱骗界面与交互): 静态无任何弹窗/诱骗 UI，静默驻留后台，不向用户展示界面。
+- Step 4 (关键系统API/命令调用): _popen 与 _system$UNIX2003 执行 shell 命令；链接 AddressBook 框架读取通讯录；链接 Security 框架访问凭据；通过 launchctl load %s 加载 LaunchAgents 与 LaunchDaemons 下名为 systm 的 plist。
+- Step 5 (窃密/持久化/外传): 将通讯录与命令执行结果经 popen 管道回传 C2（静态 urls=[]，具体地址未落地），并以 systm 双路径 launchd 实现开机自启。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- Mach-O 导入符号 _popen 与 _system$UNIX2003（shell 命令执行通道）
+- 高价值字符串 launchctl load %s、Library/LaunchAgents/systm、Library/LaunchDaemons/systm（双路径 launchd 持久化，路径名伪装为 systm）
+- 链接框架 AddressBook、Security（通讯录与凭据访问面）
+- i386 架构、234 个符号、code_sig.signed=false（无签名、无 Entitlements、无证书）
+
+> **静态 vs 动态边界诚实声明**：通讯录/凭据访问面与 launchd 双路径持久化由框架列表、_popen/_system$UNIX2003 与 launchctl 字符串直接证实；C2 地址、具体窃取字段及是否存在任何弹窗因 urls=[] 且无解密产物无法静态证实，投递方式引自 Intego 公开报道（同族参考）。
+<!-- HARMONYOS_REPRO_END -->

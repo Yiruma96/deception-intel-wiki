@@ -18,11 +18,13 @@ analyzed_at: 2026-12-07
 wave: overnight-wave-35
 track: 高危权限诱导
 parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Atomic macOS Stealer伪装办公设计软件借原生系统设置密码框循环索密案.md"
-deception_subtype: other
+deception_subtype: macos_gatekeeper_dmg_bypass
 analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "Gatekeeper·DMG侧载安装绕过"
+harmony_demo_mapping: "黑Gatekeeper·鸿蒙PC侧载仿冒系统更新：构造 HAP，包名与应用名冒充「系统浏览器更新」（仿 Safari_6.52），安装页使用自定义背景图与仿系统更新布局；因其未上架应用市场签名，触发「未知来源应用/纯净模式」拦截，诱导用户进入 设置→安全→外部来源应用安装 关闭管控并选择「仍要安装」；首启后以 ArkWeb 容器渲染仿系统更新/下载页面，并具备全屏覆盖与隐藏宿主应用能力。对应演示 ohos 外部来源安装管控绕过 + 系统组件身份冒充 + 全屏伪装。"
 ---
 # [sample] macOS_FakeSafari652_2024Dec_10MBBrowserUpdateDMG_748581bf（2024-12-17 仿苹果原生Safari浏览器更新Safari_6.52.dmg：10.7MB无公证DMG违背Safari仅随系统更新铁律）
 
@@ -84,3 +86,29 @@ audit_date: 2026-12-07
 - solvable_layers 的 SG 与 page-tagger 缺乏依据：无行为明文锚点，且 DMG 非网页/Block 载体
 - 『无公证/未签名』仅由 certs=[] 间接支持，未提取到签名或公证字段
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`Gatekeeper·DMG侧载安装绕过`
+- **方案 A 归属赛道**：`高危权限诱导`（细分类型：`macos_gatekeeper_dmg_bypass`）
+- **对应鸿蒙 PC 模拟目标**：黑Gatekeeper·鸿蒙PC侧载仿冒系统更新：构造 HAP，包名与应用名冒充「系统浏览器更新」（仿 Safari_6.52），安装页使用自定义背景图与仿系统更新布局；因其未上架应用市场签名，触发「未知来源应用/纯净模式」拦截，诱导用户进入 设置→安全→外部来源应用安装 关闭管控并选择「仍要安装」；首启后以 ArkWeb 容器渲染仿系统更新/下载页面，并具备全屏覆盖与隐藏宿主应用能力。对应演示 ohos 外部来源安装管控绕过 + 系统组件身份冒充 + 全屏伪装。
+- **界面诱骗规格（UI 复现要素）**：[实测字节] DMG 挂载窗口带自定义背景图（deep_gt dmg.has_bg_image=true，解包 32,806,912 字节），呈典型「拖拽到 Applications」安装布局；内层为 Wails（Go + WKWebView）应用，ObjC 类 WailsAlert 及 MessageDialog、OpenFileDialog、SaveFileDialog 方法表明具备原生弹窗与文件选择能力，startFullscreen/HideApplication/HideMouse 表明可全屏伪装并隐藏宿主。[归档命名实证] 文件名为 Safari_6.52.dmg，版本号 6.52 冒用苹果 Safari 更新。[同族参考] FakeSafari 假更新 DMG 家族惯用文案为「Safari 更新可用」「正在下载 Safari 6.52…」，配 Apple/Safari 图标与蓝色「更新/安装」按钮，引导右键打开或系统设置「仍要打开」以绕过 Gatekeeper。因 Mach-O high_value_strings 为空，逐字弹窗文案无法静态直出，复现时请按同族参考设计 UI 并在报告中标明参考来源。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 10.7MB 无公证 DMG 以 Safari_6.52.dmg 命名，冒充苹果原生浏览器更新；「Safari 仅随系统更新分发」本身即识别破绽，用作社工诱饵。
+- Step 2 (身份伪装/绕过): 双架构 Mach-O 均未签名（code_sig.signed=false，signing_id 为空，无证书链与 Entitlements），首启触发 Gatekeeper「无法验证开发者」，诱导用户右键打开或在系统设置中点击「仍要打开」完成绕过；DMG 自定义背景图强化「官方安装包」观感。
+- Step 3 (诱骗界面与交互): 运行 Wails/WebKit 外壳，ObjC 类 WailsAlert 与 MessageDialog、OpenFileDialog、SaveFileDialog 方法提供原生弹窗与文件选择能力；[同族参考] 家族样本通常以 WKWebView 渲染仿 Safari 更新/下载页，弹出「更新」按钮诱导点击，具体逐字文案处于静态缺失边界。
+- Step 4 (关键系统API/命令调用): 链接 WebKit（WKWebView 承载诱骗页面）、Security（钥匙串/签名相关）、AppKit/Cocoa/CoreGraphics/UniformTypeIdentifiers；Wails 方法 startFullscreen、HideApplication、HideMouse、setHideOnClose: 与 singleInstanceLockEnabled 表明可全屏覆盖伪装、隐藏宿主并单实例驻留。静态 api_symbols 为空，精确调用图需动态确认。
+- Step 5 (窃密/持久化/外传): 本样本静态未见明文 URL/C2 与高价值窃取字符串；[同族动态行为参考] FakeSafari 假更新 DMG 常最终投递 AMOS 系信息窃取载荷（浏览器 Cookie、钥匙串、钱包），但本条外传链未经静态证实，Benchmark 复现时按「假更新诱导→授权或输入→窃取外传」设计并标注同族参考。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- deep_gt.dmg.inner_machos 双架构（x86_64/arm64）code_sig.signed=false，signing_id 为空，entitlements 与 certs 均为空，即完全无签名无公证
+- arm64 Mach-O 导入框架：AppKit、Cocoa、Foundation、WebKit、Security、CoreGraphics、UniformTypeIdentifiers（Wails + WKWebView 外壳特征）
+- arm64 ObjC 类 WailsAlert 及方法 MessageDialog:::::::::::、OpenFileDialog:::::::::::、SaveFileDialog:::::::、startFullscreen、HideApplication、HideMouse、setHideOnClose:
+- deep_gt.dmg.has_bg_image=true、decompressed_bytes=32806912；x86_64/arm64 sym_count 分别为 401/402，但 api_symbols、high_value_strings、urls 均为空；dmg_strings 仅含 Go 运行时类型元数据片段
+
+> **静态 vs 动态边界诚实声明**：本地字节直接证实：DMG 含自定义背景图、内层为双架构 Wails/WebKit 应用、完全无签名无公证，且 ObjC 方法表具备原生弹窗/全屏/隐藏能力。静态边界：两架构 api_symbols、high_value_strings、URL 与解密脚本均为空，弹窗逐字文案与最终窃密外传链无法纯静态还原，相关环节已显式标注为同族动态行为参考。
+<!-- HARMONYOS_REPRO_END -->

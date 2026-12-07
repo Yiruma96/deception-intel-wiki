@@ -7,7 +7,7 @@ track: 密码框诱导
 source: Objective-See / Jamf Threat Labs / MalwareBazaar
 first_seen: "2026"
 analyzed_at: 2026-12-06
-analysis_depth: opaque_binary_behavior_only
+analysis_depth: static_metadata_plus_beh_boundary
 ui_self_check: "受害者在 macOS 端经 ClickFix 假 GitHub 下载页粘贴命令执行 AmnesiaStealer 后，Rust 原生 Mach-O 跳过 osascript 直接渲染加载官方 SystemSettings.icns 的原生 NSAlert 假密码框并经 dscl 校验口令，随后利用 sudo 与 APFS 快照（/tmp/.snap_tcc）绕过 TCC 窃取 Safari Cookie 与钥匙串。"
 local_sample_path: "c:\\\\my_huawei\\\\端安全检测智能体\\\\无障碍权限诱导攻击\\\\datasets\\\\mac\\\\malware\\\\objective_see\\\\AmnesiaStealer.zip"
 sample_on_disk: true
@@ -23,6 +23,8 @@ solvable_layers: ["HSDR", "3B-Agent"]
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A·ArkUI 原生风假系统密码框（Rust/原生 NSAlert 载体，叠加黑5 手法：运行时读取并复用系统设置图标冒充官方身份）；TCC 绕过环节可映射黑2B ACCESS_USER_FULL_DISK 作沙箱边界演示，不实测真实提权"
 ---
 # [深度样本剖析] AmnesiaStealer / `macos-hybrid-stealer`（`5cabc30fd1bd` · Rust 原生 `NSAlert.rs` 假系统设置密码框 × APFS 快照绕过 TCC 实证）
 
@@ -86,3 +88,29 @@ audit_date: 2026-12-07
 - 自动化初筛标记 E2-UNEXTRACTED-ZIP 与实测已成功解包 3 个成员的事实不符，该标记疑似过时；E8-PLATFORM-NONSTANDARD 也与 macOS Mach-O 的实测平台判定不一致。
 - 两条主载荷实测 urls=[]、certs=[]，原 MD 中 ClickFix 假 GitHub 落地页等投递链描述缺乏本地明文网络指示物支撑。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A·ArkUI 原生风假系统密码框（Rust/原生 NSAlert 载体，叠加黑5 手法：运行时读取并复用系统设置图标冒充官方身份）；TCC 绕过环节可映射黑2B ACCESS_USER_FULL_DISK 作沙箱边界演示，不实测真实提权
+- **界面诱骗规格（UI 复现要素）**：窗口载体：Rust 原生 Mach-O 直接渲染 NSAlert，跳过 osascript[档案实测·exact_sha256 精确档案 behavior_code=行为5/黑5]；图标伪装：运行时读取 macOS 官方 SystemSettings.icns / SystemPreferences.icns 作为弹窗图标冒充“系统设置”[档案实测·pt_dossier highlight]；标题：拟展示为 System Settings 类系统组件身份[档案参考]；逐字文案与按钮：现有静态字节中无明文（编译期/Rust 运行时拼接），参考家族惯用“系统设置需要您的登录密码，请输入以允许此操作”+输入框+OK/取消，输入错误后循环重弹[同族参考]；还原要求：窗口边框用 macOS 原生 NSAlert 风格、左上角系统设置图标、密码圆点输入框、右下角两个按钮，可加“验证完成后自动关闭”的伪进度态
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 受害者经 ClickFix 假 GitHub 下载页被诱导到终端粘贴命令，下载解包 AmnesiaStealer ZIP（成员：AmnesiaStealer/macos-hybrid-stealer、stream_module、readme.txt），执行 Mach-O 成员 stream_module[MD 行为记录]
+- Step 2 (身份伪装/绕过): 5.8MB x86_64/arm64 hybrid 二进制未签名（code_sig.signed=false、entitlements 为空）；应用命名伪装“System Settings”，运行时加载官方 SystemSettings.icns 冒充系统组件身份[档案实测]
+- Step 3 (诱骗界面与交互): 跳过 osascript，直接以 Rust 原生 NSAlert 渲染假系统密码框索取 macOS 登录口令，用户输入后经本地 dscl 校验，失败循环重弹[档案/行为记录，逐字文案为同族参考]
+- Step 4 (关键系统API/命令调用): _posix_spawnp + _posix_spawn_file_actions_init/adddup2[实测符号] 拉起 sudo/dscl 子进程；配合 sudo 与 APFS 快照（/tmp/.snap_tcc）绕过 TCC 读取受保护数据[MD 行为记录]
+- Step 5 (窃密/持久化/外传): 凭 sqlite3 接口读取 Safari Cookie 数据库与钥匙串，打包外传 C2；deep_gt 仅见 hxxp://127[.]0[.]0[.]1: 本地回环，真实 C2 域名为运行时解密[静态边界]
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- _posix_spawnp 及 _posix_spawn_file_actions_init/_adddup2（api_symbols 实测）——支撑通过子进程拉起 sudo/dscl
+- _dlopen 与 _sysctlbyname（api_symbols 实测）——动态加载与环境指纹探测
+- high_value_strings 含 sqlite3_extension_init 与 “sqlite3_get_table() called with two or more incompatible queries”——浏览器 SQLite Cookire 库读取痕迹
+- code_sig.signed=false、entitlements=[]、urls 仅 hxxp://127[.]0[.]0[.]1:[实测]
+
+> **静态 vs 动态边界诚实声明**：未签名状态、POSIX spawn/dlopen 符号与 sqlite3 字符串均由本地字节静态证实；但 NSAlert 逐字文案、sudo 与 APFS 快照具体命令因 Rust 编译期/运行时拼接无法纯静态还原，已依据 exact_sha256 精确档案（Jamf 报告，行为5/黑5）与 AMOS 家族同族动态行为标注 [档案实测]/[同族参考]，未冒充字节直出。
+<!-- HARMONYOS_REPRO_END -->

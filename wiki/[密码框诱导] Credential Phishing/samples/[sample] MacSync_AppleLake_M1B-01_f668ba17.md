@@ -25,6 +25,8 @@ analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A：ArkUI 单按钮假系统密码框（150 秒超时 + 系统锁图标），载体为带背景图的 DMG 挂载后启动的“工具类”应用（bundle 名 AppleLake），演示 adhoc 签名 + osascript 原生弹窗组合"
 ---
 # 实测样本逆向剖析：MacSync 2026 变体（`SPAM.zip` / `AppleLake` / `f668ba17`）
 
@@ -103,3 +105,29 @@ audit_date: 2026-12-07
 - 原 MD 给出的包名/应用名 com.utils.AppleLake 与 SPAM.zip 命名未获 ground_truth 印证；归档文件名为哈希值，解包成员清单中无 Info.plist 或可读包标识字符串。
 - 自动化初筛标记 E2-UNEXTRACTED-ZIP 与实测已解 ZIP 13 成员之间存在状态落差，且内嵌 DMG 仍未解包，原 MD 的 DMG 层结论超出当前取证范围。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A：ArkUI 单按钮假系统密码框（150 秒超时 + 系统锁图标），载体为带背景图的 DMG 挂载后启动的“工具类”应用（bundle 名 AppleLake），演示 adhoc 签名 + osascript 原生弹窗组合
+- **界面诱骗规格（UI 复现要素）**：投递载体：SPAM.zip 内嵌 AppleLake DMG，DMG 含背景图（has_bg_image=true）[实测字节]，引导用户拖拽/双击安装；应用 Info.plist bundle_id 为 `com.utils.AppleLake`、bundle_name `AppleLake`、LSUIElement=false（有 Dock 图标，显式伪装成普通工具）[实测字节]；弹窗：单按钮“Continue/继续”的假系统密码框，带系统锁图标（LockedIcon 冒用），约 150 秒超时后自动消失或重弹[样本报告实测]；逐字警示文案为 MacSync 常见“输入您的 Mac 密码以解锁/继续安装”口吻[同族参考]
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 垃圾邮件/工件喷洒投递 SPAM.zip，内含 AppleLake DMG；`text_preview` 显示 zsh 加载器用 `base64 -D <<'PAYLOAD_…' | gunzip` 解出多行 gzip 数据（H4sIA…）再 eval 执行，形成多层 base64+gzip 混淆。
+- Step 2 (身份伪装/绕过): DMG 内 `AppleLake.app` 及各内层 Mach-O 均为 adhoc 签名，CodeDirectory signing_id 统一为 `com.utils.AppleLake`，无 entitlements、无证书链；DMG 背景图用于伪装正常安装盘并配合“右键打开/仍要打开”绕过 Gatekeeper[背景图与签名实测，右键绕过为同族参考]。
+- Step 3 (诱骗界面与交互): 启动后由 osascript 拉起原生系统风格密码框，仅一个 Continue 按钮，冒用系统锁图标，制造“必须验证才能继续”的紧迫感；输入后先经 dscl 校验密码正确性，错误则重弹。
+- Step 4 (关键系统API/命令调用): Mach-O `api_symbols` 含 `_system`（shell/osascript 执行通道），链接 `libcurl.4`，`high_value_strings` 含 `osascript`；用 dscl 做认证校验后进入窃密阶段。
+- Step 5 (窃密/持久化/外传): 通过 libcurl 访问 `hxxps://%s/gate` 上线，收集机器指纹后向 `hxxps://%s/dynamic?txd=%s&pwd=%s` 提交“指纹+明文密码”换取二阶段载荷；后续收割 Chrome 钥匙串与加密钱包数据。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- urls：`hxxps://%s/dynamic?txd=%s`、`hxxps://%s/dynamic?txd=%s&pwd=%s`、`hxxps://%s/gate`（pwd 参数实证密码随指纹外传）
+- api_symbols `_system` + frameworks `libcurl.4` + high_value_strings `osascript`（osascript 弹窗与 shell 执行、curl 外传的二进制证据）
+- dmg.plists：bundle_id `com.utils.AppleLake`、bundle_name `AppleLake`、LSUIElement=false、usage_descs 为空
+- dmg.inner_machos：signed=true、adhoc=true、signing_id `com.utils.AppleLake`、entitlements 为空、certs 为空；dmg.has_bg_image=true
+
+> **静态 vs 动态边界诚实声明**：DMG 结构、adhoc 签名、双重 URL 模板与 osascript 字符串为字节实证；但真身载荷经 base64+gzip 多层封装、弹窗逐字文案与 150 秒计时逻辑未在 deep_gt 明文中直出，故按样本报告与 MacSync 同族动态行为补注。
+<!-- HARMONYOS_REPRO_END -->

@@ -685,3 +685,14 @@
 ## 2026-12-07 — Hop 150A–150B（v4.8.0 五重史诗里程碑：全库精确突破 2,400 篇、事件页精确突破 2,100 篇、高危权限诱导自 384 基线累计净增突破 +1,000 篇达 1391 篇！覆盖 Android 17/16/15 企业安全、录屏检测 API、私密空间、DeviceAdminReceiver 恐吓撤权、LockTask 与 Always-on VPN，以及 Apple MDM LoginWindowScripts/NetworkProxy/EnableRemoteDesktop/DeviceLock&Erase/NotNow Power Nap 豁免/FileVault Escrow/WiFi 隐藏 PAC 与 macOS 14.2+ 硬件证明 OID 专题，+17 篇 100% 净新增）
 
 - **v4.8.0 五重史诗里程碑达成（全库精确 2,400 篇 & 事件页精确 2,100 篇 & 高危权限自基线净增突破 +1,000 篇达 1,392 篇 & 全库信源达 3,330，18/18 零重复）**：覆盖 Android 17/16/15 企业与隐私演进（录屏检测 API、私密空间、联系人选择器、NFC 管控、受管 eSIM、`PROVISIONING_LOGO_URI` 废弃、`EXTRA_DISABLE_WARNING` 撤权恐吓、LockTask、网络日志与 Always-on VPN），以及 Apple MDM `LoginWindowScripts`、`NetworkProxyConfiguration`、`EnableRemoteDesktopCommand`、`DeviceLock`/`EraseDevice`、`NotNow` Power Nap 九类高危豁免、`FDERecoveryKeyEscrow`/`FDEFileVault`、`WiFi` 暗藏 PAC 与 macOS 14.2+ SIP/SecureBoot/Kext 硬件证明 OID 闭环，零重复落盘 **`+17` 篇**正式档案与 **`+20` 条**一手信源（全库 **3,329** 条信源 / **855** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
+
+
+## [2026-12-07 15:42] macOS 296 份深度 Mach-O/DMG 静态逆向、方案 A 归位、鸿蒙 PC Benchmark 复现总表及综述诚实口径定稿
+
+- **深度逆向与 10 路 Claude Code 复核（`296/296`）**：纯 Python 8 核解析 `188` 份独立 Mach-O（`162` 份 `LC_SYMTAB` API 符号、`52` 份 ObjC 方法、`23` 份 Entitlements）、`61` 份 DMG（`50` 份内层 Mach-O + `55` 份视觉背景图）、`XCSSET` 8 层 Base64 静态解密，并关联 `11/page-tagger` `215/296` 档案；全库静态完全不透明体从 `142 → 78`（`-45.1%`）。
+- **方案 A 归位结果**：macOS `高危权限诱导` `25 → 92` 份（全赛道 `436` 份中占 `21.1%`）、macOS `密码框诱导` `51 → 139` 份（与 Android `137` 份 1:1 平衡）、macOS `其他用户行为诱骗` `170 → 17` 份；产出同事交接总表 `wiki/[高危权限诱导] Permission Inducement/[总览] macOS 权限与密码框诱骗全量样本行为链及鸿蒙PC复现总表.md`，全部 `296` 份 macOS 样本报告均已内嵌 `## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）`。
+- **评审综述口径纠偏**：重写 `[综述] 面向评审委员会的真实在野样本手法分布与分层可解决比例实证报告.md`，置顶严正声明本轮**未实跑真实 SG/HSDR/page-tagger/3B Agent 模型**，将表三全面更正为「已实证纯静态盲区（`37.1%`）+ 防御层级理论归因（非模型实测 Recall）」。终检门禁 `TOTAL FAILS=0`、`Missing files=0`。
+
+## 2026-12-07 — Hop 151A–151B（v4.8.5 三重整数大关里程碑：全库突破 2,400+ 达 2,412 篇、事件页突破 2,100+、高危权限诱导目录历史性突破 1,400+ 达 1404 篇！覆盖 Android FLAG_SECURE+HIDE_OVERLAY_WINDOWS/ScreenCaptureCallback ADB 盲区/Activity.getLaunchedFromPackage/Android 14 禁 2G 与凭据白名单/Android 16 禁 NFC 控制器反制 NFC 中继盗刷，以及 Apple MDM InstallEnterpriseApplicationCommand 删 MDM 仍残留陷阱/ActivationLockBypassCode/SystemExtensions 预批准/InstalledApplicationList/ProfileList 全景盘点专题，+13 篇 100% 净新增）
+
+- **v4.8.5 三重整数大关史诗里程碑达成（全库突破 2,400+ & 事件页突破 2,100+ & 高危权限诱导突破 1,400+，13/13 零重复）**：覆盖 Android `FLAG_SECURE`+`HIDE_OVERLAY_WINDOWS` 反合法录屏App诈骗、`ScreenCaptureCallback` ADB 截屏盲区、`getLaunchedFromPackage` 溯源、Android 14 禁 2G 防伪基站与 Android 16 禁 NFC 控制器反制 NFC 贴卡中继盗刷，以及 Apple MDM `InstallEnterpriseApplicationCommand`（默认非受管导致删 MDM 后恶意 App 仍残留）、`ActivationLockBypassCodeCommand`、`SystemExtensions` 零弹窗预批准、`InstalledApplicationListCommand` 与 `ProfileListCommand` 全景盘点，零重复落盘 **`+13` 篇**正式档案与 **`+16` 条**一手信源（全库 **3,345** 条信源 / **855** 独立域名 / **951** 张样本卡，`Missing files: 0`）。

@@ -22,6 +22,8 @@ analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "黑其他社工投递：鸿蒙 PC 侧载伪造「破解版系统网络工具」的 HAP（产品名/图标仿冒），以真实开发者签名通过签名校验 + 原生模态框诱导（对应 ArkUI 弹窗），后台执行 shell 安装广告软件组件，复现「盗版破解诱饵 + 可信签名滥用 + 静默执行」链路"
 ---
 # macOS InstallCap（持有真实 Apple Mac Developer 证书 4HZ2C7YSFQ 伪装破解版 Little Snitch/Paragon NTFS 实样）
 
@@ -88,3 +90,29 @@ Objective-See 实收的大型 macOS 伪装破解安装包家族 **`InstallCap`**
 - 原 MD 归属 InstallCap 家族并挂接 InstallCore/SilverInstaller 父级事件，但 ground_truth 解包结果仅为单个 Little Snitch .app 包，未见捆绑安装器或 InstallCore 组件。
 - 原 MD「核心发现摘要」章节仅残留「Objective-S」字样后即截断，正文缺失实质分析内容。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`其他用户行为诱骗`（细分类型：`other`）
+- **对应鸿蒙 PC 模拟目标**：黑其他社工投递：鸿蒙 PC 侧载伪造「破解版系统网络工具」的 HAP（产品名/图标仿冒），以真实开发者签名通过签名校验 + 原生模态框诱导（对应 ArkUI 弹窗），后台执行 shell 安装广告软件组件，复现「盗版破解诱饵 + 可信签名滥用 + 静默执行」链路
+- **界面诱骗规格（UI 复现要素）**：窗口载体：伪造「Little Snitch 5.01 / Paragon NTFS 破解版」的安装器应用窗口（Xamarin/Mono 打包）；标题/图标：借用官方产品名与图标，签名身份 com.installcapital.www [实测字节]；按钮设计：[实测字节] 调用原生 NSAlert + runModal 弹模态对话框（典型单「好/安装」按钮）；[静态边界] 弹窗正文未在 Mach-O 符号层直出；[同族参考] 破解软件安装器惯用「破解版需要管理员密码完成安装/激活」诱导与「安装成功」假提示
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 破解网站分发「Little Snitch 5.01 破解版 / Paragon NTFS 破解版」zip，内含 InstallCap 安装器（49.9MB）
+- Step 2 (身份伪装/绕过): 以真实 Mac Developer 证书（Johan Wennberg 4HZ2C7YSFQ）签名、signing_id=com.installcapital.www，直接通过 Gatekeeper 验证，冒充可信开发者
+- Step 3 (诱骗界面与交互): NSAlert + runModal 弹出原生模态对话框（正文 [静态边界] 未直出）；[同族参考] 破解版安装器常见「激活破解需管理员密码/安装成功」诱导文案
+- Step 4 (关键系统API/命令调用): _system/_execve 执行 shell 安装命令、_dlopen 动态加载组件、LSOpenCFURLRef 打开外部链接、createDirectoryAtPath 落盘；Mono 层 ExecuteAssembly / LoadAssemblyRaw 加载 PE 程序集
+- Step 5 (窃密/持久化/外传): 安装广告软件/PUP 组件 [同族参考]，可能借助管理员授权写入系统级组件；未发现凭据窃取证据
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- code_sig.signed=true、signing_id='com.installcapital.www'、certs 含 'Mac Developer: Johan Wennberg (4HZ2C7YSFQ)'——真实 Apple Mac Developer 签名，Gatekeeper 信任链直接放行
+- _OBJC_CLASS_$_NSAlert + objc_methods 'runModal'：原生模态对话框调用；_LSOpenCFURLRef：打开外部 URL/文件
+- _system / _execve / _dlopen：shell 命令执行与动态库加载符号
+- Xamarin/Mono 运行时结构：34,704 符号、_ves_icall_System_AppDomain_ExecuteAssembly / LoadAssemblyRaw 等 CLR icall、体积 49,881,417 字节（PE 程序集藏于 app bundle 内）
+
+> **静态 vs 动态边界诚实声明**：真实开发者证书、NSAlert/LSOpenCFURLRef/_system/_execve 符号与 Mono 结构均为本地字节实证；但恶意逻辑主体位于 Mono PE assembly（C# 层），弹窗正文与所投放组件清单不在 Mach-O 符号层，相关环节以同族参考标注。
+<!-- HARMONYOS_REPRO_END -->

@@ -20,11 +20,13 @@ updated: 2026-12-06
 track: 高危权限诱导
 source_pool: live_malwarebazaar
 parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] OSX.MaMi恶意程序向macOS系统钥匙串注入伪造根证书并篡改网络配置DNS服务器实施全局中间人劫持案.md"
-deception_subtype: other
+deception_subtype: macos_tcc_permission_abuse
 analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为4·设备控制级联自授权/防撤权"
+harmony_demo_mapping: "黑4（系统配置级自授权）：鸿蒙 PC 模拟应用以「安装组件/修复网络配置」名义索取管理员授权，随后向系统信任库装入自签根 CA（等价 System.keychain 根证书注入）、改写系统 DNS（等价 setDNSServers），并以截屏能力（CGWindowListCreateImage 等价）与剪贴板/事件注入持续控制设备"
 ---
 # [sample] OSX_MaMi_RootCADNS_5586be30（向System.keychain注入流氓根证书并劫持系统偏好设置DNS与截屏）
 
@@ -88,3 +90,29 @@ audit_date: 2026-12-07
 - 原报告称向 System.keychain 注入伪造根证书：字节仅证明以 System.keychain 为操作目标，未见证书文件或 security add-trusted-cert 等具体命令串。
 - 原报告“无签名”与空 certs 兼容，但 CoreGraphics/ApplicationServices 链接声明缺少 load command 或符号支撑。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为4·设备控制级联自授权/防撤权`
+- **方案 A 归属赛道**：`高危权限诱导`（细分类型：`macos_tcc_permission_abuse`）
+- **对应鸿蒙 PC 模拟目标**：黑4（系统配置级自授权）：鸿蒙 PC 模拟应用以「安装组件/修复网络配置」名义索取管理员授权，随后向系统信任库装入自签根 CA（等价 System.keychain 根证书注入）、改写系统 DNS（等价 setDNSServers），并以截屏能力（CGWindowListCreateImage 等价）与剪贴板/事件注入持续控制设备
+- **界面诱骗规格（UI 复现要素）**：载体：普通前台应用形态运行（无 LSUIElement 隐身标志），启动后借 NSAlert/系统授权框索取管理员密码，包装为「安装组件/修复系统网络配置」的必要步骤。[静态边界] deep_gt 可见 _OBJC_CLASS_$_NSAlert、_OBJC_CLASS_$_NSAppleScript、_OBJC_CLASS_$_NSTask，但弹窗逐字文案未出现在提取字符串中；[同族动态行为参考] 用户于系统授权框输入管理员密码后，恶意体完成根证书写入 System.keychain 与 DNS 篡改，此后全静默（仅截屏与信息回传）。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 以普通 macOS 应用（MaMi）交付，用户主动安装并首次运行。
+- Step 2 (身份伪装/绕过): 前台 App 形态且无 LSUIElement，避免后台隐身特征；用 SBSystemInfo 采集 OSBuild/序列号/MAC/HID 判断是否为分析环境，并移除 quarantine 属性降低 Gatekeeper 拦截（MD 记录的 xattr 清理，属行为层证据）。
+- Step 3 (诱骗界面与交互): 经 NSAlert/NSAppleScript 触发管理员授权弹窗，宣称需授权以安装组件/修改网络配置，引导用户输入管理员密码。
+- Step 4 (关键系统API/命令调用): 借管理员授权向 System.keychain 注入自签根 CA（Security.framework）以信任其 TLS 中间人证书；调用 +[SBSystemInfo setDNSServers:]/getDNSServers 篡改系统 DNS（SystemConfiguration），NSTask/NSAppleScript 执行命令，CGEventPost 注入键盘/鼠标事件。
+- Step 5 (窃密/持久化/外传): 以 takeScreenshotAt:/_CGWindowListCreateImage 截屏、NSPasteboard 读剪贴板、采集系统指纹，经 C2 回传；launchd plist 持久化（MD attack_surface: launchd_plist_staging）。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- +[SBSystemInfo getDNSServers]/setDNSServers:/getSerial/getEthernetMacAddress/getHID/getProcessList 等类方法（系统指纹采集与 DNS 读写）
+- _CGWindowListCreateImage 与 objc 方法 takeScreenshotAt:/screens（截屏）
+- _OBJC_CLASS_$_NSAlert、_OBJC_CLASS_$_NSAppleScript、_OBJC_CLASS_$_NSTask、_OBJC_CLASS_$_NSPasteboard 导入
+- frameworks 含 Security、SystemConfiguration、IOKit、CoreGraphics，sym_count=2184、ncmds=27（系统级配置/信任 API 链接）
+
+> **静态 vs 动态边界诚实声明**：SBSystemInfo 的 DNS 读写、截屏 API 与 NSAlert/NSAppleScript/NSTask 导入均由符号表直接证实；写 System.keychain 根证书的具体命令、证书主体与 C2 地址来自 MD/公开家族报告，未在提取字符串中直出，已按 [同族动态参考] 标注；AppleScript 脚本明文未静态还原。
+<!-- HARMONYOS_REPRO_END -->

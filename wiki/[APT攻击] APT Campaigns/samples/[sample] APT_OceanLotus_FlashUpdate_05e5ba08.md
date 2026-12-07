@@ -20,11 +20,13 @@ updated: 2026-12-06
 track: APT攻击
 source_pool: live_malwarebazaar
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] OceanLotus APT32 双扩展名文档与假macOS办公包定向渗透.md"
-deception_subtype: rat_loader_dropper
+deception_subtype: macos_stealth_system_masquerade
 analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为5·系统马甲/隐身延迟突袭"
+harmony_demo_mapping: "黑5·侧载 App 冒充系统组件：模拟 FlashUpdate.app 外壳——设置 LSUIElement 隐藏 Dock/任务栏图标、标识以 com.apple.* 风格冒充系统身份；启动时清除隔离标记（xattr）绕过侧载确认；假 Adobe Flash 更新页诱导安装后静默驻留，并按档案映射继续索取全盘访问（ACCESS_USER_FULL_DISK）/防撤权。"
 ---
 # [sample] APT_OceanLotus_FlashUpdate_05e5ba08（APT32伪装FlashUpdate.app劫持com.apple.Application+隐藏Dock+清除隔离）
 
@@ -89,3 +91,29 @@ audit_date: 2026-12-07
 - 原 MD 称核心载荷为 Universal Fat Mach-O（x86_64、无签名 2nd-stage.bin）；实测落盘文件魔数为 23 21 2f 62（#!/bin/b），是 869,943 字节的 ASCII bash 脚本，只有内嵌 base64 解码头为 CAFEBABE fat 魔数。
 - 原 MD 声称的 Info.plist 属性（CFBundleIdentifier=com.apple.Application、LSUIElement=True）、browser_or_wallet_theft/launchd_persist 行为命中以及归档 SHA e63ffe…，在 ground_truth 中都没有字节级依据，无法复核，并且 2nd-stage.bin 不在可见成员清单内。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为5·系统马甲/隐身延迟突袭`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`macos_stealth_system_masquerade`）
+- **对应鸿蒙 PC 模拟目标**：黑5·侧载 App 冒充系统组件：模拟 FlashUpdate.app 外壳——设置 LSUIElement 隐藏 Dock/任务栏图标、标识以 com.apple.* 风格冒充系统身份；启动时清除隔离标记（xattr）绕过侧载确认；假 Adobe Flash 更新页诱导安装后静默驻留，并按档案映射继续索取全盘访问（ACCESS_USER_FULL_DISK）/防撤权。
+- **界面诱骗规格（UI 复现要素）**：假 Adobe Flash Player 更新窗口（[同族参考]：OceanLotus/ESET 变体与 MacDownloader 均以 Flash/Adobe 更新为诱饵；本样本以 FlashUpdate.app 命名佐证，[MD 记录]）。静态脚本截断处未见弹窗原文，鸿蒙复现建议 ArkUI 绘制「Adobe Flash Player 已过期，需要更新」弹窗与「立即更新/稍后」按钮，图标用 Adobe Flash 风格。不得添加假系统密码框——本样本与档案均无该行为的静态或档案证据；MacDownloader 同族假密码框仅作可选叠加且必须标注 [同族动态参考]。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口)：越南语定向诱饵（样本名 ALL tim nha Chi Ngoc Canada，找房/信件主题）+ .app 双扩展名伪装；入口为 bash dropper 脚本（deep_gt text_preview 实测为 shell 脚本）。
+- Step 2 (身份伪装/绕过)：bash 变量名随机混淆（NiIASKWgwKHzfjHn 等）规避静态特征；清除 com.apple.quarantine 扩展属性以绕过 Gatekeeper 侧载确认（[MD/档案记录]）；App 设置 LSUIElement=true 隐藏 Dock（pt_dossier 实测属性），并以 com.apple.* 风格标识冒充系统（[MD 记录]）。
+- Step 3 (诱骗界面与交互)：以假 Adobe Flash 更新提示诱导用户打开/更新（[同族动态参考]；FlashUpdate.app 命名佐证）；静态未见弹窗文案。
+- Step 4 (关键系统API/命令调用)：脚本内嵌 asFaGDyzpKvtLaSb 载荷以 yv66vg 开头——base64 解码即 CAFEBABE（Java class 魔数），证实 base64 二阶段载荷；配合 xattr 清除与双扩展名完成投放。
+- Step 5 (窃密/持久化/外传)：同族 OceanLotus 变体以 LaunchAgent/LaunchDaemon 持久化并回连 C2；pt_dossier 映射行为2（过权索取/绕过 Picker）、行为4（设备控制级联/防撤权）、推断索取 ACCESS_USER_FULL_DISK，提示安装后继续权限诱导与驻留。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- text_preview 实测 bash dropper：NiIASKWgwKHzfjHn 用 BASH_SOURCE 自定位脚本目录、RLJQXaUXkiFodbEn 取 basename，变量名随机混淆
+- text_preview 内嵌 asFaGDyzpKvtLaSb=「yv66vg…」，base64 解码头为 0xCAFEBABE（Java class 魔数），证实 base64 编码二阶段载荷
+- pt_dossier（OS-102 / archive_name_match OceanLotus.zip）：has_lsuielement=true、inferred_harmony_permissions=ohos.permission.ACCESS_USER_FULL_DISK、mapped_behaviors=行为2/4/5
+- deep_gt：family=OceanLotus、size=869,943、macho=null（脚本/App Bundle 形态，无独立 Mach-O 可解析）
+
+> **静态 vs 动态边界诚实声明**：静态直接证实 bash 混淆 dropper、base64(CAFEBABE) 二阶段载荷与档案 LSUIElement 属性；假 Flash 更新弹窗文案、Dock 隐藏/劫持 com.apple.Application 运行时表现与后续 TCC 索取来自 [同族动态行为参考]，截断的脚本/base64 中无法读出原文。
+<!-- HARMONYOS_REPRO_END -->

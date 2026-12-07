@@ -23,6 +23,8 @@ analysis_depth: opaque_binary_behavior_only
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为2A·过权索取录屏"
+harmony_demo_mapping: "黑2A+黑2B：鸿蒙 PC 模拟安装器运行时索取 ohos.permission.CUSTOM_SCREEN_RECORDING（录屏）与 ACCESS_USER_FULL_DISK，并演示安装后后台持续采集屏幕/麦克风遥测的权限滥用链"
 ---
 # [sample] APT_HackingTeam_CrisisMac_58e4e485（Hacking Team商业间谍软件OSX.Crisis/Morcut：CoreAudio麦克风+截屏键录+全量应用监控）
 
@@ -86,3 +88,29 @@ audit_date: 2026-12-07
 - 原 MD 的伪 Adobe Flash/Java applet 诱骗载体在 ground_truth 中无对应实体证据（落盘仅为单个无扩展名 install 二进制），诱饵链路不可验证。
 - 一致项：文件名 install、体积 791,264 字节、SHA-256 与报告主载荷哈希完全一致；bin_certs 为空亦与「无签名」结论相符。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为2A·过权索取录屏`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`apt_spearphish_chain`）
+- **对应鸿蒙 PC 模拟目标**：黑2A+黑2B：鸿蒙 PC 模拟安装器运行时索取 ohos.permission.CUSTOM_SCREEN_RECORDING（录屏）与 ACCESS_USER_FULL_DISK，并演示安装后后台持续采集屏幕/麦克风遥测的权限滥用链
+- **界面诱骗规格（UI 复现要素）**：本样本为高度裁剪的 i386 Mach-O，无任何弹窗/文案字符串（[实测字节] urls 与 high_value_strings 均为空）。[同族动态行为参考·Intego 公开报告] OSX.Crisis(Morcut) 伪装成 Adobe Flash Player 安装/更新程序，以安装向导界面诱导点击安装；复现时可用 ArkUI 还原『Flash Player 安装器』窗口：产品图标 + 安装进度条 + 单一『Install』主按钮，无其他选项。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 恶意网站/邮件诱导下载伪装成 Adobe Flash Player 的安装器（[同族动态行为参考] Intego 报告）
+- Step 2 (身份伪装/绕过): 无签名二进制（[实测字节] signed=false、无 Entitlements），安装后自我隐藏并驻留系统（[同族参考]）
+- Step 3 (诱骗界面与交互): 假 Flash 安装向导，用户点击安装即完成植入（[同族参考]，本样本无静态文案可证）
+- Step 4 (关键系统API/命令): CoreAudio 麦克风录音、屏幕截取、键盘事件监控与用户文档访问（[同族参考]；本样本符号表仅 18 项、无导入 API，静态不可直证）
+- Step 5 (窃密/持久化/外传): launchd 开机自启持久化 + 加密 C2 回传，支持自我更新与远程指令（[同族参考]）
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- Mach-O 架构 i386，ncmds=15，sym_count 仅 18（符号高度裁剪，静态可读面极小）
+- code_sig.signed=false，无 Entitlements/证书（无签名信誉背书，易被 Gatekeeper 拦截前靠社工规避）
+- api_symbols、urls、high_value_strings、frameworks 全部为空（无明文行为字符串，反静态分析/加壳边界）
+- pt_dossier detected_static_signals=['TCC_PERM']，与 Crisis (Morcut).zip 归档同族匹配（archive_name_match）
+
+> **静态 vs 动态边界诚实声明**：静态仅能确证『i386 + 符号裁剪 + 无签名 + 无明文字符串』这一反分析事实；麦克风录音、截屏、键盘监控与安装持久化行为均来自 Intego/Objective-See 对 OSX.Crisis(Morcut) 的同族动态分析，已明确标注 [同族动态行为参考]。
+<!-- HARMONYOS_REPRO_END -->

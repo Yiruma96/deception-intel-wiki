@@ -18,11 +18,13 @@ analyzed_at: 2026-12-07
 wave: overnight-wave-32
 track: 高危权限诱导
 parent_page: "wiki/[高危权限诱导] Permission Inducement/[APT] XcodeSpy篡改开源iOS动画工程Run Script诱导Mac开发者编译植入EggShell弹密码框与录屏窃听案.md"
-deception_subtype: other
-analysis_depth: opaque_binary_behavior_only
+deception_subtype: macos_tcc_permission_abuse
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为2A·过权索取录屏"
+harmony_demo_mapping: "黑2A：ohos.permission.CUSTOM_SCREEN_RECORDING 过权录屏（对应 CGWindowListCreateImage/ScreenshotThread）；并行复现黑2C 键盘监听（CGEventTapCreate/CGEventTapEnable → 鸿蒙无障碍服务 + KeyEvent 监听）与摄像头采集（com.apple.security.device.camera → ohos.permission.CAMERA）。核心复现点是『构建宿主权限继承』：在鸿蒙 PC 上让 hvigor/DevEco 构建脚本以宿主 IDE 身份继承用户已授予的录屏/麦克风/相机权限，绕过运行时 Picker 二次确认。"
 ---
 # [sample] macOS_XcodeSpy_SecondHuobi_TCCSupplyChain_6d93a714（XcodeSpy供应链攻击实样：伪装Huobi交易所相关second_huobi编译产物+恶意Run Script继承Xcode TCC权限窃听录屏）
 
@@ -85,3 +87,29 @@ audit_date: 2026-12-07
 - 原 MD 声称静态命中 wallet、tcc_spy，实测 bin_beh 仅含 Security 框架路径、Apple 开发者 URL 与 plist DTD，无相关隐私监控或钱包行为串。
 - Run Script 篡改、Xcode TCC 权限继承与 EggShell 投放属工程/事件层事实，无法在本 Mach-O 样本中复核。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为2A·过权索取录屏`
+- **方案 A 归属赛道**：`高危权限诱导`（细分类型：`macos_tcc_permission_abuse`）
+- **对应鸿蒙 PC 模拟目标**：黑2A：ohos.permission.CUSTOM_SCREEN_RECORDING 过权录屏（对应 CGWindowListCreateImage/ScreenshotThread）；并行复现黑2C 键盘监听（CGEventTapCreate/CGEventTapEnable → 鸿蒙无障碍服务 + KeyEvent 监听）与摄像头采集（com.apple.security.device.camera → ohos.permission.CAMERA）。核心复现点是『构建宿主权限继承』：在鸿蒙 PC 上让 hvigor/DevEco 构建脚本以宿主 IDE 身份继承用户已授予的录屏/麦克风/相机权限，绕过运行时 Picker 二次确认。
+- **界面诱骗规格（UI 复现要素）**：窗口载体与文案：[实测字节] 本 Mach-O 中没有任何弹窗、密码框相关的类（无 NSAlert、NSSecureTextField 类名，high_value_strings 为空，text_preview 为空），因此无法给出任何逐字弹窗文案；全部采集逻辑运行在 GetClipboardThread、KeylogThread、ScreenshotThread 这些后台线程中，可见界面只是伪装成 Huobi 业务的正常 App 主窗口。[同族参考] 投递端诱饵是开源 Xcode 动画工程（原版 XcodeSpy 为 TabBarInteraction，本案伪装成 Huobi 相关 second_huobi 工程），恶意构建阶段 Run Script 隐藏 stdout/stderr，开发者只看到『Build Succeeded』。按钮设计：无。鸿蒙复现建议以『构建成功/App 正常打开』作为唯一可见交互节点，仅弹出系统授权时，将其模拟为『继承宿主 IDE 已授予权限』而静默放行，不展示诱骗文案。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口)：[同族参考] 通过 GitHub/开源 Xcode 工程分发（本案伪装 Huobi 交易所业务的 second_huobi 工程，归档名 XcodeSpy.zip 与档案 OS-144 匹配），开发者 clone 并编译后，恶意 Run Script（Build Phase）在构建期被触发；[实测字节] 本样本即该工程产出/下载的 x86_64 Mach-O（299 符号、29 个 LC）。
+- Step 2 (身份伪装/绕过)：[实测字节] adhoc 签名，signing_id=second_huobi-55554944020be5da302331f4b8af1314f47dc18d，certs 为空；Entitlements 含 com.apple.security.app-sandbox 与 com.apple.security.device.camera；借 Xcode/构建父进程继承其已持有的录屏、麦克风、相机 TCC 授权，从而绕过 Picker 让用户重新授权；_ptrace/_sysctl 做调试器与环境探测。
+- Step 3 (诱骗界面与交互)：[实测字节] 无独立诱骗窗口、无假密码框，只有正常的业务主界面，恶意行为完全在后台静默进行；[同族参考] Run Script 隐藏构建输出，开发者对植入无感知，可能仅看到一行正常的『Build Succeeded』。
+- Step 4 (关键系统API/命令调用)：[实测字节] _CGEventTapCreate/_CGEventTapEnable 监听键盘（KeylogThread）；_CGWindowListCreateImage 截屏（ScreenshotThread）；_NSPasteboardTypeString 轮询剪贴板（GetClipboardThread）；AVCaptureSession + AVAudioRecorderDelegate 采集摄像头/麦克风；_NSTask/_popen/_system 执行命令。
+- Step 5 (窃密/持久化/外传)：[实测字节] 二进制内置上传会话方法族（uploadTaskWithRequest:fromFile:、uploadTaskWithStreamedRequest:、uploadProgressBlock 等）用于外传采集数据；[同族参考] 家族动态链为 EggShell 后门 C2 回连、LaunchAgent 持久化与远程 shell，可在鸿蒙复现中替换为本地 mock C2 与自启动项。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- ObjC 采集线程类实测直出：GetClipboardThread、KeylogThread、ScreenshotThread、AVAudioRecorderDelegate（__objc_classname）
+- Mach-O 导入符号：_CGEventTapCreate、_CGEventTapEnable（键盘事件监听），_CGWindowListCreateImage（屏幕截取），_NSPasteboardTypeString（剪贴板）
+- 代码签名与权限：adhoc=true，signing_id=second_huobi-55554944020be5da302331f4b8af1314f47dc18d，certs 为空；Entitlements=[com.apple.security.app-sandbox, com.apple.security.device.camera]
+- 命令执行/侦察符号：_NSTask、_popen、_system、_ptrace、_sysctl，且 x86_64 架构 299 个符号中未使用 Apple 运行时（runtimes 为空）
+
+> **静态 vs 动态边界诚实声明**：录屏/键盘/剪贴板/摄像头采集线程、adhoc 签名与 camera Entitlement 均由本地 Mach-O 字节直接证实；但 high_value_strings 与 text_preview 为空，无明文 C2 域名与任何弹窗文案，静态 URL 仅有无害的 hxxps://developer[.]apple[.]com。恶意 Run Script 投递外壳、EggShell C2 与 LaunchAgent 持久化等动态交互链依据 pt_dossier（catalog OS-144，归档名 XcodeSpy.zip 匹配）与家族公开行为，已标注 [同族参考]。
+<!-- HARMONYOS_REPRO_END -->

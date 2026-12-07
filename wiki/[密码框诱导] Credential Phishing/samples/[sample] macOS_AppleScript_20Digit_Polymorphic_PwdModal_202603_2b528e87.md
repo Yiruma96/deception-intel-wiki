@@ -18,10 +18,12 @@ evasion_techniques: ["20-digit-polymorphic-identifier-renaming", "dynamic-run-sc
 solvable_layers: ["SG", "HSDR", "page-tagger", "3B-Agent"]
 parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Atomic_macOS_Stealer_AMOS搜索广告假Homebrew与死循环系统密码框窃密.md"
 deception_subtype: ui_fake_password_modal
-analysis_depth: deep_byte_verified
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "鸿蒙 PC 按行为 1A 复现 ArkUI 原生风格假系统密码框：Dialog + Password 类型 TextInput + 隐藏输入 + 单按钮「Continue」且无取消 + 150 秒超时自动关闭 + 校验失败循环重弹；不调用系统凭据接口，纯前端仿冒系统安装助手。"
 ---
 # macOS 2026-03 同日 20 位随机标识符多态混淆 AppleScript 假密码框实样（xxx59361 / 3 倍膨胀）
 
@@ -86,3 +88,29 @@ audit_date: 2026-12-07
 - 自动化初筛标记 E2-UNEXTRACTED-ZIP 与实测不符：该 zip 已被成功解包为单成员 xxx59361（50,837 字节），属陈旧标记。
 - MD 行文将其作为“二进制深度逆向”呈现，但实测主体为明文 AppleScript 文本脚本（is_macho=false、is_pe=false、is_script=true），并非 Mach-O 二进制。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：鸿蒙 PC 按行为 1A 复现 ArkUI 原生风格假系统密码框：Dialog + Password 类型 TextInput + 隐藏输入 + 单按钮「Continue」且无取消 + 150 秒超时自动关闭 + 校验失败循环重弹；不调用系统凭据接口，纯前端仿冒系统安装助手。
+- **界面诱骗规格（UI 复现要素）**：[实测字节] 压缩包 xxx59361.zip 内仅一个无扩展名单文件 xxx59361（15,635 字节），档案 exact_sha256 命中且 static_signals=PWD_DIALOG；[同族参考] 载体为 osascript 原生 display dialog 模态：标题「Application wants to install helper」、图标使用自定义 imagePath 冒充安装助手、正文「Required Application Helper. Please enter device password to continue.」、default answer "" + with hidden、仅一个「Continue」默认按钮、无 Cancel、giving up after 150 秒自动消失；密码校验失败后循环重弹。该样本逐字文案因 20 位随机标识符多态混淆未能从 deep_gt 明文提取，文案取自同家族 AMOS-MacSync-AppleScript 实测样本（idx=1），已明确标注为同族参考。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1（投递与入口）：xxx59361.zip 解包得到无扩展名单文件 xxx59361（15,635 字节），按家族与 MD 判定为 AppleScript 文本，推测通过 osascript xxx59361 或脚本编辑器双击执行。
+- Step 2（身份伪装/绕过）：对脚本做 20 位随机标识符全量重命名，配合 run script 字符串拼接与 Base64 内嵌载荷，制造约 3 倍体积膨胀，规避基于关键字与哈希的静态检测。
+- Step 3（诱骗界面与交互）：[同族参考] osascript display dialog 原生模态，with hidden 隐藏输入，标题冒充 helper 安装，仅「Continue」单按钮、无取消，giving up after 150 超时自动关闭；校验失败后循环重弹。
+- Step 4（关键系统API/命令调用）：[同族参考] 通过 do shell script 执行 dscl . authonly <username> <password> 校验本机账户密码，并用 repeat with currentItem in fileList 遍历目标文件。
+- Step 5（窃密/持久化/外传）：[同族参考] 收集 Keychain、浏览器凭据与钱包文件，Base64 打包后外传；本样本 deep_gt 未给出 C2 明文，不作具体地址编造。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- sha256=2b528e876b772217e575288ce2757183feb05735731efeaa70904fbededeed1f，size=15635
+- zip_members=["xxx59361"]，单一无扩展名脚本载荷
+- pt_dossier.match_type=exact_sha256，catalog_id=MB-c061，static_signals=PWD_DIALOG
+- macho=null / dmg=null / xar_pkg=null，排除 Mach-O/DMG/PKG 载体，符合纯脚本样本
+
+> **静态 vs 动态边界诚实声明**：仅 sha256、15,635 字节、单一 zip 成员及档案 exact_sha256/PWD_DIALOG 为静态实证；脚本正文经 20 位随机标识符多态混淆，deep_gt 无解密结果，逐字文案与 dscl 校验链均标注[同族参考]。档案 mapped_behaviors 粗标为 1B，但样本为 AppleScript/osascript 原生对话框，按方案 A 归入行为 1A。
+<!-- HARMONYOS_REPRO_END -->

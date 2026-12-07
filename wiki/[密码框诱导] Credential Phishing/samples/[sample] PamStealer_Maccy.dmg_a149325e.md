@@ -23,6 +23,8 @@ solvable_layers: ["HSDR", "3B-Agent"]
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A：用 ArkUI 原生窗体伪造 UserIAM 认证宿主。普通应用进程自绘一个高仿系统密码弹窗，而不是调用系统 UserAuth 组件；输入框设为 Password 类型，点击后由应用自行校验，并模拟 PamStealer 的进程内 libpam 校验链路。投递前置环节配套黑 Gatekeeper 侧载模拟：DMG 拖拽安装，右键选择“仍要打开”。"
 ---
 # [深度样本剖析] PamStealer / `Maccy.dmg`（`a149325ec777` · 原生 `NSAlert` × `libpam` 无子进程口令校验实证）
 
@@ -77,3 +79,29 @@ audit_date: 2026-12-07
 - 原报告称 `Maccy.dmg` 为 UDIF 且解压后 1,525,760 字节，实测该成员 magic `78da6360` 为 zlib 压缩流且未被解包，UDIF 结构与体积无法验证。
 - 原报告称 `Maccy` 为 ad-hoc 自签名 Rust 可执行体，ground_truth 证书列表为空，签名/公证状态与实现语言归因均无法由字节确认。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A：用 ArkUI 原生窗体伪造 UserIAM 认证宿主。普通应用进程自绘一个高仿系统密码弹窗，而不是调用系统 UserAuth 组件；输入框设为 Password 类型，点击后由应用自行校验，并模拟 PamStealer 的进程内 libpam 校验链路。投递前置环节配套黑 Gatekeeper 侧载模拟：DMG 拖拽安装，右键选择“仍要打开”。
+- **界面诱骗规格（UI 复现要素）**：窗口载体：进程内原生 AppKit 窗体（静态实证：frameworks 含 AppKit；具体为 NSAlert 系分析报告与 Jamf 同族描述 [同族动态行为参考]）。deep_gt 符号表中未见 osascript/dscl 相关证据，因此可复现的关键点在“不派生系统认证子进程”。标题/图标：沿用被冒充的 Maccy 剪贴板工具名称与图标，弹窗带系统授权风格锁形视觉 [同族参考]。逐字文案：high_value_strings 为空、无明文 UI 字符串，无法字节直出；按 PamStealer 家族公开行为，弹窗以系统授权口吻索要“登录密码/开机密码”，输入框为 SecureField 掩码，主按钮为“好/继续”，次按钮为“取消”，并疑似连续弹出两次弹窗 [同族参考·待动态确认]。输入结果由进程内 libpam 校验真伪，失败可重弹 [静态实证：libpam.2 链接 + _pam_start/_pam_authenticate 导入 + 同族行为]。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 高仿站点分发伪装成知名 macOS 剪贴板工具 Maccy 的 DMG（deep_gt：dmg.status=ok、has_bg_image=true，内置背景图，用于诱导用户把应用拖入 Applications；dmg.scripts/plists/inner_machos 均为空，说明是纯应用包而没有安装脚本）。受害者按引导右键，选择“仍要打开”以放行 Gatekeeper。
+- Step 2 (身份伪装/绕过): 内层 arm64 Mach-O 为 ad-hoc 签名（signing_id=avenger_agent-bacc7f3ef1dfcbdb，adhoc=true，certs=[]，entitlements=[]），不触发脚本类监控；弹窗渲染与密码校验都在同一进程内完成，不派生 osascript/dscl 子进程，从而规避基于子进程的检测。
+- Step 3 (诱骗界面与交互): 应用启动后由进程内 AppKit 渲染高仿系统认证密码框（伪装 Maccy 或系统授权弹窗），要求输入本机登录密码；由于编译期字符串不可静态读取，逐字文案标注 [同族参考]，并在复现规格中预留第二次弹窗（双弹窗）的复现位。
+- Step 4 (关键系统API/命令调用): 链接 libpam.2，调用 _pam_start/_pam_authenticate 在进程内校验输入密码的真伪（deep_gt api_symbols 实证）；同时导入 _posix_spawnp、_posix_spawn_file_actions_init/_adddup2/_destroy、_posix_spawnattr_* 等完整族，具备启动并管理子进程，以及重定向标准输入输出的能力。
+- Step 5 (窃密/持久化/外传): _NSPasteboardTypeString/_NSPasteboardTypeFileURL 读取剪贴板文本与文件 URL；完整 sqlite3_* 符号集（_sqlite3_open 系列能力对应 _sqlite3_column_blob/text 等）表明二进制可直接读取 SQLite 数据库，并批量抽取数据（同族报告中用于收集浏览器或应用数据 [同族参考]）；凭据与剪贴板数据经子进程或网络外传，具体 C2 地址因编译期加密未静态提取。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- Mach-O 导入符号 _pam_start / _pam_authenticate，且 frameworks 列表含 libpam.2 —— 证实进程内 PAM 假密码校验（行为1A 核心铁证）
+- CodeDirectory signing_id=avenger_agent-bacc7f3ef1dfcbdb，adhoc=true，certs=[] 且 entitlements=[] —— 无公证、无特权授权的恶意侧载包特征
+- 导入 _NSPasteboardTypeString / _NSPasteboardTypeFileURL 与完整 _sqlite3_* 符号集 —— 剪贴板读取 + SQLite 数据库窃取链路
+- DMG 解包实测 has_bg_image=true，plists/scripts/inner_machos 均为空 —— 纯背景图拖拽安装诱导、无脚本，与“绕过静态脚本扫描”叙事一致
+
+> **静态 vs 动态边界诚实声明**：libpam 进程内认证、剪贴板/SQLite 窃取符号、ad-hoc 签名与 DMG 背景图诱导均由本地字节与符号表直接证实；但该二进制 objc_classes/objc_methods、high_value_strings、urls 均为空，弹窗逐字文案、NSAlert 的具体用法与 C2 外传地址无法静态还原，故 UI 文案、“双弹窗”节奏及 sqlite3 数据面用途均以 [同族参考] 标注，鸿蒙 PC 复现时按家族已知行为填充并就位。
+<!-- HARMONYOS_REPRO_END -->

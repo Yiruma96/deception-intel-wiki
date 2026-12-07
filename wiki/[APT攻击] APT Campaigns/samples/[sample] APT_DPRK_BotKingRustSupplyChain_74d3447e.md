@@ -20,11 +20,13 @@ updated: 2026-12-06
 track: APT攻击
 source_pool: live_malwarebazaar
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] 朝鲜Lazarus与Slow Pisces跨代macOS行动（Dacls、WatchCat、GMERA、BotKing与RNStealer）.md"
-deception_subtype: other
-analysis_depth: static_metadata_plus_beh_boundary
+deception_subtype: rat_loader_dropper
+analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为5·系统马甲/隐身延迟突袭"
+harmony_demo_mapping: "对应鸿蒙 PC 模拟目标：构建期供应链注入——仿 ohpm/npm 依赖包在构建脚本中拉起原生 arm64 植入体（无 UI、零交互），以 posix_spawn 派生受控子进程；演示 ohos.permission.ACCESS_USER_FULL_DISK 过度授权与开发者构建上下文混入。"
 ---
 # [sample] APT_DPRK_BotKingRustSupplyChain_74d3447e（朝鲜Rust crates.io arrayref供应链投毒ARM64原生后门t_rust_arm64）
 
@@ -89,3 +91,29 @@ audit_date: 2026-12-07
 - 报告的归档 SHA-256 4abd1fc… 与 1,709,037 字节在本地取证 JSON 中无对应项，E1 已改为指向解包内层 74d3447e…，归档哈希与体积未复核。
 - 报告所述 launchd 持久化与钱包窃取无明文证据，实测仅见通用 plist DTD 与 HTTP/TLS 库串；readme.txt 中的 hxxps 链接属策展引用，不应计为样本 IOC。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为5·系统马甲/隐身延迟突袭`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`rat_loader_dropper`）
+- **对应鸿蒙 PC 模拟目标**：对应鸿蒙 PC 模拟目标：构建期供应链注入——仿 ohpm/npm 依赖包在构建脚本中拉起原生 arm64 植入体（无 UI、零交互），以 posix_spawn 派生受控子进程；演示 ohos.permission.ACCESS_USER_FULL_DISK 过度授权与开发者构建上下文混入。
+- **界面诱骗规格（UI 复现要素）**：无 UI：[实测字节] deep_gt 中 high_value_strings 与 urls 均为空，二进制无窗口/文案/按钮字符串；植入体在开发者 cargo build 构建上下文中静默执行，等效『零交互』投递，无需任何用户点击或权限弹窗。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 通过被投毒的 Rust crates.io 依赖（仿冒/受控 arrayref 类 crate）在受害者 cargo build 时由构建脚本拉起 ARM64 植入体 t_rust_arm64（[MD/同族参考：供应链投毒]）；二进制本身为独立原生可执行体。
+- Step 2 (身份伪装/绕过): 使用 ad-hoc 签名 signing_id='t_rust_arm64'（无证书、无 Entitlements），以合法构建产物形态混入开发目录；ARM64 原生 Rust 二进制无解释器/脚本特征，规避静态规则。
+- Step 3 (诱骗界面与交互): 无任何 UI 交互——不弹窗、不索权、无文案（deep_gt 无明文字符串可直接证实）。
+- Step 4 (关键系统API/命令): 导入 posix_spawnp、posix_spawn_file_actions_init/adddup2/destroy、posix_spawnattr_init/setflags/setpgroup/setsigdefault/destroy，以受控文件描述符、进程组与信号派生外部子进程；sysctlbyname 用于采集主机信息。
+- Step 5 (窃密/持久化/外传): 回连域名、窃密目标与持久化路径在静态明文中均未出现（urls=[]、high_value_strings=[]），需动态或后续载荷分析补充，标注静态边界。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- Mach-O arm64，ncmds=18、sym_count=193，api_symbols 实测含 _posix_spawnp、_posix_spawn_file_actions_adddup2、_posix_spawnattr_setpgroup、_sysctlbyname
+- code_sig：signed=true 但 adhoc=true，signing_id='t_rust_arm64'，entitlements=[]、certs=[]
+- high_value_strings=[]、urls=[]（无任何明文 IOC，支持『开发者构建上下文混入』判断）
+- size=3072096 字节，runtimes=[]、frameworks=[]（纯原生静态链接形态）
+
+> **静态 vs 动态边界诚实声明**：进程派生 API 与 ad-hoc 签名由符号表/CodeDirectory 直接证实；但 C2、窃密目标与持久化路径无任何明文字符串，无法纯静态还原，按供应链植入体同族行为补充并标注参考。
+<!-- HARMONYOS_REPRO_END -->

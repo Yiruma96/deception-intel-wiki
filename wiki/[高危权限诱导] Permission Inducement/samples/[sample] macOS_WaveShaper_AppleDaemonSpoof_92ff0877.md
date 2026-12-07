@@ -18,11 +18,13 @@ analyzed_at: 2026-12-07
 wave: overnight-wave-21
 track: 高危权限诱导
 parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] Phexia与新一代macOS窃密木马强杀终端分析工具后调用tccutil清空隐私历史逼迫重弹TCC授权窗窃密案.md"
-deception_subtype: other
+deception_subtype: macos_stealth_system_masquerade
 analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为5·系统马甲/隐身延迟突袭"
+harmony_demo_mapping: "黑5·系统马甲/隐身延迟突袭：鸿蒙 PC 侧载应用把进程名与 bundle 标识伪造成系统服务（如 com.apple.act.mond 类比 ohos 系统守护进程命名），无桌面图标静默驻留，延迟触发后再进行沙箱外目录枚举与 HTTP 外传"
 ---
 # [sample] macOS_WaveShaper_AppleDaemonSpoof_92ff0877（2026 WaveShaper窃密后门：仿Apple守护进程com.apple.act.mond与osascript采集）
 
@@ -84,3 +86,29 @@ audit_date: 2026-12-07
 - 报告标注 Ad-Hoc 签名 ID macWebT-55554944c848257813983360905d7ad0f7e5e3f5，而 bin_certs 为空，该签名身份无法证实。
 - 报告引述 DefSecSentinel 2026 曝光与家族命名，属外部情报，ground_truth 无对应字节证据。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为5·系统马甲/隐身延迟突袭`
+- **方案 A 归属赛道**：`高危权限诱导`（细分类型：`macos_stealth_system_masquerade`）
+- **对应鸿蒙 PC 模拟目标**：黑5·系统马甲/隐身延迟突袭：鸿蒙 PC 侧载应用把进程名与 bundle 标识伪造成系统服务（如 com.apple.act.mond 类比 ohos 系统守护进程命名），无桌面图标静默驻留，延迟触发后再进行沙箱外目录枚举与 HTTP 外传
+- **界面诱骗规格（UI 复现要素）**：窗口载体：默认无任何可见窗口（守护进程形态，复现时置为无 UI 后台服务）。身份伪装：二进制落盘名 com.apple.act.mond，模仿 Apple 系统守护进程命名空间，图标与显示名全部采用 Apple 风格（[实测·deep_gt file_name 标记 AppleDaemonSpoof + 落盘名]）。诱骗文案：静态节选未给出任何 osascript/NSAlert 明文弹窗串，故本样本不虚构逐字文案；若需在演示中补交互环节，按 [同族动态行为参考] 以 osascript display dialog 弹出「系统需要验证您的身份以继续后台维护」类文案并配「验证」「稍后」双按钮——此段仅为演示补全，非本样本静态直出。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 657,424 字节 x86_64 thin Mach-O 以 com.apple.act.mond 为文件名落盘，位于 /Library 或用户可写守护进程目录，伪装成 Apple 后台活动监控服务。
+- Step 2 (身份伪装/绕过): 全部身份信号（文件名、bundle 显示名）对齐 com.apple.* 命名空间，规避用户与初级排查视线；deep_gt 未展开 code_sig 段，MD 元数据记录 evasion_techniques 含 unsigned_or_adhoc_binary。
+- Step 3 (诱骗界面与交互): 静态节选无 osascript 脚本明文；MD attack_surface 记录 osascript_automation_abuse，[同族动态行为参考] 该类样本以 osascript 弹假系统验证框采集输入后回传——鸿蒙复现时以 ArkUI 假系统通知/对话框实现该步。
+- Step 4 (关键系统API/命令调用): 通过 C++17 std::__fs::filesystem 递归 directory_iterator 遍历目标目录，调用 __get_size/__get_ft/__filename 采集文件名、大小、mtime/ctime 元数据。
+- Step 5 (窃密/持久化/外传): 以静态链接 libcurl.4 作为 HTTP 通道将采集结果外传（URL/主机未在本节选中明文给出，需在完整 deep_gt 的 urls 字段核对）。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- Mach-O 头：arch=x86_64 thin，ncmds=19，sym_count=2765，导入 framework 为 libcurl.4（证实具备独立 HTTP 出网能力）
+- 文件采集符号：__Z10getCreatedRKNSt3__14__fs10filesystem4pathE（创建时间）/ __Z11getModifiedRKNSt3__14__fs10filesystem4pathE（修改时间）
+- 目录枚举符号：__ZNKSt3__14__fs10filesystem18directory_iterator13__dereferenceEv 与 __ZNKSt3__14__fs10filesystem15directory_entry10__get_sizeB8ne200100EPNS_10error_codeE（递归遍历并读取条目大小）
+- deep_gt file_name 标记 AppleDaemonSpoof，与落盘二进制名 com.apple.act.mond 的 com.apple 命名空间伪造互证
+
+> **静态 vs 动态边界诚实声明**：文件系统遍历、条目大小/时间戳采集与 libcurl 外传通道由 LC_SYMTAB 导入符号直接证实；但假系统弹窗的逐字文案、回传 URL 与应用层命令拼接逻辑在本节选 deep_gt 中未展开（无 high_value_strings/decrypted 段），故交互文案一律标注为同族动态参考，不冒充静态字节直出。
+<!-- HARMONYOS_REPRO_END -->

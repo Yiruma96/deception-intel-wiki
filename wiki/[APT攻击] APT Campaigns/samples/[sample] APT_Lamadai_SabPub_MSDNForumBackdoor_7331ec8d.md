@@ -23,6 +23,8 @@ analysis_depth: opaque_binary_behavior_only
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "静默 APT 后门（无 UI）：在鸿蒙 PC 上模拟“鱼叉文档投递→静默落地 32 位后门→LaunchAgent 等效自启→C2 回连”链路，不还原弹窗；重点验证端侧对老式无签名 32 位后门的静态检出与自启持久化拦截"
 ---
 # [sample] APT_Lamadai_SabPub_MSDNForumBackdoor_7331ec8d（APT定向macOS后门Lamadai/SabPub/Olyx.C：LaunchAgents驻留与MSDN论坛伪装特征）
 
@@ -83,3 +85,29 @@ audit_date: 2026-12-07
 - 原报告 SG 层援引韩文退税单、军政防务 PDF、外贸 PO 扫描件、盗版 Office 激活窗等诱导语境，与本地 46KB Mach-O 实样无对应关系，属跨样本拼接。
 - 原报告将「launchd」列为行为命中，但 ground_truth 仅提供 plist DOCTYPE 字符串，无法验证任何 LaunchAgents 写入路径、plist 标签名或启动参数。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`apt_spearphish_chain`）
+- **对应鸿蒙 PC 模拟目标**：静默 APT 后门（无 UI）：在鸿蒙 PC 上模拟“鱼叉文档投递→静默落地 32 位后门→LaunchAgent 等效自启→C2 回连”链路，不还原弹窗；重点验证端侧对老式无签名 32 位后门的静态检出与自启持久化拦截
+- **界面诱骗规格（UI 复现要素）**：无诱骗界面[实测边界]：deep_gt 未提取到任何 api_symbols 与 high_value_strings，二进制内没有可复刻的弹窗文案。投递侧为定向鱼叉邮件加恶意 Word 文档（CVE-2012-0158）[同族动态行为参考·ESET 2012]，邮件正文与附件名需按同族公开报道复刻（伪装为时政/人权议题文档），不含应用内 UI。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 针对藏/维活动人士的定向鱼叉邮件，附件为利用 CVE-2012-0158 的恶意 Word 文档，释放 OSX.Lamadai/Olyx 后门 [同族参考·ESET].
+- Step 2 (身份伪装/绕过): 落地为 32 位 i386 Mach-O（ncmds=11、仅 38 条符号），完全未签名、无 Entitlements；无 AppKit/Foundation 框架依赖，纯命令行静默运行。
+- Step 3 (诱骗界面与交互): 无任何用户可见界面；用户与文档交互期间后门已静默驻留。
+- Step 4 (关键系统API/命令调用): 符号表被剥离、无可读导入（本次 deep_gt 未直出 API）；MD 既有分析标注以 embedded LaunchAgent plist 写入 ~/Library/LaunchAgents 实现登录自启。
+- Step 5 (窃密/持久化/外传): 回连 C2 接收指令并回传主机/文件信息（[同族参考] ESET 披露其具备文件窃取与远程控制）。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- Mach-O 结构：i386 32 位、ncmds=11、sym_count=38、runtimes 为空
+- code_sig：signed=false、signing_id 为空、无 Entitlements/证书
+- deep_gt 的 api_symbols、high_value_strings、urls 均为空数组（静态明文近乎为零）
+- MD 元数据：attack_surface 标注 embedded_launchagent_plist，落地文件名为 Olyx
+
+> **静态 vs 动态边界诚实声明**：仅 32 位结构、未签名、符号极简等元数据为字节级实证；API 与字符串全空，LaunchAgent 持久化与 C2 回连来自既有 MD 与家族公开分析，均以 [同族动态行为参考] 标注；pt_dossier 的“行为4/行为5”映射在本样本上无静态信号支撑。
+<!-- HARMONYOS_REPRO_END -->

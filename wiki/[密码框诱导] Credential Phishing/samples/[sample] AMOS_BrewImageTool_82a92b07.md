@@ -20,10 +20,12 @@ track: 密码框诱导
 source_pool: live_malwarebazaar
 parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Atomic_macOS_Stealer_AMOS搜索广告假Homebrew与死循环系统密码框窃密.md"
 deception_subtype: ui_fake_password_modal
-analysis_depth: opaque_binary_behavior_only
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A·ArkUI 假密码框，窗口身份伪装为 Homebrew 服务组件（brew.mxcl.image_tool）；可叠加黑5 图标/名称冒充手法，弹窗前置一句“Homebrew 需要更新 Image Tool，请输入管理员密码”"
 ---
 # [sample] AMOS_BrewImageTool_82a92b07（2026-12-06 冒充Homebrew组件brew.mxcl.image_tool+CoreGraphics 5.32MB加密窃密器）
 
@@ -83,3 +85,28 @@ audit_date: 2026-12-07
 - 原 MD 声称存在大段高熵 Base64 加密载荷段，ground_truth 仅给出 fat 头 magic 与总体积，未提供段表或熵值层面的证据。
 - 原 MD solvable_layers 含 SG，对不透明 Fat Mach-O 不成立，自动化 E7-SG-OVERCLAIM-OPAQUE-MACHO 已命中；E8 另提示 source_pool/parent 字段缺失待回填。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A·ArkUI 假密码框，窗口身份伪装为 Homebrew 服务组件（brew.mxcl.image_tool）；可叠加黑5 图标/名称冒充手法，弹窗前置一句“Homebrew 需要更新 Image Tool，请输入管理员密码”
+- **界面诱骗规格（UI 复现要素）**：窗口载体：AMOS 家族惯用 osascript display dialog 或原生 NSAlert 假系统密码框[同族参考]；二进制经 UPX 加壳，字符串静态不可读，逐字文案无字节实证[静态边界]；标题建议拟为“Homebrew Image Tool 需要安全验证”或系统设置风格标题，图标可用终端/齿轮/Homebrew 图标；文案参考家族惯用“请输入您的 macOS 登录密码以继续安装/更新”（单行输入框+OK/取消），输入后短暂显示“正在验证…”再关闭[同族参考]；按钮设计：OK 置高亮，取消置灰难发现
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 通过搜索广告/假 Homebrew 生态页面分发，诱骗用户下载并运行名为 brew.mxcl.image_tool 的“Homebrew 组件”[parent_event 行为记录]
+- Step 2 (身份伪装/绕过): ad-hoc 签名并将 signing_id 伪造成 brew.mxcl.image_tool，利用 Homebrew 服务命名空间降低戒心[实测]；fat Mach-O 5.3MB 体积作为规避特征
+- Step 3 (诱骗界面与交互): 弹假系统密码框索取登录口令，失败循环重弹（AMOS 家族典型“死循环密码框”手法）[同族参考]
+- Step 4 (关键系统API/命令调用): UPX 壳内符号被剥离（api_symbols/objc_methods 为空），静态无法列出调用；同族已知会经 osascript 弹窗、shell 拉起 curl/zip 完成打包外传[同族参考]
+- Step 5 (窃密/持久化/外传): 收割钥匙串、浏览器 Cookie/自动填充、加密钱包与用户文件，打包回传 C2 并维持常驻[同族参考]
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- code_sig.signing_id = brew.mxcl.image_tool（adhoc=true）——冒牌 Homebrew 服务命名空间[实测]
+- runtimes 含 UPX_PACKED，api_symbols/objc_methods/high_value_strings 全空——壳内符号与字符串被剥离[实测]
+- archs = x86_64 + arm64 通用胖二进制，ncmds=20、sym_count=57 但无可读 API 符号[实测]
+
+> **静态 vs 动态边界诚实声明**：仅“brew.mxcl.image_tool”伪签名、UPX 加壳与胖二进制结构由静态元数据直接证实；假密码框载体、逐字文案与窃密命令均处于 UPX 加密边界内，全部按 AMOS 家族动态行为标注 [同族参考]。
+<!-- HARMONYOS_REPRO_END -->

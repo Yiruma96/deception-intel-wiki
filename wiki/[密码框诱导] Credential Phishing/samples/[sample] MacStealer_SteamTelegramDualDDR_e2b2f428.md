@@ -21,10 +21,12 @@ track: 密码框诱导
 source_pool: live_malwarebazaar
 parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] Vidar Stealer 330MB膨胀ISO、TikTok盗版视频与Telegram死信箱C2.md"
 deception_subtype: ui_fake_password_modal
-analysis_depth: deep_byte_verified
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A ArkUI 假系统密码框：以「系统身份验证」样式弹窗索取登录密码（Password 输入+OK/Cancel），由脚本/远程指令触发；对应 macOS launchd 的 LaunchAgents 持久化在鸿蒙 PC 侧映射为自启动/后台保活任务；Steam 主页+Telegram bot 双死信箱 C2 在 Demo 中以本地模拟服务替代，避免真实外联。"
 ---
 # [sample] MacStealer_SteamTelegramDualDDR_e2b2f428（101KB Universal Fat窃密器集成Steam主页+Telegram双死信箱解析C2）
 
@@ -86,3 +88,29 @@ audit_date: 2026-12-07
 - parent_event 挂接到 Windows 家族 Vidar Stealer 事件，与这一 macOS 载荷之间没有字节层关联，属于误挂。
 - MD 的『假密码框』在 ground_truth 中只能支持到 `/usr/bin/osascript` 与 `curl ... | osascript` 远程执行链，没有直接包含 hidden answer 对话框提示文本。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A ArkUI 假系统密码框：以「系统身份验证」样式弹窗索取登录密码（Password 输入+OK/Cancel），由脚本/远程指令触发；对应 macOS launchd 的 LaunchAgents 持久化在鸿蒙 PC 侧映射为自启动/后台保活任务；Steam 主页+Telegram bot 双死信箱 C2 在 Demo 中以本地模拟服务替代，避免真实外联。
+- **界面诱骗规格（UI 复现要素）**：[实测字节] 二进制 high_value_strings 命中 `osascript` 且导入 `_system`，证明宿主通过 shell 调起 AppleScript 交互，而非自绘框架；外联目标为 `hxxps://steamcommunity[.]com/id/phefuckxia` 与 `hxxps://t[.]me/phefuckxiabot` 双死信箱。[同族参考] MacStealer 公开分析中其交互载体为 osascript 原生 `display dialog` 对话框：系统原生字体与按钮、输入框隐藏回显（hidden answer）、标题/图标伪装成系统身份验证，按钮为 OK/Cancel，诱导用户输入 macOS 登录密码。逐字弹窗文案未在本样本静态明文中出现（由远程脚本下发），复现时按同族假系统密码框风格自行撰写示例文案，并在 Demo 中标注「复现设计」而非字节直出。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): [实测] 样本为 x86_64+arm64 Universal Fat Mach-O 载荷（pt_dossier exact_sha256，original_file_name=apps.bin），来自 malwarebazaar zip 解包；无 DMG/XAR PKG 内层（dmg=null、xar_pkg=null），即独立可执行载荷落地运行。
+- Step 2 (身份伪装/绕过): [实测] CodeDirectory signing_id=`3becfb33490122224b7328caaad4b324UBF-5555494403fb7250d3a63a2ba2e004bb98ebff1d`，adhoc=true、entitlements=[]、certs=[]——无开发者证书、空权限的临时签名载荷，靠文件名与应用外壳伪装，双架构兼顾 Intel/Apple Silicon。
+- Step 3 (诱骗界面与交互): [实测] 字符串 `osascript` + 导入 `_system` 证实其通过 shell 调起 AppleScript；[同族参考] 以 `display dialog ... with hidden answer` 弹出伪装系统身份验证的假密码框，索取登录密码。
+- Step 4 (关键系统API/命令调用): [实测] `_system` 执行 osascript 命令链；写 `~/Library/LaunchAgents/com[.]%s[.]hprtegdysfovlnga[.]plist` 并 `launchctl load` 实现开机持久化（后缀 hprtegdysfovlnga 为伪随机串）。
+- Step 5 (窃密/持久化/外传): [实测] 链接 `libcurl.4` 具备 HTTPS 外联能力，URL 指向 Steam 主页与 Telegram bot 双死信箱互为冗余解析 C2；[同族参考] 收集钥匙串/浏览器凭据/钱包与文档后经死信箱回传，并支持远程下发 AppleScript 指令（remote_applescript_execution_chain）。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- Mach-O 导入符号 `_system` 与 high_value_strings 中的 `osascript`：shell 调起 AppleScript 的命令执行链铁证
+- 字符串 `launchctl load ~/Library/LaunchAgents/com[.]%s[.]hprtegdysfovlnga[.]plist` 与 `Library/LaunchAgents`：launchd 持久化路径
+- CodeDirectory signing_id `3becfb33490122224b7328caaad4b324UBF-5555494403fb7250d3a63a2ba2e004bb98ebff1d`，adhoc=true、entitlements=[]、certs=[]：无证书空权限临时签名
+- 死信箱 URL `hxxps://steamcommunity[.]com/id/phefuckxia`、`hxxps://t[.]me/phefuckxiabot` 及框架 `libcurl.4`：双通道外联与 C2 解析能力
+
+> **静态 vs 动态边界诚实声明**：osascript 调用、launchctl 持久化、双死信箱外联与签名状态均由本地 Mach-O 符号表/字符串表直接证实；但假密码框逐字文案、窃密文件清单与远程 AppleScript 具体指令未在静态明文中出现（经 Steam/Telegram 死信箱远程下发），相关交互细节按 MacStealer 同族动态行为参考标注。另 pt_dossier 虽映射「行为4/M2_CLICKFIX_TERMINAL_DROP/M8_DOMINO」，本二进制并无对应 TCC/ClickFix 静态锚点，方案 A 归位以 osascript+假密码框证据为准，保持「密码框诱导」。
+<!-- HARMONYOS_REPRO_END -->

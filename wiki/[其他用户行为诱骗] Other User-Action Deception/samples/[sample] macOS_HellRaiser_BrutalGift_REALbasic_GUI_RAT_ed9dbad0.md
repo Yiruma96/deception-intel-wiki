@@ -18,10 +18,12 @@ evasion_techniques: ["realbasic_runtime_bundling", "empty_bundle_identifier", "m
 solvable_layers: ["HSDR", "3B-Agent"]
 parent_page: "wiki/[其他用户行为诱骗] Other User-Action Deception/[总览] 其他用户行为诱骗样本清单（非权限且非密码框类社工投递）.md"
 deception_subtype: rat_loader_dropper
-analysis_depth: opaque_binary_behavior_only
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "黑其他社工投递：鸿蒙 PC 侧载伪装娱乐/礼物类应用（应用名/图标仿冒），演示 REALbasic 式 GUI 控制面板——操作者在输入框填入目标 URL/变量后下发命令、读取系统凭据库 ohos.security.asset，复现「娱乐诱饵 + 远控面板 + 钥匙串窃取」链路"
 ---
 # macOS HellRaiser / Brutal Gift 5.0b7（5.77MB REALbasic 多框架远控客户端实样）
 
@@ -87,3 +89,29 @@ Objective-See 收录的经典 macOS 远控套件 `HellRaiser`（实样包名 `Br
 - 父事件挂接 Discord/Telegram 假游戏内测，与样本 first_seen 2010-05-01 的年代（Discord 尚未诞生）明显冲突，疑为误挂父事件
 - 标题称 5.77MB，实测 5,907,418 字节（约 5.63 MiB），体量表述不一致
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`其他用户行为诱骗`（细分类型：`rat_loader_dropper`）
+- **对应鸿蒙 PC 模拟目标**：黑其他社工投递：鸿蒙 PC 侧载伪装娱乐/礼物类应用（应用名/图标仿冒），演示 REALbasic 式 GUI 控制面板——操作者在输入框填入目标 URL/变量后下发命令、读取系统凭据库 ohos.security.asset，复现「娱乐诱饵 + 远控面板 + 钥匙串窃取」链路
+- **界面诱骗规格（UI 复现要素）**：窗口载体：REALbasic 单窗口 GUI 应用（Carbon 框架），无系统权限对话框；[实测字节] 面板含输入提示串 'Please enter an url in the'（目标 URL 输入框）与 'Please enter a variable name !'（脚本变量名输入框），表明其为攻击者控制台型远控；受害者侧伪装：[同族参考] 以 Brutal Gift / HellRTS / PinHead 等娱乐/礼物类名称与图标诱导双击运行；[静态边界] 受害者侧弹窗/伪装文案未被静态字符串导出
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 伪装娱乐/礼物类 Mac 应用（Brutal Gift / HellRTS / PinHead 多命名）以 zip 分发，2010 年前后活跃
+- Step 2 (身份伪装/绕过): REALbasic 运行时整体打包进 .app；MD 元数据标注 empty_bundle_identifier（空 bundle id）与多框架 dylib 打包，规避基本 bundle 身份校验
+- Step 3 (诱骗界面与交互): REALbasic 单窗口 GUI 控制台；[实测字符串] 'Please enter an url in the' 与 'Please enter a variable name !' 为操作者输入目标地址与注入变量的提示；受害者侧以普通应用窗口出现，无系统权限弹窗
+- Step 4 (关键系统API/命令调用): high_value_strings 含 'osascript'（AppleScript 命令执行通道）；__SystemClass.GetNetworkInterface / __SystemClass.Log 提供网络与日志宿主能力；_KeyChain.* 系列访问系统钥匙串
+- Step 5 (窃密/持久化/外传): _KeyChain.FindPassword 与 _KeyChainItem.AccountName/ServiceName Get 枚举并提取已保存账号密码，经控制台远程回传 [同族参考：RAT 会话外传]，持久化机制未静态直证
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- REALbasic 编译 i386 Mach-O（frameworks=['Carbon']、5,865 符号），code_sig.signed=false、entitlements=[]、无证书
+- _KeyChain.AddPassword / _KeyChain.FindPassword / _KeyChainItem.AccountName.Get / _KeyChainItem.ServiceName.Get / _KeyChainItem.Delete 等符号：枚举、读取并写入系统钥匙串凭据的完整能力
+- high_value_strings 实测含 'osascript'（AppleScript 命令执行通道）与 GUI 提示串 'Please enter an url in the'、'Please enter a variable name !'
+- __SystemClass.Log / __SystemClass.DebugLog / __SystemClass.Gestalt / __SystemClass.GetNetworkInterface 等 REALbasic 运行时符号，证明其为带网络接口的可编程远控宿主
+
+> **静态 vs 动态边界诚实声明**：KeyChain 凭据读写能力、osascript 执行通道与控制台输入字符串均为 5,865 符号/明文直出；但受害者侧伪装界面与投递文案因 REALbasic 内部字符串未全量导出而无法逐字还原，投递与传播细节参考家族档案标注。
+<!-- HARMONYOS_REPRO_END -->

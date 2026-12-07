@@ -19,10 +19,12 @@ wave: overnight-wave-35
 track: 密码框诱导
 parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] macOS Atomic与Poseidon窃密木马osascript假系统密码框集群.md"
 deception_subtype: ui_fake_password_modal
-analysis_depth: deep_byte_verified
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A ArkUI 假系统密码框：用 ArkUI 复刻仿 macOS 系统认证弹窗（暗色半透明窗口、锁形图标、'系统需要您输入密码以继续'标题、圆点回显密码框、'好/取消'按钮），安装引导页复刻 'DMG 背景图拖拽进 Applications' 侧载流程；后台配套演示读取应用沙箱内 SQLite（模拟 Chromium Cookie/钱包扩展库）并打包回传。目标是让鸿蒙 PC 端侧检测模型同时看到'安装包侧载 + 假系统密码弹窗 + 本地库采集'三段行为链。"
 ---
 # [sample] macOS_FakeMeetenApp_2024Nov_MeetingTrapDMG_2f516082（2024-11-21 虚构视频面试软件MeetenAppSetup.dmg：6.52MB无公证DMG关联134.209.242.56诱骗高管与Web3人员安装窃密）
 
@@ -83,3 +85,29 @@ audit_date: 2026-12-07
 - 『Meeten』品牌与原始文件名 MeetenAppSetup.dmg 未出现在任何解包明文串中，品牌归属仅依赖 MalwareBazaar 外部元数据
 - 标题『无公证』仅能由 certs=[] 间接支持，本地未提取到公证票据或签名链字段
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A ArkUI 假系统密码框：用 ArkUI 复刻仿 macOS 系统认证弹窗（暗色半透明窗口、锁形图标、'系统需要您输入密码以继续'标题、圆点回显密码框、'好/取消'按钮），安装引导页复刻 'DMG 背景图拖拽进 Applications' 侧载流程；后台配套演示读取应用沙箱内 SQLite（模拟 Chromium Cookie/钱包扩展库）并打包回传。目标是让鸿蒙 PC 端侧检测模型同时看到'安装包侧载 + 假系统密码弹窗 + 本地库采集'三段行为链。
+- **界面诱骗规格（UI 复现要素）**：【载体】无公证 DMG（实测 has_bg_image=true）以背景图引导用户把 'Meeten' 图标拖入 Applications 完成安装，迎合'视频面试/会议'场景。【弹窗】安装后由主进程拉起仿系统认证对话框：窗口标题冒充系统更新/安装助手（如 'Meeten Helper 需要验证' 或 'System Update'），正文强调'输入 Mac 登录密码以完成安装/验证'，输入框以圆点回显，按钮为'好(OK)/取消(Cancel)'；输错密码循环重弹，并叠加'安装未完成、会议即将开始'的紧迫文案。【标注】弹窗逐字文案属 [同族参考]（Cado Security 披露的 Meeten 家族 AppleScript 交互链），本样本 Mach-O 无 ObjC 方法、urls 为空，静态字节未能解出弹窗原文。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 以虚构视频会议软件 'MeetenAppSetup.dmg'（6.52MB，解包后 11.2MB）投递给 Web3/高管类目标，文件名与背景图（has_bg_image=true）营造正规会议软件安装体验，诱导拖拽安装 [实测字节]
+- Step 2 (身份伪装/绕过): 内层 Mach-O code_sig 实测 signed=false、无证书、无 Entitlements，为未签名未公证应用；依赖用户'右键打开/仍要打开'绕过 Gatekeeper，并按 MD 记录移除 quarantine 属性 [实测+MD 记录]；外联地址 134[.]209[.]242[.]56 见 MD 标题与同族报告 [同族参考]
+- Step 3 (诱骗界面与交互): 安装后弹出仿 macOS 系统认证的密码对话框（osascript display dialog with hidden answer 或原生 NSAlert 密码框形态），以'完成安装/验证身份'名义索取登录密码 [同族动态行为参考]
+- Step 4 (关键系统API/命令调用): 实测导入 _posix_spawnp / _posix_spawn_file_actions_adddup2 / _posix_spawnattr_setpgroup，具备拉起 osascript、pkill、系统查询命令的子进程编排能力；结合 AppKit/Security/SystemConfiguration/IOKit 与 _sysctlbyname 采集宿主指纹，密码经 AppleScript/security 通道进入钥匙串解锁路径 [符号实测 + 同族交互]
+- Step 5 (窃密/持久化/外传): 实测导入 _sqlite3_open_v2/_prepare_v2/_column_text 及 libsqlite3，直读浏览器 Cookie/历史与钱包扩展 SQLite 库；配合 pkill 关闭浏览器抢占文件锁（MD 记录），将钥匙串、浏览器与加密钱包数据打包外传至 134[.]209[.]242[.]56 [采集能力实测，外传环节同族参考]
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- 内层 Mach-O code_sig: signed=false、adhoc=false、certs=[]、entitlements=[]，x86_64/arm64 双架构，sym_count=244、ncmds=28——确证无签名未公证安装包
+- 导入符号 _posix_spawnp / _posix_spawn_file_actions_adddup2 / _posix_spawnattr_setpgroup——确证具备以子进程拉起外部命令（osascript/pkill 类）的进程编排能力
+- 导入符号 _sqlite3_open_v2 / _sqlite3_prepare_v2 / _sqlite3_column_text 并链接 libsqlite3——确证具备直读本地 SQLite（浏览器 Cookie/钱包库）的采集路径
+- DMG 解包 has_bg_image=true 而 plists=[]、scripts=[]，链接 AppKit/Security/SystemConfiguration/IOKit 且导入 _sysctlbyname——确证背景图引导安装界面与宿主指纹采集能力
+
+> **静态 vs 动态边界诚实声明**：本地字节直接证实：未签名双架构 Mach-O、posix_spawn 进程拉起、sqlite3 本地库读取、DMG 背景图安装界面与宿主指纹采集；但 Mach-O 无 ObjC 方法、无高价值明文业务字符串、urls 为空，osascript 假密码弹窗逐字文案与 C2 回传细节无法纯静态还原，均已用 [同族动态行为参考]（Meeten 家族公开披露的交互链）标注，未冒充静态直出。
+<!-- HARMONYOS_REPRO_END -->

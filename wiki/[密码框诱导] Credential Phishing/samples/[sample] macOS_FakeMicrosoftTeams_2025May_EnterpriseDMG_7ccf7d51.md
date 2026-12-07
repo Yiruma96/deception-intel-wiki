@@ -19,10 +19,12 @@ wave: overnight-wave-35
 track: 密码框诱导
 parent_page: "wiki/[密码框诱导] Credential Phishing/[事件] macOS Atomic与Poseidon窃密木马osascript假系统密码框集群.md"
 deception_subtype: ui_fake_password_modal
-analysis_depth: deep_byte_verified
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A·ArkUI 假系统密码框：在鸿蒙 PC 上侧载一个仿「Microsoft Teams」的 HAP，首次启动即渲染仿 macOS 的系统认证模态框（用户名/密码+好/取消），以「安装完成需验证本机账户」诱导用户输入；口令写入本地文件模拟「落盘」，再模拟与本地 cookies 汇总后外发。同时附带复现「未签名侧载投递」：包名和图标均仿官方，且无有效签名。"
 ---
 # [sample] macOS_FakeMicrosoftTeams_2025May_EnterpriseDMG_7ccf7d51（2025-05-12 仿微软企业会议客户端MicrosoftTeams.dmg：4.74MB无公证DMG体积不足正版3%瞄准企业Mac办公网）
 
@@ -83,3 +85,29 @@ audit_date: 2026-12-07
 - solvable_layers 含 page-tagger，但 DMG 安装包无网页/Block 页面载体，该层缺乏依据，建议移除
 - 标题『无公证』仅能由 certs=[] 间接支持，本地未提取到签名或公证字段
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A·ArkUI 假系统密码框：在鸿蒙 PC 上侧载一个仿「Microsoft Teams」的 HAP，首次启动即渲染仿 macOS 的系统认证模态框（用户名/密码+好/取消），以「安装完成需验证本机账户」诱导用户输入；口令写入本地文件模拟「落盘」，再模拟与本地 cookies 汇总后外发。同时附带复现「未签名侧载投递」：包名和图标均仿官方，且无有效签名。
+- **界面诱骗规格（UI 复现要素）**：窗口载体：DMG 挂载后弹出的 Finder 窗口，背景图由样本自带（[实测字节] dmg.has_bg_image=true，解包 9,312,256 字节，plists=[]、scripts=[]，属纯拖拽式安装，无 PKG 安装脚本）。图标与名称伪装：紫蓝色 Teams 风格图标 + 应用名「Microsoft Teams」（[同族参考] 家族 FakeTeams-DMG）。诱骗文案与按钮：首次启动后经 AppKit/NSAlert 原生对话框或 posix_spawn 拉起 osascript 弹出系统认证样模态，标题仿 macOS「Microsoft Teams 想要进行更改」/「请输入您的登录密码」，密码输入框为隐藏输入（[同族参考]，静态明文中未出现弹窗原文，high_value_strings 仅见 sqlite3 相关两条）；按钮为「好」/「取消」；输入错误时以「密码不正确，请重试」循环再弹（[同族参考] 档案 coercion mechanism：incorrect_password_retry_coercion）。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 4.74MB 无签名无公证 DMG，伪装为企业会议客户端 Microsoft Teams（体积不足正版 3%），经钓鱼邮件/下载页定向企业 Mac 办公网；挂载后呈现带背景图的 Finder 窗口诱导拖拽安装。
+- Step 2 (身份伪装/绕过): code_sig signed=false、certs=[]、无公证，依赖用户右键「打开」/「仍要打开」绕过 Gatekeeper；DMG 内无 preinstall/postinstall 脚本（scripts=[]），从而避开脚本检测面。
+- Step 3 (诱骗界面与交互): 首次运行由 AppKit/Foundation 原生对话框或 posix_spawnp 调用 osascript 弹出仿系统密码框，索取本机登录密码（或 Teams 账号口令），错误密码循环重试施压，持续窃取凭证。
+- Step 4 (关键系统API/命令调用): _posix_spawnp + _posix_spawn_file_actions_adddup2 拉起子进程/命令；_sqlite3_open_v2/_prepare_v2/_column_text/_column_blob/_step 读取 Chrome/Firefox 等浏览器 Cookies、Login Data、History；链接 Security 框架解密 safe storage/keychain 条目；_sysctlbyname + IOKit 采集硬件 UUID 指纹。
+- Step 5 (窃密/持久化/外传): 将手输口令、浏览器凭证、硬件指纹打包外传（urls=[] 未见明文 C2，[同族参考] 家族常以编译期加密字符串/多段拼接还原 hxxps:// 远端地址，复现时以占位符 `hxxps://[.]example-c2[.]tld/gate` 替代）。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- code_sig: signed=false, signing_id=「」, certs=[], entitlements=[]——无签名/无公证（x86_64 与 arm64 双架构均如此）
+- 导入符号：_posix_spawnp、_posix_spawn_file_actions_adddup2、_posix_spawnattr_setflags——具备拉起 osascript/子进程能力
+- 导入符号：_sqlite3_open_v2、_sqlite3_prepare_v2、_sqlite3_column_text、_sqlite3_column_blob、_sqlite3_step——浏览器数据库窃取骨架
+- 框架链接：AppKit、Foundation、Security、IOKit、SystemConfiguration、libsqlite3（x86_64 sym_count=244；arm64 sym_count=267，另见 _dlopen）；DMG 侧 dmg.status=ok、has_bg_image=true、plists=[]、scripts=[]
+
+> **静态 vs 动态边界诚实声明**：本地字节/符号表直接证实了浏览器 sqlite 读取、posix_spawn 子进程拉起、Security 加密库与 IOKit/sysctlbyname 指纹采集这一整套间谍行为框架，以及 DMG 无签名、自带背景图、零安装脚本的结构。但弹窗原文、osascript 脚本串与 C2 域名未出现在静态明文（high_value_strings 仅 2 条 sqlite3 相关、urls=[]），据此推断为编译期字符串加密/运行时拼接；UI 文案与完整外传链路以 [同族参考] FakeTeams-DMG/Atomic/Poseidon 家族动态行为补全。
+<!-- HARMONYOS_REPRO_END -->

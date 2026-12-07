@@ -23,6 +23,8 @@ analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A ArkUI 假系统密码框：伪装 Flash 更新/Bitdefender 专杀向导，弹出仿 macOS 管理员认证窗（用户名+NSSecureTextField），经 dscl 校验后窃取钥匙串并外传"
 ---
 # [sample] macOS_MacDownloader_FakeBitdefenderFlash_7a9cdb9d（伊朗APT关联MacDownloader：伪装Flash与Bitdefender专杀工具+dscl验密+窃取钥匙串）
 
@@ -85,3 +87,29 @@ audit_date: 2026-12-07
 - Bundle ID `zenderod.Bitdefender-Adware-Removal-Tool`、`LSUIElement=None` 与 `wallet_browser` 命中无 ground_truth 事实支撑。
 - “伪装 Flash 更新/Flashplayer”在 ground_truth 中无对应明文字符串，仅有主载荷名表明伪装 Bitdefender 专杀工具。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A ArkUI 假系统密码框：伪装 Flash 更新/Bitdefender 专杀向导，弹出仿 macOS 管理员认证窗（用户名+NSSecureTextField），经 dscl 校验后窃取钥匙串并外传
+- **界面诱骗规格（UI 复现要素）**：窗口载体：AppKit NSAlert/NSAppleScript（类 AuthenticationController）。[实测字节] 类与方法 saveSystemInfoTo:withRootUserName:andRootPassword:、getKeychainsFilePath、uploadFile:ToServer:withTargetId:，验密命令字符串 dscl [.] -authonly %@ %@，上传地址 hxxp://192[.]168[.]3[.]217/Server[.]php，未签名无 entitlements。[同族参考] 动态伪装：标题/图标仿 'Adobe Flash Player 安装程序' 或 'Bitdefender Adware Removal Tool'，弹出仿 macOS 系统认证窗口（锁形图标+用户名/密码输入框），文案要求输入管理员名与密码以 '继续安装/清除广告软件'，按钮 OK/Cancel；dscl 校验失败则重复弹窗。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 290KB 未签名 x86_64 Mach-O，伪装 'Bitdefender Adware Removal Tool'/Flash 更新安装器（本地样本名 Bitdefender_Adware_Removal_Tool）。
+- Step 2 (身份伪装/绕过): code_sig.signed=false、无 entitlements；AuthenticationController 类承载认证交互，冒充安全厂商/Adobe 引导用户授权。
+- Step 3 (诱骗界面与交互): [同族参考] 弹仿 macOS 管理员认证窗（用户名+NSSecureTextField 密码框），文案要求输入管理员密码以继续安装/清除广告软件；[实测] NSAlert/NSAppleScript 类引用。
+- Step 4 (关键系统API/命令调用): 以 `dscl [.] -authonly %@ %@|grep failed; then echo no; else echo ok;fi;` 校验密码；saveSystemInfoTo:withRootUserName:andRootPassword: 保存 root 凭据；getKeychainsFilePath 定位钥匙串；NSAppleScript 执行脚本。
+- Step 5 (窃密/持久化/外传): 收集钥匙串与系统信息，uploadFile:ToServer:withTargetId: 上传至 hxxp://192[.]168[.]3[.]217/Server[.]php。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- `-[AuthenticationController saveSystemInfoTo:withRootUserName:andRootPassword:]`（捕获并保存 root 用户名/密码）
+- `-[AuthenticationController getKeychainsFilePath]` 与 `uploadFile:ToServer:withTargetId:`（钥匙串定位与外传）
+- high_value_strings：`dscl [.] -authonly %@ %@|grep failed; then echo no; else echo ok;fi;`（管理员密码校验）
+- `_OBJC_CLASS_$_NSAlert`/`_OBJC_CLASS_$_NSAppleScript` 引用 + code_sig.signed=false、entitlements 为空（原生弹窗能力、未签名）
+
+> **静态 vs 动态边界诚实声明**：AuthenticationController 类、saveSystemInfoTo:withRootUserName:andRootPassword:、getKeychainsFilePath、dscl 验密与上传方法均为字节实证；弹窗逐字文案、钥匙串打包格式及外传协议未从静态明文还原，按同族 MacDownloader 动态链补注 [同族参考]。
+<!-- HARMONYOS_REPRO_END -->

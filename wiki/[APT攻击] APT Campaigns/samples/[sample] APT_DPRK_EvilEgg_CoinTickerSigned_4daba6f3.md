@@ -18,11 +18,13 @@ analyzed_at: 2026-12-07
 wave: overnight-wave-24
 track: APT攻击
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] 朝鲜Lazarus与Slow Pisces跨代macOS行动（Dacls、WatchCat、GMERA、BotKing与RNStealer）.md"
-deception_subtype: rat_loader_dropper
-analysis_depth: static_metadata_plus_beh_boundary
+deception_subtype: macos_stealth_system_masquerade
+analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为5·系统马甲/隐身延迟突袭"
+harmony_demo_mapping: "对应鸿蒙 PC 模拟目标：黑5·仿系统库命名（libswiftFoundation.dylib）组件侧载＋无图标后台常驻（LSUIElement 等效）＋真实行情界面掩护延迟触发；演示 ohos.permission.ACCESS_USER_FULL_DISK 过度授权与仿系统组件命名绕过检测。"
 ---
 # [sample] APT_DPRK_EvilEgg_CoinTickerSigned_4daba6f3（朝鲜关联CoinTicker/EvilEgg：有效签名Andrej Sevostopol+真Bitfinex行情掩护+LSUIElement隐身植入双后门）
 
@@ -86,3 +88,28 @@ audit_date: 2026-12-07
 - 原报告称静态高敏行为命中 launchd / remote_fetch / wallet_browser，但 ground_truth 字符串集中不存在对应证据。
 - 本地落盘仅单个 dylib 组件，报告所述的菜单栏应用界面与 Info.plist 隐身行为属于 CoinTicker.app bundle 级特征，样本覆盖粒度与描述层级不一致，需标注静态边界。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为5·系统马甲/隐身延迟突袭`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`macos_stealth_system_masquerade`）
+- **对应鸿蒙 PC 模拟目标**：对应鸿蒙 PC 模拟目标：黑5·仿系统库命名（libswiftFoundation.dylib）组件侧载＋无图标后台常驻（LSUIElement 等效）＋真实行情界面掩护延迟触发；演示 ohos.permission.ACCESS_USER_FULL_DISK 过度授权与仿系统组件命名绕过检测。
+- **界面诱骗规格（UI 复现要素）**：载体：仿 CoinTicker 加密货币行情应用，正常展示真实 Bitfinex 行情作为掩护（[MD记载/同族参考]）；LSUIElement 使应用无 Dock 图标、无菜单栏、无弹窗（[MD记载/同族参考]）。逐字文案：本次 deep_gt 节选在 objc_methods 处截断，未展示 high_value_strings/Info.plist/签名全字段，静态无法直出任何弹窗原文；可见 ObjC 选择器 'password' 仅为接口面线索，不足以证明假密码框（[实测字节]，谨慎解读）。按钮设计：无静态证据。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 以 CoinTicker 行情应用为载体的安装包投放，内含仿系统 Swift 运行时库命名的 libswiftFoundation.dylib 组件（[MD记载]）；属 DPRK 关联 APT 行动的一环。
+- Step 2 (身份伪装/绕过): 组件以 'libswiftFoundation.dylib' 冒用系统 Swift Foundation 库名；MD 标题记载外层应用使用有效签名（Andrej Sevostopol），但本组件签名本地不可恢复；应用以 LSUIElement 后台隐身（[MD记载/同族参考]）。
+- Step 3 (诱骗界面与交互): 正常展示真实 Bitfinex 行情数据作掩护，用户可正常使用行情界面，恶意逻辑并行在后台执行（[MD记载/同族参考]）；无假密码框等可见弹窗的静态证据。
+- Step 4 (关键系统API/命令): 符号表实测 Foundation 文件系统与序列化能力——URLResourceValues.isSystemImmutable/volumeIsRootFileSystem、withUnsafeFileSystemRepresentation、getFileSystemRepresentation、URLByResolvingAliasFileAtURL:options:error:、bookmarkDataWithOptions、resourceValuesForKeys:error:、setResourceValues:error:、dataWithJSONObject:options:error:、writeToFile:atomically:encoding:error:，用于系统卷探测、别名解析、JSON 打包与落盘。
+- Step 5 (窃密/持久化/外传): 双后门组件加载与 C2 外传字段未在节选静态字段中出现，按 MD/同族参考标注；持久化依托应用包与后台常驻（LSUIElement）。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- Mach-O x86_64，ncmds=27、sym_count=11397，runtimes=[Swift]，frameworks 含 libswiftCore/libswiftCoreFoundation/libswiftCoreGraphics/libswiftDispatch/libobjc.A
+- api_symbols 实测含 __T010Foundation17URLResourceValuesV17isSystemImmutableSbSgvg、__T010Foundation17URLResourceValuesV22volumeIsRootFileSystemSbSgvg、__T010Foundation3URLV34withUnsafeFileSystemRepresentation、__T0s14StringProtocolP10FoundationE27getFileSystemRepresentation、__swift_stdlib_operatingSystemVersion
+- objc_methods 实测含 URLByResolvingAliasFileAtURL:options:error:、resourceValuesForKeys:error:、setResourceValues:error:、dataWithJSONObject:options:error:、writeToFile:atomically:encoding:error:、password
+
+> **静态 vs 动态边界诚实声明**：Swift/Foundation 文件系统、JSON、bookmark 与 'password' 选择器由符号表直接证实；但系统库名马甲（libswiftFoundation.dylib）、LSUIElement 隐身与 Bitfinex 掩护文案来自 MD/同族背景，节选 deep_gt 未展示 Info.plist/签名全字段，无法纯字节复核，弹窗原文亦无静态证据。
+<!-- HARMONYOS_REPRO_END -->

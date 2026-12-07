@@ -25,6 +25,8 @@ analysis_depth: deep_byte_verified
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A：ArkUI 假“应用助手/系统验证”密码框（dscl 式校验失败重弹），叠加硬件钱包客户端替换演示——将 Ledger Live / Trezor Suite 安装包替换为木马化同款，模拟“诱导—输密—换包”全链"
 ---
 # [sample] MacSync_LedgerTrezorSwap_81b40952（27KB AppleScript窃密+远程下载木马化Ledger Live与Trezor套件替换硬件钱包客户端）
 
@@ -88,3 +90,29 @@ audit_date: 2026-12-07
 - MD 称“隐藏密码框”，但实测弹窗命中串为 `display dialog … default answer "" with icon imagePath`，未出现 `with hidden answer`，输入是否掩码无字节佐证，宜改述为“伪装系统密码弹窗”。
 - “MacSync”家族归属未在 ground_truth 中直接给出，属基于 osascript 假弹窗+钥匙串+钱包窃取行为特征的相似性推断，MD 应标注推断依据。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A：ArkUI 假“应用助手/系统验证”密码框（dscl 式校验失败重弹），叠加硬件钱包客户端替换演示——将 Ledger Live / Trezor Suite 安装包替换为木马化同款，模拟“诱导—输密—换包”全链
+- **界面诱骗规格（UI 复现要素）**：窗口载体：以“应用助手/系统需要授权”为名的原生脚本密码框（osascript/AppleScriptObjC），伪装系统身份而非钱包应用本身[同族参考逐字文案]；交互：密码框 + 确定按钮，输错由 `dscl -authonly` 校验失败后循环重弹，直至“验证成功”[同族参考]；配套视觉：可复用 MacSync 系统锁图标 + “验证以继续安装 Ledger/Trezor 套件”话术，让用户在“装钱包”语境下主动交密[同族参考]；脚本侧真实能力：明文中 `filesizer`/`mkdir`/`writeText`/`readwrite`/`isDirectory` 等函数负责侦察、建目录、追加写与复制产物[实测字节]
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 以 27KB 的 `.sh` 后缀文件伪装成 AppleScript 投递（sh 扩展名掩盖脚本本质），配合“硬件钱包官方套件/修复工具”话术诱导用户运行。
+- Step 2 (身份伪装/绕过): 由系统脚本宿主（osascript）解释执行，弹窗归属系统进程；避免出现可执行 Mach-O 与代码签名，绕开基于二进制签名与公证的检测。
+- Step 3 (诱骗界面与交互): 弹出“应用助手需要验证”的系统风格密码框，调用 `dscl . -authonly` 校验输入密码；错误则重弹，正确后进入下一步，制造真实系统认证体验。
+- Step 4 (关键系统API/命令调用): 用 `do shell script` 调 `/usr/bin/mdls`、`file -b`、`mkdir -p`、`cat … > …` 完成目录侦察与文件复制暂存；骗得密码可用于 sudo/钥匙串解锁及后续提权。
+- Step 5 (窃密/持久化/外传): 从官网/远程地址下载 Ledger Live 与 Trezor Suite 安装包并替换为木马化版本完成“合法客户端”持久化，同时收割浏览器凭据、钱包种子与钥匙串数据外传。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- text_preview 明文 `on filesizer(paths)`：`do shell script "/usr/bin/mdls -name kMDItemFSSize -raw " & theItem`
+- text_preview 明文 `on readwrite(path_to_file, path_as_save)`：`do shell script "cat " & quoted form of path_to_file & " > " & quoted form of path_as_save`
+- text_preview 明文 `on isDirectory(someItem)`：`do shell script "file -b " & filePosixPath` 并据返回值分支
+- text_preview 明文 `on writeText(...)`：`open for access filePath with write permission` + `write textToWrite to fileRef starting at eof`
+
+> **静态 vs 动态边界诚实声明**：脚本为明文 AppleScript，文件侦察/写盘/复制逻辑为字节实证；但假密码框逐字文案与钱包套件下载替换 URL 不在节选预览内，按 MacSync 同族行为补注；另 pt_dossier 将同族档案映射为“行为1B·自绘假密码框”，本样本明文为原生 AppleScript 脚本弹窗，故归 1A 并在方案 A 赛道保持“密码框诱导”。
+<!-- HARMONYOS_REPRO_END -->

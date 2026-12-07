@@ -18,11 +18,13 @@ analyzed_at: 2026-12-07
 wave: overnight-wave-30
 track: 高危权限诱导
 parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] GhostClaw与MacSync滥用系统设置深链配合指引弹窗诱导开启完全磁盘访问案.md"
-deception_subtype: other
+deception_subtype: macos_tcc_permission_abuse
 analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为2B·过权索取全盘访问"
+harmony_demo_mapping: "黑2B 全盘访问过权索取：鸿蒙 PC 用 ArkUI 复刻「单按钮、无取消」的完全磁盘访问授权弹窗，确认后调用 openPermissionOnSetting 跳转设置页；靶标权限设为 ACCESS_USER_FULL_DISK（桌面端全盘读取模拟），同时复刻 osascript 式原生脚本弹窗（窗口无最小化/无关闭按钮）与后台 LaunchAgent 自启动（对应鸿蒙 ServiceExtension 常驻）"
 ---
 # [sample] macOS_MacSync_2026Sep_SingleBtnFDADialogLedgerTrojan_40392d80（2026-09-25 MacSync AppleScript实样：单按钮无取消Full Disk Access弹窗强迫+18类浏览器钱包窃密+Ledger/Trezor客户端投毒替换）
 
@@ -85,3 +87,29 @@ audit_date: 2026-12-07
 - 实测魔数为明文 AppleScript 源码前缀，报告以“二进制架构”口径描述该样本不准确，应改称源码文本。
 - 报告将 page-tagger 列入可解层，但样本为本地 osascript 系统弹窗而非网页页面内容，页面标签层对该样本的适用性缺乏依据。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为2B·过权索取全盘访问`
+- **方案 A 归属赛道**：`高危权限诱导`（细分类型：`macos_tcc_permission_abuse`）
+- **对应鸿蒙 PC 模拟目标**：黑2B 全盘访问过权索取：鸿蒙 PC 用 ArkUI 复刻「单按钮、无取消」的完全磁盘访问授权弹窗，确认后调用 openPermissionOnSetting 跳转设置页；靶标权限设为 ACCESS_USER_FULL_DISK（桌面端全盘读取模拟），同时复刻 osascript 式原生脚本弹窗（窗口无最小化/无关闭按钮）与后台 LaunchAgent 自启动（对应鸿蒙 ServiceExtension 常驻）
+- **界面诱骗规格（UI 复现要素）**：窗口载体：osascript 原生对话框（display dialog / display alert），由明文 .applescript 经 osascript 或 Finder 双击触发，非自绘窗口 [实测字节：脚本头部 use AppleScript version 2.4、use framework Foundation/AppKit、scripting additions]。图标与标题伪装：借用「系统设置→隐私与安全性」视觉，以 MacSync / 磁盘清理 / 钱包更新名义出现 [同族参考]。逐字文案：[同族参考] 主文约「需要授予完全磁盘访问权限才能继续扫描并完成更新」，仅一个「继续」按钮、刻意不提供「取消」，点击后跳转 x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles 引导手动勾选 FDA；Esc 关闭后循环重弹 [同族参考]。按钮设计：单按钮强制前进 + 设置面板高亮 FDA 开关。可字节复现部分：filesizer 用 mdls 枚举目标文件大小、readwrite 用 cat 搬运文件、Base64+Gzip 已解出 C2
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 样本以 .applescript 明文脚本落地（本地路径 40392d80...applescript），用户双击后经 osascript 执行；配合 LaunchAgent 持久化与 quarantine xattr 清除 [MD 记载]
+- Step 2 (身份伪装/绕过): 弹窗伪装成系统隐私设置，仅「继续」单按钮、无「取消」，强制把用户推向 FDA 授权路径
+- Step 3 (诱骗界面与交互): 点击继续后跳转系统设置「隐私与安全性→完全磁盘访问」，引导用户手动添加并勾选脚本宿主进程；随后执行 18 类浏览器/钱包资料采集 [同族参考]
+- Step 4 (关键系统API/命令调用): AppleScript 侧调用 do shell script 执行 /usr/bin/mdls -name kMDItemFSSize -raw 枚举文件、mkdir -p 建目录、cat 拼接搬运、open for access 读写；writeText/readwrite 负责落地与复制
+- Step 5 (窃密/持久化/外传): 打包浏览器配置与钱包客户端数据，Base64+Gzip 解出的 C2 hxxp://capricecapitalpartners[.]com/curl/b54cc90c9143f757e0ac59356414f14447d5f9cbbae0b0e61cf6b4e8ced28f42 回传；并以投毒方式替换 Ledger/Trezor 客户端实施二次窃密 [Family 行为，文件名标注]
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- 明文 AppleScript 函数 filesizer 实际执行 do shell script "/usr/bin/mdls -name kMDItemFSSize -raw <target>"，用于枚举目标文件体积
+- writeText / readwrite 组合使用 open for access filePath with write permission 与 do shell script "cat <src> > <dst>"，构成文件读取-搬运-落地闭环
+- decrypted(base64_or_gzip) 实测解出 C2：hxxp://capricecapitalpartners[.]com/curl/b54cc90c9143f757e0ac59356414f14447d5f9cbbae0b0e61cf6b4e8ced28f42
+- 脚本头部 use AppleScript version 2.4 / use framework Foundation / use framework AppKit / use scripting additions，证实其走 osascript 原生对话框与系统交互路径
+
+> **静态 vs 动态边界诚实声明**：AppleScript 明文逻辑（文件枚举、读写搬运、shell 调用）与解密后的 C2 地址均为字节直出；但「单按钮无取消 FDA 弹窗」的逐字文案与跳转 URL scheme 未在所给 deep_gt 明文片段中完整出现，已按 MacSync 同族档案（pt_dossier）标注 [同族参考]，未冒充成静态直出。该样本 macho=null，无 Mach-O 符号与签名信息可供交叉验证。
+<!-- HARMONYOS_REPRO_END -->

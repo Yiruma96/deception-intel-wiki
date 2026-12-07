@@ -18,11 +18,13 @@ analyzed_at: 2026-12-07
 wave: overnight-wave-34
 track: 高危权限诱导
 parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] MacSync窃密木马伪装常用桌面工具下发定制背景磁盘映像图文引导放行并骗取密码案.md"
-deception_subtype: other
-analysis_depth: static_metadata_plus_beh_boundary
+deception_subtype: macos_gatekeeper_dmg_bypass
+analysis_depth: opaque_binary_behavior_only
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "Gatekeeper·DMG侧载安装绕过"
+harmony_demo_mapping: "黑5 侧载 + Gatekeeper 绕过：鸿蒙 PC 用 HAP 侧载包模拟「未签名安装包触发未知来源警告→用户右键/仍要打开强行安装」全流程；复刻 DMG 卷宗背景图图文引导（背景图作为 ArkUI 静态页还原：图标拖拽区 + 右键打开示意 + 设置路径文字），并在安装后由第二阶段拉起假 FDA 弹窗"
 ---
 # [sample] macOS_MacSync_2026Sep_WavelDMG_PairedJXA_8c5586bd（2026-09-22 MacSync仿冒Wavel.dmg实样：862KB无公证DMG与Wave 32编译态JXA Wavel安装器形成完整投放闭环）
 
@@ -84,3 +86,29 @@ audit_date: 2026-12-07
 - MD 将 SG 列入 solvable_layers，但解包未产出任何可静态扫描的明文实体；唯一 URL 为 hxxp://www[.]iec[.]ch（IEC 标准组织官网），不构成恶意 IOC。
 - family=MacSync 与 MalwareBazaar 标签无法由 ground_truth 复核：解包结果中不存在任何家族特征字符串或脚本，归属仅依赖外部情报。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`Gatekeeper·DMG侧载安装绕过`
+- **方案 A 归属赛道**：`高危权限诱导`（细分类型：`macos_gatekeeper_dmg_bypass`）
+- **对应鸿蒙 PC 模拟目标**：黑5 侧载 + Gatekeeper 绕过：鸿蒙 PC 用 HAP 侧载包模拟「未签名安装包触发未知来源警告→用户右键/仍要打开强行安装」全流程；复刻 DMG 卷宗背景图图文引导（背景图作为 ArkUI 静态页还原：图标拖拽区 + 右键打开示意 + 设置路径文字），并在安装后由第二阶段拉起假 FDA 弹窗
+- **界面诱骗规格（UI 复现要素）**：载体：862KB DMG 磁盘映像，卷宗内建自定义背景图（has_bg_image=true，实测字节）；背景图承担图文引导作用 [实测存在；图文内容同族参考]。伪装：仿冒桌面工具 Wavel（original_file_name=Wavel.dmg，实测）。逐字文案：[同族参考，pt_dossier attack_patterns=M1_DMG_GATEKEEPER_LURE] 背景图示意「将 Wavel 图标拖入 Applications 文件夹」；首次打开被 Gatekeeper 拦截时，引导「右键→打开」或「系统设置→隐私与安全性→仍要打开」。按钮/交互设计：应用内无自定义按钮，交互仅为拖拽安装 + 右键菜单；可在鸿蒙侧用「安装被拦截」对话框 +「仍要安装」按钮还原。边界：plists/scripts/inner_machos/dmg_strings 全部为空，静态无法提取任何逐字文案
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 从仿冒 Wavel 官网/钓鱼落地页下载 Wavel.dmg（original_file_name 实测为 Wavel.dmg），挂载后引导拖入 Applications
+- Step 2 (身份伪装/绕过): 无公证无签名 DMG，利用 Gatekeeper 首次启动拦截界面，引导用户右键「打开」或「仍要打开」完成侧载；Dossier 的 M1_DMG_GATEKEEPER_LURE 明确标注此诱饵模式
+- Step 3 (诱骗界面与交互): 背景图图文引导（拖拽 → 右键打开），降低用户对「无法验证开发者」提示的警觉
+- Step 4 (关键系统API/命令调用): 容器内未提取到任何 Mach-O/脚本/plist，系统调用层静态不可见；[同族动态行为参考] MacSync 安装后由配套 JXA/AppleScript 阶段执行 osascript，引导 FDA 与密码弹窗
+- Step 5 (窃密/持久化/外传): [同族动态行为参考] 父事件记载由后续 PairedJXA 阶段完成浏览器/钱包窃密并外传；本 DMG 内 dmg_strings 为空，静态不可证
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- dmg.status=ok，decompressed_bytes=1796096，has_bg_image=true（背景图图文诱导载体实证）
+- dmg.plists=[] / scripts=[] / inner_machos=[] / dmg_strings=[]，容器内无任何明文载荷实体可提取
+- pt_dossier match_type=exact_sha256（MB-c056，cluster_size=1），attack_patterns 含 M1_DMG_GATEKEEPER_LURE / M6_SYS_MASQUERADE_DELAY / M8_DOMINO_AND_HOST_INHERIT
+- pt_dossier original_file_name=Wavel.dmg（仿冒桌面工具命名实证）
+
+> **静态 vs 动态边界诚实声明**：DMG 容器可解、背景图存在、内层无明文载荷均是字节实证；但背景图文案的逐字内容与安装后「Paired JXA→FDA 诱导→窃密外传」整条链路不在该 862KB 容器内，全部依赖 exact_sha256 同族档案与父事件参考，已逐条标注 [同族参考]，未冒充静态直出。
+<!-- HARMONYOS_REPRO_END -->

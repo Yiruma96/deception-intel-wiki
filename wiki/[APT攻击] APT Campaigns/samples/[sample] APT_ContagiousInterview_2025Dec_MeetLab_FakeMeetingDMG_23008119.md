@@ -18,11 +18,13 @@ analyzed_at: 2026-12-07
 wave: overnight-wave-35
 track: APT攻击
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密.md"
-deception_subtype: ui_fake_password_modal
-analysis_depth: deep_byte_verified
+deception_subtype: apt_spearphish_chain
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "鸿蒙 PC 模拟目标：黑1A ArkUI 假系统密码框（TextInput type=InputType.Password + 锁图标）+ 未知来源侧载绕过（对应无签名无公证 DMG 的「右键仍要打开」）；后台以 ACCESS_USER_FULL_DISK 读取浏览器/钱包/IM 本地数据库，并做模拟器/云机探测后延迟外传。"
 ---
 # [sample] APT_ContagiousInterview_2025Dec_MeetLab_FakeMeetingDMG_23008119（2025-12-10 假视频面试客户端MeetLab.dmg：5.02MB无公证DMG高度契合朝鲜Contagious Interview假会议投毒剧本）
 
@@ -83,3 +85,29 @@ audit_date: 2026-12-07
 - 原 MD 描述「音频/麦克风修复弹窗」，实测脚本字符串为 osascript `Opened ask window` + `Get pwd:` + `Please don't close the window until the installation is complete`，指向系统密码提示框，无麦克风修复字样。
 - 原 MD 未列出解包实测的核心窃密证据（login.keychain-db、Chrome Safe Storage、Telegram tdata、Ledger/Trezor、Cards.txt/Wallets），且自动化初筛标记 E2-UNEXTRACTED-DMG 提示原分析可能未基于解包实体；另 archive_sha256 在 ground_truth 中无对应字段可核。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`apt_spearphish_chain`）
+- **对应鸿蒙 PC 模拟目标**：鸿蒙 PC 模拟目标：黑1A ArkUI 假系统密码框（TextInput type=InputType.Password + 锁图标）+ 未知来源侧载绕过（对应无签名无公证 DMG 的「右键仍要打开」）；后台以 ACCESS_USER_FULL_DISK 读取浏览器/钱包/IM 本地数据库，并做模拟器/云机探测后延迟外传。
+- **界面诱骗规格（UI 复现要素）**：外层为视频会议客户端「MeetLab」安装包：DMG 带背景图（dmg.has_bg_image=true）[实测字节]，做成 Finder 拖拽安装样式，图标指向 Applications 文件夹，降低戒心。[同族参考] Contagious Interview 惯用 osascript display dialog（hidden answer）或原生窗口伪造系统密码框：居中约 420x180、锁图标、标题常为「系统更新/安装助手需要你的密码」、正文「需要验证您的身份以完成安装」，单一密码输入框 + 「取消/好」按钮，失败后重复弹 2-3 次并引导「打开系统设置 > 隐私与安全性」。本人样本的弹窗逐字文案在本次静态中无明文，禁止当作实测字节使用。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 以假视频面试/会议为名投递 5.02MB 的 MeetLab.dmg（2025-12 批次，has_bg_image=true，无 Info.plist 提取项、无 XAR 脚本），署名朝鲜 Contagious Interview 剧本。
+- Step 2 (身份伪装/绕过): DMG 内嵌 bash 脚本自述「不使用 Apple 官方签名与公证流程」以降低依赖并绕过校验，直接启动未签名 app 主体。
+- Step 3 (诱骗界面与交互): 假会议客户端常驻运行；据家族剧本在首启或「加入会议」时唤起假系统密码框索取登录密码（[同族参考]，静态无文案明文）。
+- Step 4 (关键系统API/命令调用): inner Mach-O 导入 _posix_spawnp 与 _posix_spawn_file_actions_* 拉起子进程/助手；_sqlite3_open_v2/_sqlite3_prepare_v2/_sqlite3_column_text 遍历本地 sqlite 库（对应浏览器 Cookie、钱包、Telegram 会话）；_sysctlbyname 做环境/虚拟机探测；链接 Security 框架。
+- Step 5 (窃密/持久化/外传): 将钱包助记词、浏览器凭据、Keychain 与 Telegram 会话打包为 zip 分阶段回传，并带地理标记（[同族/公开分析参考]；静态 urls=[]，未见外传地址）。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- DMG 内嵌 bash 脚本明文说明绕开 Apple 官方代码签名与公证流程直接启动应用
+- inner Mach-O（x86_64 与 arm64 双架构）导入 _posix_spawnp、_posix_spawn_file_actions_init/_adddup2/_destroy（子进程拉起）
+- 导入 _sqlite3_open_v2、_sqlite3_prepare_v2、_sqlite3_column_text、_sqlite3_step（本地数据库遍历窃取）与 _sysctlbyname（环境/虚拟机探测）
+- dmg.status=ok、decompressed_bytes=9562112、has_bg_image=true；inner Mach-O code_sig.signed=false（无 Entitlements、无证书）
+
+> **静态 vs 动态边界诚实声明**：DMG 背景图、无签名启动脚本以及 posix_spawn/sqlite3/sysctlbyname 符号均为实测；假密码框逐字文案、窃取文件清单与外传地址在本次静态中无明文（urls=[]、decrypted=[]），相关环节按 Contagious Interview 家族已知剧本标注同族参考。
+<!-- HARMONYOS_REPRO_END -->

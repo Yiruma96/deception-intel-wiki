@@ -21,10 +21,12 @@ track: APT攻击
 source_pool: live_malwarebazaar
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] Lazarus Operation Dream Job LinkedIn假猎头带毒编程测试攻击.md"
 deception_subtype: apt_spearphish_chain
-analysis_depth: deep_byte_verified
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "社工投递演示：假 Coinbase 高薪招聘「PDF」（文件名尾随下划线伪装）双击后似以文档方式打开，实际安装伪装成 Safari 字体同步服务的 LaunchAgent 并随登录自启动回连后门，复现 Lazarus Operation Dream Job 的「文档即安装」链。"
 ---
 # [sample] APT_NukeSped_CoinbaseCareers_fe336a03（朝鲜Lazarus假Coinbase高薪招聘PDF伪装Universal Fat后门）
 
@@ -89,3 +91,29 @@ audit_date: 2026-12-07
 - 原 MD 的静态命中 `dns_or_proxy_hijack` 在 ground_truth 中无对应字符串，仅 `launchd_persist` 有证据支撑。
 - “执行同时打开诱饵招聘简章”仅由内嵌 RDF/XMP 元数据推断，打开行为与是否内嵌完整 PDF 均未字节验证。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`apt_spearphish_chain`）
+- **对应鸿蒙 PC 模拟目标**：社工投递演示：假 Coinbase 高薪招聘「PDF」（文件名尾随下划线伪装）双击后似以文档方式打开，实际安装伪装成 Safari 字体同步服务的 LaunchAgent 并随登录自启动回连后门，复现 Lazarus Operation Dream Job 的「文档即安装」链。
+- **界面诱骗规格（UI 复现要素）**：投递物文件名 Coinbase_online_careers_2022_07.pdf_（尾随下划线，以 .pdf 外观诱导双击，[实测样本文件名记录]）；桌面/邮件收件箱中显示为 PDF 文档图标与招聘文案（[同族参考]）。全程无假密码框、无权限弹窗——诱骗点在于「高薪招聘 PDF」本身；鸿蒙复现只需复刻文件名与文档图标伪装，无需绘制任何弹窗。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口)：Lazarus 假猎头/Coinbase 高薪招聘链投递 PDF 名义附件，文件名 Coinbase_online_careers_2022_07.pdf_ 以尾随下划线模拟扩展名（[实测文件名记录]）。
+- Step 2 (身份伪装/绕过)：实为 x86_64+arm64 Universal Fat Mach-O（archs 实测）；以「Developer ID Application: Shankey Nohria (264HFWQH63)」异常/盗用开发者 ID 签名并在 CodeDirectory 自命名 SelfExtractor，借有效证书链降低 Gatekeeper 告警。
+- Step 3 (诱骗界面与交互)：用户以为在打开招聘 PDF；样本无任何自绘弹窗（未见 UI 字符串），静默执行。
+- Step 4 (关键系统API/命令调用)：__Z6popen2PKcPiS1_（C++ 混淆命名的 popen 封装）执行命令；high_value_strings 含 Library/LaunchAgents/ 指向登录自启动落点。
+- Step 5 (窃密/持久化/外传)：写入 LaunchAgents plist 实现持久化（[同族档案 OS-153] 记录伪装为 Safari 字体同步 Agent），随登录自启动并回连 C2 执行后门指令。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- code_sig.certs=Developer ID Application: Shankey Nohria (264HFWQH63)，signing_id=SelfExtractor，adhoc=false（异常/盗用开发者 ID 签名）
+- high_value_strings 含 Library/LaunchAgents/（launchd 持久化落点，实测字符串）
+- api_symbols 仅 __Z6popen2PKcPiS1_（C++ 混淆的 popen 命令执行封装），objc_classes=[]、objc_methods=[]（纯 C/C++ 结构）
+- archs=[x86_64, arm64] Universal Fat；嵌入 Adobe XMP/XAP 命名空间 URL（hxxp://ns[.]adobe[.]com/pdf/1[.]3/ 等，PDF 内容库残留）
+
+> **静态 vs 动态边界诚实声明**：静态直接证实 LaunchAgent 落点字符串、盗用 Developer ID 签名与 popen 命令执行；假 Coinbase 招聘的 UI 呈现、Agent 伪装 Safari 字体同步与 C2 回连细节来自同族档案（page-tagger OS-153 / objective-see blog 0x6E）与文件名语义，本文件未见对应明文。
+<!-- HARMONYOS_REPRO_END -->

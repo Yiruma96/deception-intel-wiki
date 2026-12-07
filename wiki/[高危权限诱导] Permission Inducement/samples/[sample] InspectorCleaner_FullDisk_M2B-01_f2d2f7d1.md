@@ -20,11 +20,13 @@ sample_on_disk: true
 track: 高危权限诱导
 source_pool: local_verified_archive
 parent_page: "wiki/[高危权限诱导] Permission Inducement/[事件] macOS恶意应用借AXUIElement自动化填密多米诺自授权与绕过安全Picker逼开永久全盘录屏权限.md"
-deception_subtype: other
+deception_subtype: macos_tcc_permission_abuse
 analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为2B·过权索取全盘访问"
+harmony_demo_mapping: "黑2B：ArkUI 假『iMessage/垃圾附件清理』应用，模态说明后跳 openPermissionOnSetting 申请 ohos.permission.ACCESS_USER_FULL_DISK（manual_settings），口播『绕过安全 Picker、开一次永久生效』话术"
 ---
 # 实测样本逆向剖析：InspectorCleaner（`InspectorCleaner.app` / `f2d2f7d1`）
 
@@ -98,3 +100,29 @@ audit_date: 2026-12-07
 - 原 MD 的 TCC Picker 绕过流程、iMessage 附件清理诱饵与 Swift XOR 混淆细节在 ground_truth 中无对应字节证据，属未经复核的逆向断言。
 - 原 MD 将 SG 列入可解层，与纯编译 Swift、无明文诱骗文本的实测事实矛盾。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为2B·过权索取全盘访问`
+- **方案 A 归属赛道**：`高危权限诱导`（细分类型：`macos_tcc_permission_abuse`）
+- **对应鸿蒙 PC 模拟目标**：黑2B：ArkUI 假『iMessage/垃圾附件清理』应用，模态说明后跳 openPermissionOnSetting 申请 ohos.permission.ACCESS_USER_FULL_DISK（manual_settings），口播『绕过安全 Picker、开一次永久生效』话术
+- **界面诱骗规格（UI 复现要素）**：载体：原生 AppKit NSAlert 模态弹窗（runModal + setAlertStyle:，非自绘）[实测字节]；品牌 InspectorCleaner 伪装 iMessage 附件清理工具，Developer ID 正式签名降低戒心。逐字文案 [pt_dossier 档案参考，deep_gt 未直出]：『Delete all received iMessage attachments. In order to be able to do this, InspectorCleaner needs full disk access.』；按钮设计：『继续/去授权』单向引导至 系统设置 > 隐私与安全性 > 完全磁盘访问，并督促勾选永久授权；deep_gt 仅直出『full disk access[.]』短语 [实测字节]。鸿蒙还原：ArkUI 清理工具主页+模态说明+『去开启』跳 openPermissionOnSetting，突出『永久/全部文件』。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口)：原生 .app 包（com.InspectorCleaner.InspectorCleaner，x86_64 Swift/AppKit，约 4.6MB，档案记录 76 个包成员），Developer ID 签名后经 ZIP/下载分发，Gatekeeper 默认可打开 [实测签名+档案]。
+- Step 2 (身份伪装/绕过)：以 iMessage 附件清理工具为名，纯编译 Swift 界面、无脚本落地；entitlements 为空、无沙箱约束，却用正式 Developer ID 签名规避『无签名/脚本』类告警 [实测]。
+- Step 3 (诱骗界面与交互)：NSAlert 模态说明『删除已接收 iMessage 附件需要完全磁盘访问』，单向下引导用户去系统设置手动打开 FDA，弱化『这是全盘权限』的风险感知 [档案文案+NSAlert/runModal 符号实证]。
+- Step 4 (关键系统API/命令调用)：NSAlert runModal 弹窗；NSTask + setStandardError: 起子进程；removeItemAtURL:error: / moveItemAtPath:toPath:error: 做文件删除与搬运；链接 Security 框架 [实测符号]。
+- Step 5 (窃密/持久化/外传)：获得 FDA 后具备直读 ~/Library/Messages 附件与用户全盘目录的能力（文件操作能力由 NSFileManager 方法直证）；样本无明文 URL/C2，外传环节无静态证据，若存在回传按 [同族动态行为参考] 标注。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- code_sig：signed=true、adhoc=false、signing_id『com.InspectorCleaner.InspectorCleaner』、证书『Developer ID Application: Iryna Vorokh (KMPD66L3ST)』、entitlements=[]
+- api_symbols：_OBJC_CLASS_$_NSAlert、_OBJC_CLASS_$_NSTask；frameworks 含 AppKit/Foundation/Security，Swift runtime、x86_64、35 条 LC、271 符号
+- objc_methods：setAlertStyle:、runModal、setStandardError:、removeItemAtURL:error:、moveItemAtPath:toPath:error:
+- high_value_strings：『full disk access[.]』（唯一明文权限话术锚点，urls 为空）
+
+> **静态 vs 动态边界诚实声明**：Mach-O 符号、Developer ID 签名/空 entitlements 与『full disk access[.]』字符串为静态直证，NSAlert 模态诱导+NSTask 子进程路径成立；但 Swift 编译态字符串未全量直出，逐字弹窗文案仅见于 pt_dossier（exact_sha256 档案），且样本无明文 C2，越权后的读取/回传细节按 [同族动态行为参考] 标注。
+<!-- HARMONYOS_REPRO_END -->

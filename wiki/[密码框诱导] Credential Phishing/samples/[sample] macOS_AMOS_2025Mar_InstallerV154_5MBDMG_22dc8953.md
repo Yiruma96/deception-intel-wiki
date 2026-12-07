@@ -23,6 +23,8 @@ analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A ArkUI 假系统密码框（大体量「正经安装包」体感 + 安装器风格假提权面板，无品牌泛化诱饵适配任意鱼叉场景）"
 ---
 # [sample] macOS_AMOS_2025Mar_InstallerV154_5MBDMG_22dc8953（2025-03-22 AMOS 5.61MB逼真体量镜像Installer_v.1.54.dmg：模拟正规桌面安装包体积诱骗绕过拦截窃密）
 
@@ -82,3 +84,29 @@ audit_date: 2026-12-07
 - AMOS 家族归属、Installer_v.1.54.dmg 原始文件名及 2025-03-22 捕获时间均未出现在本地取证 JSON 中。
 - 原报告将 SG 列为可解层，但解包仅识别出 3 个 Mach-O，scripts/urls 为空且 beh_hits 无恶意明文，SG 缺乏可依据的静态面。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A ArkUI 假系统密码框（大体量「正经安装包」体感 + 安装器风格假提权面板，无品牌泛化诱饵适配任意鱼叉场景）
+- **界面诱骗规格（UI 复现要素）**：窗口载体：5.61MB 镜像 Installer_v.1.54.dmg，挂载后为安装向导窗口，背景图存在（has_bg_image=true [实测字节]）；plists/scripts 为空，说明为纯拖拽/双击式，无安装脚本。标题/图标 [同族参考]：通用「Installer v.1.54」齿轮 + 进度条图标，刻意不写厂商名以适配任意投递话术。逐字文案 [同族参考]：「Installer 想要进行更改，请输入密码以允许此操作」；密码框 + 蓝色高亮「好」+「取消」，视觉对齐 macOS 真实提权面板；同族变体会在密码错误时仍继续收集。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 以通用「Installer v.1.54」安装包名义投递，5,611,360 字节体量刻意贴近真实桌面软件，削弱「小文件=可疑」的直觉判断 [实测字节 size]。
+- Step 2 (身份伪装/绕过): 镜像内无安装脚本、无 Info.plist 明文、无内嵌 URL，静态特征面极窄，主要依赖用户手动挂载并双击运行绕过 Gatekeeper [实测字节 dmg.plists=[] / dmg.scripts=[]]。
+- Step 3 (诱骗界面与交互): 双击后弹安装器风格假系统密码面板，复用真实提权对话框的措辞与配色以降低怀疑 [同族参考]。
+- Step 4 (关键系统API/命令调用): 本样本未从容器内提取到 inner Mach-O（提取缺口），同族 AMOS 以 osascript / NSAlert 取密码后调用 security 命令导出钥匙串 [同族参考]。
+- Step 5 (窃密/持久化/外传): 同族 AMOS 打包 keychain、浏览器 Cookie、钱包文件后 POST 至 C2 [同族参考]。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- UDIF 解析成功，解压 26,421,248 字节（相对 5,611,360 字节膨胀约 4.7 倍），dmg.has_bg_image=true
+- dmg.plists=[]、dmg.scripts=[]、dmg_strings=[]：镜像内无安装脚本、无 Info.plist 明文可读
+- inner_machos=[]、xar_pkg=null、decrypted=[]、urls/high_value_strings 全空，未取得任何 Mach-O 符号或签名标识
+- SHA256 `22dc8953d4ce40ab457a687c8d8752519a508c84cf55863a4dc247e4fdd4444c`
+
+> **静态 vs 动态边界诚实声明**：仅容器层（体积、解压后 26.4MB、背景图存在性）为字节直证；MD 标注 three_macho_bundle 但 deep_gt 的 inner_machos 为空，存在提取缺口，故假密码框文案、API 调用与窃密外传链路全部标注为 AMOS 同族动态参考。
+<!-- HARMONYOS_REPRO_END -->

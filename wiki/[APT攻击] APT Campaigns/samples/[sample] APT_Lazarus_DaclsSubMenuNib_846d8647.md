@@ -20,11 +20,13 @@ updated: 2026-12-06
 track: APT攻击
 source_pool: live_malwarebazaar
 parent_page: "wiki/[APT攻击] APT Campaigns/[APT] 朝鲜Lazarus与Slow Pisces跨代macOS行动（Dacls、WatchCat、GMERA、BotKing与RNStealer）.md"
-deception_subtype: apt_spearphish_chain
-analysis_depth: opaque_binary_behavior_only
+deception_subtype: rat_loader_dropper
+analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "其他社工投递"
+harmony_demo_mapping: "仿冒 2FA 应用侧载安装型：在鸿蒙 PC 上复刻“仿冒 TinkaOTP 安装包（带背景图拖拽安装界面）→ 正常 OTP 功能掩护 → 界面资源暗藏后门载荷 → 远程控制/插件下发”链路；用包名/图标冒充正版应用，观察用户忽略风险提示安装后的账号失陷路径"
 ---
 # [sample] APT_Lazarus_DaclsSubMenuNib_846d8647（朝鲜Lazarus重打包TinkaOTP将跨平台后门藏于界面资源SubMenu.nib）
 
@@ -87,3 +89,29 @@ audit_date: 2026-12-07
 - MD 断言 SubMenu.nib 为标准 x86_64 Mach-O，命中 launchd_persist，并包含密码处理与模块化远控插件加载逻辑；但 ground_truth 的 top_payloads 只解析了 DMG 与 readme.txt，SubMenu.nib 本身没有字节级证据，且 DMG 未解包，上述逆向结论无法复核。
 - MD 把 SG 列为可解层（solvable_layers 含 SG，覆盖判断为直接命中），但本地只有不透明的压缩 DMG 元数据，没有签名链或明文行为字符串，因此 SG 口径失实。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`其他社工投递`
+- **方案 A 归属赛道**：`APT攻击`（细分类型：`rat_loader_dropper`）
+- **对应鸿蒙 PC 模拟目标**：仿冒 2FA 应用侧载安装型：在鸿蒙 PC 上复刻“仿冒 TinkaOTP 安装包（带背景图拖拽安装界面）→ 正常 OTP 功能掩护 → 界面资源暗藏后门载荷 → 远程控制/插件下发”链路；用包名/图标冒充正版应用，观察用户忽略风险提示安装后的账号失陷路径
+- **界面诱骗规格（UI 复现要素）**：窗口载体：DMG 挂载后的 Finder 拖拽安装窗口，含自定义背景图[实测 has_bg_image=true]；应用名/图标冒充正版双因素认证工具 TinkaOTP（MD 仿冒诱饵）；安装后 App 保留完整 OTP 验证码功能以掩护，真实载荷隐藏在名为 SubMenu.nib 的界面资源中（nib 后缀伪装）[MD]。无密码框文案的静态证据。
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): 通过钓鱼站点/直链分发恶意 TinkaOTP.dmg（6.4MB），诱导用户下载并挂载。
+- Step 2 (身份伪装/绕过): DMG 含自定义背景图与拖拽安装布局，外观与正版 2FA 工具一致；内部打包 com.apple.dt.runtime.swiftCore 等 Swift 运行时 bundle 以营造正常运行环境；载荷以 .nib 扩展名伪装隐藏 [MD].
+- Step 3 (诱骗界面与交互): 用户拖入 Applications 正常安装并使用 TinkaOTP 生成验证码，界面资源 SubMenu.nib 被 Lazarus 用作载荷容器，功能正常以降低怀疑。
+- Step 4 (关键系统API/命令调用): 内层 x86_64 Mach-O（sym_count=33720）为 Swift 运行时库（Swift stdlib 符号与 CoreFoundation/Foundation/libobjc 依赖）；真实 Dacls 模块化 RAT 从 nib 资源解密加载（静态未解出；[同族参考] Dacls 采用插件式模块下发）。
+- Step 5 (窃密/持久化/外传): Dacls 接收 C2 指令执行文件窃取、命令执行与插件加载 [同族动态行为参考·Lazarus Dacls 公开分析]。
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- DMG status=ok、decompressed_bytes=15,009,792、has_bg_image=true（自定义安装背景图）
+- 内层 plists：com.apple.dt.runtime.swiftCore / swiftCoreFoundation / swiftCoreGraphics / swiftDarwin（LSUIElement=false，无 usage_descs）
+- inner_machos x86_64 sym_count=33720，含 _$ss27SystemRandomNumberGeneratorV* 等 Swift 运行时符号及 CoreFoundation/Foundation/libobjc 依赖
+- MD 元数据：载荷藏于界面资源 SubMenu.nib（evasion_techniques: nib_extension_filename_disguise），仿冒 TinkaOTP 诱饵
+
+> **静态 vs 动态边界诚实声明**：DMG 结构、背景图、Swift 运行时 plist 与框架依赖为本次解包直出实证；真正的 Dacls 主载荷位于伪装成 .nib 的资源内、本次静态提取未能解出，模块化 RAT 的交互与外传链以 [同族动态行为参考] 补齐。
+<!-- HARMONYOS_REPRO_END -->

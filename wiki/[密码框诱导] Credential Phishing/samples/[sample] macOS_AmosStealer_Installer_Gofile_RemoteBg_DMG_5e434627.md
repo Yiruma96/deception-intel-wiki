@@ -22,6 +22,8 @@ analysis_depth: static_metadata_plus_beh_boundary
 audit_verified_by: "claude-code/volcengine-deepseek-v4.1-flash"
 audit_verdict: KEEP_REWRITE_EVIDENCE
 audit_date: 2026-12-07
+behavior_5class: "行为1A·原生/脚本假密码框"
+harmony_demo_mapping: "黑1A（ArkUI CustomDialog 假系统密码框）复现目标，叠加黑5（侧载包名冒充系统组件）与「远程素材拉取型」安装器外观：演示从云端取背景图拼装高仿真安装界面 → 假安装器签名 → 索密模态框"
 ---
 # macOS AmosStealer installer.dmg（2.66MB 滥用 gofile[.]io 外链加载伪装背景图实样）
 
@@ -85,3 +87,29 @@ audit_date: 2026-12-07
 - 原 MD 称『块级解压（993 KB）』，而 ground_truth 实测解压总体积为 4,012,032 字节（约 3.83 MiB），压缩块与解压卷总量的口径不一致，需在报告中区分并更正。
 - 原 MD 以 AmosStealer 假密码弹窗窃密为核心叙事，但 ground_truth 仅验证到 3 个 Mach-O 与一条 gofile backm.png 外链，未提取到 osascript/SwiftUI 密码弹窗或钥匙串读取等行为字符串，该行为层未被字节级证实。
 <!-- CLAUDE_AUDIT_END -->
+
+---
+
+<!-- HARMONYOS_REPRO_START -->
+## 鸿蒙 PC 复现与行为链还原（Benchmark 构造规格）
+
+- **macOS 五类行为归属**：`行为1A·原生/脚本假密码框`
+- **方案 A 归属赛道**：`密码框诱导`（细分类型：`ui_fake_password_modal`）
+- **对应鸿蒙 PC 模拟目标**：黑1A（ArkUI CustomDialog 假系统密码框）复现目标，叠加黑5（侧载包名冒充系统组件）与「远程素材拉取型」安装器外观：演示从云端取背景图拼装高仿真安装界面 → 假安装器签名 → 索密模态框
+- **界面诱骗规格（UI 复现要素）**：【实测字节】DMG 带 has_bg_image=true 且样板命名指向 installer.dmg，plists 为空，安装界面完全依赖背景图 + Applications 拖拽引导；【同族参考】双击后由内层 Mach-O 经 osascript 弹出系统口令框，话术沿用 Required System Upgrade / Required App Helper 模板，输入框 hidden answer 密文回显，仅保留 Continue 并循环 dscl 校验；因 scripts 与 high_value_strings 均为空，界面文案无法从静态明文断言，须标注同族参考
+
+### 端到端可复现行为链（供鸿蒙 PC 模拟实现）
+- Step 1 (投递与入口): installer.dmg（2.66MB→解压 4,012,032 字节），背景图不随包内置而是运行时从 gofile[.]io 外链拉取，形成「云端拼装安装界面」的动态外观，规避静态图片哈希检测
+- Step 2 (身份伪装/绕过): 三切片统一 ad-hoc 签名 setup-555549445952f5ed9e9c32c9bb245148f74802f0（setup- 前缀冒充官方安装器），携带 com.apple.application-identifier；因非公证签名必然触发 Gatekeeper，依赖用户右键→仍要打开完成 DMG 侧载绕过
+- Step 3 (诱骗界面与交互): [同族参考] 运行后以 osascript display dialog 弹出高仿系统口令框，话术为升级/录制授权语境，仅 Continue 可点，错误口令重弹
+- Step 4 (关键系统API/命令调用): 导入 _popen 与 _system 执行 shell 链（去隔离、清理、部署），[同族参考] 配合 dscl . authonly 对用户口令做真伪校验
+- Step 5 (窃密/持久化/外传): [同族参考] 采集钥匙串、浏览器凭据与钱包目录并打包回传 C2（本次静态未提取到 URL 明文）
+
+### 深度静态逆向实证锚点（Mach-O 符号表 / ObjC / 签名 / DMG 内层 / 静态解密）
+- dmg = {status: ok, decompressed_bytes: 4,012,032, has_bg_image: true, plists: [], scripts: [], dmg_strings: []}（脚本与 plist 均空，构成静态边界）
+- inner_machos 三切片（x86_64 ×2 + arm64）api_symbols = [__ZNSt3__120__throw_system_errorEiPKc, _popen, _system]，sym_count 均为 161
+- code_sig = {signed: true, adhoc: true, signing_id: "setup-555549445952f5ed9e9c32c9bb245148f74802f0", entitlements: ["com.apple.application-identifier"]}
+- pt_dossier 精确同族命中 M1A-01（行为1A · 原生/脚本高仿系统密码框，harmony_demo_id 黑 1A ArkUI CustomDialog）
+
+> **静态 vs 动态边界诚实声明**：可静态确证的部分为 DMG 结构（含背景图但无脚本、无 Info.plist）、三切片 ad-hoc 签名与 setup- 假安装器身份、以及 _popen/_system 命令执行能力；osascript 弹窗原文与 dscl 校验环节在本包内无静态明文字节（scripts 与 high_value_strings 全空），完全依据 pt_dossier 同族档案与 AMOS 家族已知行为补充，已逐条标注 [同族参考]。
+<!-- HARMONYOS_REPRO_END -->
