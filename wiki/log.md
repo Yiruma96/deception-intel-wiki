@@ -768,3 +768,7 @@
 ## [2026-12-07] Hop 169A–169B（v5.8.5 里程碑：[高危权限诱导] 已登记一手信源突破 1,700+ 大关达 1,702 条！连续 19 波 100% 净新增零重复！全库达 2,618 篇、高危权限诱导达 1,610 篇、全库一手信源达 3582 条！深度补齐 Godfather Tech / Flying Eagle RAT、微软 MacSync Stealer 30+ 轮换域名、AmnesiaStealer 原生假弹窗与 Chromium 实时劫持、CVE-2025-24281 TCC 泄露及 CVE-2026-65400 macOS 屏幕共享认证绕过在野利用，+8 篇 100% 净新增）
 - **新增 formal 词条**：`+8` 篇（跳过重复 `0`）；新增一手信源 `+8` 条（全库信源 `3582`）。
 - **核心增量**：Android 端补齐 The Hacker News / Aviatrix / eSecurity Planet 对 Godfather Tech（182 家银行、多厂商省电自启分步教程、LLM 短信资产画像、OCR 扫卡与活体视频录制）的三视角深度拆解；macOS 端补齐 Microsoft Defender Experts MacSync Stealer（30+ 轮换域名、`zsh` ClickFix + `osascript`）、AmnesiaStealer（原生弹窗套密+`osascript` 兜底、`sudo -S` + 钥匙串解锁 + Rust Chromium 实时劫持）、`CVE-2025-24281`（TCC/沙箱边界泄露）以及 Tanium & Bitdefender 对 `CVE-2026-65400`（CVSS 9.8 / CISA KEV 屏幕共享认证绕过）的攻防拆解。
+
+## [2026-12-07] Hop 170A–170B（v5.9.0 双里程碑：[高危权限诱导] 事件/APT 单项突破 1,600+ 达 1,607 篇、全库事件/APT 突破 2,600+ 达 2,609 篇！连续 20 波 100% 净新增零重复！全库一手信源达 3594 条、高危权限诱导已登记信源达 1,714 条！深度补齐 Group-IB WindRelay+SpyNote NFC 中继组合、MITRE T1626/T1176、Cthulhu Stealer 及 2026 五项 macOS Gatekeeper 绕过 CVE，+12 篇 100% 净新增）
+- **新增 formal 词条**：`+12` 篇（跳过重复 `0`）；新增一手信源 `+12` 条（全库信源 `3594`）。
+- **核心增量**：Android 端补齐 Group-IB / Malwarebytes / Aviatrix / Help Net Security 对 WindRelay + SpyNote（13 分钟假银行通话、定制受害者姓名 RAT、后台静默侧载 NFC 中继与网贷/ATM 双轨变现）的四维剖析及 MITRE `T1626` v1.1；macOS 端补齐 Cthulhu Stealer（假 CleanMyMac/Adobe GenP DMG 与系统+MetaMask 双 `osascript` 弹窗）、2026 五项 Gatekeeper/隔离绕过漏洞（`CVE-2026-112568`、`CVE-2026-86909`、`CVE-2026-84610`、`CVE-2026-65369`、`CVE-2026-65399`）及 MITRE `T1176`（软件扩展与配置描述文件/plist 持久化）。
