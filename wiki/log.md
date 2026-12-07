@@ -868,3 +868,7 @@
 ## [2026-12-08] ingest | Hop 194A-194B (v7.2.0) — +10 高危权限诱导 (Android +3 / macOS +7, 0 重复)
 - **Android (`Hop-194A`, +3)**：CYFIRMA 仿冒印度银行 App 窃密监控链、NVD `CVE-2025-32349`（`frameworks/base` 多处悬浮窗点击劫持 CVSS 7.8 HIGH）、Check Point `Albiriox` MaaS（400 款金融加密 App 的 VNC+无障碍+黑屏遮罩端侧欺诈链）。
 - **macOS (`Hop-194B`, +7)**：Sekoia Lazarus `ClickFake Interview` 假招聘 ClickFix 行动、SentinelOne macOS 20 类离地工具综述（`/usr/bin/osascript` 假系统密码框）、NVD `CVE-2025-31213`（iCloud 钥匙串日志脱敏高危 CVSS 7.6）、`CVE-2025-43251`（钥匙串授权状态管理绕过）、`CVE-2025-43509`（数据保护绕过 CVSS 5.5）、`CVE-2025-24281`（`CWE-200` 敏感信息暴露）、`CVE-2025-24197`（逻辑校验缺陷隐私暴露）。
+
+## [2026-12-08] ingest | Hop 195A-195B (v7.2.5) — +8 高危权限诱导 (Android +3 / macOS +5, 0 重复)
+- **Android (`Hop-195A`, +3)**：Cleafy 土耳其 DroidBot 银行木马 MaaS（`B4A` 框架仿冒安全与 Google 服务诱导无障碍截获 TAN）、Trellix 假 Avast 杀毒官网分发 `SpyNote` 远控 APK、Unit 42 `BadPack` 篡改 APK 文件头逃避静态扫描（BianLian/Cerberus）。
+- **macOS (`Hop-195B`, +5)**：NVD `CVE-2026-65372`（macOS 隐私偏好竞态绕过 TCC）、Elastic Contagious Interview 国旗 SVG 隐写零检出假面试木马（`pbpaste` 500ms 剪贴板窃密）、NVD `CVE-2025-43334` 与 `CVE-2025-43308`（Entitlement 校验缺失隐私泄露）、Trellix 企业 macOS 恶意软件激增综述（`RustBucket` 多阶段 AppleScript 与 Lazarus 假更新）。
