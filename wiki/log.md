@@ -609,3 +609,7 @@
 ## 2026-12-07 — Hop 131A–131B（Brandefense 2026-11 HookBot 黑屏 VNC、Android 15/16 官方行为变更、EPC 支付威胁报告、Apple Sequoia 15.7.3/Sonoma 14.7.x 与 arXiv/MALET 2026 macOS 基准专题，+11 篇 100% 净新增，高危权限目录突破 1,150 篇达 1153 篇，全库突破 2,160 页达 2,161 篇）
 
 - **三重里程碑达成（全库 2,160+ & 高危权限 1,150+ & 一手信源 3,050+）**：覆盖 Brandefense 2026年11月 `HookBot`（CSIRT KNF 追踪）无障碍+黑屏 VNC `dispatchGesture` 盗刷链、Android 15 封堵 `BOOT_COMPLETED` 自启录屏与收紧 `SYSTEM_ALERT_WINDOW` 后台豁免、Android 16 `Local Network Protection`、`WebView` 原生桥与粘性广播风险规范、EPC 支付威胁报告，以及 Apple `Sequoia 15.7.3`（`AMFI`/`FaceTime` 远控密码框暴露/`MDM`）、`Sonoma 14.7.1/14.7.5`（免同意快捷指令/`TCC` 沙箱逃逸）、`Sequoia 15.0` 废止 `spctl` 与 `arXiv:2606.03218`/`MALET & Katalina` 2026 macOS 基准研究，零重复落盘 **`+11` 篇**正式档案与 **`+11` 条**一手信源（全库 **3,050** 条信源 / **853** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 132A–132B（2026 在野 Android RatHat/Bazuka/TZRat/OverlayPhantom 与 macOS ClickLock Stealer/AMOS/SentinelOne ESF 专题，+5 篇净新增，高危权限目录突破 1,165 篇达 1158 篇，全库突破 2,170 页达 2,166 篇）
+
+- **双里程碑达成（全库 2,170+ & 高危权限 1,165+）**：集中入库 2026 年在野重磅木马报告——Android 端覆盖 Zimperium `RatHat`（`SessionInstaller` 绕过受限设置 + 全栈权限链）、ThreatFabric `Bazuka`（23 模块 + `self_adb` 无障碍重绑 + 假屏覆盖层）、ESET `TZRat`（仿 Chrome 加载页录屏）、Cyble `OverlayPhantom`（10 国 180+ 应用）、五大 OEM 受限设置解锁对照基线及 `PixStealer`/`Svpeng.ae`；macOS 端覆盖 Malwarebytes/Group-IB `ClickLock Stealer`（拒输密码循环强杀 Finder/Dock/浏览器锁机逼供）、Unit 42 与 Trend Micro `AMOS` 假工具包/破解软件终端诱导链、SentinelOne `CVE-2026-64708` ESF 检测基线及 Apple `Sonoma 14.7.2/14.7.3` 安全公告，零重复落盘 **`+5` 篇**正式档案与 **`+5` 条**一手信源（全库 **3,055** 条信源 / **854** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
