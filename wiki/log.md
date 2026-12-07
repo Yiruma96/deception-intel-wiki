@@ -888,3 +888,7 @@
 ## [2026-12-08] Hop 199A–199B（v7.4.5）｜高危权限诱导双端批量入库（+12，0 重复；跨过 PermDir 1,900+ 与 PermDir 一手源 2,000+）
 - **Hop-199A（Android +2）**：ThreatFabric Xenomorph 银行木马（Gymdrop 伪装清理应用无障碍自授权 + WebView 叠加）；NVD `CVE-2024-31324`（`WindowState.java` 横竖屏切换绕过点击劫持）。
 - **Hop-199B（macOS +10）**：Microsoft 新版 XCSSET（共享 Xcode 工程投毒）；NVD `CVE-2024-27837`（代码签名降级读取钥匙串）、`CVE-2023-40299`（Kong Insomnia 动态库注入仿冒 TCC）、`CVE-2023-23526`（iCloud 共享目录绕过 Gatekeeper）、`CVE-2023-27951`（归档解压绕过 Gatekeeper）、`CVE-2024-40801`、`CVE-2023-42889`、`CVE-2023-27928`、`CVE-2023-32386`、`CVE-2023-42937`（TCC/日志脱敏/临时文件隐私旁路）。
+
+## [2026-12-08] Hop 200A–200B（v7.5.0）｜高危权限诱导双端批量入库（+12，0 重复；连续 50 轮零重复，跨过事件/APT 2,900+ 与 PermDir 事件/APT 1,900+）
+- **Hop-200A（Android +6）**：ThreatFabric Hirudo（假更新投放并替换篡改版银行 App 绕过 Play Integrity）、StreamRat（Meta/TikTok 广告投放全设备接管）；NVD `CVE-2025-22436`（Autofill 点击劫持泄露）、`CVE-2023-20913`（`PhoneAccountSettingsActivity` 点击劫持启用恶意电话账户）、`CVE-2022-20443`（`Layer.cpp` 绕过交互限制）、`CVE-2022-20520`（多处 `onCreate` 点击劫持）。
+- **Hop-200B（macOS +6）**：NVD `CVE-2025-2235`（OpenText Connected MX 更新签名校验缺陷提权 root）、`CVE-2024-54490`（缺失硬化运行时读取钥匙串）、`CVE-2023-42929`、`CVE-2022-32854`、`CVE-2022-26767`、`CVE-2021-30964`（TCC/隐私偏好与继承权限绕过）。
