@@ -904,3 +904,7 @@
 ## [2026-12-08] Hop 203A–203B（v7.6.5）｜高危权限诱导双端批量入库（+9，0 重复；连续 53 轮零重复，跨过 PermDir 1,950+）
 - **Hop-203A（Android +4）**：NVD `CVE-2023-21109`（`AccessibilityService` 逻辑缺陷隐藏应用）、`CVE-2023-20921`（`onPackageRemoved` 自动授予无障碍服务）、`CVE-2022-20495`（`getEnabledAccessibilityServiceList` 隐身无障碍服务）、`CVE-2025-14020`（LINE 内置浏览器切屏回返全屏安全提示失效 UI 欺骗）。
 - **Hop-203B（macOS +5）**：Objective-See `CVE-2020-9934`（绕过 `tccd`/`TCC.db` 免弹窗自授全量隐私权限）；NVD `CVE-2022-32882`（CVSS 9.8 高危隐私偏好绕过）、`CVE-2022-32902`（状态管理缺陷绕过隐私偏好）、`CVE-2023-41077`、`CVE-2023-42893`（免 TCC 授权访问受保护用户数据）。
+
+## [2026-12-08] Hop 204A–204B（v7.7.0）｜高危权限诱导双端批量入库（+10，0 重复；连续 54 轮零重复，跨过事件/APT 2,950+、PermDir 事件/APT 1,950+ 与 PermDir 一手源 2,050+）
+- **Hop-204A（Android +4）**：NVD `CVE-2021-0603`（`ContactSelectionActivity` 点击劫持免权限窃取通讯录）、`CVE-2022-20553`（`LogAccessDialogActivity` 点击劫持绕过日志授权）、`CVE-2025-14373`（Chrome Android `<143` 工具栏域名欺骗）、`CVE-2025-1917`（Chrome Android `<134` 浏览器 UI 欺骗）。
+- **Hop-204B（macOS +6）**：SC Media macOS 胁迫型窃密木马（ClickFix 粘贴 + 假密码框 + 取消即 83 小时循环强杀 Finder/Dock/浏览器并压制 Gatekeeper）；NVD `CVE-2024-44300`、`CVE-2024-23275`、`CVE-2025-43289`、`CVE-2025-43399`、`CVE-2025-43416`（macOS Sequoia/Sonoma/Tahoe 免 TCC 授权访问受保护/敏感用户数据）。
