@@ -932,3 +932,7 @@
 ## [2026-12-08] Hop 210A–210B（v8.2.0｜连续第 60 轮 100% 净新增零重复，双端突破 2,050+ 高危权限诱导页面与 2,150+ 一手源）
 - **新增条目**：`+14` 篇正式 `[事件]` 页面（Android `+6`：RatHat AI 无障碍树+无线 ADB 自配对远控链、`CVE-2026-49886`、`CVE-2026-55259`、`CVE-2026-58965`、`CVE-2026-55291`、`CVE-2026-58896`；macOS `+8`：CERT.PL 多应用 TCC 继承与弹窗伪造研究、Aviatrix AMOS 2026 假工具包与管理员口令链、Trend Micro AMOS 破解软件假 DMG/终端粘贴绕过 Gatekeeper 链、`CVE-2026-86876`、`CVE-2026-84545`、`CVE-2025-43296`、`CVE-2026-112480`、`CVE-2025-12843`）。
 - **新增一手源**：`+14` 条（全部通过 `corpus/manifest.json` 零重复校验）。
+
+## [2026-12-08] Hop 211A–211B（v8.2.5｜连续第 61 轮 100% 净新增零重复，突破 3,050+ 正式事件/APT 档案）
+- **新增条目**：`+10` 篇正式 `[事件]` 页面（Android `+6`：ngCERT Mantax Otax 混合勒索间谍木马、ESET/Canon-ITS PromptSpy 生成式 AI 无障碍防卸载链、`CVE-2025-48564`、Group-IB CyberDakait 七大印度银行木马集群、McAfee Fakecalls 合法签名呼叫转移链、Bureau ID 银行叠加二次授权分析；macOS `+4`：XM Cyber 代码签名缓存+XPC 禁用 Kandji MDM `CVE-2026-39118`、SentinelOne `CVE-2025-43403`、SOC Prime macOS Mirage AppleScript/dscl 密码钓鱼与 Sigma 规则、Apple macOS Tahoe 26.2 MDM 配置工具位置越权 `CVE-2025-43513`）。
+- **新增一手源**：`+10` 条（全部通过 `corpus/manifest.json` 零重复校验）。
