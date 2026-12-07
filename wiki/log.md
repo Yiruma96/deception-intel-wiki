@@ -844,3 +844,7 @@
 ## [2026-12-08] Hop 188A–188B（v6.9.0 重磅整百里程碑：全库磁盘正式档案突破 2,800 篇达 2,804 篇！连续 38 波 100% 净新增零重复（Hop 151–188）！[高危权限诱导] 达 1,796 篇（距 1,800 仅差 4 篇，累计净新增 +1,416 篇，信源 1,892 条）、全库一手信源达 3772 条！重磅补齐 Group-IB Vwork/GoldFactory/印尼假税务三部曲、CERT Polska 波兰 NGate HCE 与十万下载美颜相机 Joker、SOCRadar GoldDigger 扩张、Datadog 假 GitHub 仓库 ClickFix+SHub Stealer v2.0、North Pole Security 假 Maccy 冒充 Finder 及 SentinelOne CVE-2026-65356/86932/86868/43696，+12 篇 100% 净新增）
 - **新增 formal 词条**：`+12` 篇（跳过重复 `0`）；新增一手信源 `+12` 条（全库信源 `3772`）。
 - **核心增量**：Android 端补齐 Group-IB 对 Vwork（魔改 Shelter 暴露跨进程 API 隔离克隆银行 App）、GoldFactory 亚太欺诈矩阵（`Gigaflower` 与篡改银行 App）与印尼税务仿冒共享基建（`0.027%` 低损风控闭环）三部曲、CERT Polska 波兰 NGate HCE（假客服通话+确认短信+四大行贴卡）与十万下载美颜相机 Joker 切蜂窝扣费链及 SOCRadar GoldDigger 扩张；macOS 端补齐 Datadog 假 GitHub 仓库 ClickFix 投递 MacSync/`SHub Stealer v2.0`、North Pole Security Santa Advent Day 6（假 Maccy 冒充 Finder 与 Platform Binary 防御）及 SentinelOne `CVE-2026-65356`/`86932`/`86868`/`43696` 四连授权绕过漏洞。
+
+## [2026-12-08] ingest | Hop 189A-189B (v6.9.5) — +10 高危权限诱导 (Android +6 / macOS +4, 0 重复)
+- **Android (`Hop-189A`, +6)**：Cyble RedHook 越南银行/政务无障碍+悬浮窗远控、Seqrite 印度多阶段 RTO 罚单 APK 短信/通知监听链、Seqrite 仿冒 Axis Bank 息屏 XMRig 挖矿链、Lookout GravityRAT 假防务招聘门户高仿 Play 按钮侧载、McAfee Labs 假 Play 更新页+动态 DEX+FCM 挖矿、McAfee `.NET MAUI` 仿冒 IndusInd Bank 跨平台窃密链。
+- **macOS (`Hop-189B`, +4)**：Iru PamStealer Intel `x86_64` Rust 窃密木马（URL 直开完全磁盘访问+EtherHiding 剪贴板劫持）、SentinelOne `CVE-2026-84555`（`CWE-284` 免弹窗读取 TCC 受保护数据）、Huntress ClickFix 演进（假 Cookie 同意弹窗触发假 Cloudflare 验证）、Cisco Talos ClearFake 跨端假 Google CAPTCHA 分流 macOS Terminal `curl`。
