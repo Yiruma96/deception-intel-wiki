@@ -956,3 +956,7 @@
 ## [2026-12-08] Hop 216A–216B（v8.5.0｜每日 RSI 闭环，连续第 66 轮 100% 净新增零重复，三里程碑同步突破！）
 - **新增条目**：`+11` 篇正式 `[事件]` 页面（Android `+6`：ESET 无障碍“上帝模式”与伪装 AI 助手权限诱导、`CVE-2025-48555` `NotificationStation` 跨空间通知泄露、`CVE-2025-48586` `EditFdnContactScreen`、`CVE-2025-32346` `VoicemailSettingsActivity`、`CVE-2025-48532` `MediaProvider`、`CVE-2025-48628` `PrintManagerService`；macOS `+5`：Red Canary MacSync `curl | osascript` 无落盘窃密、Cisco Talos 假 IT 服务台语音钓鱼+木马化应用刮取钥匙串、Kandji `CVE-2023-40424` 自定义 TCC.db 跨用户绕过、`CVE-2026-20683` Sign In With Apple 认证越权、`CVE-2026-65348` 受保护文件系统修改）。
 - **新增一手源**：`+11` 条（全部通过 `corpus/manifest.json` 零重复校验）。
+
+## [2026-12-08] Hop 217A–217B（v8.5.5｜连续第 67 轮 100% 净新增零重复，历史性突破 4,100 全局一手验证来源！）
+- **新增条目**：`+12` 篇正式 `[事件]` 页面（Android `+8`：`CVE-2025-26443` 绕过未知来源安装、`CVE-2025-22441` `RemoteViews` 特权加载 Java、`CVE-2025-0082` `TelecomServiceImpl`、`CVE-2025-0086` `AccountManagerService`、`CVE-2025-0087` `UninstallerActivity`、Infosecurity TZRat 无线调试+`scrcpy`、SecurityWeek RatHat `SessionInstaller`+Go/FRP、`CVE-2026-107059` Nextcloud 强制切户；macOS `+4`：`CVE-2025-43286`、`CVE-2025-24255`、`CVE-2025-24236`、SecurityWeek ClickLock Stealer 进程查杀+四模块 ClickFix）。
+- **新增一手源**：`+12` 条（全部通过 `corpus/manifest.json` 零重复校验）。
