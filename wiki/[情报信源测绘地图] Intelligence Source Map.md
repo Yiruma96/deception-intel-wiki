@@ -54,8 +54,8 @@
 - **四大安全顶会 + 人机交互顶会**：USENIX Security / IEEE S&P / ACM CCS / NDSS / CHI（如 `DARKFLEECE`、`UIGuard`、`AidUI`、`AppRay`、`LoanWatch`），同时与 `C:\my_research\llm_wiki` 学术主库形成互补。
 
 <!-- AUTO_STATS_START -->
-## 七、全网信源实测命中统计（自动更新于 2026-12-07 10:54）
-- 当前全库一手资料总计：**3014** 篇 | 在野样本独立剖析报告：**1299** 份 | 已覆盖独立信源域名：**850** 个
+## 七、全网信源实测命中统计（自动更新于 2026-12-07 11:04）
+- 当前全库一手资料总计：**3026** 篇 | 在野样本独立剖析报告：**1299** 份 | 已覆盖独立信源域名：**852** 个
 
 | 信源域名 / 来源 | 已落盘篇数 | 覆盖赛道 / 批次 |
 | :--- | :---: | :--- |
@@ -84,6 +84,7 @@
 | `thehackernews.com` | 27 | APT攻击、Hop 24B、Hop-58A、Hop-58B、Hop-62A 等(9项) |
 | `www.cisa.gov` | 23 | Hop 22A、Hop 27A、Hop 27B、Hop 31A、Hop-32B 等(14项) |
 | `www.lookout.com` | 22 | Hop 24B、Hop-32A、Hop-58A、Hop-58B、密码框诱导、高危权限诱导 |
+| `support.apple.com` | 22 | 高危权限诱导 |
 | `blog.talosintelligence.com` | 21 | APT攻击、ClickFix命令诱导、Hop 24B、Hop 27B、Hop-67B 等(7项) |
 | `www.intego.com` | 21 | Hop-59B、高危权限诱导 |
 | `local_seed` | 20 | 密码框诱导、金融欺诈、高危权限诱导 |
@@ -94,7 +95,6 @@
 | `www.mcafee.com` | 18 | Hop-58A、密码框诱导、金融欺诈、高危权限诱导 |
 | `cloud.google.com` | 18 | APT攻击、ClickFix命令诱导、Hop-32A、Hop-40B、Hop-46A 等(10项) |
 | `www.fbi.gov` | 18 | Hop 22A、Hop 26A、Hop-35B、Hop-36B、Hop-41A 等(10项) |
-| `support.apple.com` | 18 | 高危权限诱导 |
 | `gat.fujian.gov.cn` | 17 | Hop 25B、Hop 29A、Hop 29B、Hop-39A、Hop-49B 等(9项) |
 | `www.infosecurity-magazine.com` | 17 | ClickFix命令诱导、Hop-40A、Hop-43A、Hop-58A、Hop-61B 等(8项) |
 | `www.chinanews.com.cn` | 17 | Hop 25A、Hop 29A、Hop 29B、Hop-34B、Hop-44A 等(11项) |

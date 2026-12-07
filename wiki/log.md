@@ -597,3 +597,7 @@
 ## 2026-12-07 — Hop 128A–128B（USENIX '26 SoK、arXiv 2026 Android GUI/A11y Agent 劫持、Android 15 CDD、Black Hat 与 Apple Tahoe/Sequoia/Sonoma 安全公告专题，+13 篇净新增，高危权限目录突破 1,120 篇达 1119 篇，全库突破 2,125 页达 2,127 篇）
 
 - **双里程碑达成（高危权限 1,120+ & 全库 2,125+）**：覆盖 USENIX Security '26 跨端 DLV SoK、arXiv 2026 `Not an A11y` 与 `Mind the Gap` Android GUI 智能体无障碍/TOCTOU 劫持、`PendingIntent` 来源混淆与 Android 15 CDD 受限设置、Black Hat Asia 14/17/20 与 USA 22 ESF 经典绕过，以及 Apple `Tahoe 26.2/26.3/26.6`、`Sequoia 15.8.2`、`Sonoma 14.7` 与企业 MDM 静默录屏策略，零重复落盘 **`+13` 篇**正式档案与 **`+14` 条**一手信源（全库 **3,014** 条信源 / **850** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 129A–129B（USENIX WOOT '26 Counterfeit Art、IEEE TDSC RansomSentry、NDSS AceDroid、PoPETS Panoptispy、ACM WiSec UpDroid 与 Apple Sequoia/Sonoma 安全公告专题，+11 篇净新增，高危权限目录突破 1,130 篇达 1130 篇，全库达 2,138 篇）
+
+- **里程碑达成（高危权限 1,130+）**：覆盖 USENIX WOOT '26 录屏 OCR + 触控注入覆写 `.art` 映像、IEEE TDSC 2025 `RansomSentry` 2,376 例锁屏勒索（悬浮窗 + `DevicePolicyManager.resetPassword()`）、NDSS `AceDroid` OEM 权限校验不一致、PoPETS `Panoptispy` 绕过 `MediaProjection` 无感录屏、ACM WiSec `UpDroid` 本地 `VpnService` 隐蔽监控、`NotificationListenerService` 最小双权限截码与 Android 2025-12/2026-10 BAL 与框架提权公告，以及 Apple `Sequoia 15.7.8/15.7.7/15.1` 与 `Sonoma 14.6` Gatekeeper/DMG/PackageKit/AirDrop 绕过修复，零重复落盘 **`+11` 篇**正式档案与 **`+12` 条**一手信源（全库 **3,026** 条信源 / **852** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
