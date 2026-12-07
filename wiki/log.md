@@ -576,3 +576,7 @@
 ## 2026-12-07 — Hop 126A–126B（IEEE S&P Cloak & Dagger、NDSS PHYjacking/CONQUER、Black Hat Europe Silence On macOS/Knockout TCC 与 OBTS 钥匙串专题，+11 篇正式档案，全库正式突破 2,100 页达 2,100 篇，高危权限目录突破 1,090 篇达 1092 篇）
 
 - **全库正式迈过 2,100 页里程碑**：系统补齐 Android 经典与前沿顶会基石（`Cloak and Dagger`、Unit 42 零权限 `TYPE_TOAST`、RAID 2019 `Kindness is a Risky Business`、USENIX Security '21 无障碍最小权限隔离、NDSS `PHYjacking` 指纹/人脸劫持、NDSS 2023 `CONQUER` 无障碍主动查询窃密、Black Hat 小程序悬浮窗劫持与预装权限代理），以及 macOS `Silence On macOS`（46,540 样本 93% 未签名与 Santa CEL 阻断假密码框）、`Knockout Win Against TCC`（20+ 绕过与非 SIP DAL 插件）与 OBTS v5 钥匙串 ACL 窃密，零重复落盘 **`+11` 篇**正式档案与 **`+11` 条**一手信源（全库 **2,985** 条信源 / **847** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 127A–127B（Black Hat macOS MDM/TCC 三连、StrandHogg 1/2.0、Android 官方风险规范与 USENIX/MobiSys 专题，+14 篇正式档案，正式突破 3,000 条一手信源与高危权限目录 1,100+ 篇双重大关）
+
+- **双重大关同时达成（`1,100+` 高危权限 & `3,000` 一手信源）**：覆盖 Black Hat USA/Asia（macOS DEP/MDM 私有 TCC 接管、插件继承私有 Entitlements、XCSSET 与磁盘热替换三连 TCC 绕过）、Apple `Sequoia 15.3` 安全公告、OBTS v6 `Lateralus` 文件系统攻击，以及 `StrandHogg` / `StrandHogg 2.0`（`CVE-2020-0096`）、Android 官方点按劫持/导出组件代理/PendingIntent/深层链接劫持规范、USENIX Security '26 跟踪软件跨机备份复生、ACM MobiSys 市场尺度覆盖层基线与佐治亚理工 2026 浏览器无障碍信息提取研究，零重复落盘 **`+14` 篇**正式档案与 **`+15` 条**一手信源（全库 **2,114** 篇正式档案 / **3,000** 条信源 / **849** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
