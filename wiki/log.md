@@ -601,3 +601,7 @@
 ## 2026-12-07 — Hop 129A–129B（USENIX WOOT '26 Counterfeit Art、IEEE TDSC RansomSentry、NDSS AceDroid、PoPETS Panoptispy、ACM WiSec UpDroid 与 Apple Sequoia/Sonoma 安全公告专题，+11 篇净新增，高危权限目录突破 1,130 篇达 1130 篇，全库达 2,138 篇）
 
 - **里程碑达成（高危权限 1,130+）**：覆盖 USENIX WOOT '26 录屏 OCR + 触控注入覆写 `.art` 映像、IEEE TDSC 2025 `RansomSentry` 2,376 例锁屏勒索（悬浮窗 + `DevicePolicyManager.resetPassword()`）、NDSS `AceDroid` OEM 权限校验不一致、PoPETS `Panoptispy` 绕过 `MediaProjection` 无感录屏、ACM WiSec `UpDroid` 本地 `VpnService` 隐蔽监控、`NotificationListenerService` 最小双权限截码与 Android 2025-12/2026-10 BAL 与框架提权公告，以及 Apple `Sequoia 15.7.8/15.7.7/15.1` 与 `Sonoma 14.6` Gatekeeper/DMG/PackageKit/AirDrop 绕过修复，零重复落盘 **`+11` 篇**正式档案与 **`+12` 条**一手信源（全库 **3,026** 条信源 / **852** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 130A–130B（CSIRO/ACM IMC/NDSS USEC 2024 VPN 生态与心智误区、Android 默认拨号器 USSD 劫持、Android 2025-09/2026-03 在野与框架提权及 Apple Sequoia 15.0/15.2/15.3.1/15.6/15.7.4/15.7.5 专题，+12 篇净新增，高危权限目录突破 1,140 篇达 1142 篇，全库突破 2,150 页达 2,150 篇）
+
+- **双里程碑达成（全库 2,150+ & 高危权限 1,140+）**：覆盖 CSIRO 免费 Android VPN 75% 追踪/38% 恶意检出、ACM IMC 62 家商业 VPN 透明代理与地理欺骗、NDSS USEC 2024 59% 用户 VPN 安全心智误区、默认拨号器 USSD URI 免确认执行、Android 2025-09 在野定向利用（`CVE-2025-38352`/`CVE-2025-48543`）与 2026-03 25+ 项框架提权，以及 Apple `Sequoia 15.6`（`PackageKit` Entitlements 劫持）、`15.2`（`Passkeys` 误填）、`15.7.5`（`TCC` `CVE-2026-28828`）、`15.7.4`（`App Intents` 逃逸）、`15.0`（MDM 强制常开 Safari 扩展）与 `15.3.1` 定向利用修补，零重复落盘 **`+12` 篇**正式档案与 **`+13` 条**一手信源（全库 **3,039** 条信源 / **852** 独立域名 / **798** 张样本卡，`Missing files: 0`）。
