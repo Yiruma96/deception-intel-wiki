@@ -564,3 +564,7 @@
 ## 2026-12-07 — Hop 123B（Objective-See 256 钱包假密码框窃密/ES 网络钩子、OBTS v8 公证加载器与 CDHash 吊销失效及 Apple Tahoe 26.1/26.2 专题，+5 篇 100% 净新增，高危权限目录达 1067 篇，全库达 2,075 篇）
 
 - **macOS 纵深权限绕过与窃密专场**：覆盖 Objective-See `Catching macOS Stealers in the Wild`（三重数学混淆 AppleScript 假 `System Helper Installation` 密码框+查杀安全工具+256 钱包扩展与 Apple Notes）与 `macOS 26.4` 未公开 ES 网络事件 `ES_EVENT_TYPE_RESERVED_5/6`、OBTS v8 公证干净 Swift 加载器/`Docker Desktop` 隔离窃密与 `CDHash` 吊销失效/`gatekeeper_user_override` 审计，以及 Apple `Tahoe 26.1`（Finder/TCC/Admin）与 `Tahoe 26.2`（`CVE-2025-46291`），零重复落盘 **`+5` 篇**正式档案与 **`+5` 条**一手信源（全库 **2,960** 条信源 / **845** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 124A–124B（NDSS OverlayChecker 五大 OEM 实测、英国 NCSC 2026 与 OBTS v6/v7 纵深专题，+7 篇 100% 净新增，高危权限目录突破 1,070 篇达 1074 篇，全库突破 2,080 页达 2,082 篇）
+
+- **双里程碑达成（高危权限 1,070+ & 全库 2,080+）**：覆盖 NDSS 2024 `OverlayChecker` 五大 OEM `49` 裸奔系统授权窗、英国 NCSC 2026 跨平台窃密与 FIDO2 防线对比，以及 OBTS v6/v7 五篇经典深水研究（弱校验 XPC 与 `bootstrap_look_up` 盲区、Terminal 继承 TCC 与 `xpc_pipe_routine` 无 Plist 断链、同用户进程隔离失效盗空密码管理器、`Electroniz3r` 继承 TCC 与 `com.apple.quarantine` 深层路径截断绕过 Gatekeeper），零重复落盘 **`+7` 篇**正式档案与 **`+7` 条**一手信源（全库 **2,967** 条信源 / **845** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
