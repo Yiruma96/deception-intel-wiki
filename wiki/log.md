@@ -548,3 +548,7 @@
 ## 2026-12-07 — Hop 119A–119B（USENIX TapTrap 零权限点击劫持、Google Play Protect 185 国增强反诈战报与 Apple Sequoia 安全公告，+6 篇正式档案，高危权限目录达 1045 篇，全库突破 2,050 页达 2,053 篇）
 
 - **全库突破 2,050 页新里程碑**：覆盖 USENIX Security '25 `TapTrap` 零权限动画驱动点击劫持、Google Play Protect 增强型侧载反诈保护马来西亚落地与全球 185 国 28 亿终端 2.66 亿次拦截战报、Android 权限模型十年演进与 PHA 挑战综述（`arXiv:2601.00252`），以及 Apple `macOS Sequoia 15.8`（`CVE-2026-65369`/`CVE-2026-84527`）与 `Sequoia 15.7.2`（`CVE-2025-43348`/`CVE-2025-43412`）Gatekeeper 与 TCC 隔离绕过公告，零重复落盘 **`+6` 篇**正式档案与 **`+7` 条**一手信源（全库 **2,938** 条信源 / **843** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 120A–120B（IEEE TDSC Fratricide 分屏劫持、Objective-See macOS 26.4 ClickFix 防护与 OBTS/Apple Sequoia 专题，+7 篇正式档案，高危权限目录突破 1,050 篇达 1052 篇，全库达 2,060 篇）
+
+- **双里程碑达成（高危权限 1,050+ & 全库 2,060）**：覆盖 IEEE TDSC 2025 `Fratricide!` 多窗口分屏（SS2FS）与 PiP 劫持、`arXiv:2508.02454` 大样本 Android 跟踪软件 `MediaProjection` 截屏实证，以及 Objective-See `macOS 26.4` ClickFix 粘贴防护逆向、OBTS v8 `Sploitlight` 动态 UTI 突破 TCC 检测规则、Apple `Sequoia 15.4/15.5` 安全公告与企业 MDM 演进，零重复落盘 **`+7` 篇**正式档案与 **`+7` 条**一手信源（全库 **2,945** 条信源 / **844** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。

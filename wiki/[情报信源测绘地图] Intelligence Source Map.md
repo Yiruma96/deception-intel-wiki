@@ -54,8 +54,8 @@
 - **四大安全顶会 + 人机交互顶会**：USENIX Security / IEEE S&P / ACM CCS / NDSS / CHI（如 `DARKFLEECE`、`UIGuard`、`AidUI`、`AppRay`、`LoanWatch`），同时与 `C:\my_research\llm_wiki` 学术主库形成互补。
 
 <!-- AUTO_STATS_START -->
-## 七、全网信源实测命中统计（自动更新于 2026-12-07 09:04）
-- 当前全库一手资料总计：**2938** 篇 | 在野样本独立剖析报告：**1350** 份 | 已覆盖独立信源域名：**843** 个
+## 七、全网信源实测命中统计（自动更新于 2026-12-07 09:14）
+- 当前全库一手资料总计：**2945** 篇 | 在野样本独立剖析报告：**1350** 份 | 已覆盖独立信源域名：**844** 个
 
 | 信源域名 / 来源 | 已落盘篇数 | 覆盖赛道 / 批次 |
 | :--- | :---: | :--- |
@@ -76,7 +76,7 @@
 | `www.bitdefender.com` | 39 | APT攻击、ClickFix命令诱导、Hop 30B、Hop-37B、Hop-41B 等(14项) |
 | `research.checkpoint.com` | 35 | APT攻击、ClickFix命令诱导、Hop 23A、Hop 26B、Hop 27A 等(12项) |
 | `consumer.ftc.gov` | 35 | Hop 26A、Hop 30A、Hop 31A、Hop-36A、Hop-36B 等(9项) |
-| `objective-see.org` | 33 | ClickFix命令诱导、Hop-37B、Hop-59B、密码框诱导、高危权限诱导 |
+| `objective-see.org` | 34 | ClickFix命令诱导、Hop-37B、Hop-59B、密码框诱导、高危权限诱导 |
 | `www.cleafy.com` | 30 | Hop 22A、Hop 23A、Hop 28A、Hop-33A、Hop-42A 等(9项) |
 | `cyble.com` | 29 | Hop 26B、Hop 31B、Hop-63A、Hop-66B、密码框诱导 等(7项) |
 | `www.zscaler.com` | 29 | APT攻击、ClickFix命令诱导、Hop 24A、Hop 26B、Hop 31A 等(14项) |
@@ -89,10 +89,10 @@
 | `local_seed` | 20 | 密码框诱导、金融欺诈、高危权限诱导 |
 | `www.sophos.com` | 19 | APT攻击、ClickFix命令诱导、Hop-40B、Hop-45B、Hop-59A 等(8项) |
 | `www.ic3.gov` | 19 | Hop 23B、Hop 26A、Hop 30A、Hop-32A、Hop-35B 等(12项) |
+| `arxiv.org` | 19 | Hop-35B、Hop-45B、Hop-68B、密码框诱导、高危权限诱导 |
 | `www.news.cn` | 18 | Hop 29A、Hop 29B、Hop-34A、Hop-34B、Hop-39B 等(8项) |
 | `www.mcafee.com` | 18 | Hop-58A、密码框诱导、金融欺诈、高危权限诱导 |
 | `cloud.google.com` | 18 | APT攻击、ClickFix命令诱导、Hop-32A、Hop-40B、Hop-46A 等(10项) |
-| `arxiv.org` | 18 | Hop-35B、Hop-45B、Hop-68B、密码框诱导、高危权限诱导 |
 | `www.fbi.gov` | 18 | Hop 22A、Hop 26A、Hop-35B、Hop-36B、Hop-41A 等(10项) |
 | `gat.fujian.gov.cn` | 17 | Hop 25B、Hop 29A、Hop 29B、Hop-39A、Hop-49B 等(9项) |
 | `www.infosecurity-magazine.com` | 17 | ClickFix命令诱导、Hop-40A、Hop-43A、Hop-58A、Hop-61B 等(8项) |
