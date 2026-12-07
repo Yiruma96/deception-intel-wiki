@@ -552,3 +552,7 @@
 ## 2026-12-07 — Hop 120A–120B（IEEE TDSC Fratricide 分屏劫持、Objective-See macOS 26.4 ClickFix 防护与 OBTS/Apple Sequoia 专题，+7 篇正式档案，高危权限目录突破 1,050 篇达 1052 篇，全库达 2,060 篇）
 
 - **双里程碑达成（高危权限 1,050+ & 全库 2,060）**：覆盖 IEEE TDSC 2025 `Fratricide!` 多窗口分屏（SS2FS）与 PiP 劫持、`arXiv:2508.02454` 大样本 Android 跟踪软件 `MediaProjection` 截屏实证，以及 Objective-See `macOS 26.4` ClickFix 粘贴防护逆向、OBTS v8 `Sploitlight` 动态 UTI 突破 TCC 检测规则、Apple `Sequoia 15.4/15.5` 安全公告与企业 MDM 演进，零重复落盘 **`+7` 篇**正式档案与 **`+7` 条**一手信源（全库 **2,945** 条信源 / **844** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
+
+## 2026-12-07 — Hop 121A–121B（Objective-See 恶意 Dylib 劫持 TCC/年度全景、USENIX DVa 与 Android 安全公告专题，+4 篇正式档案，高危权限目录达 1056 篇，全库达 2,064 篇）
+
+- **连续四轮 100% 净新增落盘**：覆盖 Objective-See `Detecting (Evil) Dylibs`（劫持 Photoshop `libtbb` 零弹窗继承 TCC 与 `DEVELOPER_DIR` 绕过 SIP）与第 10 届年度报告《The Mac Malware of 2025》、USENIX Security '24 `DVa`（无障碍恶意软件定向受害应用自动提取）、Android 2025-05 `Permission Controller`/`Documents UI` 双权限公告与 2026-06 `CVE-2025-48595` 在野利用与侧载缓解，零重复落盘 **`+4` 篇**正式档案与 **`+4` 条**一手信源（全库 **2,949** 条信源 / **844** 独立域名 / **1,322** 张样本卡，`Missing files: 0`）。
