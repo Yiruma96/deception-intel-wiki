@@ -1044,3 +1044,10 @@
 ## [2026-12-08] Hop 238A–238B（v9.6.0｜历史性破 3,400 正式档案！连续第 88 轮 100% 净新增零重复，单轮新拓 5 大安全研究域直冲 909 域！）
 - **新增条目**：`+17` 篇正式 `[事件]` 页面（Android `+10`：Compass Security 混合应用 WebView 调试暴露、NowSecure `SYSTEM_ALERT_WINDOW` 悬浮窗诱导与仿冒登录叠加、NowSecure 37.8 万款 Android 应用危险权限过度索取与追踪外泄调研、NowSecure 移动银行木马界面覆盖与短信 2FA 拦截、NowSecure CopyCat 提权与 SafetyNet 完整性防护、Include Security Java 不可变字符串内存凭据驻留泄露、Include Security 邮件客户端未加密本地存储越权读取、GitHub Advisory Chrome WebView 导航限制绕过（`CVE-2026-13964`）、Compass Security Ionic Identity Vault 生物识别认证绕过、Compass Security Direct Boot 加密存储边界；macOS `+7`：Synacktiv 沙箱 XPC 服务任务端口与跨进程边界、Trail of Bits V8 快照篡改绕过签名植入 Signal/1Password/Slack 后门、Trail of Bits **ELUSIVE COMET** 诱导 Zoom 远控辅助功能 TCC 与 MDM PPPC 防御、Trail of Bits `osquery 5` EndpointSecurity 遥测基座、Trail of Bits ATS 对 IP 直连未强制加密绕过（`CVE-2023-38596`）、Trail of Bits Homebrew SLSA 构建溯源防投毒、Doyensec Spotlight `mdworker` 自动解析攻击面）。
 - **新增一手源**：`+17` 条（全部通过 `corpus/manifest.json` URL 与 CVE 双重零重复校验，新拓 `blog.compass-security.com`、`nowsecure.com`、`blog.includesecurity.com`、`blog.trailofbits.com` 四大权威研究域，全库正式档案正式突破 **3,400** 篇、唯一来源域达 **909** 域！）。
+
+## 2026-12-09 — Hop 239A–239B (v9.6.5) 每日 RSI 权限诱导多跳测绘（第 89 波连续 100% 零重复）
+- **新增落盘**：`+18` 篇 `[事件]` 页面（Android `11` 篇 + macOS `7` 篇），全量归入 `wiki/[高危权限诱导] Permission Inducement/` 与 `corpus/manifest.json`（`track=高危权限诱导`）。
+- **核心覆盖**：
+  - Android（A1/A2/A5/A6/A7/A8）：Mirax MaaS Meta 广告+无障碍+SOCKS5/Yamux 住宅代理、Google Pixel `CVE-2023-21383` 未声明权限劫持 VPN 豁免名单、Zimperium 2026 北美 34 家族 AI 本地化覆盖层与侧载/OEM 权限累积、Ostorlab `FLAG_SECURE` 覆盖层/无障碍绕过矩阵、华为主题管理器与三星 KNOX/Galaxy Store 预装组件静默安装边界绕过、NVISO 比利时银行木马/FluBot/权限滥用体系。
+  - macOS（M1/M2/M3/M4）：`CVE-2021-30808` DMG 挂载覆盖 `~/Library` 绕过 TCC、`CVE-2020-10008` 特权助手 `SMAuthorizedClients` 仿冒绕过 TCC、`CVE-2023-27951`/`CVE-2023-27943` AppleDouble `._` 逃逸 File Quarantine 绕过 Gatekeeper、Red Canary Bundle 木马化与 2026-03 ClearFake/Scarlet Goldfinch ClickFix AMOS/MacSync 激增、Sekoia ClickFix AMOS DMG 对抗、Kaspersky macOS 七层防护对抗演化。
+- **里程碑突破**：单波同时突破 **`[高危权限诱导]` 正式页面 `2,400+`**、**`[高危权限诱导]` 一手来源 `2,500+`** 与 **全库事件/APT `3,400+`** 三重里程碑。
