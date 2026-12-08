@@ -1032,3 +1032,7 @@
 ## [2026-12-08] Hop 235A–235B（v9.4.5｜双破里程碑！连续第 85 轮 100% 净新增零重复，高危权限诱导目录破 2,350+、该赛道一手源破 2,450+！）
 - **新增条目**：`+11` 篇正式 `[事件]` 页面（Android `+6`：Ostorlab **AuthMask** 冒充微软应用零权限窃取 Authenticator 令牌（`CVE-2026-80097`，CVSS 8.6）、Ostorlab 畸形 WAP Push 短信零点击致电话进程崩溃断话（`CVE-2026-58882`）、Ostorlab 2026 Android 开发者身份验证与未验证侧载阻断机制、Quarkslab Android 硬件密钥证明链跨设备中继绕过完整性检测、Quarkslab AOSP OTA 升级包 ZIP 签名校验绕过缺陷、SEC Consult **Kiddoware Kids Place** 家长控制无感知绕过限制（`CVE-2023-29079`）；macOS `+5`：Iru **CrashOne** `osanalyticshelperd` 沙箱逃逸与免密提权（`CVE-2025-24277`）、TheEvilBit 定位服务受保护目录镜像覆盖挂载绕过 TCC（`CVE-2022-22655`）、TheEvilBit `AppleMobileBackup`/`DeviceLink` 备份重定向绕过 iOS 备份 TCC 保护（`CVE-2022-32929`）、Iru **Rustbot** 投毒 crates.io 落地自签名 ARM64 窃密远控、Iru macOS 破解工具安装器引入免密本地提权攻击面分析）。
 - **新增一手源**：`+11` 条（全部通过 `corpus/manifest.json` URL 与 CVE 双重零重复校验，`[高危权限诱导]` 目录破 **2,354** 篇、该赛道一手源达 **2,450** 条！）。
+
+## [2026-12-08] Hop 236A–236B（v9.5.0｜双事件里程碑！连续第 86 轮 100% 净新增零重复，全局事件/APT 破 3,350+、高危权限诱导事件/APT 破 2,350+！）
+- **新增条目**：`+9` 篇正式 `[事件]` 页面（Android `+3`：Ostorlab 银行应用加固 RASP 检测与执行脱节致深链越权转账、Oversecured 小米预装系统设置与安全核心组件 20 项越权泄密链、Oversecured 分享组件 `EXTRA_STREAM` 与导出 `ContentProvider` 任意私有文件窃取；macOS `+6`：Iru **MonetaStealer** 伪装求职作品集触发钥匙串与 Wi-Fi 密码框循环窃密、TheEvilBit `SMAppService` 登录项禁用后后台守护进程持续驻留缺陷（`FB13206906`）、Iru **RustyPages** 窃取剪贴板与目标应用窗口数据、Iru Dock Tile 插件持久化与免密本地提权边界、Iru **PhantomVNC** 商业化 WebRTC/noVNC 实时会话流式劫持绕过 MFA、Iru `system_installd` 安装脚本特权边界与 SIP 绕过防护演进（`CVE-2023-42860`））。
+- **新增一手源**：`+9` 条（全部通过 `corpus/manifest.json` URL 与 CVE 双重零重复校验，全局事件/APT 破 **3,354** 篇、高危权限诱导事件/APT 破 **2,352** 篇！）。
