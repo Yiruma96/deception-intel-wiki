@@ -1,7 +1,7 @@
-# 默认全仓拦截
+# 默认全仓拦截（白名单机制，确保零二进制样本与零密钥泄露）
 *
 
-# 放行根级宪章、规范与自动编译配置
+# 1. 放行根级宪章、规范、说明与 GitHub Actions 自动编译配置
 !.gitignore
 !README.md
 !AGENTS.md
@@ -10,12 +10,36 @@
 !.github/workflows/
 !.github/workflows/deploy.yml
 
-# 递归放行 wiki/ 下四大攻击类别与附属样本子目录
+# 2. 放行全部 wiki/ 目录（Markdown 文档、引用实景图片与趋势汇报 PPT）
 !wiki/
 !wiki/**/
 !wiki/**/*.md
+!wiki/assets/
+!wiki/assets/**/
+!wiki/assets/**/*.png
+!wiki/assets/**/*.jpg
+!wiki/assets/**/*.jpeg
+!wiki/assets/**/*.webp
+!wiki/assets/**/*.gif
+!wiki/assets/**/*.svg
+!wiki/**/*.pptx
 
-# 硬拦截二进制载荷、压缩包或敏感配置
+# 3. 放行脚本、调研配置、记忆与虚拟机实操文档（严格排除密钥与样本）
+!playbooks/
+!playbooks/**/
+!playbooks/**/*.py
+!playbooks/**/*.md
+!playbooks/**/*.json
+!tools/
+!tools/**/
+!tools/**/*.md
+!tools/**/*.bat
+!tools/**/*.png
+!corpus/
+!corpus/manifest.json
+!corpus/frontier.json
+
+# 4. 硬拦截：一切二进制恶意样本、压缩归档、运行日志与密钥/凭据
 *.apk
 *.dex
 *.so
@@ -23,8 +47,23 @@
 *.pkg
 *.msi
 *.exe
+*.bin
+*.dylib
 *.zip
 *.7z
 *.rar
+*.tar
+*.gz
 *.env
-*key*
+*.pem
+*.key
+**/api_keys.json
+**/__pycache__/
+wiki/.obsidian/
+corpus/samples/
+corpus/originals/
+corpus/archive/
+corpus/markdown/
+corpus/raw_notes_archive/
+logs/
+.obsidian/

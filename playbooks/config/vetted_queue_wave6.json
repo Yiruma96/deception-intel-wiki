@@ -1,0 +1,542 @@
+{
+  "wave": "wave6_rsi_multihop",
+  "created_at": "2026-12-03",
+  "urls": [
+    [
+      "https://www.welivesecurity.com/en/eset-research/promptspy-ushers-in-era-android-threats-using-genai/",
+      "高危权限诱导",
+      "blog",
+      "ESET PromptSpy First Android Malware Using Gemini GenAI"
+    ],
+    [
+      "https://www.threatfabric.com/blogs/new-android-malware-herodotus-mimics-human-behaviour-to-evade-detection",
+      "高危权限诱导",
+      "blog",
+      "ThreatFabric Herodotus Mimics Human Typing Behaviour"
+    ],
+    [
+      "https://www.threatfabric.com/blogs/datzbro-rat-hiding-behind-senior-travel-scams",
+      "高危权限诱导",
+      "blog",
+      "ThreatFabric Datzbro RAT Hiding Behind Senior Travel Scams"
+    ],
+    [
+      "https://www.threatfabric.com/blogs/massiv-when-your-iptv-app-terminates-your-savings",
+      "高危权限诱导",
+      "blog",
+      "ThreatFabric Massiv IPTV Android Banking Trojan"
+    ],
+    [
+      "https://www.threatfabric.com/blogs/perseus-dto-malware-that-takes-notes",
+      "高危权限诱导",
+      "blog",
+      "ThreatFabric Perseus DTO Malware Masquerading as IPTV"
+    ],
+    [
+      "https://www.threatfabric.com/blogs/own-goal-piracy-as-an-attack-vector-to-target-football-fans",
+      "高危权限诱导",
+      "blog",
+      "ThreatFabric Piracy IPTV Sideloading Massiv and Perseus"
+    ],
+    [
+      "https://www.threatfabric.com/blogs/phantomcard-new-nfc-driven-android-malware-emerging-in-brazil",
+      "密码框诱导",
+      "blog",
+      "ThreatFabric PhantomCard NFU Pay NFC Relay Malware Brazil"
+    ],
+    [
+      "https://www.cleafy.com/cleafy-labs/from-blackcat-to-panda-workshop-inside-the-evolving-c2-panel-behind-rathat",
+      "高危权限诱导",
+      "blog",
+      "Cleafy Panda Workshop RATHat Wireless Debugging Go Service and LLM Tap"
+    ],
+    [
+      "https://www.cleafy.com/cleafy-labs/albiriox-rat-mobile-malware-targeting-global-finance-and-crypto-wallets",
+      "高危权限诱导",
+      "blog",
+      "Cleafy Albiriox RAT Targeting Global Finance and Crypto Wallets"
+    ],
+    [
+      "https://pushsecurity.com/blog/consentfix",
+      "ClickFix命令诱导",
+      "blog",
+      "Push Security ConsentFix Browser-Native ClickFix Hijacks OAuth Grants"
+    ],
+    [
+      "https://www.threatlocker.com/blog/what-is-a-consentfix-attack-and-how-does-it-differ-from-clickfix",
+      "ClickFix命令诱导",
+      "blog",
+      "ThreatLocker ConsentFix vs ClickFix OAuth Localhost Redirect"
+    ],
+    [
+      "https://www.trendmicro.com/ja_jp/jp-security/26/c/expertview-20260311-01.html",
+      "ClickFix命令诱导",
+      "blog",
+      "Trend Micro JP Consent Phishing and ConsentFix Analysis"
+    ],
+    [
+      "https://www.cloudsek.com/blog/inside-mr-robot-malware-as-a-service-targeting-indian-bank-customers",
+      "高危权限诱导",
+      "blog",
+      "CloudSEK Inside MR ROBOT MaaS Targeting Indian Bank Customers"
+    ],
+    [
+      "https://cyble.com/blog/ghostbat-rat-inside-the-resurgence-of-rto-themed-android-malware/",
+      "高危权限诱导",
+      "blog",
+      "Cyble GhostBat RAT Resurgence of RTO-Themed Android Malware"
+    ],
+    [
+      "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/android-malware-targets-indian-banking-users-to-steal-financial-info-and-mine-crypto/",
+      "密码框诱导",
+      "blog",
+      "McAfee Indian Banking Fake Card APK and XMRig"
+    ],
+    [
+      "https://www.csk.gov.in/alerts/SpyMax_android_malware.html",
+      "高危权限诱导",
+      "news",
+      "CERT-In CSK SpyMax Wedding Invitation APK Alert"
+    ],
+    [
+      "https://zimperium.com/blog/mobile-indian-cyber-heist-fatboypanel-and-his-massive-data-breach",
+      "密码框诱导",
+      "blog",
+      "Zimperium FatBoyPanel 900+ Fake Indian Bank KYC Apps"
+    ],
+    [
+      "https://www.group-ib.com/blog/windrelay-nfc-spynote-rat-combo-fraud/",
+      "高危权限诱导",
+      "blog",
+      "Group-IB WindRelay NFC and SpyNote RAT Combo Fraud"
+    ],
+    [
+      "https://www.group-ib.com/blog/mobile-malware-uzbekistan/",
+      "高危权限诱导",
+      "blog",
+      "Group-IB Wonderland MidnightDat RoundRift Telegram Malware"
+    ],
+    [
+      "https://www.threatfabric.com/blogs/the-rise-of-raton-from-nfc-heists-to-remote-control-and-ats",
+      "高危权限诱导",
+      "blog",
+      "ThreatFabric RatOn and NFSkate NFC ATS Seed Stealer"
+    ],
+    [
+      "https://securelist.com/mamont-banker-disguised-as-parcel-tracking-app/115006/",
+      "金融欺诈",
+      "blog",
+      "Kaspersky Securelist Mamont Disguised as Parcel Tracking App"
+    ],
+    [
+      "https://www.moi.gov.tw/News_Content.aspx?n=4&s=343530",
+      "高危权限诱导",
+      "news",
+      "台湾刑事局165 假追剧App藏木马VPN阻断与无障碍盗转"
+    ],
+    [
+      "https://www.police.gov.sg/media-hub/news/2026/06/20260618_police_advisory_on_malware_enabled_scams_on_android_devices_targeting_senior_citizens",
+      "高危权限诱导",
+      "news",
+      "新加坡警察部队SPF 乐龄活动侧载APK静默卸载Singpass与ScamShield"
+    ],
+    [
+      "https://www.police.gov.sg/media-hub/news/2025/04/20250417_police_advisory_on_the_prevalence_of_malware_scams_affecting_android_users",
+      "金融欺诈",
+      "news",
+      "新加坡SPF 假支付故障诱导WhatsApp侧载APK盗转240万新元"
+    ],
+    [
+      "https://asec.ahnlab.com/en/91176/",
+      "高危权限诱导",
+      "blog",
+      "AhnLab ASEC AI-Based Obfuscated Korean Delivery Smishing APK"
+    ],
+    [
+      "https://blogs.jpcert.or.jp/en/2025/03/jsac2025day2.html",
+      "密码框诱导",
+      "blog",
+      "JPCERT JSAC2025 KeepSpy Phishing Malware"
+    ],
+    [
+      "https://drops.scamsniffer.io/scam-sniffer-2025-crypto-phishing-losses-fall-83-to-84-million/",
+      "密码框诱导",
+      "blog",
+      "ScamSniffer 2025 Crypto Phishing Report Permit and EIP-7702"
+    ],
+    [
+      "https://www.kaspersky.com/about/press-releases/kaspersky-finds-26-fake-crypto-wallet-apps-on-apples-app-store-that-can-drain-digital-assets",
+      "密码框诱导",
+      "news",
+      "Kaspersky 26 Fake Crypto Wallet Apps on App Store"
+    ],
+    [
+      "https://securelist.com/sparkkitty-ios-android-malware/116793/",
+      "密码框诱导",
+      "blog",
+      "Securelist SparkKitty iOS and Android Photo OCR Stealer"
+    ],
+    [
+      "https://securelist.com/sparkcat-stealer-in-app-store-and-google-play/115385/",
+      "密码框诱导",
+      "blog",
+      "Securelist SparkCat OCR Crypto Stealer"
+    ],
+    [
+      "https://research.checkpoint.com/2024/wallet-scam-a-case-study-in-crypto-drainer-tactics/",
+      "密码框诱导",
+      "blog",
+      "Check Point First Mobile Crypto Drainer WalletConnect on Google Play"
+    ],
+    [
+      "https://blockaid.io/blog/unmasking-wallet-drainers-step-by-step-breakdown-of-a-crypto-heist",
+      "密码框诱导",
+      "blog",
+      "Blockaid Unmasking Wallet Drainers Permit and Router Spoofing"
+    ],
+    [
+      "https://blockaid.io/blog/threat-report-angelx",
+      "密码框诱导",
+      "blog",
+      "Blockaid Threat Report AngelX Wallet Drainer"
+    ],
+    [
+      "https://www.group-ib.com/blog/inferno-drainer/",
+      "密码框诱导",
+      "blog",
+      "Group-IB Inferno Drainer Deep Dive"
+    ],
+    [
+      "https://www.malanta.ai/blog-posts/eighteen-drainers-one-engine-a-buyer-who-is-not-the-builder",
+      "密码框诱导",
+      "blog",
+      "Malanta Eighteen Drainers One Engine CJK-VM"
+    ],
+    [
+      "https://www.netcraft.com/blog/darcula-smishing-attacks-target-usps-and-global-postal-services",
+      "密码框诱导",
+      "blog",
+      "Netcraft Darcula iMessage and RCS Postal Smishing"
+    ],
+    [
+      "https://www.netcraft.com/blog/darcula-v3-phishing-kits-targeting-any-brand",
+      "密码框诱导",
+      "blog",
+      "Netcraft Darcula v3 DIY Phishing Kits"
+    ],
+    [
+      "https://www.mnemonic.io/resources/blog/exposing-darcula-a-rare-look-behind-the-scenes-of-a-global-phishing-as-a-service-operation/",
+      "密码框诱导",
+      "blog",
+      "mnemonic Exposing Darcula Magic Cat Backend"
+    ],
+    [
+      "https://www.netcraft.com/blog/inside-the-lighthouse-and-lucid-phaas-campaigns-targeting-316-global-brands",
+      "密码框诱导",
+      "blog",
+      "Netcraft Inside Lighthouse and Lucid PhaaS Campaigns"
+    ],
+    [
+      "https://www.silentpush.com/blog/smishing-triad/",
+      "密码框诱导",
+      "blog",
+      "Silent Push Smishing Triad Digital Wallet Burner Phones"
+    ],
+    [
+      "https://www.netcraft.com/blog/haozi-s-plug-and-play-phishing-as-a-service-has-facilitated-280-000-of-criminal-transactions",
+      "密码框诱导",
+      "blog",
+      "Netcraft Haozi Plug-and-Play Chinese PhaaS"
+    ],
+    [
+      "https://www.proofpoint.com/jp/blog/threat-protection/disruption-targets-major-chinese-phishing-kits-japanese-focus",
+      "密码框诱导",
+      "blog",
+      "Proofpoint Disruption of CoGUI CoAceV CoFish_Ws Phishing Kits"
+    ],
+    [
+      "https://www.nccgroup.com/research/android-malware-vultur-expands-its-wingspan/",
+      "高危权限诱导",
+      "blog",
+      "NCC Group Fox-IT Android Malware Vultur Expands Wingspan"
+    ],
+    [
+      "https://www.threatfabric.com/blogs/xenomorph",
+      "高危权限诱导",
+      "blog",
+      "ThreatFabric Xenomorph Malware Over 30 US Banks Targeted"
+    ],
+    [
+      "https://securelist.com/mandrake-apps-return-to-google-play/113147/",
+      "高危权限诱导",
+      "blog",
+      "Securelist Mandrake Android Spyware Returns to Google Play"
+    ],
+    [
+      "https://zimperium.com/blog/konfety-returns-classic-mobile-threat-with-new-evasion-techniques",
+      "高危权限诱导",
+      "blog",
+      "Zimperium Konfety Evil Twin Malformed ZIP APK"
+    ],
+    [
+      "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/malicious-apps-google-play-store-adware-campaign/",
+      "金融欺诈",
+      "blog",
+      "McAfee Android RewaFake 1900+ Fake Apps Subscription Scam"
+    ],
+    [
+      "https://www.humansecurity.com/learn/blog/satori-threat-intelligence-alert-iconads/",
+      "金融欺诈",
+      "blog",
+      "HUMAN Security IconAds Hidden Icon Out-of-Context Ad Fraud"
+    ],
+    [
+      "https://www.secrss.com/articles/87289",
+      "密码框诱导",
+      "blog",
+      "启明星辰ADLab 警惕NFC欺诈幽灵NFU Pay中国区定制样本深度分析"
+    ],
+    [
+      "https://www.secrss.com/articles/87938",
+      "高危权限诱导",
+      "blog",
+      "安全内参 安卓间谍软件PromptSpy利用生成式AI进入新阶段"
+    ],
+    [
+      "https://www.secrss.com/articles/93263",
+      "高危权限诱导",
+      "blog",
+      "安全内参 Manic安卓木马双PIN窃取与近场设备外传"
+    ],
+    [
+      "https://www.secrss.com/articles/79910",
+      "高危权限诱导",
+      "report",
+      "工商银行 2024网络金融黑产研究报告单点无障碍以点带面"
+    ],
+    [
+      "https://xz.aliyun.com/news/13867",
+      "密码框诱导",
+      "blog",
+      "先知社区 yong夜 Ermak银行木马家族逆向分析"
+    ],
+    [
+      "https://xz.aliyun.com/news/13878",
+      "密码框诱导",
+      "blog",
+      "先知社区 yong夜 mywork银行木马Customer Support分析"
+    ],
+    [
+      "https://xz.aliyun.com/news/12271",
+      "高危权限诱导",
+      "blog",
+      "先知社区 yong夜 Anubis恶意软件家族样本逆向"
+    ],
+    [
+      "https://www.cverc.org.cn/head/zhaiyao/news20260710-fmjypx.htm",
+      "高危权限诱导",
+      "news",
+      "CVERC 仿冒教育培训类APP手机木马病毒预警报告"
+    ],
+    [
+      "https://gaj.tongliao.gov.cn/xwzx/jftx/202508/t20250811_977924.html",
+      "高危权限诱导",
+      "news",
+      "通辽市公安局 云协通闪议通抖音会议银联会议黑屏转账预警"
+    ],
+    [
+      "http://www.chinapeace.gov.cn/chinapeace/c100048/2025-04/24/content_12780514.shtml",
+      "高危权限诱导",
+      "news",
+      "中国长安网 百万医疗保险视频客服诱导自动转账6万"
+    ],
+    [
+      "https://tidenews.com.cn/tmh_news.html?id=664a122275764f0001e19d81",
+      "金融欺诈",
+      "news",
+      "潮新闻 工信部反诈专班曝光中国债券中国国债App包名与MD5"
+    ],
+    [
+      "https://hqtime.huanqiu.com/article/4KdpWAY4AqA",
+      "金融欺诈",
+      "news",
+      "环球网 湖州公安拦截人民资产App虚构1.6亿特别国债诈骗"
+    ],
+    [
+      "https://news.cctv.com/2025/01/17/ARTI0ONgnvMdK9Ez9XIxFyAu250117.shtml",
+      "金融欺诈",
+      "news",
+      "央视网 财政部红头文件改革邦扶与中国乡村发展基金会刷流水洗钱"
+    ],
+    [
+      "https://finance.ifeng.com/c/8lC5PZDQk00",
+      "金融欺诈",
+      "news",
+      "凤凰网财经 曝光抖音扶贫钱包腾讯支付美团无人配送涉诈App"
+    ],
+    [
+      "http://ga.sz.gov.cn/gkmlpt/content/12/12220/post_12220465.html?jump=true",
+      "密码框诱导",
+      "news",
+      "深圳反诈中心 e认证与NfX-7直播扣费诱导NFC贴卡盗刷"
+    ],
+    [
+      "https://gaj.beijing.gov.cn/xxfb/jwbd/202509/t20250925_4210718.html",
+      "高危权限诱导",
+      "news",
+      "北京市公安局 FaceTime视频来电共享屏幕与恶意绑定Apple ID"
+    ],
+    [
+      "https://content.foshanplus.com/newsDetails.html?newsId=300310073",
+      "高危权限诱导",
+      "news",
+      "终结诈骗 育儿补贴申领诱导下载E客服屏幕共享"
+    ],
+    [
+      "https://m.thepaper.cn/newsDetail_forward_31959886",
+      "高危权限诱导",
+      "news",
+      "澎湃天津滨海 快递异常回拨电话诱导全时通黑屏控屏盗刷"
+    ],
+    [
+      "https://m.gmw.cn/2026-08/31/content_1304556556.htm",
+      "高危权限诱导",
+      "news",
+      "光明网 信息通信行业反诈中心曝光格安慧208特易惠204等屏幕共享App"
+    ],
+    [
+      "https://www.mps.gov.cn/n2255079/n4876594/n5104076/n5104080/c9966147/content.html",
+      "金融欺诈",
+      "news",
+      "公安部官网 mostalk加密聊天与仿冒okex交易所杀猪盘"
+    ],
+    [
+      "https://www.jfdaily.com/news/detail?id=977519",
+      "金融欺诈",
+      "news",
+      "上观新闻 Likim与密鸽AI婚恋杀猪盘线下车手取现"
+    ],
+    [
+      "https://www.thepaper.cn/newsDetail_forward_33387010",
+      "金融欺诈",
+      "news",
+      "澎湃新闻 央媒调查杀猪盘2.0长辈牵线丰巢柜寄黄金"
+    ],
+    [
+      "https://ga.sz.gov.cn/gkmlpt/content/12/12064/post_12064953.html",
+      "金融欺诈",
+      "news",
+      "深圳市公安局 臻选与假冒国际版抖音TikTok无货源开店垫资骗局"
+    ],
+    [
+      "https://china.cnr.cn/gdgg/20250625/t20250625_527228530.shtml",
+      "金融欺诈",
+      "news",
+      "央广网 起底无货源跨境电商垫资与闭店推流费骗局"
+    ],
+    [
+      "https://app.xinhuanet.com/news/article.html?articleId=56c7df19-86c3-4141-a37f-0e4ca26d3f73",
+      "金融欺诈",
+      "news",
+      "新华网 HEKR小说打字员兼职刷单诈骗"
+    ],
+    [
+      "https://www.zjg.gov.cn/zjgszwz/yjxx/202506/50badd98c6814350ba4f30836d2f39dd.shtml",
+      "金融欺诈",
+      "news",
+      "张家港市公安局 闪话与核桃影业短剧推广套娃骗局"
+    ],
+    [
+      "https://www.cleafy.com/cleafy-labs/nfc-relay-goes-local-how-ai-is-accelerating-a-new-wave-of-independent-malware-developers",
+      "密码框诱导",
+      "blog",
+      "Cleafy DevilNFC Kiosk Mode and NFCMultiPay Local NFC Relay"
+    ],
+    [
+      "https://www.cleafy.com/cleafy-labs/klopatra-exposing-a-new-android-banking-trojan-operation-with-roots-in-turkey",
+      "高危权限诱导",
+      "blog",
+      "Cleafy Klopatra Charging Nighttime Zero-Brightness Takeover"
+    ],
+    [
+      "https://www.cleafy.com/cleafy-labs/mirax-a-new-android-rat-turning-infected-devices-into-potential-residential-proxy-nodes",
+      "高危权限诱导",
+      "blog",
+      "Cleafy Mirax Android RAT HTML Overlays and SOCKS5 Proxy"
+    ],
+    [
+      "https://www.nttdata.com/jp/ja/-/media/nttdatajapan/files/services/security/nttdata_fy2025_3q_securityreport.pdf",
+      "ClickFix命令诱导",
+      "report",
+      "NTT Data FY2025 Q3 Security Report ClickFix FileFix JackFix ConsentFix GlitchFix"
+    ],
+    [
+      "https://www.threathunter.cn/research/archive/2026",
+      "高危权限诱导",
+      "report",
+      "威胁猎人 2026威胁研究归档 屏幕共享无线调试与虚拟摄像头eKYC"
+    ]
+  ],
+  "hashes": [
+    [
+      "8b8e44431aff7fcf38f67ac30d4c63250e51117861635a8510ea1c897df49488",
+      "高危权限诱导"
+    ],
+    [
+      "98991cd9557116b7942925d9c96378b224ad12e2746ac383752b261c31e02a1f",
+      "高危权限诱导"
+    ],
+    [
+      "d3bfcb0fc5cb22a4ba033a38d0cf402bf82bbbc2ab6c8c781096edd0ccf1563",
+      "高危权限诱导"
+    ],
+    [
+      "2c1025c92925fec9c500e4bf7b4e9580f9342d44e21a34a44c1bce435353216c",
+      "密码框诱导"
+    ],
+    [
+      "2c6b914f9e27482152f704d3baea6c8030da859c9f5807be4e615680f93563a0",
+      "密码框诱导"
+    ],
+    [
+      "3f39044c146a9068d1a125e1fe7ffc3f2e029593b75610ef24611aadc0dec2de",
+      "密码框诱导"
+    ],
+    [
+      "bf82609c55304c468996244d3ecc16348d9bea0891482ca724ffefcfaded8b66",
+      "高危权限诱导"
+    ],
+    [
+      "bba15ecc8404698530761a122d3f03310b5e775f2e1552b645135fefd27e625c",
+      "高危权限诱导"
+    ],
+    [
+      "edef007f1ca60fdf75a7d5c5ffe09f1fc3fb560153633ec18c5ddb46cc75ea21",
+      "高危权限诱导"
+    ],
+    [
+      "89625cf2caed9028b41121c4589d9e35fa7981a2381aa293d4979b36cf5c8ff2",
+      "高危权限诱导"
+    ],
+    [
+      "e2646afca109162f66b117ca8a7feed0272ab6d8822132dafd2d54d7553cbfde",
+      "高危权限诱导"
+    ],
+    [
+      "70b9e0094ccb6a3e47bcb6fe66946dea4c233b5a6e9d7c5de29bfd852666a235",
+      "高危权限诱导"
+    ],
+    [
+      "8a943f50417c53fd9d8f522fdb69d76c96ca386c2416a43d20f9181350282bd1",
+      "金融欺诈"
+    ],
+    [
+      "c5e3edafdfda1ca0f0554802bbe32a8b09e8cc48161ed275b8fec6d74208171f",
+      "密码框诱导"
+    ],
+    [
+      "045a15df1121ec2a6387ba15ae72f8e658c52af852405890d989623cf7f6b0e5",
+      "高危权限诱导"
+    ]
+  ]
+}

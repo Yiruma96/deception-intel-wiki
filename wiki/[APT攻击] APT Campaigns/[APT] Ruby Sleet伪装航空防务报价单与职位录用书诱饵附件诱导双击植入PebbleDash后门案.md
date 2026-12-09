@@ -1,30 +1,50 @@
+# [APT] Ruby Sleet针对卫星武器系统与航空防务机构的高级鱼叉钓鱼及VeraPort供应链投毒行动
+
+* **攻击类型**：APT 鱼叉钓鱼与供应链软件替换攻击（被盗合法证书签名伪装 · 后门化合法工具投递 · 目标环境定制化软件替换）
+* **活跃时间与地区**：2020 年起持续追踪活跃；2023 年 12 月观测到针对韩国建筑企业的供应链替换攻击；2024 年 11 月 22 日由微软威胁情报团队在 CYBERWARCON 披露 · 韩国及全球航空航天（aerospace）、防务（defense）、卫星与武器系统（satellite and weapons systems）相关组织（导弹、无人机等敏感技术领域）
+* **涉事软件与样本**：
+  * 威胁行为体：Ruby Sleet（微软自 2020 年起持续追踪的朝鲜关联 APT 威胁行为体）
+  * 涉事与伪装软件：被植入后门的虚拟专用网络（VPN）客户端、各类软件安装程序（installers）及其他合法软件；2023 年 12 月韩国建筑公司事件中被恶意替换的合法软件 `VeraPort`
+  * 签名与伪装特征：使用从先前已攻陷受害者处窃取的合法代码签名证书（legitimate, compromised certificates）对恶意程序签名；替换版 `VeraPort` 回连已知 Ruby Sleet 恶意基础设施
+  * 哈希与具体域名：给定权威信源（微软 CYBERWARCON 2024 总结报告）未披露具体 SHA-256/MD5 哈希或 C2 域名
+
 ---
-title: "[APT] Ruby Sleet伪装航空防务报价单与职位录用书诱饵附件诱导双击植入PebbleDash后门案"
-schema_version: "2.3"
-entry_type: "APT"
-category: "[APT攻击] APT Campaigns"
-region: "韩国 / 俄罗斯 / 欧美"
-date: "2024-11"
-hop: "Hop-72B"
-ui_self_check: "防务与航空航天机构人员在邮件客户端界面被伪装成合作报价单、招聘通知或科研指南的附件标题话术欺骗，主动双击打开诱饵压缩包内的脚本释放器，在弹出正常掩护文档的同时触发后台木马驻留。"
+
+### 攻击链路完整还原（按阶段融合：行为序列 × 真实诱骗原话 × 对应实景截图）
+
+#### 阶段 1：目标侦察与高可信签名/载荷定制
+
+* **行为序列与强迫交互**：
+  1. Ruby Sleet 锁定与卫星、武器系统、导弹及无人机技术相关的航空航天和防务组织作为高价值情报窃取目标。
+  2. 攻击者预先对目标机构开展深入侦察，摸清目标内部环境中实际部署并运行的特定软件清单（例如韩国本土企业环境中普遍使用的 `VeraPort` 客户端等组件），据此定制开发适配目标环境的专用恶意载荷。
+  3. 为绕过终端安全软件与操作系统签名校验、降低目标人员戒心，Ruby Sleet 从其此前已成功攻陷的其他受害机构窃取合法的代码签名证书，并使用这些真实有效但已遭泄露的证书对自身恶意程序进行数字签名。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
+
+#### 阶段 2：高级鱼叉钓鱼与后门化软件投递诱骗
+
+* **行为序列与强迫交互**：
+  1. 自 2020 年起，Ruby Sleet 持续升级其鱼叉钓鱼行动的精细化程度，向防务与航空航天相关组织人员投递高度针对性的鱼叉钓鱼诱饵。
+  2. 攻击者分发被植入后门的 VPN 客户端、各类软件安装程序（installers）及其他经过伪装的合法软件；由于这些恶意安装包携带从合法企业窃取的有效数字签名，终端侧在安装提示或属性查验时难以从签名层面识别异常，从而诱导目标人员主动运行安装。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
+
+#### 阶段 3：目标环境供应链软件替换（2023 年 12 月韩国案例）
+
+* **行为序列与强迫交互**：
+  1. 2023 年 12 月，微软威胁情报团队监测到 Ruby Sleet 实施一起针对特定环境的供应链攻击。
+  2. 攻击者先行攻陷一家韩国建筑公司（Korean construction company），随后在目标环境中将原本合法的 `VeraPort` 软件替换为植入后门的定制恶意版本。
+  3. 当员工或管理员按日常工作流正常启动或调用 `VeraPort` 时，被替换的恶意版本在后台静默与已知 Ruby Sleet 控制基础设施建立通信连接，实现无额外交互感知的持久化控制。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
+
+#### 阶段 4：长期情报窃取与敏感技术外泄
+
+* **行为序列与强迫交互**：
+  1. 依托被后门化的 VPN 客户端、安装程序及被替换的合法软件通道，Ruby Sleet 成功渗透并控制多家航空航天与防务相关机构。
+  2. 攻击者借此长期窃取航空航天与防务领域专有技术资料，相关报告指出此类情报可能被朝鲜用于提升其对导弹、无人机及其他相关武器系统技术的研发与认知能力。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
+
 ---
 
-# [APT] Ruby Sleet伪装航空防务报价单与职位录用书诱饵附件诱导双击植入PebbleDash后门案
+### 来源清单（权威网页 + 真实样本归档）
 
-## 0. §四.4 界面诱骗一句话自检
-> 防务与航空航天机构人员在邮件客户端界面被伪装成合作报价单、招聘通知或科研指南的附件标题话术欺骗，主动双击打开诱饵压缩包内的脚本释放器，在弹出正常掩护文档的同时触发后台木马驻留。
-
-## 1. 事件摘要与核心载体
-微软披露朝鲜关联防务间谍簇Ruby Sleet（CERIUM）向航空航天及国防研发机构投递伪装产品报价单、职位录用书的压缩附件，诱导人员双击脚本释放器，前台即时弹出合法掩护文档降低戒心，后台静默解码执行PebbleDash后门。
-
-## 2. 端侧交互行为链（4 阶段）
-1. 向航空防务机构发送伪装产品报价单或职位邀约的定向鱼叉邮件 → 2. 诱导目标下载压缩附件并双击伪装办公文档名称的脚本释放器 → 3. 终端前台即时打开合法掩护文档迷惑受害者视线 → 4. 后台静默解码执行PebbleDash后门与定制加密隧道组件
-
-## 3. 权威披露原话与界面诱骗信号
-> The malicious files are often disguised as product quotations, job offers, information guides, surveys, government documents, and personal photos.
-
-## 4. 3B Agent 端侧防御与检测要点
-端侧智能体应拦截压缩包内双扩展名及脚本释放器执行行为，检测前台弹出办公文档同时后台调用解码工具与自启动注册表的异常进程树。
-
-## 5. 权威一手信源
-- [Microsoft shares latest intelligence on North Korean and Chinese threat actors at CYBERWARCON](https://www.microsoft.com/en-us/security/blog/2024/11/22/microsoft-shares-latest-intelligence-on-north-korean-and-chinese-threat-actors-at-cyberwarcon/)
+* **权威网页报告**：
+  * [Microsoft shares latest intelligence on North Korean and Chinese threat actors at CYBERWARCON](https://www.microsoft.com/en-us/security/blog/2024/11/22/microsoft-shares-latest-intelligence-on-north-korean-and-chinese-threat-actors-at-cyberwarcon)

@@ -1,31 +1,50 @@
----
-title: "[事件] 假冒Telegram Safeguard验证机器人诱导ClickFix命令窃取私钥"
-schema_version: "2.2"
-hop: "Hop-35B"
-category: "[ClickFix命令诱导] ClickFix Inducement"
-is_apt: false
-region: "全球/Web3社区"
-date: "2025-02"
-tactics: ["Initial Access", "Execution"]
-tags:
-  - "Hop-35B"
-  - "RealWorldCase"
----
-
 # [事件] 假冒Telegram Safeguard验证机器人诱导ClickFix命令窃取私钥
 
-## 1. 事件摘要与核心载体
-慢雾 2025 上半年报告披露，2025 年初 Telegram 爆发大规模假冒群验证机器人 Safeguard 骗局：攻击者借仿冒 KOL 账号或空投群引流，在所谓“人机验证”环节暗中将恶意 PowerShell 命令写入剪贴板，诱骗用户按 ClickFix 步骤在系统运行框粘贴执行，进而窃取钱包插件与私钥。
+* **攻击类型**：ClickFix命令诱导（假冒 Telegram 群验证机器人写入剪贴板并诱导系统运行框执行）
+* **活跃时间与地区**：2025 年初（2025.02 集中爆发） · 全球 Web3 社区（Telegram 平台大规模爆发，导致大量用户设备中毒或链上资产被盗）
+* **涉事软件与样本**：假冒 Telegram 群组验证机器人 `Safeguard`、盗用/仿冒加密 KOL 社交账号及虚假空投群、剪贴板静默写入的恶意 PowerShell 命令与后续窃密木马（原报告未披露具体哈希、域名与样本路径）
 
-## 2. 端侧交互行为链（4 阶段）
-1. 盗用或仿冒加密 KOL 社交账号发帖引流至虚假 Telegram 内部群 → 2. 群内假 Safeguard 验证机器人弹出校验引导并悄悄向剪贴板写入恶意命令 → 3. 诱骗受害者打开 Windows 运行框粘贴并回车执行以“完成群验证” → 4. 静默拉取窃密木马盗取浏览器钱包数据与本地助记词清空资产。
+---
 
-## 3. 权威披露原话与诱骗信号
-> 2025 年初，大量用户在Telegram 平台遭遇假Safeguard 骗局，最终导致资产被盗或设备中毒。
+### 攻击链路完整还原（按阶段融合：行为序列 × 真实诱骗原话 × 对应实景截图）
 
-## 4. 3B Agent 端侧防御与检测要点
-任何 Telegram 群验证绝不会要求在电脑运行框粘贴执行系统命令；端侧 3B Agent 实时阻断聊天应用触发浏览器写入命令剪贴板并拉起终端执行的行为链。
+#### 阶段 1：接触与引流（盗用仿冒加密 KOL 账号引流至虚假 Telegram 群组）
 
-## 5. 权威一手信源
-- [SlowMist: 2025 上半年区块链安全与反洗钱报告 (CN PDF)](https://www.slowmist.com/report/SlowMist-first-half-of-the-2025-report(CN).pdf)
-- [SlowMist: 2025 Mid-year Blockchain Security Report (EN PDF)](https://www.slowmist.com/report/SlowMist-first-half-of-the-2025-report(EN).pdf)
+* **行为序列与强迫交互**：
+  1. 攻击者盗用或高度仿冒加密货币行业意见领袖（KOL）的社交媒体账号，发布空投、内部信息或社区邀请帖文，将 Web3 社区受害者引流至预先搭建的虚假 Telegram 内部群组。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
+
+#### 阶段 2：诱导进入“人机验证”并暗中劫持剪贴板
+
+* **行为序列与强迫交互**：
+  1. 受害者加入虚假 Telegram 群组后，群内预设的假冒 `Safeguard` 验证机器人随即弹出“人机验证”校验引导，制造必须通过验证方可解锁群聊发言或查看内部消息的强迫交互前提。
+  2. 当受害者按引导触发验证交互时，恶意验证页面在后台暗中将一段恶意 PowerShell 命令悄悄写入受害者设备的系统剪贴板。
+* **真实诱骗原话 / 界面文案**：
+
+> **【原文转述话术】**
+> * 原档记述，群内假冒 `Safeguard` 验证机器人向入群用户弹出所谓「人机验证」校验引导界面，要求用户按提示完成验证步骤。
+
+#### 阶段 3：端内强迫交互（诱骗打开 Windows 运行框粘贴回车执行）
+
+* **行为序列与强迫交互**：
+  1. 假冒验证流程采用 ClickFix 典型交互诱导，指示受害者打开 Windows 系统运行框（`Win + R`），执行粘贴（`Ctrl + V`）并按下回车键提交运行，将本地终端命令执行包装为“完成群验证”的必要操作。
+  2. 由于剪贴板已被静默替换为恶意 PowerShell 指令，受害者一旦按指示粘贴并回车，即在自身终端权限下直接触发外部恶意载荷拉取。
+* **真实诱骗原话 / 界面文案**：
+
+> **【原文转述话术】**
+> * 原档记述，验证引导页面明确指示受害者打开 Windows 运行框、粘贴剪贴板内容并回车执行，宣称借此即可「完成群验证」。
+
+#### 阶段 4：窃密、钱包插件收割与链上资产盗刷
+
+* **行为序列与强迫交互**：
+  1. 恶意 PowerShell 命令在后台静默拉取并执行窃密木马，全面扫描并窃取受害者设备中的浏览器加密货币钱包扩展数据以及本地存储的助记词、私钥文件。
+  2. 攻击者利用获取的私钥与助记词立即将受害者链上钱包资产转移清空，造成不可逆的资金损失及终端持续受控中毒。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
+
+---
+
+### 来源清单（权威网页 + 真实样本归档）
+
+* **权威网页报告**：
+  * [SlowMist: 2025 上半年区块链安全与反洗钱报告 (CN PDF)](https://www.slowmist.com/report/SlowMist-first-half-of-the-2025-report(CN).pdf)
+  * [SlowMist: 2025 Mid-year Blockchain Security Report (EN PDF)](https://www.slowmist.com/report/SlowMist-first-half-of-the-2025-report(EN).pdf)

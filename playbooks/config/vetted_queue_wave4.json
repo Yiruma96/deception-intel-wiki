@@ -1,0 +1,336 @@
+{
+  "urls": [
+    [
+      "https://www.sophos.com/en-us/blog/sha-zhu-pan-scam-uses-ai-chat-to-target-iphone-and-android-users",
+      "金融欺诈",
+      "report",
+      "Sophos: Sha zhu pan scam uses AI chat tool (AIGPA/BerryX/BoneGlobal)"
+    ],
+    [
+      "https://www.sophos.com/en-us/blog/cryptocurrency-scams-metastasize-into-new-forms",
+      "金融欺诈",
+      "report",
+      "Sophos: DeFi Savings Liquidity Mining Scams (300+ domains)"
+    ],
+    [
+      "https://www.kaspersky.com/blog/online-investment-dangerous-apps/50057/",
+      "金融欺诈",
+      "report",
+      "Kaspersky: 300+ Fake Oil Profit / Tesla X Investment Apps"
+    ],
+    [
+      "https://www.infoblox.com/blog/threat-intelligence/pig-butchering-scams-and-their-dns-trail-linking-threats-to-malicious-compounds",
+      "金融欺诈",
+      "report",
+      "Infoblox (2025-10): Pig Butchering DNS Trail & Malicious Compounds"
+    ],
+    [
+      "https://www.shobserver.com/news/detail?id=1116137",
+      "金融欺诈",
+      "news",
+      "上观新闻 (2026-05): 沪上炒股杀猪盘仿冒国投瑞银/闪信云/国投自用App"
+    ],
+    [
+      "https://gzstv.com/a/6c8aa768b5c94a11801db98f6d61dd61",
+      "金融欺诈",
+      "news",
+      "贵州广电/中国银行保险报 (2026-09): 高仿广发证券App诈骗200万"
+    ],
+    [
+      "http://www.xinhuanet.com/money/20250609/c6651376ffef421ca9c0790461e46ef5/c.html",
+      "金融欺诈",
+      "news",
+      "新华网 (2025-06): 假冒大成基金/泓德基金涉诈App剖析"
+    ],
+    [
+      "https://www.netcraft.com/blog/diving-into-the-talent-pool-threat-actors-target-job-seekers-with-complex-recruitment-scams",
+      "金融欺诈",
+      "report",
+      "Netcraft (2025-05): Recruitment Task Scam Apps (Celadonsoft/Picked Well)"
+    ],
+    [
+      "https://www.thepaper.cn/newsDetail_forward_29386070",
+      "金融欺诈",
+      "news",
+      "澎湃新闻/西海公安: 约炮+刷单复合式涉诈App案例剖析"
+    ],
+    [
+      "https://news.ifeng.com/c/8ajHZgtChKr",
+      "金融欺诈",
+      "news",
+      "凤凰网/中国消费者报: 涉诈刷单App Whale 0元加盟骗局"
+    ],
+    [
+      "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/spyloan-a-global-threat-exploiting-social-engineering/",
+      "金融欺诈",
+      "report",
+      "McAfee Labs: SpyLoan 15款共享C2涉诈网贷App逆向与SHA256"
+    ],
+    [
+      "https://news.cctv.com/2024/06/25/ARTIYMSbCr7WFiBRmFcUYka3240625.shtml",
+      "金融欺诈",
+      "news",
+      "央视新闻/公安部: 十大高发电信网络诈骗类型与假网贷解冻金"
+    ],
+    [
+      "http://society.people.com.cn/n1/2024/0109/c1008-40155644.html",
+      "金融欺诈",
+      "news",
+      "人民网/公安部: 78个民族资产解冻类诈骗项目及App官方名单"
+    ],
+    [
+      "http://society.people.com.cn/n1/2024/1025/c1008-40347233.html",
+      "金融欺诈",
+      "news",
+      "人民网/公安部: 第二批50个民族资产解冻类诈骗项目及App名单"
+    ],
+    [
+      "https://www.secrss.com/articles/79910",
+      "金融欺诈",
+      "report",
+      "安全内参: 工商银行《2024网络金融黑产研究报告》"
+    ],
+    [
+      "https://www.eset.com/blog/en/research/silent-takeover-new-android-malware-secretly-streams-screens/",
+      "高危权限诱导",
+      "report",
+      "ESET (2026-12-01): TZRat (天泽远控) Wireless Debugging ADB + scrcpy Silent Streaming"
+    ],
+    [
+      "https://zimperium.com/blog/rathat-ai-powered-mobile-threat-is-here-for-your-credentials-bank-accounts",
+      "高危权限诱导",
+      "report",
+      "Zimperium (2026-09): RatHat AI-Powered ADB Self-Pairing & getevent Keylogger"
+    ],
+    [
+      "https://www.group-ib.com/blog/remcontrol-android-banking-trojan/",
+      "高危权限诱导",
+      "report",
+      "Group-IB (2026-09): RemControl On-Device Cert Signing + Hollow VPN + Accessibility"
+    ],
+    [
+      "https://www.threatfabric.com/blogs/sturnus-banking-trojan-bypassing-whatsapp-telegram-and-signal",
+      "高危权限诱导",
+      "report",
+      "ThreatFabric (2025-11): Sturnus Accessibility Bypassing E2EE Messengers"
+    ],
+    [
+      "https://www.cleafy.com/cleafy-labs/albiriox-rat-mobile-malware-targeting-global-finance-and-crypto-wallets",
+      "高危权限诱导",
+      "report",
+      "Cleafy (2025-11): Albiriox MaaS RAT Targeting 400+ Financial Apps"
+    ],
+    [
+      "https://zimperium.com/blog/return-of-clayrat-expanded-features-and-techniques",
+      "高危权限诱导",
+      "report",
+      "Zimperium (2025-12): ClayRat v3.0.8 (700+ APKs) Accessibility & Remote Desktop"
+    ],
+    [
+      "https://www.nccgroup.com/research/android-malware-vultur-expands-its-wingspan/",
+      "高危权限诱导",
+      "report",
+      "NCC Group: Vultur + Brunhilda Dropper Spoofing McAfee & TalkBack"
+    ],
+    [
+      "https://gertech.com.tw/insights/bankapp-spy-short-drama-android-hongguo",
+      "高危权限诱导",
+      "report",
+      "GerTech (2026-11): 仿冒红果短剧 SpyMax/BTMOB 受限设置引导与盗转链"
+    ],
+    [
+      "https://rustdesk.com/zh-cn/blog/rustdesk-and-remote-access-scams-zh-cn/",
+      "高危权限诱导",
+      "blog",
+      "RustDesk 官方 (2026-10): RustDesk 与远程访问诈骗对抗措施"
+    ],
+    [
+      "https://www.cverc.org.cn/head/zhaiyao/news20250217-ds.htm",
+      "高危权限诱导",
+      "report",
+      "CVERC (2025-02): 仿冒DeepSeek官方App手机木马病毒预警报告"
+    ],
+    [
+      "https://www.secrss.com/articles/92027",
+      "高危权限诱导",
+      "report",
+      "安全内参/CVERC (2026-07): 仿冒教育培训类App金融盗窃木马预警"
+    ],
+    [
+      "https://news.cctv.com/2025/03/01/ARTIxoZPR8nfCD1n5mNqDHOC250301.shtml",
+      "高危权限诱导",
+      "news",
+      "央视网 (2025-03): 中银会议/银联会议/抖音会议仿冒远控诈骗软件"
+    ],
+    [
+      "https://www.huntress.com/blog/macsync-stealer-rat-reverse-engineering",
+      "高危权限诱导",
+      "report",
+      "Huntress (2026-07): MacSync Stealer & RAT (claude.ai/share + Fake Screen Recording TCC)"
+    ],
+    [
+      "https://www.jamf.com/blog/amnesia-stealer-macos-infostealer-clickfix/",
+      "高危权限诱导",
+      "report",
+      "Jamf (2026-08): AmnesiaStealer macOS ClickFix & TCC.db Manipulation"
+    ],
+    [
+      "https://www.darktrace.com/blog/applescript-abuse-unpacking-a-macos-phishing-campaign",
+      "高危权限诱导",
+      "report",
+      "Darktrace (2026-02): AppleScript Abuse macOS Phishing & TCC Bypass"
+    ],
+    [
+      "https://research.checkpoint.com/2025/banshee-macos-stealer-that-stole-code-from-macos-xprotect/",
+      "高危权限诱导",
+      "report",
+      "Check Point (2025-01): Banshee macOS Stealer & Fake System Password Dialog"
+    ],
+    [
+      "https://developer.huawei.com/consumer/cn/forum/topic/0204223932147669319",
+      "高危权限诱导",
+      "blog",
+      "华为开发者论坛 (2026-09): HarmonyOS 6.1 商用鸿蒙电脑第三方ELF签名安全边界"
+    ],
+    [
+      "https://www.threatfabric.com/blogs/new-android-malware-herodotus-mimics-human-behaviour-to-evade-detection",
+      "密码框诱导",
+      "report",
+      "ThreatFabric (2025-10): Herodotus Mimics Human Typing Delays in Overlays"
+    ],
+    [
+      "https://www.threatfabric.com/blogs/the-rise-of-raton-from-nfc-heists-to-remote-control-and-ats",
+      "密码框诱导",
+      "report",
+      "ThreatFabric (2025-09): RatOn + NFSkate NFC Heists & Lockscreen Downgrade"
+    ],
+    [
+      "https://www.cleafy.com/cleafy-labs/supercardx-exposing-chinese-speaker-maas-for-nfc-relay-fraud-operation",
+      "密码框诱导",
+      "report",
+      "Cleafy (2025-04): SuperCard X Chinese-Speaker MaaS for NFC Relay Fraud"
+    ],
+    [
+      "https://zimperium.com/blog/your-mobile-app-their-playground-the-dark-side-of-the-virtualization",
+      "密码框诱导",
+      "report",
+      "Zimperium (2025-06): GodFather Virtualization Host Hijacking Real Banking Apps"
+    ],
+    [
+      "https://zimperium.com/blog/hook-version-3-the-banking-trojan-with-the-most-advanced-capabilities",
+      "密码框诱导",
+      "report",
+      "Zimperium (2025-08): Hook v3 Banking Trojan (107 Commands & Lockscreen Theft)"
+    ],
+    [
+      "https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal",
+      "密码框诱导",
+      "report",
+      "CloudSEK (2026-11): Godfather Tech / Flying Eagle / PandaV7 (182 Banks + 38 Crypto)"
+    ],
+    [
+      "https://www.cloudsek.com/blog/inside-party-panel-android-banking-trojan-targeting-indian-banks",
+      "密码框诱导",
+      "report",
+      "CloudSEK (2026-11): Party Panel Android Banking Trojan MaaS"
+    ],
+    [
+      "https://www.group-ib.com/blog/cyberdakait-seven-android-trojans-indian-banking/",
+      "密码框诱导",
+      "report",
+      "Group-IB (2026-10): CyberDakait Seven Android Banking Trojan Families"
+    ],
+    [
+      "https://www.group-ib.com/blog/windrelay-nfc-spynote-rat-combo-fraud/",
+      "密码框诱导",
+      "report",
+      "Group-IB (2026-08): WindRelay NFC + SpyNote RAT Combo Fraud"
+    ],
+    [
+      "https://www.welivesecurity.com/en/eset-research/promptspy-ushers-in-era-of-android-threats-using-genai/",
+      "密码框诱导",
+      "report",
+      "ESET (2026-02): PromptSpy / VNCSpy First Android Malware Using Gemini to Parse UI"
+    ],
+    [
+      "https://www.kaspersky.com/blog/ios-android-ocr-stealer-sparkcat/52980/",
+      "密码框诱导",
+      "report",
+      "Kaspersky (2025-02): SparkCat First OCR Seed-Phrase Stealer in App Store & Google Play"
+    ],
+    [
+      "https://www.cverc.org.cn/head/jishubaogao/wlkjaqtsfxbg2026.pdf",
+      "密码框诱导",
+      "report",
+      "CVERC (2026-09): 《网络空间安全态势分析报告(2026)》飞鹰Flying Eagle框架剖析"
+    ],
+    [
+      "https://xz.aliyun.com/news/13867",
+      "密码框诱导",
+      "blog",
+      "先知社区 (2026-11): Ermak/Hook 银行木马家族样本逆向分析"
+    ]
+  ],
+  "hashes": [
+    [
+      "76392303f28a7e6f1463a5fa04a19faf40d51d7be6619943a914482b0f3c7f0b",
+      "高危权限诱导"
+    ],
+    [
+      "af2decf5c5cbff0c0460ab09ad3cff497c765e3cf61e6c45f4e3b5c6a103312c",
+      "高危权限诱导"
+    ],
+    [
+      "045a15df1121ec2a6387ba15ae72f8e658c52af852405890d989623cf7f6b0e5",
+      "高危权限诱导"
+    ],
+    [
+      "0cf970d2ee94c44408ab6cbcaabfee468ac202346b9980f240c2feb9f6eb246d",
+      "密码框诱导"
+    ],
+    [
+      "ecf0a143df1c42b3395a6654aa025945378868442e6e0ea3819d943ab42f37d8",
+      "高危权限诱导"
+    ],
+    [
+      "c5e3edafdfda1ca0f0554802bbe32a8b09e8cc48161ed275b8fec6d74208171f",
+      "密码框诱导"
+    ],
+    [
+      "d807070973bde0d85f260950dc764e46a0ba486f62da3e62f3b229ca3ea322f1",
+      "高危权限诱导"
+    ],
+    [
+      "00d35cf5af2431179b24002b3a4c7fb115380ebda496d78849bf3d10055d8a88",
+      "高危权限诱导"
+    ],
+    [
+      "edef007f1ca60fdf75a7d5c5ffe09f1fc3fb560153633ec18c5ddb46cc75ea21",
+      "高危权限诱导"
+    ],
+    [
+      "f71dc766744573efb37f04851229eb47fc89aa7ae9124c77b94f1aa1ccc53b6c",
+      "金融欺诈"
+    ],
+    [
+      "22f4650621fea7a4deab4742626139d2e6840a9956285691b2942b69fef0ab22",
+      "金融欺诈"
+    ],
+    [
+      "dfbf0bf821fa586d4e58035ed8768d2b0f1226a3b544e5f9190746b6108de625",
+      "金融欺诈"
+    ],
+    [
+      "3ae26ed89d3a1a140edc89ca78513aba2895789ed0d0f64cad6605b6f2347c7e",
+      "高危权限诱导"
+    ],
+    [
+      "de5748aac4a4d4cb48cf050652679e6bc49eda33d9ffaa0d280b578122fab55a",
+      "高危权限诱导"
+    ],
+    [
+      "00c68fb8bcb44581f15cb4f888b4dec8cd6d528cacb287dc1bdeeb34299b8c93",
+      "高危权限诱导"
+    ]
+  ]
+}

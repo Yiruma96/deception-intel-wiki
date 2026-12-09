@@ -1,0 +1,38 @@
+{
+  "wave": "wave7_rsi_hops5to7",
+  "created_at": "2026-12-03",
+  "urls": [
+    ["https://www.acronis.com/en/tru/posts/fake-adult-websites-pop-realistic-windows-update-screen-to-deliver-stealers-via-clickfix/", "ClickFix命令诱导", "blog", "Acronis TRU JackFix Full-Screen Windows Update ClickFix"],
+    ["https://pushsecurity.com/threat-intelligence/errtraffic", "ClickFix命令诱导", "blog", "Push Security ErrTraffic GlitchFix Malicious Copy Paste Kit"],
+    ["https://blog.polyswarm.io/the-evolution-of-clickfix-mapping-the-growing-fix-family", "ClickFix命令诱导", "blog", "PolySwarm Mapping the Growing Fix Family ClickFix Evolution"],
+    ["https://guard.io/labs/scamlexity-we-put-agentic-ai-browsers-to-the-test-they-clicked-they-paid-they-failed", "ClickFix命令诱导", "blog", "Guardio Labs Scamlexity and PromptFix Targeting Agentic AI Browsers"],
+    ["https://www.infosecurity-magazine.com/news/promptfix-attacks-supercharge/", "ClickFix命令诱导", "news", "Infosecurity Magazine PromptFix Attacks Agentic AI"],
+    ["https://labs.cloudsecurityalliance.org/research/csa-research-note-pleasefix-agentic-browser-exploits-2026032/", "ClickFix命令诱导", "report", "CSA Research Note PleaseFix Zero-Click Browser Agent Hijacking"],
+    ["https://www.helpnetsecurity.com/2026/03/04/agentic-browser-vulnerability-perplexedbrowser/", "ClickFix命令诱导", "news", "Help Net Security PleaseFix and PerplexedBrowser Analysis"],
+    ["https://news.drweb.com/show/?i=15110", "高危权限诱导", "blog", "Dr.Web Android.Phantom TensorFlowJS Virtual Screen Clicker"],
+    ["https://www.kaspersky.com/blog/manic-android-trojan/56323/", "高危权限诱导", "blog", "Kaspersky Manic Android Trojan Offline Nearby Device Exfiltration"],
+    ["https://www.esecurityplanet.com/ja/threats/news-manic-android-malware-device-relay-data-theft-ja/", "高危权限诱导", "news", "eSecurity Planet Manic Transparent Keypad PIN Theft and Mesh Relay"],
+    ["https://www.cleafy.com/cleafy-labs/on-device-fraud-on-the-rise-exposing-a-recent-copybara-fraud-campaign", "高危权限诱导", "blog", "Cleafy Labs Copybara On-Device Fraud Campaign"],
+    ["https://www.zscaler.com/tw/blogs/security-research/technical-analysis-copybara", "高危权限诱导", "blog", "Zscaler Technical Analysis of Copybara 59 MQTT Commands"],
+    ["https://www.cleafy.com/cleafy-labs/droidbot-insights-from-a-new-turkish-maas-fraud-operation", "高危权限诱导", "blog", "Cleafy Labs DroidBot Turkish MaaS Fraud Operation"],
+    ["https://www.group-ib.com/blog/gigabud-banking-malware/", "高危权限诱导", "blog", "Group-IB Breaking Down Gigabud Banking Malware"],
+    ["https://zimperium.com/resources/zimperium-identifies-coordinated-mobile-malware-campaign-targeting-banking-apps-worldwide", "高危权限诱导", "blog", "Zimperium Coordinated Gigabud and SpyNote Campaign"],
+    ["https://lp.zimperium.com/hubfs/MAPS/REPORT/FIN/2026%20Mobile%20Banking%20%20Report.pdf", "高危权限诱导", "report", "Zimperium 2026 Mobile Banking Heist Report PDF"],
+    ["https://zimperium.com/resources/new-zimperium-report-finds-banking-malware-expands-global-reach-targeting-1200-financial-apps", "高危权限诱导", "news", "Zimperium 2026 Report TsarBot CopyBara and Hook"],
+    ["https://www.guardsquare.com/blog/on-device-fraud-mobile-malware", "高危权限诱导", "blog", "Guardsquare On-Device Fraud TsarBot CopyBara Hook"],
+    ["https://malpedia.caad.fkie.fraunhofer.de/details/apk.tsarbot", "密码框诱导", "blog", "Malpedia TsarBot apk.tsarbot Profile"],
+    ["https://thehackernews.com/2026/05/new-trickmo-variant-uses-ton-c2-and.html", "密码框诱导", "news", "The Hacker News TrickMo.C Variant Uses TON Blockchain C2"],
+    ["https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/05/CSA_research_note_trickmo-blockchain-c2-ai-detection-evasion_20260512-csa-styled.pdf", "密码框诱导", "report", "CSA Research Note TrickMo TON Blockchain C2 PDF"],
+    ["https://www.lookout.com/threat-intelligence/article/cryptochameleon-fcc-phishing-kit", "密码框诱导", "blog", "Lookout CryptoChameleon Phishing Kit FCC Okta and Crypto"],
+    ["https://github.com/prodaft/malware-ioc/blob/master/AntiDot/README.md", "高危权限诱导", "blog", "PRODAFT AntiDot Android 3-in-1 MaaS Botnet IOCs"],
+    ["https://xz.aliyun.com/news/12328", "金融欺诈", "blog", "先知社区 yong夜 Spyware.Joker分析报告"]
+  ],
+  "hashes": [
+    ["c62faa663c6989f63aa8bb821ee5aa293cb3a185c68ee9bf16058d36247c8e8b", "高危权限诱导"],
+    ["9f4f6b2967f8fa1bfb0bee0b29443c7469a7ceef7d913f270b9a00f71b700f96", "高危权限诱导"],
+    ["60d52fe816305756a8c9e49b935ceee6eca639de860bd4367a289802d37de6b0", "高危权限诱导"],
+    ["58539932018a9e22dfcdad6bde5c3c6520380daf2805216e1c9ab58ab85752a8", "高危权限诱导"],
+    ["238818a3bf7b58a7ccfeb0ccf2059be6aaa18318333c3021c395275aaab9a52c", "高危权限诱导"],
+    ["27df8e09bddd1231723ebcb8199e2b3065264fe89c8ce5fb14a2d94f4040462b", "高危权限诱导"]
+  ]
+}

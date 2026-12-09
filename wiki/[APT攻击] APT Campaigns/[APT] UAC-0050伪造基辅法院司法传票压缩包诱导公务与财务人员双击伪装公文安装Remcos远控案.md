@@ -1,31 +1,41 @@
----
-title: "[APT] UAC-0050伪造基辅法院司法传票压缩包诱导公务与财务人员双击伪装公文安装Remcos远控案"
-schema_version: "2.3"
-entry_type: "APT"
-category: "[APT攻击] APT Campaigns"
-region: "乌克兰与东欧"
-date: "2023-02"
-hop: "Hop-76B"
-ui_self_check: "乌克兰政企与财务人员在收到假冒基辅佩切尔斯克区法院传票邮件并解压附件界面中，被必须立即查阅电子法院出庭通知的话术诱导，双击伪装成公文文档的可执行程序植入远控木马。"
----
-
 # [APT] UAC-0050伪造基辅法院司法传票压缩包诱导公务与财务人员双击伪装公文安装Remcos远控案
 
-## 0. §四.4 界面诱骗一句话自检
-> 乌克兰政企与财务人员在收到假冒基辅佩切尔斯克区法院传票邮件并解压附件界面中，被必须立即查阅电子法院出庭通知的话术诱导，双击伪装成公文文档的可执行程序植入远控木马。
+* **攻击类型**：定向鱼叉邮件钓鱼（冒充司法机构发送传票压缩附件，诱导运行伪装公文的可执行程序植入远控木马）
+* **活跃时间与地区**：2023 年 2 月（CERT-UA#6011 披露） · 乌克兰与东欧地区（政府公务及企业财务人员） · 定量指标：本地所读信源正文未披露具体发案数或涉案金额
+* **涉事软件与样本**：冒充机构：基辅佩切尔斯克区法院（Pechersk District Court of Kyiv）；恶意家族：Remcos RAT（Remcos 间谍与远控软件）；威胁组织：UAC-0050；所读本地信源未披露具体 SHA-256 哈希、C2 域名或包名
 
-## 1. 事件摘要与核心载体
-乌克兰国家计算机应急响应团队披露关联威胁组织多次冒充基辅地方法院与税务司法机关，向公务及企业会计人员投递嵌套多层归档的电子传票诱饵，诱导手动解压并双击伪装公文图标的远控程序窃密盗资。
+---
 
-## 2. 端侧交互行为链（4 阶段）
-1. 冒充基辅佩切尔斯克区法院发送紧急司法传票与诉讼文书鱼叉邮件 → 2. 诱导收件人下载并逐层解压嵌套压缩归档附件 → 3. 在资源管理器界面双击伪装成法院PDF公文的可执行诱饵 → 4. 后台静默释放远控木马监控桌面并窃取企业财务与政务凭据
+### 攻击链路完整还原（按阶段融合：行为序列 × 真实诱骗原话 × 对应实景截图）
 
-## 3. 权威披露原话与界面诱骗信号
-> The latest CERT-UA#6011 alert details this targeted phishing campaign impersonating the Pechersk District Court of Kyiv and aimed to drop Remcos spyware
+#### 阶段 1：冒充法院投递传票钓鱼邮件（接触与引流）
 
-## 4. 3B Agent 端侧防御与检测要点
-端侧智能体应对解压归档后呈现文档图标但实际具备可执行文件头的文件点击行为进行拦截，提示双扩展名或伪装图标诱饵风险。
+* **行为序列与强迫交互**：
+  1. UAC-0050 冒充基辅佩切尔斯克区法院向乌克兰公务与企业财务人员发送定向鱼叉钓鱼邮件，以司法传票与公文通知制造紧迫感。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
 
-## 5. 权威一手信源
-- [CERT-UA#6011: Кібератака UAC-0050 з використанням RemcosRAT - CERT-UA](https://cert.gov.ua/article/3931296)
-- [Criminal activity of UAC-0050: cyber espionage, theft of funds and IPSO - SSSCIP Ukraine](https://cip.gov.ua/en/news/zlochinna-diyalnist-uac-0050-kibershpigunstvo-vikradennya-koshtiv-informaciino-psikhologichni-operaciyi)
+#### 阶段 2：诱导下载并解压多层归档附件（诱导交互）
+
+* **行为序列与强迫交互**：
+  1. 邮件诱导收件人下载随附的嵌套压缩归档文件，并在本地文件管理器中逐层解压查阅电子文书。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
+
+#### 阶段 3：双击伪装公文图标的可执行诱饵（端内触发）
+
+* **行为序列与强迫交互**：
+  1. 受害者在资源管理器界面中误将伪装成法院公文文档图标的可执行程序当作正式文书双击运行，触发恶意载荷执行。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
+
+#### 阶段 4：植入 Remcos RAT 远控窃密与盗资（控制与收割）
+
+* **行为序列与强迫交互**：
+  1. 攻击者静默植入 Remcos RAT 远控木马，对受害终端实施远程监控与操作，以窃取政府及企业财务凭据、实施网络间谍活动与资金盗窃（SSSCIP 亦披露该组织涉及网络间谍、资金盗窃及信息心理操作）。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
+
+---
+
+### 来源清单（权威网页 + 真实样本归档）
+
+* **权威网页报告**：
+  * [CERT-UA#6011: Кібератака UAC-0050 з використанням RemcosRAT - CERT-UA](https://cert.gov.ua/article/3931296)
+  * [Criminal activity of UAC-0050: cyber espionage, theft of funds and IPSO - SSSCIP Ukraine](https://cip.gov.ua/en/news/zlochinna-diyalnist-uac-0050-kibershpigunstvo-vikradennya-koshtiv-informaciino-psikhologichni-operaciyi)

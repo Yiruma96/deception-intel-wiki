@@ -1,40 +1,50 @@
----
-title: "[事件] GitHub 假冒 Windows 激活指南借一键复制命令诱导运行窃密木马"
-category: "[ClickFix命令诱导] ClickFix Inducement"
-prefix: "[事件]"
-hop: "Hop-59A"
-region: "全球"
-date: "2026-12"
-created: "2026-12-06"
-tags:
-  - "ClickFix命令诱导"
-  - "Hop-59A"
-  - "端侧界面诱骗"
----
-
 # [事件] GitHub 假冒 Windows 激活指南借一键复制命令诱导运行窃密木马
 
-## 0. §四.4 界面诱骗一句话自检
+* **攻击类型**：ClickFix 命令诱导（借开发者社区评论区仿冒官方系统激活教程诱导自执行远程命令）
+* **活跃时间与地区**：2026 年 10 月末至 12 月初（Bitdefender 于 2026 年 12 月 3 日披露，涉事评论发布于 10 月 28 日，同期 11 月存在游戏移植与 macOS 变种）· 全球 Windows 与 macOS 用户
+* **涉事软件与样本**：依托载体 GitHub Gist 页面（标题为 `Windows Product Keys`）、涉事载荷托管域名 `kernelscv[.]cfd`（已被判定为恶意域）；同期关联伪装 `GTA VI` PC 移植版与云端播放器窃密木马活动
 
-> 受害者在GitHub评论区与盗版游戏页看到的伪装Windows快捷激活教程中，被“一分钟免费激活”话术诱导复制并粘贴远程恶意脚本至终端执行，导致窃密木马落地。
+---
 
-## 1. 事件与界面诱骗概述
+### 攻击链路完整还原（按阶段融合：行为序列 × 真实诱骗原话 × 对应实景截图）
 
-- **所属批次**：`Hop-59A` ｜ **活跃地区**：全球 ｜ **时间**：`2026-12`
-- **核心摘要**：攻击者在 GitHub 评论区与盗版游戏页伪装热心网友发布 Windows 快捷激活教程，承诺一分钟完成激活并引导关闭杀软，实则诱导用户复制运行远程恶意脚本以窃取账户与敏感数据。
+#### 阶段 1：接触与评论区仿冒官方教程
 
-## 2. 端侧用户诱导行为链（四步法）
+* **行为序列与强迫交互**：
+  1. 攻击者盯上 GitHub Gists 上原本就存在的公开文本页面（如标题为 `Windows Product Keys` 的页面，页面原作者在说明中本已明确标注所列密钥无法用于激活或授权 Windows）。
+  2. 2026 年 10 月 28 日，攻击者以热心回复者身份在评论区批量发布假冒“永久激活 Windows”的指南评论，并刻意使用 Windows 品牌标识、系统兼容性列表以及分步排版，使其外观高度贴近官方技术文档。
+* **真实诱骗原话 / 界面文案**：
 
-1. 攻击者在 GitHub 讨论区或热门游戏下载页发布伪装的 Windows 激活与客户端教程 → 2. 以一分钟免费激活为诱饵展示精简命令并诱导提前放行杀软拦截 → 3. 用户主动复制命令并粘贴至系统终端执行 → 4. 终端从远程服务器拉取并执行隐藏恶意载荷，窃取凭证并篡改防护排除项
+> **【原文转述话术】**
+> * 攻击者回复声称可通过单条命令在不到一分钟内完成 Windows 永久激活，且运行窗口会自动关闭，并配套展示兼容系统表与分步操作教程。
 
-## 3. 一手通报与诱骗话术原话
+#### 阶段 2：诱导打开终端并预先瓦解安全告警
 
-> Attackers are posting malicious commands disguised as Windows activation instructions in GitHub Gist comments.
+* **行为序列与强迫交互**：
+  1. 不同回复分别诱导用户自行打开 PowerShell 或调用 Windows 运行对话框（`Win+R`），复制并运行评论中提供的一行简短命令。
+  2. 为降低防病毒软件拦截导致的转化流失，其中一条回复提前预设了反安全检查话术，提示用户若安全软件发出拦截告警，应主动在安全方案中将该“工具”放行。
+* **真实诱骗原话 / 界面文案**：
 
-## 4. 端侧检测与防御建议（SG + HSDR + Page-Tagger + 3B Agent）
+> **【原文转述话术】**
+> * 一条回复指示读者打开 PowerShell，另一条则指引打开 Windows 运行对话框（Run dialog）；其中一条回复预先应对杀毒软件告警，要求读者在安全产品中允许该所谓激活工具运行。
 
-拒绝使用非官方系统激活命令与盗版游戏客户端，对要求添加杀软排除项或从未知域名直接拉取执行的终端命令一律零容忍。
+#### 阶段 3：端内粘贴执行隐藏远程加载命令
 
-## 5. 一手核验信源
+* **行为序列与强迫交互**：
+  1. 受害者将单行指令复制粘贴进 PowerShell 或运行框执行（部分变种会要求以隐藏 PowerShell 窗口方式启动）。
+  2. 该简短命令在文本表象上被包装成与 Windows 激活相关的操作，实际上会从 `kernelscv[.]cfd` 拉取完整未知脚本并直接送入 PowerShell 解释执行；由于远程服务端可随时替换响应载荷，受害者在运行前无法得知真正落地的代码内容。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
 
-1. [Fake Windows activation replies on GitHub lure users into ClickFix attacks - Bitdefender](https://www.bitdefender.com/en-gb/blog/hotforsecurity/fake-windows-activation-github-clickfix)
+#### 阶段 4：窃密、篡改排除项与多端波及
+
+* **行为序列与强迫交互**：
+  1. 恶意载荷在当前用户权限下执行后，即使没有管理员权限、控制台窗口一闪而过或界面弹出报错，仍可读取当前账户可访问的全部本地敏感数据并可能添加防病毒排除项。
+  2. Bitdefender 指出该 ClickFix 评论/伪装分发手法同期已扩展至伪装 `GTA VI` PC 移植版 GitHub 页面及云端播放器客户端（窃取浏览器登录凭据、游戏账号和加密货币钱包），以及针对 macOS 用户的终端粘贴指令变种。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
+
+---
+
+### 来源清单（权威网页 + 真实样本归档）
+
+* **权威网页报告**：
+  * [Fake Windows activation replies on GitHub lure users into ClickFix attacks - Bitdefender](https://www.bitdefender.com/en-gb/blog/hotforsecurity/fake-windows-activation-github-clickfix)

@@ -1,32 +1,51 @@
----
-title: "[APT] Winter Vivern Roundcube邮件客户端SVG零日XSS静默窃密"
-schema_version: "2.2"
-hop: "Hop-32B"
-category: "[APT攻击] APT Campaigns"
-is_apt: true
-region: "欧洲/政府机构"
-date: "2023-10"
-tactics: ["Initial Access", "Collection"]
-tags:
-  - "Hop-32B"
-  - "APT"
----
-
 # [APT] Winter Vivern Roundcube邮件客户端SVG零日XSS静默窃密
 
-## 1. 事件摘要与核心载体
-Winter Vivern 针对欧洲多国政府与智库的 Roundcube 网页邮箱服务器利用 CVE-2023-5631 跨站脚本零日漏洞，仅需受害者浏览一封构造的 SVG 邮件即可静默执行远端脚本，无需点击链接或下载附件即可窃取全部邮件内容。
+* **攻击类型**：网页邮箱零日跨站脚本漏洞利用（CVE-2023-5631 · 零点击存储型 XSS 静默窃密）
+* **活跃时间与地区**：ESET 于 2023 年 10 月 12 日捕获在野利用并通报厂商，Roundcube 于 10 月 14 日发布安全补丁，10 月 25 日公开披露（Winter Vivern 自 2020 年起活跃，自 2022 年起持续针对 Zimbra 与 Roundcube 服务端） · 欧洲多国政府机构及智库（组织整体活动覆盖欧洲与中亚）
+* **涉事软件与样本**：受影响平台为开源网页邮件客户端 `Roundcube Webmail`；漏洞编号 `CVE-2023-5631`；攻击载体为内嵌编码载荷 SVG 标签的 HTML 邮件与远端 JavaScript 窃密载荷；未披露具体哈希与 C2 域名
 
-## 2. 端侧交互行为链（4 阶段）
-1. 攻击者向目标政务邮箱发送内嵌恶意 SVG 元素的普通外观邮件 → 2. 受害者在 Roundcube 网页端正常打开阅读该邮件（零额外交互） → 3. 触发存储型 XSS 加载远端恶意脚本并驻留当前会话 → 4. 静默遍历并外传收件箱内的敏感政务通信。
+---
 
-## 3. 权威披露原话与诱骗信号
-> 未在公开摘要中披露逐字邮件正文（重点在于纯预览触发而非社工诱导点击）。
+### 攻击链路完整还原（按阶段融合：行为序列 × 真实诱骗原话 × 对应实景截图）
 
-## 4. 3B Agent 端侧防御与检测要点
-及时修补网页邮箱服务端漏洞并启用严格内容安全策略（CSP）；端侧浏览器扩展阻断网页邮箱内发起的非同源未知脚本加载。
+#### 阶段 1：接触与伪装邮件投递
 
-## 5. 权威一手信源
-- [ESET Research: Winter Vivern Exploits Roundcube Zero-Day](https://www.eset.com/us/about/newsroom/research/eset-research-winter-vivern-attacks-roundcube-webmail-servers-of-governments-in-europe-through-zero-day-vulnerability/)
+* **行为序列与强迫交互**：
+  1. Winter Vivern 向欧洲政府部门及智库的 Roundcube 网页邮箱定向发送特制电子邮件。
+  2. 邮件表面呈现常规通信外观，无明显可疑链接或附件，但在 HTML 源码末尾隐藏了携带编码载荷的 SVG 图形标签。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体邮件正文话术（仅说明邮件首眼看似正常无害，核心触发机制在于预览渲染而非社工诱导点击）。
 
-### 实测在野样本逆向剖析（直接挂载）
+#### 阶段 2：零额外交互触发网页端渲染执行
+
+* **行为序列与强迫交互**：
+  1. 受害者在浏览器中正常打开并浏览该封邮件，无需点击任何超链接或下载附件。
+  2. Roundcube 对邮件 HTML 内容进行解析渲染时触发 `CVE-2023-5631` 跨站脚本漏洞，将隐藏在 SVG 标签内的编码载荷解包为可执行脚本。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段界面文案（属于浏览器静默触发，无额外弹窗或诱导提示）。
+
+#### 阶段 3：会话上下文劫持与远端脚本驻留
+
+* **行为序列与强迫交互**：
+  1. 恶意代码在受害者已登录的 Roundcube 会话上下文中执行，借用可信网页邮箱站点权限加载攻击者控制的后续 JavaScript 载荷。
+  2. 整个脚本加载与驻留过程在当前浏览器会话后台无感完成，不改变邮箱正常收发界面。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体界面文案。
+
+#### 阶段 4：静默遍历与外传政务邮件
+
+* **行为序列与强迫交互**：
+  1. 最终 JavaScript 窃密载荷在受害者浏览器会话内遍历邮箱收件箱与敏感通信内容。
+  2. 将窃取的邮件数据持续回传至 Winter Vivern 控制的远端命令与控制服务器。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体界面文案。
+
+---
+
+### 真实样本静态逆向与代码对抗特征
+
+* **隐蔽载荷载体**：攻击者将经过编码的脚本载荷置于邮件 HTML 源码尾部的 `<svg>` 图形标签中，使邮件在常规阅读视图下保持正常外观，规避用户人工警惕与基础文本特征筛查。
+* **会话级静默窃密**：利用 `CVE-2023-5631` 在信任域内执行任意 JavaScript，直接继承受害者的认证会话读取邮箱内容并外传，完全绕过独立凭据钓鱼所需的二次交互环节。
+
+---
+
+### 来源清单（权威网页 + 真实样本归档）
+
+* **权威网页报告**：
+  * [ESET Research: Winter Vivern Exploits Roundcube Zero-Day](https://www.eset.com/us/about/newsroom/research/eset-research-winter-vivern-attacks-roundcube-webmail-servers-of-governments-in-europe-through-zero-day-vulnerability)

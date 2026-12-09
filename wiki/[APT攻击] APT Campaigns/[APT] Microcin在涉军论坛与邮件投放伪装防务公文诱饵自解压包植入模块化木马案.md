@@ -1,31 +1,86 @@
----
-title: "[APT] Microcin在涉军论坛与邮件投放伪装防务公文诱饵自解压包植入模块化木马案"
-schema_version: "2.3"
-entry_type: "APT"
-category: "[APT攻击] APT Campaigns"
-region: "俄罗斯、中亚及亚太"
-date: "2017-09"
-hop: "Hop-80B"
-ui_self_check: "受害者在军事社区论坛与办公邮件界面中，被贴合军人住房政策或防务热点议题的文档标题吸引，主动点击链接下载并双击打开伪装公文与自解压诱饵包，导致模块化间谍木马静默驻留。"
----
-
 # [APT] Microcin在涉军论坛与邮件投放伪装防务公文诱饵自解压包植入模块化木马案
 
-## 0. §四.4 界面诱骗一句话自检
-> 受害者在军事社区论坛与办公邮件界面中，被贴合军人住房政策或防务热点议题的文档标题吸引，主动点击链接下载并双击打开伪装公文与自解压诱饵包，导致模块化间谍木马静默驻留。
+* **攻击类型**：APT 定向网络间谍攻击（水坑论坛发帖投毒、Office CVE-2015-1641 RTF 漏洞利用文档与内嵌脚本 PPT 诱饵、合法程序 DLL 搜索顺序劫持与图像隐写模块化木马）
+* **活跃时间与地区**：2017 年 9 月披露早期水坑论坛战役（针对俄罗斯军人及其家属）；2019 年 11 月至 2020 年 6 月披露升级版战役（2019 年 12 月 31 日检测到侧载后门 `version.dll`，2020 年 1 月 16 日检测到 `spoolsv.dll` 与内存网络模块，2020 年 2 月观测到注入系统进程内存的木马实例，2020 年 6 月披露），主要针对俄罗斯军人/涉军群体及外交机构
+* **涉事软件与样本**：
+  * **威胁组织 / 家族**：Microcin（又称 SixLittleMonkeys，得名于早期恶意组件 `microini`）
+  * **伪装载体与诱饵**：伪装成俄语住房政策公文 `"Housing acceptance procedure"`（“住房接收程序”）的恶意 RTF 文档（利用已修补的 Microsoft Office 漏洞 `CVE-2015-1641`）、内嵌可执行 PE 文件及启动脚本的 PPT 文件；后期升级版滥用合法 `GoogleCrashHandler.exe` 侧载 `version.dll` 并向系统打印服务进程 `spoolsv.exe` 注入 `spoolsv.dll` 与 `Module.dll`
+  * **诱饵托管与图像隐写宿主**：早期论坛链接指向 `files[.]maintr**plus[.]com`；2020 年升级版通过合法公共图床 `cloudinary.com`（`http://res.cloudinary.com/ded1p1ozv/image/upload/v1579489581/<random_name>.bmp`）托管包含隐写载荷的 `.bmp` 位图（如洗衣机里的袜子照片、两个穿连帽衫的人、GitLab 禁止雇佣俄中公民新闻配图、抱孩子的女性与军人照片）
+  * **C2 域名与基础设施**：`apps.uzdarakchi[.]com`（`95.179.136[.]10`，ASN 20473，2019-11-11 首次发现）、`forum.uzdarakchi[.]com`（`172.107.95[.]246`，ASN 40676，2020-02-07 首次发现）、`forum.mediaok[.]info`（`23.152.0[.]225`，ASN 8100，2020-03-19 首次发现）、`owa.obokay[.]com`（原 Choopa VPS 等基础设施复用）
+  * **样本哈希（MD5）**：
+    * 侧载后门 `version.dll`：`c9b7acb2f7caf88d14c9a670ebb18c62`（407,552 字节，UPX 加壳，伪造编译时间 `2020.05.20 02:37:58`）
+    * 下载/解密器 `spoolsv.dll`：`c7e11bec874a088a088b677aaa1175a1`（Build `20200304L02f`，Target ID `@TNozi96`）、`ef9c82c481203ada31867c43825baff4`（Build `20200120L03o`，Target ID `@TNozi96`）、`1169abdf350b138f8243498db8d3451e`（Build `20191119L`，Target ID `123456`）
+    * 内存网络模块 `Module.dll`：`445b78b750279c8059b5e966b628950e`、`06fd6b47b1413e37b0c0baf55f885525`、`f464b275ba90b3ba9d0a20b8e27879f5`、`9320180ef6ee8fa718e1ede01f348689`、`625a052ddc80efaab99efef70ba8c84f`
 
-## 1. 事件摘要与核心载体
-Microcin在涉军论坛与定向邮件中投放伪装防务热点与军人政策的诱饵归档包，诱导目标双击打开前台真实军事文章，后台注入系统进程静默部署模块化木马。
+---
 
-## 2. 端侧交互行为链（4 阶段）
-1. 在涉军论坛及鱼叉邮件投放贴合防务与军人政策标题的诱饵包 → 2. 目标受主题吸引下载并双击打开伪装文档或自解压包 → 3. 前台展示真实防务或政策文章消除用户戒心 → 4. 后台注入桌面进程并通过图像隐写拉取Microcin间谍模块
+### 攻击链路完整还原（按阶段融合：行为序列 × 真实诱骗原话 × 对应实景截图）
 
-## 3. 权威披露原话与界面诱骗信号
-> This approach appears to be very effective, as it substantially increases the chance that a potential victim will download and open the malicious document: the hosting forum is legitimate, and the malicious document is named accordingly
+#### 阶段 1：接触与引流（涉军住房讨论论坛水坑投毒 / 外交目标前期渗透）
 
-## 4. 3B Agent 端侧防御与检测要点
-监控论坛与邮件下载的伪装文档及自解压包启动行为，检测诱饵打开后向桌面进程注入代码的动作。
+* **行为序列与强迫交互**：
+  1. **2017 年涉军论坛水坑投毒**：攻击者精准锁定俄罗斯军人及其家属讨论国家补贴住房政策的合法在线论坛，在论坛内发布含有外链的帖子。由于宿主论坛本身合法且受众极窄，帖子主题高度贴合目标群体的切身利益，极大降低了访问者的戒备心。
+  2. **2020 年外交机构定向二次植入**：在面向外交机构目标的后续行动中，遥测数据显示主机上此前已存在典型的 Microcin 侧载后门（`version.dll`，通过合法程序 `GoogleCrashHandler.exe` 的 DLL 搜索顺序劫持启动，最早于 2019 年 12 月 31 日被检测到），攻击者以此为基础或通过定向投递引入新版 `spoolsv.dll` 下载器进行再感染升级。
+* **真实诱骗原话 / 界面文案**：
 
-## 5. 权威一手信源
-- [A simple example of a complex cyberattack - Kaspersky Securelist](https://securelist.com/a-simple-example-of-a-complex-cyberattack/82636/)
-- [Microcin is here - Kaspersky Securelist](https://securelist.com/microcin-is-here/97353/)
+> **【诱饵文档命名与论坛帖文原话 / 原文转述】**
+> * 俄语诱饵文档名称原文译述：`"Housing acceptance procedure"`（“住房接收程序”）
+> * 原文转述：攻击者在合法的俄罗斯军人及家属国家补贴住房讨论论坛中发布含恶意文档链接的论坛消息，所有论坛消息中的链接均指向攻击者控制的URL `files[.]maintr**plus[.]com`。
+
+#### 阶段 2：诱导下载与打开诱饵载体
+
+* **行为序列与强迫交互**：
+  1. **下载与打开 RTF 漏洞文档**：受论坛帖子和“住房接收程序”文档名称吸引，受害者点击论坛帖文中的链接，从 `files[.]maintr**plus[.]com` 下载恶意 RTF 文档并在 Microsoft Word 中打开。
+  2. **或打开内嵌 PE 与脚本的 PPT 诱饵**：在部分攻击场景中，攻击者不使用漏洞文档，而是投递包含可执行 PE 文件的 PPT 演示文稿，用户打开 PPT 后由嵌入幻灯片内的脚本触发载荷执行。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
+
+#### 阶段 3：漏洞触发 / 合法进程侧载与持久化驻留
+
+* **行为序列与强迫交互**：
+  1. **CVE-2015-1641 漏洞释放与进程注入（2017 版）**：恶意 RTF 文档触发经大幅改写的已知漏洞 `CVE-2015-1641` 利用代码，在受害主机硬盘释放并启动对应 32 位或 64 位架构的可执行 PE 安装程序；该安装程序将恶意代码注入系统进程 `explorer.exe`（而非直接常规内存注入），并将主体存储于注册表以实现无文件化驻留，同时通过篡改系统库实施 DLL 劫持，确保每次系统重启自动启动而不在注册表自启键留下痕迹。
+  2. **安全软件检测与 `wusa.exe` 绕过**：若 Microcin 安装器检测到系统中正在运行部分反恶意软件进程，则跳过向 `explorer.exe` 注入的步骤，转而在具备 UAC 的系统上调用合法系统工具 `wusa.exe` 配合 `/extract` 参数，将用于持久化的篡改系统库释放至 `%WINDIR%` 目录。
+  3. **合法进程侧载与内存驻留（2020 版）**：在外交机构目标主机上，`GoogleCrashHandler.exe` 通过 DLL 搜索顺序劫持加载经过 UPX 加壳的 `version.dll`；随后 64 位下载/解密模块 `spoolsv.dll` 被加载进系统进程 `spoolsv.exe` 的虚拟地址空间内运行。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
+
+#### 阶段 4：图像隐写拉取模块与远程间谍窃密
+
+* **行为序列与强迫交互**：
+  1. **隐写图像下载与载荷解密**：
+     * **2017 版（JPEG 隐写）**：主模块根据 C2 指令发起看似普通 JPEG 图片下载的网络请求，实际在 JPEG 图像数据末尾紧跟着加密载荷；Microcin 在文件中搜索特定标记 `'ABCD'` 及其后紧随的专用结构，提取并解密出平台无关代码或 PE 附加模块。
+     * **2020 版（Cloudinary BMP 调色板隐写）**：注入 `spoolsv.exe` 的 `spoolsv.dll` 读取文件尾部的加密配置，向合法公共图床 `cloudinary.com` 发送 HTTP GET 请求下载随机命名的 `.bmp` 位图（图片内容包括洗衣机里的袜子、两名穿连帽衫的人、GitLab 禁止雇佣俄中公民相关配图、抱孩子的女性与军人等），从位图调色板（color palette）区域提取并经历四步解密还原出最终网络模块 `Module.dll` 与 C2 域名。
+  2. **主机指纹校验与 C2 异步通信**：在 2020 版中，`spoolsv.dll` 在同一 `spoolsv.exe` 地址空间内调用 `Module.dll` 的导出函数 `SystemFunction000()`，传入目标主机名、Target ID（如 `@TNozi96`）、构建版本号、C2 IP/端口以及日志与加解密回调函数指针；仅当传入主机名与受感染主机名一致时，模块才激活并向 C2 发送加密 HTTP POST 指纹信标。
+  3. **横向窃密与敏感文档打包外传**：攻击者通过附加模块实现远控、窗口截图与键盘记录，并利用经修改的开源渗透工具集 PowerSploit（PowerShell 脚本）及各类工具窃取本机密码与敏感文件，重点搜刮 `.doc`、`.ppt`、`.xls`、`.docx`、`.pptx`、`.xlsx`、`.pdf`、`.txt` 与 `.rtf` 文档，将其打包进受密码保护的归档压缩包后外传至 C2 服务器。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
+
+---
+
+### 真实样本静态逆向与代码对抗特征
+
+1. **2017 版技术与隐写特征**：
+   * 攻击链组合包括水坑论坛投放 `CVE-2015-1641` RTF 漏洞文档或嵌入式脚本 PPT、注册表无文件存储主体、向 `explorer.exe` 注入及系统 DLL 劫持。
+   * 对抗检测机制：发现安全软件进程时跳过 `explorer.exe` 注入，改用 `wusa.exe /extract` 将劫持 DLL 写入 `%WINDIR%`。
+   * JPEG 隐写载荷识别标记：在图像数据末尾检索特征字符串 `'ABCD'`，其后为特定头结构与加密载荷。
+2. **2020 版 `spoolsv.dll` 尾部加密配置结构**：
+   * 文件尾部附带由硬编码金丝雀值 `0x5D3A48B6`（4 字节）标识的加密配置表，包含以下字段：
+     * `.bmp URL len`（4 字节，如 `82`）及 `.bmp URL`（如 `http://res.cloudinary.com/ded1p1ozv/image/upload/v1579489581/<random_name>.bmp`）
+     * `Sleep time`（2 字节，如 `17211` 等非整随机数）
+     * `Module build length`（4 字节，如 `15`）及 `Module build`（如 `20200304L02f`）
+     * `Target ID length`（4 字节，如 `9`）及 `Target ID`（如 `@TNozi96`、`123456`）
+     * `Random ASCII chars`（16 字节，主机随机生成）
+3. **2020 版 BMP 调色板四阶段解密逻辑**：
+   * 第一步：将相邻半字节（half bytes）合并为一个字节；
+   * 第二步：使用定制 XOR 调度算法解密数据长度；
+   * 第三步：解密用于主数据的 6 字节 XOR 密钥；
+   * 第四步：利用解密出的长度与密钥还原 PE 载荷与 C2 域名（同一加解密算法亦复用于 C2 流量）。
+4. **2020 版 `Module.dll` 企业级 API 化与异步 I/O 架构**：
+   * 导出入口 `SystemFunction000()` 接收 10 个核心参数：目标主机名校验字符串、Target ID、Build 版本、指纹结构 `WORD` 与 `BYTE` 字段（均初始化为 `0x4004`）、C2 IP 与端口、随机 ASCII 字符串、半数最大休眠时间（总休眠时间按 `<arg> + <random> % <arg>` 计算）、以及由下载器提供的**日志回调函数地址**（输出 `"LIOO"`、`"RDOE"` 等缩写日志）与**加解密回调函数地址**（参数含长度、密钥及 `0` 加密/`1` 解密标志）。
+   * 异步通信机制：调用 `WSAIoctl()` 获取 `ConnectEx()` 地址发起 HTTP POST 请求，并借助 Windows 用户态 I/O 完成端口 `GetQueuedCompletionStatus()`（对应内核 APC 队列）实现异步通信。
+   * 双向 C2 通信数据结构包含 1 字节 `Command code`（`0x00`–`0x16`）、1 字节 `Error code` 与 `Command argument`，已解析命令集包括：`3`（校验 Target ID）、`4`（枚举逻辑驱动器）、`5`（列举文件）、`6`（创建目录）、`7`（删除目录）、`8`（复制文件）、`9`（移动文件）、`10`（删除文件）、`11`（执行 PE）、`12`（执行 Windows Shell 命令）、`14`（终止程序）、`15`（文件下载）、`16`（读取已下载文件）、`17`（文件上传）、`18`（写入文件）、`19`（停止）、`20`（休眠）。
+
+---
+
+### 来源清单（权威网页 + 真实样本归档）
+
+* **权威网页报告**：
+  * [A simple example of a complex cyberattack - Kaspersky Securelist](https://securelist.com/a-simple-example-of-a-complex-cyberattack/82636)
+  * [Microcin is here - Kaspersky Securelist](https://securelist.com/microcin-is-here/97353)

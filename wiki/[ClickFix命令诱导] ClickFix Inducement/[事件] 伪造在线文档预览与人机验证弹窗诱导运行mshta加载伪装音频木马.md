@@ -1,35 +1,52 @@
----
-title: "[事件] 伪造在线文档预览与人机验证弹窗诱导运行mshta加载伪装音频木马"
-schema_version: "2.3"
-entry_type: "事件"
-hop: "Hop-53A"
-category: "[ClickFix命令诱导] ClickFix Inducement"
-is_apt: false
-region: "全球企业办公终端"
-date: "2026-06"
-ui_self_check: "受害者在伪造在线文档加载页与高仿CAPTCHA人机验证浮层界面，被“查阅文档需完成真人验证或更新组件”分步提示欺骗，打开运行框粘贴执行拉取伪装音频后缀脚本的mshta命令。"
-tags:
-  - "Hop-53A"
-  - "RealWorldCase"
-  - "UI诱骗合标"
----
-
 # [事件] 伪造在线文档预览与人机验证弹窗诱导运行mshta加载伪装音频木马
 
-## 0. §四.4 界面诱骗一句话自检
-> 受害者在伪造在线文档加载页与高仿CAPTCHA人机验证浮层界面，被“查阅文档需完成真人验证或更新组件”分步提示欺骗，打开运行框粘贴执行拉取伪装音频后缀脚本的mshta命令。
+* **攻击类型**：ClickFix 命令诱导（伪造文档预览与人机验证弹窗诱导执行 `mshta` 加载伪装音频后缀远程 HTA 脚本及白程序 DLL 侧加载）
+* **活跃时间与地区**：2026 年第一季度（Q1 2026，HP Wolf Security 于 2026 年 6 月 11 日发布季度威胁洞察报告披露） · 全球企业办公终端（HP Wolf Security 客户遥测拦截数据） · 报告摘要未公开具体感染计数，但指出该类伪装音频后缀的 ClickFix 载荷投递在 2026 年 Q1 多次在企业终端侧触发并被隔离拦截。
+* **涉事软件与样本**：
+  * **仿冒界面与诱饵**：精心设计的仿冒在线文档预览/查阅网站、高仿带品牌动画的 CAPTCHA 人机验证浮层；诱饵关联财税文档邮件或模糊预览 PDF 跳转
+  * **恶意家族**：Amatera Stealer（主窃密载荷）、NetSupport（远控木马 RAT）、广告软件（Adware）
+  * **载荷伪装与执行机制**：伪装为音频文件扩展名（`.aif` / `.wav`）的远程 HTA 脚本，经系统工具 `mshta` 解析并触发 PowerShell 与合法签名 Python 3.11 主程序侧加载恶意 DLL（完整 PDF 报告 `HP_Wolf_Security_Threat_Insights_Report_June_2026.pdf` 收录了具体技术链路）。
 
-## 1. 事件摘要与核心载体
-HP Wolf Security《Threat Insights Report》披露文档预览与 ClickFix 复合诱骗链：在精心伪造的文档查阅站弹出带品牌动画的 CAPTCHA 验证框，将指向伪装 `.aif`/`.wav` 音频扩展名远程 HTA 脚本的 `mshta` 命令写入剪贴板诱导粘贴执行，经白程序 Python 3.11 侧加载激活 Amatera Stealer 与 NetSupport RAT。
+---
 
-## 2. 端侧交互行为链（4 阶段）
-1. 借财税文档邮件或模糊预览 PDF 将员工导向伪造在线文档验证网页 → 2. 弹出带交互动画的高仿 CAPTCHA 验证框暗写剪贴板并给出按键执行步骤 → 3. 受害者打开运行窗口粘贴执行 `mshta` 命令解析伪装 `.aif` 后缀的远程 HTA 脚本 → 4. 触发 PowerShell 与合法 Python 主程序侧加载恶意 DLL 激活窃密与远控。
+### 攻击链路完整还原（按阶段融合：行为序列 × 真实诱骗原话 × 对应实景截图）
 
-## 3. 权威披露原话与界面诱骗信号
-> Attackers behind ClickFix malware campaigns disguised malware as audio files to evade detection. Victims are guided through realistic CAPTCHA prompts on well-designed fake websites.
+#### 阶段 1：接触与引流（伪装文档工作流导流至高仿网站）
 
-## 4. 3B Agent 端侧防御与检测要点
-隔离外源 PDF 跳转网页剪贴板写入权限；端侧严禁 Explorer/Run 调用 `mshta.exe` 请求公网非标准音频后缀 URL，监控合法签名 Python 侧加载未签名 DLL。
+* **行为序列与强迫交互**：
+  1. **文档工作流诱饵与跳转导流**：2026 年 Q1 期间，攻击者继续大规模武器化企业日常文档工作流（包括财税主题邮件或模糊预览的 PDF 文档链接），将企业员工从邮件或预览页引导至制作精良（well-designed）的仿冒在线文档查阅网站。
+  2. **高仿界面降低警惕**：与早期粗糙的纯文本弹窗不同，该波攻击网站在视觉设计、品牌动画与交互反馈上高度仿真，令受害者误以为正在通过受信任的在线文档网关访问业务文件。
+* **真实诱骗原话 / 界面文案**：
 
-## 5. 权威一手信源
-- [HP Wolf Security: Threat Insights Report June 2026](https://threatresearch.ext.hp.com/hp-wolf-security-threat-insights-report-june-2026/)
+> **【原文转述话术】**
+> * 仿冒在线文档加载网站向受害者展示文档预览或加载受阻状态，并声称查阅目标文档前需先行完成真人验证或安全组件校验。
+
+#### 阶段 2：弹出高仿 CAPTCHA 人机验证框并暗写剪贴板
+
+* **行为序列与强迫交互**：
+  1. **逼真 CAPTCHA 互动与动画遮罩**：仿冒网页向员工弹出逼真的 CAPTCHA 人机验证提示框（含品牌动画与交互步骤引导）。
+  2. **隐蔽写入 `mshta` 剪贴板命令**：当受害者按提示点击验证控件时，网页脚本在后台静默向系统剪贴板写入指向恶意远程脚本的 `mshta` 命令。为规避基于文件后缀与网络内容类型的传统安全检测，攻击者特意将恶意远程 HTA 载荷伪装为音频文件格式（如 `.aif` / `.wav` 后缀）。
+* **真实诱骗原话 / 界面文案**：
+
+> **【原文转述话术】**
+> * 假人机验证浮层向受害者呈现逼真的 CAPTCHA 验证步骤提示，引导用户按照界面给出的一步步键盘指引操作，在系统后台完成所谓的真人核验。
+
+#### 阶段 3：端内强迫交互（诱导打开运行窗口粘贴执行 `mshta` 命令）
+
+* **行为序列与强迫交互**：
+  1. **引导手动触发系统执行入口**：受害者依照网页上的分步操作指令打开 Windows「运行」对话框，将剪贴板内容粘贴并按下回车键提交执行。
+  2. **系统可信二进制解析伪装音频后缀载荷**：被用户手动触发的 `mshta.exe` 直接向远端恶意服务器请求看似音频文件的 URL（`.aif` / `.wav` 扩展名），并将其作为 HTML 应用程序（HTA）在本地后台静默解析执行，从而绕过传统浏览器下载拦截与音频后缀的静态过滤规则。
+
+#### 阶段 4：Python 3.11 侧加载激活 Amatera Stealer 窃密与 NetSupport 远控
+
+* **行为序列与强迫交互**：
+  1. **后台多阶段加载与白程序 DLL 侧加载**：`mshta` 解析远程伪装音频脚本后，在后台静默拉起 PowerShell 载荷并释放合法的 Python 3.11 主程序，通过 DLL 侧加载（DLL Sideloading）方式在无显著弹窗干扰的情况下激活最终恶意代码。
+  2. **敏感凭据与加密资产窃密（Amatera Stealer）**：主载荷 **Amatera Stealer** 在后台迅速收割受害者终端的登录凭据、浏览器 Cookie 以及加密货币钱包数据并外传。
+  3. **后续远控与冗余变现载荷（NetSupport RAT / Adware）**：除窃密木马外，HP Wolf Security 遥测还观测到攻击者进一步投递广告软件（Adware）以及 **NetSupport** 远程控制木马，使攻击者能够对已沦陷的企业办公终端建立持久的远程控制通道。
+
+---
+
+### 来源清单（权威网页 + 真实样本归档）
+
+* **权威网页报告**：
+  * [HP Wolf Security: Threat Insights Report June 2026](https://threatresearch.ext.hp.com/hp-wolf-security-threat-insights-report-june-2026)

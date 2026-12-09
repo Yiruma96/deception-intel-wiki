@@ -1,46 +1,64 @@
----
-title: "[事件] Hugging Face“损坏Pickle”模型绕过Picklescan反序列化投毒案（nullifAI）"
-category: "ClickFix命令诱导"
-hop: "Hop 30B"
-active_period: "2025-02"
-region: "全球 AI 开发者与训练宿主机"
-target_os: "Linux / Windows / macOS（PyTorch）"
-schema_version: v2.2
-status: verified
-sources_count: 1
-tags:
-  - 事件档案
-  - ClickFix命令诱导
-  - "Hop 30B"
----
-
 # [事件] Hugging Face“损坏Pickle”模型绕过Picklescan反序列化投毒案（nullifAI）
 
-> **归属类别**：`[ClickFix命令诱导] ClickFix Inducement` ｜ **活跃周期**：2025-02 ｜ **主要波及地区**：全球 AI 开发者与训练宿主机 ｜ **目标端侧**：Linux / Windows / macOS（PyTorch） ｜ **关联组织/家族**：nullifAI 模型供应链投毒手法
+* **攻击类型**：AI/ML 模型供应链投毒（利用 `7z` 压缩格式 PyTorch 模型与刻意破坏末尾结构的“损坏 Pickle”序列化流，绕过 Hugging Face 平台 `Picklescan` 静态黑名单扫描，在反序列化报错前触发前置 Python 反弹 Shell）
+* **活跃时间与地区**：2025 年 1 月 20 日 ReversingLabs 向 Hugging Face 安全团队通报（平台方于 24 小时内下架恶意模型并修补 `Picklescan`）；公开技术披露发布于 2025 年 2 月 · 全球 AI/ML 开发者工作站及 PyTorch 模型训练/推理宿主机（跨平台 Python 环境） · 实证发现 2 个恶意 Hugging Face 托管仓库（4 个恶意模型/Pickle 文件），均内置回连同一硬编码 C2 IP（`107.173.7.141`）
+* **涉事软件与样本**：
+  * **攻击手法命名**：`nullifAI`（ReversingLabs 命名，指代绕过 AI 开源社区安全防护的恶意 Pickle 投毒技术）。
+  * **恶意 Hugging Face 模型仓库与文件哈希（SHA-1，ReversingLabs IOC 披露）**：
+    * 仓库 `glockr1/ballr7`：PyTorch 归档文件 SHA-1 `1733506c584dd6801accf7f58dc92a4a1285db1f`；内置 Pickle 文件 SHA-1 `79601f536b1b351c695507bf37236139f42201b0`
+    * 仓库 `who-r-u0000/0000000000000000000000000000000000000`：PyTorch 归档文件 SHA-1 `0dcc38fc90eca38810805bb03b9f6bb44945bbc0`；内置 Pickle 文件 SHA-1 `85c898c5db096635a21a9e8b5be0a58648205b47`
+  * **硬编码 C2 基础设施**：`107.173.7.141`
+  * **载荷与规避特征**：采用 `7z` 格式而非 PyTorch 默认 `ZIP` 格式压缩模型（导致默认 `torch.load()` 无法直接解包）；Pickle 序列化流开头植入平台感知型 Python 反弹 Shell，紧接其后故意破坏对象序列化结构以阻断反编译与扫描。
 
-## 一、事件核心摘要
+---
 
-ReversingLabs（2025-02）披露针对 Hugging Face 的 `nullifAI` 攻击手法：攻击者向 `7z` 压缩格式的 PyTorch Pickle 模型流末尾故意写入异常字节制造“损坏 Pickle”，成功绕过平台内置 Picklescan 安全告警，而开发者加载时反序列化先执行前置恶意 Python 反向 Shell 后才报错。
+### 攻击链路完整还原（按阶段融合：行为序列 × 真实诱骗原话 × 对应实景截图）
 
-## 二、4 阶段端侧诱骗与交互行为链
+#### 阶段 1：构造 `7z` 封装与尾部“损坏”的恶意 Pickle 模型载荷
 
-- 1. 构造“损坏 Pickle”绕过扫描：在模型文件尾部植入异常字节令 Picklescan 解析失败跳过告警。
-- 2. 上传 Hugging Face 伪装权重：以正常开源 AI 模型形态托管供开发者拉取。
-- 3. 加载反序列化先触发载荷：开发者本地调用加载模型时，反序列化初期即执行前置恶意 Python 代码。
-- 4. 建立跨平台反向 Shell：静默控制 AI 开发机或 GPU 训练服务器窃取模型与云密钥。
+* **行为序列与强迫交互**：
+  1. **前置植入平台感知型反弹 Shell**：攻击者针对 Python `pickle` 模块反序列化可执行任意 Python 代码的固有机制，在 Pickle 字节码流的最前端写入恶意 Python 载荷——即一个具备操作系统平台识别能力、自动回连硬编码 IP `107.173.7.141` 的反向 Shell（Reverse Shell）。
+  2. **刻意破坏后续序列化流绕过 `Picklescan`**：与常规完整模型文件不同，攻击者在恶意载荷执行指令之后故意破坏 Pickle 对象序列化结构（例如在标记流结束的 `0x2E` `STOP` 操作码前插入非法操作码），并采用 `7z` 而非 PyTorch 默认的 `ZIP` 格式封装模型归档。
+  3. **利用“先校验 vs 先执行”的语义鸿沟**：Hugging Face 平台部署的 `Picklescan` 工具会先验证 Pickle 文件格式完整性，再依据黑名单检查危险函数；一旦遇到被破坏的操作码或非常规封装即抛出解析错误并中止扫描，导致模型文件未被打上 `"unsafe"`（不安全）风险标记。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
 
-## 三、关键指标、损失数据与伪装特征（IoCs / Markers）
+#### 阶段 2：上传开源模型仓库并规避常规伪装特征
 
-- 手法命名：`nullifAI`；载体：`7z` 压缩格式 PyTorch Pickle 权重文件。
+* **行为序列与强迫交互**：
+  1. **发布至公开 AI 模型托管平台**：攻击者将上述恶意 PyTorch 模型上传至 Hugging Face 公开仓库 `glockr1/ballr7` 与 `who-r-u0000/0000000000000000000000000000000000000`。
+  2. **不依赖名称仿冒的 PoC 式隐蔽托管**：ReversingLabs 指出，这批样本并未使用拼写仿冒（typosquatting）或模仿热门开源模型名称的传统社工手段，整体更接近测试新型绕过技术的概念验证（PoC）投毒包，但因平台安全标签显示未告警，开发者拉取后极易放松警惕。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
 
-## 四、一手权威报告逐字原话
+#### 阶段 3：开发者端侧反序列化加载并在报错前执行恶意代码
 
-> The broken and malicious models RL discovered highlight another shortcoming in the Picklescan tool: an inability to properly scan broken Pickle files.
+* **行为序列与强迫交互**：
+  1. **解包并反序列化触发顺序解释执行**：当开发者或下游自动化流水线解包该 `7z` 归档并调用 Pickle 反序列化加载模型数据时，Python `pickle` 解析器像字节码解释器一样**按顺序逐条读取并立即执行操作码（Opcodes）**，而不会预先扫描验证整个文件流直至末尾是否合法。
+  2. **“先中招、后报错”的静默执行**：由于恶意反弹 Shell 字节码位于 Pickle 流的起始位置，反序列化进程会先执行恶意 Python 代码、创建进程并建立网络连接，直到解析至文件末尾人为损坏的字节处才抛出异常报错；然而此时恶意载荷已在宿主机执行完毕。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
 
-## 五、端侧安全检测智能体防御锚点（SG / HSDR / page-tagger / 3B Agent）
+#### 阶段 4：建立跨平台反向 Shell 并外连 C2 服务器
 
-- HSDR: 监控 Python 模型加载进程（`torch.load`）触发非预期外连反弹 Shell，推动端侧强制 `safetensors` 白名单。
+* **行为序列与强迫交互**：
+  1. **跨平台系统命令执行与网络回连**：前置于 Pickle 流的恶意 Python 代码在宿主机上下文中创建新进程并执行任意命令，触发平台感知型反向 Shell 连接至攻击者硬编码的远端 IP 地址 `107.173.7.141`。
+  2. **AI 开发环境沦陷与平台响应**：攻击者借此获得开发者主机或云端训练节点的交互控制权。ReversingLabs Spectra Assure 通过三条威胁狩猎策略（`TH19101` 序列化代码执行、`TH19103` 创建新进程、`TH19102` 建立网络通信）捕获了这批模型；2025 年 1 月 20 日通报后，Hugging Face 安全团队在 24 小时内移除了相关恶意模型，并修改 `Picklescan` 以识别“损坏”Pickle 文件中的隐藏威胁。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
 
-## 六、一手权威信源
+---
 
-- [Malicious ML models discovered on Hugging Face platform - ReversingLabs (2025-02)](https://www.reversinglabs.com/blog/rl-identifies-malware-ml-model-hosted-on-hugging-face)
+### 真实样本静态逆向与代码对抗特征
+
+* **`nullifAI` 绕过机理与 ReversingLabs 单字节复现实验**：
+  * **双层绕过结构**：
+    1. **封装格式偏离**：PyTorch 默认使用 ZIP 压缩保存模型（对应 `torch.load()` 默认读取逻辑），而恶意样本改用 `7z` 格式压缩，使依赖默认格式解包的扫描流程失效。
+    2. **流结构单字节截断破坏（`binunicode` vs `0x2E` STOP）**：ReversingLabs 在复现验证中构建了一个向当前目录写入 `my_file.txt` 的合法恶意 Pickle 文件，随后仅在流结束操作码 `0x2E`（`STOP`）之前插入一个字符 `"X"` 对应的 `binunicode` Pickle 操作码，构造出仅相差 1 字节的“损坏 Pickle”对照样本：
+       * **合法样本**：`Picklescan` 正常检出危险函数并弹出安全告警；加载执行后生成 `my_file.txt`。
+       * **损坏样本**：`Picklescan` 在解析到尾部异常操作码时直接报错退出，未能标出位于流前部的危险函数告警；但当 Python 执行反序列化时，仍会先行创建 `my_file.txt` 完成代码执行，随后才因尾部损坏操作码抛出反序列化错误。
+* **安全策略检出特征（ReversingLabs Spectra Assure）**：
+  * 样本同时触发针对 Pickle 序列化数据的三项威胁狩猎规则：`TH19101`（包含可执行 Python 代码）、`TH19103`（创建新进程能力）、`TH19102`（建立网络连接能力）。
+
+---
+
+### 来源清单（权威网页 + 真实样本归档）
+
+* **权威网页报告**：
+  * [Malicious ML models discovered on Hugging Face platform - ReversingLabs (2025-02)](https://www.reversinglabs.com/blog/rl-identifies-malware-ml-model-hosted-on-hugging-face)

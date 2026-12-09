@@ -1,32 +1,51 @@
----
-title: "[APT] Radiant Capital五千万美元硬件钱包中间人替换交易盲签失窃案"
-schema_version: "2.3"
-entry_type: "APT"
-hop: "Hop-41A"
-category: "[APT攻击] APT Campaigns"
-is_apt: true
-region: "全球/DeFi协议"
-date: "2024-10"
-tactics: ["Initial Access", "Impact"]
-tags:
-  - "Hop-41A"
-  - "APT"
----
-
 # [APT] Radiant Capital五千万美元硬件钱包中间人替换交易盲签失窃案
 
-## 1. 事件摘要与核心载体
-2024 年 10 月跨链借贷协议 Radiant Capital 遭朝鲜 APT 盗走约 5,000 万美元：攻击者入侵 3 名资深核心开发者终端，在 Safe 多签软件向硬件钱包发送待签数据的瞬间于本机静默替换为恶意 `transferOwnership()` 载荷，同时伪造常规交易报错反复诱导重签，凑齐多签阈值夺取借贷池控制权。
+* **攻击类型**：朝鲜国家级 APT 社交工程渗透与硬件钱包交易中间人替换（Transaction Manipulation / Blind Signing Attack）
+* **活跃时间与地区**：2024 年 10 月 16 日爆发资产盗窃（前期历经长达数月的国家级策划与渗透；2024 年 10 月 18 日 Radiant 发布初步复盘，2024 年 12 月 6 日披露 Mandiant 调查进展，2025 年 1 月 14 日美日韩联合声明谴责朝鲜黑客 2024 年累计窃取超 6.5 亿美元加密资产并点名本案；2025 年至 2026 年初持续推进 DAO 赔付治理） · 全球跨链 DeFi 借贷协议（**Arbitrum** 与 **BNB Chain** 核心借贷市场） · 核心借贷池约 5,000 万美元用户存款被盗（涵盖 WBTC、WETH、USDC、WBNB、ARB 以及通过 Radpie、RIZ Vaults 存入的资金和未领取 dLP 奖励）；此外，受劫持的借贷合约在 2024 年第四季度至 2025 年第一季度持续将曾授予“无限额代币授权（unlimited token approvals）”的普通用户钱包资产直接划走
+* **涉事软件与样本**：受害协议 **Radiant Capital**（Arbitrum 与 BNB Chain 核心借贷市场及合约）；社工渠道为被劫持的已退休 DAO 贡献者 **Telegram** 账号；初始恶意载体为伪装成“安全审计”文件的 **ZIP 压缩包**（内含针对桌面端多签签名环境的定制化木马）；受影响签名工具链涵盖 **Safe**、**MetaMask**、**Tenderly** 等桌面界面与 **硬件钱包（Hardware Wallets）**；涉及恶意 `transferOwnership()` 权限移交载荷（原档案记载）及无限额代币授权（Unlimited Allowance）滥用；另注后续 DAO 社区赔付投票中的降级登记地址 `0x19508555Bbe5C8Ca65eDd38474946D36c1041AdF`（非攻击者地址）
 
-## 2. 端侧交互行为链（4 阶段）
-1. 入侵 3 名长期受信任的核心开发者主力终端植入高级木马 → 2. 在常规多签运维时，于前端软件到硬件钱包通信层静默替换待签交易数据，而屏幕仍显示合法交易 → 3. 伪造常规交易失败报错反复要求重签，凑齐恶意 `transferOwnership()` 多签阈值 → 4. 接管核心借贷合约抽干约 5,000 万美元存款。
+---
 
-## 3. 权威披露原话与诱骗信号
-> Basically, they intercepted the request from the software to the hardware wallet and swapped out the data that was to be signed
+### 攻击链路完整还原（按阶段融合：行为序列 × 真实诱骗原话 × 对应实景截图）
 
-## 4. 3B Agent 端侧防御与检测要点
-核心协议多签治理须采用专用隔离离线签名机与支持完整明文解析（Clear Signing）的硬件钱包，并配置链上时间锁（Timelock）留出异常拦截窗口。
+#### 阶段 1：劫持可信前成员 Telegram 账号并投递伪装审计文件
 
-## 5. 权威一手信源
-- [Radiant Capital DAO: Community Remediation Plan](https://medium.com/@RadiantCapital/radiant-capital-dao-community-remediation-plan-196c8366b4da)
-- [OAPEN: Decentralised Digital Security (citing Radiant Post-Mortem)](https://library.oapen.org/bitstream/handle/20.500.12657/115210/9781526187109.pdf?sequence=1&isAllowed=y)
+* **行为序列与强迫交互**：
+  1. 据 Radiant Capital 官方公告与 Mandiant 调查披露，朝鲜（DPRK）关联威胁行为体针对本案开展了长达数月的国家级策划与资源投入。
+  2. 攻击者首先劫持了一名受信任的已退休 Radiant DAO 贡献者的 Telegram 账号，利用熟人信任背书降低核心开发团队的警惕性。
+  3. 攻击者通过该账号向核心开发者（原档案记述波及 3 名资深核心开发者主力终端）发送一个 ZIP 压缩包，将其伪装为安全审计资料，实则内部隐藏了专门定制的恶意软件；开发者下载并打开文件后终端即遭入侵。
+* **真实诱骗原话 / 界面文案**：
+
+> **【原文转述话术】**
+> * 攻击者劫持一名受信任的已退休 DAO 贡献者 Telegram 账号，向核心开发团队发送内含隐藏恶意软件的 ZIP 压缩包，并将其伪装为“安全审计（security audit）”文件。
+
+#### 阶段 2：潜伏观测多签运维并在桌面 UI 维持合法交易假象
+
+* **行为序列与强迫交互**：
+  1. 恶意软件驻留开发者终端后，针对多签治理流程实现高度隐蔽的界面欺骗：当核心开发者进行常规协议运维、准备多签交易时，在 Safe、MetaMask、Tenderly 以及其他桌面工具界面上展示的均为正常、合法的待签交易内容。
+  2. 官方复盘明确指出，即便开发者在电脑端对交易数据进行彻底核查，也无法发现任何被篡改的迹象（事后 Radiant 被迫推行严禁下载任何文件的“no files”策略）。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体界面弹窗或报错文字（原档案提及攻击者同时伪造常规交易报错以反复诱导重签）。
+
+#### 阶段 3：拦截软硬件通信替换待签载荷并诱骗硬件钱包盲签
+
+* **行为序列与强迫交互**：
+  1. 当签名请求从电脑端软件下发至硬件钱包（Hardware Wallet）的瞬间，木马直接在硬件钱包通信链路层拦截并调包了待签交易数据，导致硬件钱包实际接收并签署的交易与 Safe、MetaMask 等桌面界面所显示的完全不同。
+  2. 检测该篡改要求签名者在硬件钱包上解码核对原始调用数据（raw call data），而传统硬件钱包的屏幕与交互设计并不便于完整呈现原始调用数据；该手法随后在 2025 年 2 月 Bybit 14 亿美元失窃案与 WazirX 事件中被安全界指认为同类硬件钱包前端欺骗向量。
+  3. 攻击者通过反复诱导多签人员签署遭掉包的恶意载荷（原档案记述借伪造交易失败报错凑齐恶意 `transferOwnership()` 签名阈值），最终夺取核心借贷合约控制权。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体界面话术。
+
+#### 阶段 4：接管借贷合约抽干资金并二次划转无限授权钱包
+
+* **行为序列与强迫交互**：
+  1. 2024 年 10 月 16 日，攻击者利用已劫持的协议权限，直接抽干了 Radiant Capital 在 Arbitrum 与 BNB Chain 上核心借贷市场的用户存款（约 5,000 万美元，涵盖 WBTC、WETH、USDC、WBNB、ARB 等蓝筹资产及 Radpie、RIZ Vaults 存款）。
+  2. 随后，攻击者利用被劫持的 Radiant 借贷合约仍持有大量普通用户事先授予的“无限额代币授权（open-ended unlimited token approvals）”，绕过用户终端直接从这些钱包中持续划走资产（影响范围跨越 2024 Q4 与 2025 Q1）。
+  3. 盗得资产转移至攻击者控制的以太坊主网钱包；ZeroShadow 与美国及全球执法机构随后持续追踪资产流向，Radiant DAO 于 2025 年至 2026 年初通过 RFP-47 至 RFP-107 开展分批社区赔付工作。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
+
+---
+
+### 来源清单（权威网页 + 真实样本归档）
+
+* **权威网页报告**：
+  * [Radiant Capital DAO: Community Remediation Plan](https://medium.com/@RadiantCapital/radiant-capital-dao-community-remediation-plan-196c8366b4da)
+  * [OAPEN: Decentralised Digital Security (citing Radiant Post-Mortem)](https://library.oapen.org/bitstream/handle/20.500.12657/115210/9781526187109.pdf?sequence=1&isAllowed=y)

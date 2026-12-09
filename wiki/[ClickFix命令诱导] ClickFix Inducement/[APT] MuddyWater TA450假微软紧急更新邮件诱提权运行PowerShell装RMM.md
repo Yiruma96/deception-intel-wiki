@@ -1,35 +1,52 @@
----
-title: "[APT] MuddyWater TA450假微软紧急更新邮件诱提权运行PowerShell装RMM"
-schema_version: "2.3"
-entry_type: "APT"
-hop: "Hop-51A"
-category: "[ClickFix命令诱导] ClickFix Inducement"
-is_apt: true
-region: "中东/39+政企"
-date: "2024-11"
-ui_self_check: "受害者在仿冒微软邮件中，被“紧急安全更新”话术诱导以管理员权限打开 PowerShell 复制执行命令安装 Level RMM。"
-tags:
-  - "Hop-51A"
-  - "APT"
-  - "UI诱骗合标"
----
-
 # [APT] MuddyWater TA450假微软紧急更新邮件诱提权运行PowerShell装RMM
 
-## 0. §四.4 界面诱骗一句话自检
-> 受害者在仿冒微软邮件中，被“紧急安全更新”话术诱导以管理员权限打开 PowerShell 复制执行命令安装 Level RMM。
+* **攻击类型**：国家级 APT ClickFix 鱼叉邮件诱导 · 伪冒微软安全更新通告引导提权执行命令并滥用合法 RMM 远控工具
+* **活跃时间与地区**：2024 年 11 月 13–14 日集中投递（以色列国家网络局 INCD 于 2024 年 11 月 15 日披露） · 中东地区为主并波及全球（重点面向阿联酋与沙特阿拉伯，突破该团伙以往聚焦以色列的常规目标范围） · 定量指标：至少向 **39** 家机构投递诱饵邮件，受波及行业以金融与政府机构最为集中。
+* **涉事软件与样本**：
+  * **归因团伙**：**TA450**（伊朗国家背景威胁行为体，业界亦称 **MuddyWater**、**Mango Sandstorm**）
+  * **伪装身份与钓鱼基础设施**：伪冒微软官方安全更新；发件邮箱 `support@microsoftonlines[.]com`，仿冒域名 `microsoftonlines[.]com`
+  * **滥用合法远控工具（RMM）**：**Level**（Proofpoint 首次在 TA450 行动中观测到该工具；该团伙此前习惯使用 Atera、PDQ Connect、ScreenConnect 与 SimpleHelp）
 
-## 1. 事件摘要与核心载体
-Proofpoint 披露伊朗国家背景组织 MuddyWater（TA450）于 2024 年 11 月向中东金融与政务等 39 余家机构投递 ClickFix 邮件，诱骗员工先以管理员打开 PowerShell 再复制粘贴邮件正文命令安装合法 Level 远控。
+---
 
-## 2. 端侧交互行为链（4 阶段）
-1. 收到高仿微软安全通告或紧急更新邮件 → 2. 按邮件图文指引以管理员权限启动 PowerShell → 3. 复制粘贴邮件内嵌单行安装命令 → 4. 静默部署合法 Level RMM 客户端接管终端。
+### 攻击链路完整还原（按阶段融合：行为序列 × 真实诱骗原话 × 对应实景截图）
 
-## 3. 权威披露原话与界面诱骗信号
-> persuading the target to first run PowerShell with administrator privileges, then copy and run a command contained in the email body
+#### 阶段 1：仿冒微软投递紧急安全更新鱼叉邮件
 
-## 4. 3B Agent 端侧防御与检测要点
-3B Agent 识别邮件/网页引导“管理员运行 PowerShell 粘贴命令”的 APT ClickFix 变体并阻断未审批 RMM 安装。
+* **行为序列与强迫交互**：
+  1. 2024 年 11 月 13 日至 14 日，TA450 利用自控钓鱼域 `microsoftonlines[.]com` 下的邮箱 `support@microsoftonlines[.]com`，向中东（重点位于阿联酋与沙特阿拉伯）及全球至少 39 家金融、政府等机构发送全英文鱼叉邮件。
+  2. 邮件整体伪装成微软官方安全更新通告，借助「紧急安全更新」「需立即处理漏洞」的权威与紧迫语境迫使收件人配合操作，绕开传统携带恶意附件或外链点击的邮件拦截策略。
+* **真实诱骗原话 / 界面文案**：
 
-## 5. 权威一手信源
-- [Proofpoint: State-Sponsored Actors Try ClickFix (MuddyWater)](https://www.proofpoint.com/us/blog/threat-insight/around-world-90-days-state-sponsored-actors-try-clickfix)
+> **【钓鱼邮件主题原话（Proofpoint 披露）】**
+> * `"Urgent Security Update Required – Immediate Action Needed"`（英语：“需要紧急安全更新——需立即采取行动”）
+
+#### 阶段 2：诱导目标以管理员权限启动 PowerShell
+
+* **行为序列与强迫交互**：
+  1. 与传统仅诱导普通 `Win+R` 运行命令的犯罪团伙 ClickFix 变体不同，TA450 在邮件正文中明确指示目标先行以**管理员权限（Administrator privileges）**手动打开本地 PowerShell 控制台，为后续静默部署持久化管理客户端提前获取系统高权限上下文。
+* **真实诱骗原话 / 界面文案**：
+
+> **【原文转述话术（Proofpoint 披露）】**
+> * 邮件冒充微软安全更新通告，以修补系统安全漏洞为名说服目标执行系列操作步骤，要求受害者首先以管理员权限启动 PowerShell（原文描述为说服目标先提权运行 PowerShell，随后复制并执行邮件正文内的命令）。
+
+#### 阶段 3：复制并执行邮件正文内嵌命令
+
+* **行为序列与强迫交互**：
+  1. 目标完成提权终端准备后，按邮件内嵌的操作步骤复制正文给出的命令，并粘贴至已打开的管理员级 PowerShell 窗口回车执行。
+  2. 整套交互将载荷投递拆解为“邮件纯文本指令 + 受害者自主复制提权执行”，使恶意指令无需经由邮件附件或浏览器文件下载器落盘。
+* **真实诱骗原话 / 界面文案**：原文未披露邮件正文待复制命令及配套操作引导的逐字原文（仅确认命令直接嵌入在邮件正文修复步骤中）。
+
+#### 阶段 4：静默部署合法 Level RMM 并实施间谍窃密
+
+* **行为序列与强迫交互**：
+  1. 管理员权限 PowerShell 命令运行后，在受害主机静默拉取并安装商业化合法远程监控与管理软件 **Level**（11 月 15 日以色列国家网络局 INCD 率先披露该载荷）。
+  2. 依托合法签名软件的白名单特性规避终端杀毒软件告警后，TA450 操作员直接通过 Level RMM 接管终端控制权，持续开展系统侦察与敏感数据窃密外传。截至 2025 年 4 月 Proofpoint 报告发布时，暂未再次观测到 TA450 复用 ClickFix 投递手段，其后续行动已回归常规 RMM 鱼叉投递模式。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
+
+---
+
+### 来源清单（权威网页 + 真实样本归档）
+
+* **权威网页报告**：
+  * [Proofpoint: State-Sponsored Actors Try ClickFix (MuddyWater)](https://www.proofpoint.com/us/blog/threat-insight/around-world-90-days-state-sponsored-actors-try-clickfix)

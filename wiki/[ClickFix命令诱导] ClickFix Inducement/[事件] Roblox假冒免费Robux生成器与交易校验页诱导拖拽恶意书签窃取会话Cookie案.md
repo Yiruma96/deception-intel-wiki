@@ -1,31 +1,64 @@
+# [事件] Roblox 假冒免费 Robux 生成器与交易校验页诱导拖拽恶意书签窃取会话 Cookie 案
+
+* **攻击类型**：游戏虚拟货币与道具交易场景下的剪贴板/地址栏 JavaScript URL 注入、恶意书签（Bookmarklet）诱导执行、开发者 API 表单滥用及 HAR 会话文件诱骗窃取账号
+* **活跃时间与地区**：2023 年 11 月 2 日 Cisco Talos 专题披露（Roblox 官方支持文档持续预警） · 全球范围（重点针对 Roblox 庞大的青少年玩家群体，报告指出该平台 6500 万用户中近半数在 13 岁以下，部分限量虚拟饰品价值高达数万美元）
+* **涉事软件与样本**：
+  * **受仿冒/滥用平台与功能**：`Roblox` 游戏平台、游戏内“体验”（Experiences）、平台内置交易系统（Trading System）及 Roblox 官方开发者 API 文档测试表单（`"Try it out"`）
+  * **涉案恶意载体与技术手法**：含 `javascript:` 恶意代码的可点击/可拖拽书签（Bookmarklet）、假冒免费 Robux 钓鱼网站与恶意游戏内表单、浏览器开发者工具导出的网络请求 `.har` 文件、伪装开发辅助工具的恶意软件与浏览器扩展
+  * **窃取目标**：受害者账号登录凭据、平台会话 ID / 会话 Cookie、账号内 Robux 虚拟货币及限量版高价值虚拟饰品
+
 ---
-title: "[事件] Roblox假冒免费Robux生成器与交易校验页诱导拖拽恶意书签窃取会话Cookie案"
-schema_version: "2.3"
-entry_type: "事件"
-category: "[ClickFix命令诱导] ClickFix Inducement"
-region: "全球"
-date: "2023-11"
-hop: "Hop-70B"
-ui_self_check: "受害者在伪造的免费Robux申领或饰品交易核验网页上，被将验证按钮拖入浏览器书签栏并在官网点击完成角色核验的话术诱导，触发恶意JavaScript脚本读取ROBLOSECURITY会话凭证导致限量饰品被洗劫。"
+
+### 攻击链路完整还原（按阶段融合：行为序列 × 真实诱骗原话 × 对应实景截图）
+
+#### 阶段 1：以免费 Robux、头像开发合作或高回报道具交易为饵接触受害者
+
+* **行为序列与强迫交互**：
+  1. 攻击者（在 Roblox 玩家社区中被称为“beamers”）通过 Roblox 游戏内聊天频道、Discord 骗子频道、YouTube 视频或玩家论坛寻找目标（尤其针对防范意识较弱的未成年玩家）。
+  2. 常见引流借口包括四类：
+     * **免费 Robux 诱饵**：发送带有 Roblox 主题图片的钓鱼网站链接，或诱使玩家进入诈骗者自建的恶意“体验（Experience）”，承诺发放免费 Robux 或订阅会员。
+     * **开发合作/免费 3D 头像（GFX）诱饵**：谎称正在开发新游戏体验想使用受害者角色形象，或声称自己在学习制作 3D 写实头像（GFX）需要找人免费练手。
+     * **高溢价道具交易诱饵**：主动向目标提出明显对受害者极其有利的“好到不真实”的道具交易方案。
+     * **双边捆绑交易（Double trade）诱饵**：同时发起两笔交易（一笔对骗子有利，一笔对受害者极其有利），并设定“必须同时接受两笔或同时拒绝”的条件。
+* **真实诱骗原话 / 界面文案**：
+
+> **【原文转述话术】**
+> * 免费货币类：通过游戏内聊天或外部通讯软件告知受害者可领取免费 Robux；
+> * 合作/GFX 制作类：假称正在开发 Roblox 体验需要自动获取受害者角色形象信息，或以学习制作 3D GFX 头像为由主动提出免费为受害者制作；
+> * 道具交易核验类：提出极具诱惑力的交易条件后，声称在继续交易前需要先检查并确认受害者的道具并非赃物（not been stolen）。
+
+#### 阶段 2：诱导访问钓鱼表单、恶意书签页或官方 API 文档页面
+
+* **行为序列与强迫交互**：
+  1. **钓鱼/体验内表单路线**：引导受害者打开仿冒网页或进入恶意体验内的弹窗表单，要求填写 Roblox 账号密码以“发放 Robux”。
+  2. **JavaScript URL / 恶意书签（Bookmarklet）路线**：要求受害者复制一段包含恶意 JavaScript 代码的链接，或指示受害者将网页上的特定按钮**拖放至浏览器书签栏（drag and drop the bookmark into the bookmarks bar）**。
+  3. **官方 API 表单路线**：发送一个真实属于 Roblox 官方域名的开发者 API 文档测试页面链接及特定交易 ID，声称需要在该页面核验道具安全性。
+  4. **HAR 文件导出路线**：向受害者发送视频或图文教程，谎称开发头像需要一个导出文件，一步步指导受害者打开浏览器开发者工具（Developer Tools）记录网络请求。
+* **真实诱骗原话 / 界面文案**：原文未披露诱骗页面或教程的逐字全文，仅转述攻击者要求受害者打开指定网页、将书签拖入书签栏、访问官方 API 页面或按照教程打开浏览器开发者工具。
+
+#### 阶段 3：在已登录官网上下文中强迫点击/复制粘贴/提交或导出凭据
+
+* **行为序列与强迫交互**：
+  1. **JavaScript 地址栏与书签点击**：受害者按要求将含 JavaScript 的链接粘贴进浏览器地址栏回车，或在已登录 Roblox 官网的标签页中点击刚拖入书签栏的恶意书签，使恶意脚本直接在官方域会话上下文中执行。
+  2. **官方 API 表单提交**：在受害者填写与攻击者同步创建的交易 ID 时，攻击者引导其点击官方 API 测试页上的 `"Try it out"` 按钮——该操作在官方接口下实际等同于直接接受一笔将受害者全部物品转移给攻击者的交易请求。
+  3. **HAR 文件与恶意扩展路线**：受害者按教程在开发者工具中将网络请求保存为 `.har` 文件并发送给攻击者；或按“免费领取 Robux / 协助开发”要求安装恶意软件或浏览器扩展。
+  4. **双边交易偷梁换柱**：双方聊天期间，攻击者暗中从自己账号转出部分 Robux；当受害者同时确认两笔交易时，对受害者有利的那笔因攻击者余额不足失败，仅对骗子有利的那笔成功成交。
+* **真实诱骗原话 / 界面文案**：
+
+> **【官方 API 文档页面交互按钮原文】**
+> * `"Try it out"`（试一试——攻击者诱导受害者在输入伪装成“道具安全校验 ID”的交易 ID 后点击该按钮）
+
+#### 阶段 4：窃取会话 ID / Cookie 绕过登录洗劫 Robux 与限量饰品
+
+* **行为序列与强迫交互**：
+  1. 恶意 JavaScript 书签/地址栏代码、`.har` 网络日志以及伪装软件/扩展均旨在窃取受害者当前已登录状态的会话 ID（Session ID / 会话凭证）。
+  2. 攻击者拿到账号密码或会话 ID 后，直接以受害者身份登录 Roblox 平台，无需再次触发常规凭据验证即可将账号内所有 Robux 及高价值限量虚拟饰品全部转移至攻击者控制账号。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
+
 ---
 
-# [事件] Roblox假冒免费Robux生成器与交易校验页诱导拖拽恶意书签窃取会话Cookie案
+### 来源清单（权威网页 + 真实样本归档）
 
-## 0. §四.4 界面诱骗一句话自检
-> 受害者在伪造的免费Robux申领或饰品交易核验网页上，被将验证按钮拖入浏览器书签栏并在官网点击完成角色核验的话术诱导，触发恶意JavaScript脚本读取ROBLOSECURITY会话凭证导致限量饰品被洗劫。
-
-## 1. 事件摘要与核心载体
-Cisco Talos披露针对Roblox玩家的Beaming盗号骗局，攻击者搭建免费Robux生成器或饰品核验页面，通过动画指引玩家将内嵌恶意JS代码的Bookmarklet按钮拖至浏览器书签栏并在已登录官网点击，直接窃取会话Cookie绕过2FA洗劫资产。
-
-## 2. 端侧交互行为链（4 阶段）
-1. 以免费领取Robux或高价饰品交易核验为饵引导玩家访问诱导网页 → 2. 网页展示交互动画指导玩家将伪装验证按钮拖至浏览器书签栏 → 3. 玩家切换到已登录的Roblox官网页面并点击该恶意书签 → 4. 书签内JavaScript脚本提取会话Cookie外传并绕过二次验证转空饰品
-
-## 3. 权威披露原话与界面诱骗信号
-> the victim is asked to drag and drop the bookmark into the bookmarks bar and then click on it. The bookmark contains JavaScript code that steals the victim's session ID.
-
-## 4. 3B Agent 端侧防御与检测要点
-敏感会话Cookie应绑定设备硬件令牌与HttpOnly属性，端侧浏览器组件监控诱导拖拽javascript伪协议书签及导出HAR日志的交互行为。
-
-## 5. 权威一手信源
-- [Attackers use JavaScript URLs, API forms and more to scam users in popular online game Roblox - Cisco Talos](https://blog.talosintelligence.com/roblox-scam-overview/)
-- [Free Robux or Subscription Generators - Roblox Support](https://en.help.roblox.com/hc/en-us/articles/204262550-Free-Robux-or-Subscription-Generators)
+* **权威网页报告**：
+  * [Attackers use JavaScript URLs, API forms and more to scam users in popular online game Roblox - Cisco Talos](https://blog.talosintelligence.com/roblox-scam-overview)
+  * [Free Robux or Subscription Generators - Roblox Support](https://en.help.roblox.com/hc/en-us/articles/204262550-Free-Robux-or-Subscription-Generators)

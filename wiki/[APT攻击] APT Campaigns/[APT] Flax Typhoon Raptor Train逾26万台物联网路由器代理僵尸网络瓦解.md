@@ -1,32 +1,67 @@
----
-title: "[APT] Flax Typhoon Raptor Train逾26万台物联网路由器代理僵尸网络瓦解"
-schema_version: "2.3"
-entry_type: "APT"
-hop: "Hop-38B"
-category: "[APT攻击] APT Campaigns"
-is_apt: true
-region: "美国/全球IoT"
-date: "2024-09"
-tactics: ["Resource Development", "Command and Control"]
-tags:
-  - "Hop-38B"
-  - "APT"
----
-
 # [APT] Flax Typhoon Raptor Train逾26万台物联网路由器代理僵尸网络瓦解
 
-## 1. 事件摘要与核心载体
-FBI、NSA 等机构于 2024 年 9 月联合披露并瓦解 Flax Typhoon 运营的 Raptor Train 僵尸网络（截至 2024 年 6 月受控节点超 26 万台 SOHO 路由器、防火墙与 NAS），通过多层物联网代理隐匿真实来源以掩护定向入侵与 DDoS 攻击。
+* **攻击类型**：APT 基础设施运营与边界代理劫持（公网漏洞自动化收编 SOHO/IoT 节点 + 多层级住宅代理隐匿 + 鱼叉钓鱼与漏洞扫描协同渗透）
+* **活跃时间与地区**：2021 年中持续活跃至 2024 年 9 月（2024 年 9 月 18 日 FBI/CNMF/NSA 联合披露并获法院授权阻断僵尸网络；2026 年 10 月 8 日美国司法部与 FBI 进一步查封配套扫描及鱼叉工具域名） · 北美、欧洲、亚洲、非洲、大洋洲及南美洲（截至 2024 年 6 月在线受控节点逾 26 万台，其中美国 126,000 台/47.9%、越南 21,100 台/8.0%、德国 18,900 台/7.2%、罗马尼亚 9,600 台/3.7%、中国香港 9,400 台/3.6%、加拿大 9,200 台/3.5%、南非 9,000 台/3.4%、英国 8,500 台/3.2%；管理库累计记录受控设备逾 120 万条，含逾 385,000 台美国受害设备）
+* **涉事软件与样本**：
+  * **关联实体与别名**：Integrity Technology Group（永信至诚关联实体，使用中国联通北京省级网络 IP 段管控基础设施），FBI 关联活动指向 `Flax Typhoon`、`Red Juliett` 与 `Ethereal Panda`
+  * **受控设备类型与架构**：SOHO 路由器、防火墙、网络附加存储（NAS）、网络摄像头、DVR 与 IP 摄像机（覆盖至少 50 种 Linux 系统、内核 2.6 至 5.4；按架构分布：x86 占 89.2%/236,000 台、MIPS 占 8.1%/21,400 台、ARM 占 1.5%/3,900 台、x86_64 占 0.7%/1,900 台、MIPSEL 占 0.5%/1,400 台）
+  * **恶意家族与配套平台**：定制化 `Mirai` 变种僵尸载荷、`Sparrow` 僵尸网络管控平台（含 `vulnerability arsenal` 子组件）、漏洞扫描工具 `Microscan`、鱼叉钓鱼载荷投递工具 `FishHub`
+  * **C2 与被查封域名**：`w8510.com` 旗下逾 80 个子域名（如 `acqv.w8510.com`、`aewreiuicajo.w8510.com`、`cansqra.w8510.com`、`testate.w8510.com` 等）；`Microscan` 访问域名 `c0cc[.]cc`；`FishHub` 仿冒/投递域名 `98aicai[.]com`、`98aicode[.]com`、`outlook3650[.]com`、`youtubecard[.]com`、`linkedinns[.]net`
 
-## 2. 端侧交互行为链（4 阶段）
-1. 自动化扫描暴露在公网的消费级路由器、NAS 与物联网设备 → 2. 利用已知漏洞或弱口令植入 Mirai 变种僵尸载荷 → 3. 将 26 万余台受控设备编入多层级住宅代理网络 → 4. 借受控节点掩护身份针对关键目标网络开展渗透或拒绝服务攻击。
+---
 
-## 3. 权威披露原话与诱骗信号
-> As of June 2024, the botnet consisted of over 260,000 devices.
+### 攻击链路完整还原（按阶段融合：行为序列 × 真实诱骗原话 × 对应实景截图）
 
-## 4. 3B Agent 端侧防御与检测要点
-及时淘汰已停止安全维护的消费级路由器与 IoT 设备，禁用公网远程管理端口并强制修改默认口令。
+#### 阶段 1：公网资产自动化扫描与已知漏洞收编
 
-## 5. 权威一手信源
-- [FBI/NSA Joint Advisory JCSA-20240918-001: Raptor Train Botnet (PDF)](https://media.defense.gov/2024/Sep/18/2003547016/-1/-1/0/CSA-PRC-LINKED-ACTORS-BOTNET.PDF)
-- [U.S. DOJ Press Release: Seizure of Scanning & Spear-Phishing Tools](https://www.justice.gov/opa/pr/justice-department-and-fbi-seize-vulnerability-scanning-and-spear-phishing-tools-operated)
+* **行为序列与强迫交互**：
+  1. 自 2021 年中起，攻击者通过自动化扫描器与 `Sparrow` 管理平台持续探测暴露于互联网的消费级 SOHO 路由器、防火墙、NAS 设备及网络摄像头（涵盖 2016 年起已停止维护的旧设备与仍在厂商支持周期内的现役设备）。
+  2. 系统利用大量已公开的高危远程命令执行、命令注入、认证绕过及路径遍历漏洞（联合公告附录 B 披露涵盖 ServiceNow、PHP-CGI、Zyxel NAS/防火墙、Fortinet FortiOS/FortiProxy、QNAP、Cisco RV 系列、MikroTik RouterOS、D-Link、NETGEAR、Hikvision、Confluence 等数十项已知 CVE）对目标设备实施初始攻陷。
+  3. 2026 年 10 月司法部进一步披露，攻击者还运行名为 `Microscan` 的漏洞扫描工具（通过被查封域名 `c0cc[.]cc` 访问），借助上述僵尸网络及自有节点对南卡罗来纳州电力企业、跨国 NGO、日本及波兰机场、台湾天然气与电力关键基础设施企业及高校开展漏洞侦察。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段针对终端交互人员的诱骗话术（该阶段主要针对公网暴露设备实施自动化漏洞收编）。
+
+#### 阶段 2：Mirai 定制载荷植入与 TLS 隐蔽回连
+
+* **行为序列与强迫交互**：
+  1. 设备被攻陷后，从远程服务器拉取并执行定制化 `Mirai` 家族恶意载荷；部分载荷采用执行后自删除（self-deleting）机制驻留内存以规避磁盘取证检测。
+  2. 恶意进程在受控设备上建立基于 TLS 443 端口的加密通道回连 `w8510.com` 子域名 C2 节点（截至 2024 年 9 月已识别逾 80 个活跃子域名）。
+  3. 载荷同时采集设备操作系统版本、处理器架构、内存容量及网络带宽信息，并主动向 `c.speedtest.net` 发起请求以测算上行网络条件，回传至 C2 编目入库。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
+
+#### 阶段 3：多层级僵尸网络编组与 Sparrow 集中调度
+
+* **行为序列与强迫交互**：
+  1. 上游管理服务器通过 TCP 34125 端口统一管控各层 `w8510.com` C2 节点，并在后台维护一台 MySQL 数据库记录受控设备状态；截至 2024 年 6 月，该库已累计存储超过 120 万条受控设备记录，在线活跃僵尸节点超过 26 万台。
+  2. 运营人员使用基于中国联通北京省级网络 IP 段登录的管理应用 `Sparrow`（源码存放于 Git 仓库）向僵尸节点下发任务，既可继续自动扫描扩展节点规模，也可调用内置的 `vulnerability arsenal` 模块穿透传统计算机网络，或发起分布式拒绝服务（DDoS）攻击。
+* **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
+
+#### 阶段 4：代理流量隐匿与 FishHub 鱼叉钓鱼协同渗透
+
+* **行为序列与强迫交互**：
+  1. 攻击者将庞大的家庭与小型办公网络受控节点作为多层住宅代理跳板，用以隐匿真实攻击来源，掩护其针对目标网络与关键基础设施的入侵及 DDoS 行动。
+  2. 配套工具 `FishHub` 进一步通过鱼叉式网络钓鱼实施漏洞利用与载荷投递（司法部查封了 `outlook3650[.]com`、`youtubecard[.]com`、`linkedinns[.]net`、`98aicai[.]com`、`98aicode[.]com` 等 5 个投递域名，其中 `outlook3650[.]com` 与 `linkedinns[.]net` 明显仿冒微软 Outlook 与领英品牌）。
+  3. 初始突破后，`FishHub` 向受害网络下载额外远程控制或文件窃取木马并回传受控服务器，已确认受害目标包括约 20 所台湾高校；2024 年 9 月与 2026 年 10 月，美方执法机构经法院授权先后瓦解该逾 20 万台规模僵尸网络并查封 `Microscan`/`FishHub` 核心域名。
+* **真实诱骗原话 / 界面文案**：
+
+> **【司法部查封的鱼叉钓鱼仿冒域名】**
+> * 仿冒常见办公与社交服务域名：`outlook3650[.]com`、`linkedinns[.]net`、`youtubecard[.]com`、`98aicai[.]com`、`98aicode[.]com`（具体邮件正文与钓鱼网页文本未在公告及新闻稿中公开披露）。
+
+---
+
+### 真实样本静态逆向与代码对抗特征
+
+* **僵尸网络分层通信与探测特征**：
+  - **终端节点 → C2 层**：受控路由器/NAS 运行定制 `Mirai` 变种（部分为自删除无文件驻留载荷），通过 **TLS 443** 端口连接 `*.w8510.com`（已观测逾 80 个子域名），并请求 `c.speedtest.net` 探测带宽性能。
+  - **C2 层 → 上游管控层**：通过 **TCP 34125** 端口对接托管 MySQL 数据库与 `Sparrow` 控制端的上游服务器；运营侧固定通过中国联通北京省级网络 IP 段接入管理面板与渗透基础设施。
+* **关联协同工具链**：
+  - `Sparrow`（含 `vulnerability arsenal` 漏洞武器库模块，面向僵尸网络任务调度与代理横向渗透）；
+  - `Microscan`（`c0cc[.]cc`，用于借用僵尸网络对电力、机场、高校等目标实施自动化漏洞扫描）；
+  - `FishHub`（配合仿冒域名开展鱼叉式钓鱼投递二阶段远控与窃密木马）。
+
+---
+
+### 来源清单（权威网页 + 真实样本归档）
+
+* **权威网页报告**：
+  * [FBI/NSA Joint Advisory JCSA-20240918-001: Raptor Train Botnet (PDF)](https://media.defense.gov/2024/Sep/18/2003547016/-1/-1/0/CSA-PRC-LINKED-ACTORS-BOTNET.PDF)
+  * [U.S. DOJ Press Release: Seizure of Scanning & Spear-Phishing Tools](https://www.justice.gov/opa/pr/justice-department-and-fbi-seize-vulnerability-scanning-and-spear-phishing-tools-operated)

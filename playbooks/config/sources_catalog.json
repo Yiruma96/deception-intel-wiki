@@ -1,0 +1,422 @@
+{
+  "updated_at": "2026-12-03",
+  "international_threat_intel": [
+    {
+      "name": "ThreatFabric",
+      "domain": "threatfabric.com",
+      "focus": [
+        "高危权限诱导",
+        "密码框诱导",
+        "金融欺诈"
+      ]
+    },
+    {
+      "name": "Cleafy Threat Intelligence",
+      "domain": "cleafy.com",
+      "focus": [
+        "高危权限诱导",
+        "密码框诱导"
+      ]
+    },
+    {
+      "name": "Sophos News",
+      "domain": "sophos.com",
+      "focus": [
+        "金融欺诈",
+        "密码框诱导"
+      ]
+    },
+    {
+      "name": "Group-IB Blog",
+      "domain": "group-ib.com",
+      "focus": [
+        "金融欺诈",
+        "高危权限诱导",
+        "密码框诱导"
+      ]
+    },
+    {
+      "name": "ESET WeLiveSecurity",
+      "domain": "welivesecurity.com",
+      "focus": [
+        "金融欺诈",
+        "高危权限诱导",
+        "密码框诱导"
+      ]
+    },
+    {
+      "name": "Zimperium zLabs",
+      "domain": "zimperium.com",
+      "focus": [
+        "金融欺诈",
+        "高危权限诱导",
+        "密码框诱导"
+      ]
+    },
+    {
+      "name": "Malwarebytes Labs",
+      "domain": "malwarebytes.com",
+      "focus": [
+        "金融欺诈",
+        "密码框诱导"
+      ]
+    },
+    {
+      "name": "Check Point Research",
+      "domain": "research.checkpoint.com",
+      "focus": [
+        "高危权限诱导",
+        "密码框诱导"
+      ]
+    },
+    {
+      "name": "Kaspersky Securelist",
+      "domain": "securelist.com",
+      "focus": [
+        "金融欺诈",
+        "密码框诱导",
+        "高危权限诱导"
+      ]
+    },
+    {
+      "name": "Palo Alto Unit 42",
+      "domain": "unit42.paloaltonetworks.com",
+      "focus": [
+        "金融欺诈",
+        "高危权限诱导"
+      ]
+    },
+    {
+      "name": "Trend Micro Research",
+      "domain": "trendmicro.com",
+      "focus": [
+        "金融欺诈",
+        "高危权限诱导"
+      ]
+    },
+    {
+      "name": "Infoblox / Netcraft",
+      "domain": "netcraft.com",
+      "focus": [
+        "金融欺诈",
+        "密码框诱导"
+      ]
+    }
+  ],
+  "domestic_threat_intel_and_cases": [
+    {
+      "name": "威胁猎人 ThreatHunter",
+      "domain": "threathunter.cn",
+      "focus": [
+        "金融欺诈",
+        "高危权限诱导"
+      ]
+    },
+    {
+      "name": "奇安信威胁情报中心",
+      "domain": "ti.qianxin.com",
+      "focus": [
+        "金融欺诈",
+        "高危权限诱导",
+        "密码框诱导"
+      ]
+    },
+    {
+      "name": "FreeBuf",
+      "domain": "freebuf.com",
+      "focus": [
+        "金融欺诈",
+        "高危权限诱导",
+        "密码框诱导"
+      ]
+    },
+    {
+      "name": "看雪学院 Kanxue",
+      "domain": "bbs.kanxue.com",
+      "focus": [
+        "金融欺诈",
+        "高危权限诱导",
+        "密码框诱导"
+      ]
+    },
+    {
+      "name": "微信公众号安全技术与反诈号",
+      "domain": "mp.weixin.qq.com",
+      "focus": [
+        "金融欺诈",
+        "高危权限诱导",
+        "密码框诱导"
+      ]
+    },
+    {
+      "name": "中国警察网 / 各地公安厅反诈专栏",
+      "domain": "cpd.com.cn",
+      "focus": [
+        "金融欺诈",
+        "高危权限诱导"
+      ]
+    },
+    {
+      "name": "央媒反诈调查（央视/新华/人民网/澎湃）",
+      "domain": "news.cctv.com",
+      "focus": [
+        "金融欺诈",
+        "高危权限诱导"
+      ]
+    }
+  ],
+  "sample_repositories": [
+    {
+      "name": "MalwareBazaar (abuse.ch)",
+      "api": "https://mb-api.abuse.ch/api/v1/",
+      "auth": "configured"
+    },
+    {
+      "name": "GitHub Reverse Engineering Repos",
+      "domain": "github.com",
+      "auth": "public"
+    }
+  ],
+  "curated_seed_urls": [
+    {
+      "url": "https://www.sophos.com/en-us/blog/fraudulent-cryptorom-trading-apps-sneak-into-apple-and-google-app-stores",
+      "track": "金融欺诈",
+      "source_type": "report",
+      "title": "Sophos: Fraudulent CryptoRom Trading Apps Sneak Into Apple and Google App Stores"
+    },
+    {
+      "url": "https://www.sophos.com/en-us/blog/fools-gold-dissecting-a-fake-gold-market-pig-butchering-scam",
+      "track": "金融欺诈",
+      "source_type": "report",
+      "title": "Sophos: Fool's Gold Dissecting a Fake Gold Market Pig Butchering Scam"
+    },
+    {
+      "url": "https://www.group-ib.com/blog/pig-butchering/",
+      "track": "金融欺诈",
+      "source_type": "report",
+      "title": "Group-IB: Unmasking Pig Butchering Investment Scam Apps (SB-INT)"
+    },
+    {
+      "url": "https://www.infoblox.com/blog/threat-intelligence/scaling-the-fraud-economy-pig-butchering-as-a-service",
+      "track": "金融欺诈",
+      "source_type": "report",
+      "title": "Infoblox: Scaling the Fraud Economy - Pig Butchering as a Service (UWORK)"
+    },
+    {
+      "url": "https://zimperium.com/blog/moneymonger-predatory-loan-scam-campaigns-move-to-flutter",
+      "track": "金融欺诈",
+      "source_type": "report",
+      "title": "Zimperium: MoneyMonger Predatory Loan Scam Campaigns Move to Flutter"
+    },
+    {
+      "url": "https://www.welivesecurity.com/en/eset-research/beware-predatory-fintech-loan-sharks-use-android-apps-reach-new-depths/",
+      "track": "金融欺诈",
+      "source_type": "report",
+      "title": "ESET: SpyLoan Predatory Fintech Loan Apps on Android"
+    },
+    {
+      "url": "https://www.malwarebytes.com/blog/news/2025/03/i-spoke-to-a-task-scammer-heres-how-it-went",
+      "track": "金融欺诈",
+      "source_type": "blog",
+      "title": "Malwarebytes: Inside a Task Scam App (38/40 Lucky Order Negative Balance)"
+    },
+    {
+      "url": "https://www.netcraft.com/blog/boxing-clever-the-million-dollar-task-scam-cluster",
+      "track": "金融欺诈",
+      "source_type": "report",
+      "title": "Netcraft: Boxing Clever - The Million-Dollar Task Scam Cluster"
+    },
+    {
+      "url": "https://news.cctv.com/2025/01/17/ARTI0ONgnvMdK9Ez9XIxFyAu250117.shtml",
+      "track": "金融欺诈",
+      "source_type": "news",
+      "title": "央视网：起底民族资产解冻类涉诈App改革邦扶"
+    },
+    {
+      "url": "https://gat.fujian.gov.cn/ztzl/fjjffpzxrx/spjq/202312/t20231220_6362145.htm",
+      "track": "金融欺诈",
+      "source_type": "news",
+      "title": "福建省公安厅：假冒华沙数字资产App投资诈骗剖析"
+    },
+    {
+      "url": "http://sh.people.com.cn/n2/2025/0917/c176738-41354914.html",
+      "track": "金融欺诈",
+      "source_type": "news",
+      "title": "人民网上海：曝光6款强邀请码门控假投研涉诈App"
+    },
+    {
+      "url": "https://www.globalantiscam.org/zh/post/shazhupan_customer_service_script",
+      "track": "金融欺诈",
+      "source_type": "blog",
+      "title": "GASO：杀猪盘App内置客服动态收款与提现阻断话术全本"
+    },
+    {
+      "url": "https://www.threatfabric.com/blogs/brokewell-new-android-malware-posing-as-google-chrome-update",
+      "track": "高危权限诱导",
+      "source_type": "report",
+      "title": "ThreatFabric: Brokewell Android Malware Posing as Google Chrome Update"
+    },
+    {
+      "url": "https://www.threatfabric.com/blogs/anatsa-banking-trojan-hits-europe-and-us",
+      "track": "高危权限诱导",
+      "source_type": "report",
+      "title": "ThreatFabric: Anatsa Dropper Bypassing Restricted Settings via Accessibility"
+    },
+    {
+      "url": "https://www.cleafy.com/cleafy-labs/toxicpanda-a-new-android-banking-trojan-emerges",
+      "track": "高危权限诱导",
+      "source_type": "report",
+      "title": "Cleafy: ToxicPanda Android Banking Trojan & On-Device Fraud via Accessibility"
+    },
+    {
+      "url": "https://www.threatfabric.com/blogs/chameleon-trojan-adapts-to-bypass-biometric-authentication",
+      "track": "高危权限诱导",
+      "source_type": "report",
+      "title": "ThreatFabric: Chameleon Trojan Bypassing Biometrics & Restricted Settings"
+    },
+    {
+      "url": "https://www.huntress.com/blog/deceptive-installers-macos-infostealers",
+      "track": "高危权限诱导",
+      "source_type": "report",
+      "title": "Huntress: Deceptive Installers Delivering macOS Infostealers"
+    },
+    {
+      "url": "https://www.eset.com/blog/en/research/be-careful-what-you-pwish-for-phishing-in-pwa-applications/",
+      "track": "密码框诱导",
+      "source_type": "report",
+      "title": "ESET: Phishing in Full-Screen PWA WebAPK Banking Applications"
+    },
+    {
+      "url": "https://www.threatfabric.com/blogs/crocodilus-new-trojan-from-the-wild",
+      "track": "密码框诱导",
+      "source_type": "report",
+      "title": "ThreatFabric: Crocodilus Trojan Seed Phrase Phishing Overlay"
+    },
+    {
+      "url": "https://www.group-ib.com/blog/godfather-trojan/",
+      "track": "密码框诱导",
+      "source_type": "report",
+      "title": "Group-IB: Godfather Android Banking Trojan Overlay Credential Phishing"
+    },
+    {
+      "url": "https://www.cleafy.com/cleafy-labs/octo2-new-banking-trojan-variant",
+      "track": "密码框诱导",
+      "source_type": "report",
+      "title": "Cleafy: Octo2 Android Banking Trojan Overlay & Screen Control"
+    },
+    {
+      "url": "https://github.com/Aathish04/RevEng-Android-Scam-App",
+      "track": "密码框诱导",
+      "source_type": "blog",
+      "title": "GitHub Reverse Engineering: lClCl-BANK.apk Fake Bank Credential & OTP Stealer"
+    },
+    {
+      "url": "https://github.com/aalmaz1/AtsermyyRE",
+      "track": "金融欺诈",
+      "source_type": "blog",
+      "title": "GitHub Reverse Engineering: com.FeiQQ.FeiQQ Fraud Investment App & TRC-20 Analysis"
+    },
+    {
+      "url": "https://www.threatfabric.com/blogs/bazuka-the-fraud-framework-that-can-do-it-all",
+      "track": "高危权限诱导",
+      "source_type": "report",
+      "title": "ThreatFabric (2026-11): Bazuka Fraud Framework (NFC Relay + Screenshot Overlay + LLM Control)"
+    },
+    {
+      "url": "https://www.threatfabric.com/blogs/hirudo-from-fake-updates-to-patched-banking-apps",
+      "track": "高危权限诱导",
+      "source_type": "report",
+      "title": "ThreatFabric (2026-10): Hirudo From Fake Updates to Patched Banking Apps"
+    },
+    {
+      "url": "https://www.threatfabric.com/blogs/from-meta-ads-to-full-device-takeover-uncovering-streamrat",
+      "track": "高危权限诱导",
+      "source_type": "report",
+      "title": "ThreatFabric (2026-09): StreamRat Accessibility + MediaProjection + Credential Overlay"
+    },
+    {
+      "url": "https://www.threatfabric.com/blogs/new-trickmo-variant-device-take-over-malware-targeting-banking-fintech-wallet-auth-app",
+      "track": "密码框诱导",
+      "source_type": "report",
+      "title": "ThreatFabric (2026-05): New TrickMo Variant Targeting Banking, Fintech & Wallet Apps"
+    },
+    {
+      "url": "https://www.cleafy.com/cleafy-labs/from-blackcat-to-panda-workshop-inside-the-evolving-c2-panel-behind-rathat",
+      "track": "高危权限诱导",
+      "source_type": "report",
+      "title": "Cleafy (2026-09): RATHat Accessibility -> Wireless Debugging ADB Shell & LLM Guidance"
+    },
+    {
+      "url": "https://www.cleafy.com/insights/mirax-android-rat-banking-trojan-residential-proxy",
+      "track": "密码框诱导",
+      "source_type": "report",
+      "title": "Cleafy (2026-06): Mirax Android RAT Dynamic HTML Credential Overlays & Lockscreen Theft"
+    },
+    {
+      "url": "https://www.cleafy.com/cleafy-labs/klopatra-exposing-a-new-android-banking-trojan-operation-with-roots-in-turkey",
+      "track": "密码框诱导",
+      "source_type": "report",
+      "title": "Cleafy (2025-09): Klopatra Android Banking Trojan Operation"
+    },
+    {
+      "url": "https://www.welivesecurity.com/en/eset-research/new-ngate-variant-hides-in-a-trojanized-nfc-payment-app/",
+      "track": "密码框诱导",
+      "source_type": "report",
+      "title": "ESET (2026-04): New NGate Variant Hides in Trojanized NFC Payment App & Steals PINs"
+    },
+    {
+      "url": "https://www.secrss.com/articles/68197?app=1",
+      "track": "金融欺诈",
+      "source_type": "report",
+      "title": "安全内参：工商银行《网络金融黑产研究报告》移动端涉诈场景统计"
+    },
+    {
+      "url": "https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html",
+      "track": "密码框诱导",
+      "source_type": "report",
+      "title": "The Hacker News (2026-11-30): Godfather Tech (教父科技) Targets 182 Banks & Alipay/WeChatPay with Overlays + Liveness Video + AI Wealth Triage"
+    },
+    {
+      "url": "http://www.news.cn/gongyi/20251015/29ed1723880d4aa4a2361ca6443c7d13/c.html",
+      "track": "高危权限诱导",
+      "source_type": "news",
+      "title": "新华网深度调查：老人们手机装的那些假App（银联会议/中银会议无障碍黑屏控屏与虚假投资）"
+    },
+    {
+      "url": "https://www.group-ib.com/blog/clicklock-stealer-macos-malware/",
+      "track": "高危权限诱导",
+      "source_type": "report",
+      "title": "Group-IB (2026-07): ClickLock Stealer macOS ClickFix & Fake Verification"
+    },
+    {
+      "url": "https://www.zscaler.com/jp/blogs/cybersecurity-best-practices/atomic-odyssey-poseidon-stealers",
+      "track": "高危权限诱导",
+      "source_type": "report",
+      "title": "Zscaler (2025-10): Distinguishing Atomic (AMOS), Odyssey, and Poseidon Stealers on macOS"
+    },
+    {
+      "url": "https://www.thepaper.cn/newsDetail_forward_32368418",
+      "track": "金融欺诈",
+      "source_type": "news",
+      "title": "澎湃新闻/威胁猎人：2025年互联网黑灰产趋势年度总结（刷单与人脸活体炫光绕过逆向）"
+    },
+    {
+      "url": "https://www.cycraft.com/en/post/toxicpanda-en-20261014",
+      "track": "高危权限诱导",
+      "source_type": "report",
+      "title": "CyCraft (2026-10): ToxicPanda 2.0 Goes Global (350 Financial Institutions + Wireless Debugging + DeviceAdmin Lock)"
+    },
+    {
+      "url": "https://www.hsbc.com.cn/content/dam/hsbc/cn/docs/customer-education/anti-telecom-fraud-brochure-2025.pdf",
+      "track": "金融欺诈",
+      "source_type": "report",
+      "title": "公安部刑侦局/国家反诈中心：《2025版防范电信网络诈骗宣传手册》(完整PDF)"
+    },
+    {
+      "url": "https://www.jswx.gov.cn/anquan/zixun/202508/t20250807_110501.shtml",
+      "track": "密码框诱导",
+      "source_type": "news",
+      "title": "江苏网信办/12321：被投诉钓鱼网站TOP10（假冒招商银行、国家人社部密码凭据钓鱼）"
+    }
+  ]
+}
