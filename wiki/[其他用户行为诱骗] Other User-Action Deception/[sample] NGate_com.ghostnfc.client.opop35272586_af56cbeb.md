@@ -56,7 +56,7 @@
 ### 来源清单（权威网页 + 真实样本归档）
 
 * **权威网页报告**：
-  * 无独立外部网页报告（本篇由原样本归档记录及本地实样静态逆向整理；所属专题关联 [NGate 与 SuperCard X 近场 NFC 贴卡中继窃 PIN 案](../%5B%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E5%AF%BC%5D%20Credential%20Phishing/Android%E4%B8%8EWeb/%5B%E4%BA%8B%E4%BB%B6%5D%20NGate%E4%B8%8ESuperCardX%E4%B8%8EWindRelay%E7%9A%84NFC%E8%B4%B4%E5%8D%A1%E4%B8%AD%E7%BB%A7%E7%AA%83PIN.md)）。
+  * 无独立外部网页报告（本篇由原样本归档记录及本地实样静态逆向整理；所属专题关联 [NGate 与 SuperCard X 近场 NFC 贴卡中继窃 PIN 案](../%5B%E9%87%91%E8%9E%8D%E6%AC%BA%E8%AF%88%5D%20Financial%20Fraud/05_NFC%E8%B4%B4%E5%8D%A1%E4%B8%AD%E7%BB%A7%E4%B8%8E%E5%8D%B3%E6%97%B6%E6%94%AF%E4%BB%98%E9%94%99%E4%BD%8D%E4%BB%A3%E4%BB%98/%E7%94%B5%E8%AF%9D%E7%9F%AD%E4%BF%A1%E4%B8%8E%E5%86%92%E5%85%85%E5%AE%98%E6%96%B9%E9%80%9A%E7%9F%A5/%5B%E4%BA%8B%E4%BB%B6%5D%20NGate%E4%B8%8ESuperCardX%E4%B8%8EWindRelay%E7%9A%84NFC%E8%B4%B4%E5%8D%A1%E4%B8%AD%E7%BB%A7%E7%AA%83PIN.md)）。
 * **真实下载样本**：
   * **来源池**：MalwareBazaar（首次发现 `2026-10-02`）
   * **SHA-256**：`af56cbeba5bb0e5b10af555f7380214d89f8f1bfcca229f2e713c7eb4a371630`
