@@ -87,7 +87,7 @@ const sensitivePatterns = [
 ### 来源清单（权威网页 + 真实样本归档）
 
 * **权威网页报告**：
-  * 无独立外部网页报告（本篇由原样本归档记录及本地实样静态逆向整理；所属专题关联 [[事件] ModStealer与PokerStealer与Activator跨形态脚本及盗版激活器窃取macOS口令与1Password钥匙串](../%5B%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E5%AF%BC%5D%20Credential%20Phishing/macOS/01_%E5%90%AF%E5%8A%A8%E5%89%8D%E7%BD%AE%E6%A8%A1%E6%80%81%E7%B4%A2%E5%AF%86%E4%B8%8E%E5%81%87%E6%8A%A5%E9%94%99%E9%80%80%E5%9C%BA/%E5%81%87%E5%86%92%E5%AE%89%E5%85%A8%E5%91%8A%E8%AD%A6%E4%B8%8E%E4%BA%BA%E6%9C%BA%E9%AA%8C%E8%AF%81%E4%BF%AE%E5%A4%8D/%5B%E4%BA%8B%E4%BB%B6%5D%20ModStealer%E4%B8%8EPokerStealer%E4%B8%8EActivator%E8%B7%A8%E5%BD%A2%E6%80%81%E8%84%9A%E6%9C%AC%E5%8F%8A%E7%9B%97%E7%89%88%E6%BF%80%E6%B4%BB%E5%99%A8%E7%AA%83%E5%8F%96macOS%E5%8F%A3%E4%BB%A4%E4%B8%8E1Password%E9%92%A5%E5%8C%99%E4%B8%B2.md)）。
+  * 无独立外部网页报告（本篇由原样本归档记录及本地实样静态逆向整理；所属专题关联 [[事件] ModStealer与PokerStealer与Activator跨形态脚本及盗版激活器窃取macOS口令与1Password钥匙串](../%5B%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E5%AF%BC%5D%20Credential%20Phishing/macOS/02_%E5%86%B7%E5%90%AF%E5%8A%A8%E5%8D%95%E6%8C%89%E9%92%AE%E9%94%81%E6%AD%BB%E4%B8%8E%E6%9C%AC%E5%9C%B0%E9%AA%8C%E5%AF%86%E5%BE%AA%E7%8E%AF/%E4%BC%AA%E9%80%A0%E7%BB%84%E4%BB%B6%E6%8D%9F%E5%9D%8F%E6%88%96%E5%AE%89%E5%85%A8%E6%9B%B4%E6%96%B0%E6%8A%A5%E9%94%99%E8%AF%9D%E6%9C%AF/%5B%E4%BA%8B%E4%BB%B6%5D%20ModStealer%E4%B8%8EPokerStealer%E4%B8%8EActivator%E8%B7%A8%E5%BD%A2%E6%80%81%E8%84%9A%E6%9C%AC%E5%8F%8A%E7%9B%97%E7%89%88%E6%BF%80%E6%B4%BB%E5%99%A8%E7%AA%83%E5%8F%96macOS%E5%8F%A3%E4%BB%A4%E4%B8%8E1Password%E9%92%A5%E5%8C%99%E4%B8%B2.md)）。
 * **真实下载样本**：
   * **来源池**：Objective-See 样本归档（`ModStealer.zip`，SHA-256：`ef519a3563b58fa2642dd7018f589d7107bbcc218221b77f4c6f50962017cf79`）
   * **核心载荷 SHA-256**：`754847071523c4ab549693e433ec7887659f3c4ed383aac0434cd45f509ad0f2`

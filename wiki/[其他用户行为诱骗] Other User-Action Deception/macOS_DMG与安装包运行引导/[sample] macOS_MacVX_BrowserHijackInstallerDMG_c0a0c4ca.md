@@ -83,7 +83,7 @@
 ### 来源清单（权威网页 + 真实样本归档）
 
 * **权威网页报告**：
-  * 本篇为基于本地持久化实样的静态逆向剖析档案（无新增外部网页报道链接；关联父事件见 [Crossrider变种伪装软件安装向导诱导macOS用户安装恶意配置描述文件强制锁定浏览器主页流量案](../../%5B%E9%AB%98%E5%8D%B1%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%5D%20Permission%20Inducement/macOS/02_%E7%B3%BB%E7%BB%9F%E9%85%8D%E7%BD%AE%E6%8F%8F%E8%BF%B0%E6%96%87%E4%BB%B6%E4%B8%8E%E6%A0%B9%E8%AF%81%E4%B9%A6%E8%AF%B1%E9%AA%97%E6%8E%88%E6%9D%83/%E7%94%9F%E4%BA%A7%E5%8A%9B%E5%B7%A5%E5%85%B7%E4%B8%8E%E7%A0%B4%E8%A7%A3%E5%AE%89%E8%A3%85%E5%99%A8/%5B%E4%BA%8B%E4%BB%B6%5D%20Crossrider%E5%8F%98%E7%A7%8D%E4%BC%AA%E8%A3%85%E8%BD%AF%E4%BB%B6%E5%AE%89%E8%A3%85%E5%90%91%E5%AF%BC%E8%AF%B1%E5%AF%BCmacOS%E7%94%A8%E6%88%B7%E5%AE%89%E8%A3%85%E6%81%B6%E6%84%8F%E9%85%8D%E7%BD%AE%E6%8F%8F%E8%BF%B0%E6%96%87%E4%BB%B6%E5%BC%BA%E5%88%B6%E9%94%81%E5%AE%9A%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%BB%E9%A1%B5%E6%B5%81%E9%87%8F%E6%A1%88.md)）。
+  * 本篇为基于本地持久化实样的静态逆向剖析档案（无新增外部网页报道链接；关联父事件见 [Crossrider变种伪装软件安装向导诱导macOS用户安装恶意配置描述文件强制锁定浏览器主页流量案](%5B%E4%BA%8B%E4%BB%B6%5D%20Crossrider%E5%8F%98%E7%A7%8D%E4%BC%AA%E8%A3%85%E8%BD%AF%E4%BB%B6%E5%AE%89%E8%A3%85%E5%90%91%E5%AF%BC%E8%AF%B1%E5%AF%BCmacOS%E7%94%A8%E6%88%B7%E5%AE%89%E8%A3%85%E6%81%B6%E6%84%8F%E9%85%8D%E7%BD%AE%E6%8F%8F%E8%BF%B0%E6%96%87%E4%BB%B6%E5%BC%BA%E5%88%B6%E9%94%81%E5%AE%9A%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%BB%E9%A1%B5%E6%B5%81%E9%87%8F%E6%A1%88.md)）。
 * **真实下载样本**：
   * 来源池：Objective-See 本地恶意样本库（`ObjectiveSee_Local`）
   * 实样 SHA-256：`c0a0c4ca87d1f6b4be7f5f549fce531fbf0df871cc9f1eb38aa12a8273ad7e81`（归档 SHA-256：`79c01de3df7cb50edf4f860da57e881ac8871dc885b87a459f031fdf6a5b0c6b`）
