@@ -1051,3 +1051,10 @@
   - Android（A1/A2/A5/A6/A7/A8）：Mirax MaaS Meta 广告+无障碍+SOCKS5/Yamux 住宅代理、Google Pixel `CVE-2023-21383` 未声明权限劫持 VPN 豁免名单、Zimperium 2026 北美 34 家族 AI 本地化覆盖层与侧载/OEM 权限累积、Ostorlab `FLAG_SECURE` 覆盖层/无障碍绕过矩阵、华为主题管理器与三星 KNOX/Galaxy Store 预装组件静默安装边界绕过、NVISO 比利时银行木马/FluBot/权限滥用体系。
   - macOS（M1/M2/M3/M4）：`CVE-2021-30808` DMG 挂载覆盖 `~/Library` 绕过 TCC、`CVE-2020-10008` 特权助手 `SMAuthorizedClients` 仿冒绕过 TCC、`CVE-2023-27951`/`CVE-2023-27943` AppleDouble `._` 逃逸 File Quarantine 绕过 Gatekeeper、Red Canary Bundle 木马化与 2026-03 ClearFake/Scarlet Goldfinch ClickFix AMOS/MacSync 激增、Sekoia ClickFix AMOS DMG 对抗、Kaspersky macOS 七层防护对抗演化。
 - **里程碑突破**：单波同时突破 **`[高危权限诱导]` 正式页面 `2,400+`**、**`[高危权限诱导]` 一手来源 `2,500+`** 与 **全库事件/APT `3,400+`** 三重里程碑。
+
+## 2026-12-11 — Hop 240A–240B (v9.7.0) 每日 RSI 权限诱导多跳测绘（第 90 波连续 100% 零重复）
+- **新增落盘**：`+12` 篇 `[事件]` 页面（Android `5` 篇 + macOS `7` 篇），全量归入 `wiki/[高危权限诱导] Permission Inducement/` 与 `corpus/manifest.json`（`track=高危权限诱导`）。
+- **核心覆盖**：
+  - Android（A1/A2/A4/A5/A7）：McAfee 印度水电缴费 WhatsApp 恐吓侧载与 4,918 条短信拦截、Cerberus MaaS 仿冒 Flash Player 无障碍与 30 家银行覆盖层、Android/LeifAccess.A 无障碍自动关闭 Play Protect 与刷评链、安卓 Chrome 网页通知权限诱导假病毒告警链、Google Project Zero 三星定制剪贴板在野三漏洞链（`CVE-2021-25337`）。
+  - macOS（M1/M3/M4/M5）：SingCERT 披露 OCO-Server Apple MDM 接口 `CVE-2026-114611` 禁用 PKCS7 校验致伪造 `.mobileconfig` 劫持设备管理、Reversec Labs AWS Client VPN 特权助手 XPC 提权（`CVE-2024-30165`）、Eclectic Light 深度系列覆盖 macOS 27.3 Golden Gate 细粒度 FDA 与弹窗疲劳、macOS 26.4 TCC Unified Log 机理、macOS Tahoe 八大受保护目录与 ACL 边界、Sequoia/Tahoe Gatekeeper 与 XProtect 绕过控制及 Quarantine/MACL/Provenance 扩展属性剥离防线。
+- **里程碑**：达成 **连续 90 波（Hop 151–240）100% 零重复** 纪录。
