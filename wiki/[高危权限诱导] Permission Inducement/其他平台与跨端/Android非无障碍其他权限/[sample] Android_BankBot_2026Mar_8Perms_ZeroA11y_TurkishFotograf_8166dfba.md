@@ -27,9 +27,9 @@
 > * 唯一按钮：`"DEVAM ET"`（中文直译：继续）
 > * 系统设置页标识：`Install unknown apps` -> `Fotoğraf 1.0` -> `"Allow from this source"`（中文直译：安装未知应用 -> Fotoğraf 1.0 -> 允许来自此来源的应用）
 
-![阶段 2 实景（本样本实拍截图）：黑底界面弹出深灰色引导框“FOTOĞRAFI GÖRMEK İÇİN DEVAM ET'E TIKLAYIN.”及粉色“DEVAM ET”按钮](../../../../assets/samples/android/8166dfba7fd0_emu_step1.png)
+![阶段 2 实景（本样本实拍截图）：黑底界面弹出深灰色引导框“FOTOĞRAFI GÖRMEK İÇİN DEVAM ET'E TIKLAYIN.”及粉色“DEVAM ET”按钮](../../../assets/samples/android/8166dfba7fd0_emu_step1.png)
 
-![阶段 2 实景（本样本实拍截图）：跳转系统“Install unknown apps”设置页诱导为“Fotoğraf 1.0”开启“Allow from this source”开关](../../../../assets/samples/android/8166dfba7fd0_emu_step2.png)
+![阶段 2 实景（本样本实拍截图）：跳转系统“Install unknown apps”设置页诱导为“Fotoğraf 1.0”开启“Allow from this source”开关](../../../assets/samples/android/8166dfba7fd0_emu_step2.png)
 
 #### 阶段 3：PackageInstaller 会话装包释放二阶段载荷
 
@@ -45,9 +45,9 @@
   2. 当检测到目标网银或金融应用切入前台时，二阶段载荷立即压栈高仿 WebView 登录表单与银行卡核验页，窃取账户凭据、银行卡号及动态验证码。
 * **真实诱骗原话 / 界面文案**：原文未披露本阶段具体覆盖层话术。
 
-![阶段 4 实景（同行为序列真机实拍参照）：二阶段银行木马侦测目标应用切前台后压栈的通用 WebView 登录覆盖层（示例如 Chameleon 同序列样本中渲染“Hey, Login Now”“Employee ID”“Next”与“Forgot password?”表单）](../../../../assets/samples/android/b8ea74902684_utg_storyboard.png)
+![阶段 4 实景（同行为序列真机实拍参照）：二阶段银行木马侦测目标应用切前台后压栈的通用 WebView 登录覆盖层（示例如 Chameleon 同序列样本中渲染“Hey, Login Now”“Employee ID”“Next”与“Forgot password?”表单）](../../../assets/samples/android/b8ea74902684_utg_storyboard.png)
 
-![阶段 4 实景（同行为序列包内提取参照）：移动网银覆盖层二阶段银行卡号核验表单（白底网页显示“Enter card details”、卡组织图标、“Card number”输入框与蓝色“Continue”按钮）](../../../../assets/samples/android/51f9c37c3eec_apk_webview_overlay.png)
+![阶段 4 实景（同行为序列包内提取参照）：移动网银覆盖层二阶段银行卡号核验表单（白底网页显示“Enter card details”、卡组织图标、“Card number”输入框与蓝色“Continue”按钮）](../../../assets/samples/android/51f9c37c3eec_apk_webview_overlay.png)
 
 ---
 

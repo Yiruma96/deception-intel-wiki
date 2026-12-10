@@ -51078,6 +51078,205 @@
       ],
       "wiki_page": "wiki/[高危权限诱导] Permission Inducement/[事件] Kaspersky macOS内置防护体系与TCC隔离Gatekeeper及凭证库典型对抗演化测绘.md",
       "hop": "Hop 239A-239B"
+    },
+    {
+      "id": "hop240_01_android",
+      "title": "A New Android Banking Trojan Masquerades as Utility and Banking Apps in India - McAfee",
+      "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/a-new-android-banking-trojan-masquerades-as-utility-and-banking-apps-in-india/",
+      "domain": "www.mcafee.com",
+      "vendor": "McAfee Mobile Research",
+      "published_date": "2024-12-12",
+      "collected_date": "2026-12-11",
+      "track": "高危权限诱导",
+      "platform": "Android",
+      "subtypes": [
+        "A4",
+        "A5",
+        "A7"
+      ],
+      "wiki_page": "wiki/[高危权限诱导] Permission Inducement/[事件] McAfee 印度水电缴费仿冒安卓银行木马WhatsApp诱骗侧载与4918条短信拦截剖析.md",
+      "hop": "Hop 240A-240B"
+    },
+    {
+      "id": "hop240_02_android",
+      "title": "The Cerberus Banking Trojan: 3 Tips to Secure Your Financial Data - McAfee",
+      "url": "https://www.mcafee.com/blogs/privacy-identity-protection/cerberus-banking-trojan/",
+      "domain": "www.mcafee.com",
+      "vendor": "McAfee",
+      "published_date": "2019-08-15",
+      "collected_date": "2026-12-11",
+      "track": "高危权限诱导",
+      "platform": "Android",
+      "subtypes": [
+        "A1",
+        "A5",
+        "A7"
+      ],
+      "wiki_page": "wiki/[高危权限诱导] Permission Inducement/[事件] McAfee Cerberus MaaS安卓木马仿冒Flash Player诱骗无障碍与30家银行覆盖层窃密.md",
+      "hop": "Hop 240A-240B"
+    },
+    {
+      "id": "hop240_03_android",
+      "title": "Android/LeifAccess.A is the Silent Fake Reviewer Trojan | McAfee Blog",
+      "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/android-leifaccess-a-is-the-silent-fake-reviewer-trojan/",
+      "domain": "www.mcafee.com",
+      "vendor": "McAfee Labs",
+      "published_date": "2020-03-03",
+      "collected_date": "2026-12-11",
+      "track": "高危权限诱导",
+      "platform": "Android",
+      "subtypes": [
+        "A1",
+        "A2"
+      ],
+      "wiki_page": "wiki/[高危权限诱导] Permission Inducement/[事件] McAfee Android LeifAccess.A滥用无障碍自动关闭Play Protect与静默刷评链.md",
+      "hop": "Hop 240A-240B"
+    },
+    {
+      "id": "hop240_04_android",
+      "title": "Why Am I Getting All These Notifications on my Phone? | McAfee Blog",
+      "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/why-am-i-getting-all-these-notifications-on-my-phone/",
+      "domain": "www.mcafee.com",
+      "vendor": "McAfee Labs",
+      "published_date": "2022-02-25",
+      "collected_date": "2026-12-11",
+      "track": "高危权限诱导",
+      "platform": "Android",
+      "subtypes": [
+        "A4",
+        "A2"
+      ],
+      "wiki_page": "wiki/[高危权限诱导] Permission Inducement/[事件] McAfee 安卓Chrome恶意网页通知权限诱导与假病毒告警重定向下载链.md",
+      "hop": "Hop 240A-240B"
+    },
+    {
+      "id": "hop240_05_android",
+      "title": "A Very Powerful Clipboard: Analysis of a Samsung in-the-wild exploit chain - Project Zero",
+      "url": "https://googleprojectzero.blogspot.com/2022/11/a-very-powerful-clipboard-samsung-in-the-wild-exploit-chain.html",
+      "domain": "googleprojectzero.blogspot.com",
+      "vendor": "Google Project Zero",
+      "published_date": "2022-11-04",
+      "collected_date": "2026-12-11",
+      "track": "高危权限诱导",
+      "platform": "Android",
+      "subtypes": [
+        "A2"
+      ],
+      "wiki_page": "wiki/[高危权限诱导] Permission Inducement/[事件] Google Project Zero 三星定制剪贴板与组件在野三漏洞链CVE-2021-25337剖析.md",
+      "hop": "Hop 240A-240B"
+    },
+    {
+      "id": "hop240_06_macos",
+      "title": "Security Bulletin 28 October 2026",
+      "url": "https://isomer-user-content.by.gov.sg/36/a813620b-efc0-45ab-a771-90edd2a22274/28_Oct_2026.pdf",
+      "domain": "isomer-user-content.by.gov.sg",
+      "vendor": "SingCERT",
+      "published_date": "2026-10-28",
+      "collected_date": "2026-12-11",
+      "track": "高危权限诱导",
+      "platform": "macOS",
+      "subtypes": [
+        "M5"
+      ],
+      "wiki_page": "wiki/[高危权限诱导] Permission Inducement/[事件] OCO-Server Apple MDM注册接口CVE-2026-114611禁用PKCS7校验致伪造mobileconfig劫持设备管理.md",
+      "hop": "Hop 240A-240B"
+    },
+    {
+      "id": "hop240_07_macos",
+      "title": "Exploiting the AWS Client VPN on macOS for Local Privilege Escalation (CVE-2024-30165)",
+      "url": "https://labs.reversec.com/posts/2024/04/exploiting-the-aws-client-vpn-on-macos-for-local-privilege-escalation-cve-2024-30165",
+      "domain": "labs.reversec.com",
+      "vendor": "Reversec Labs",
+      "published_date": "2024-04-12",
+      "collected_date": "2026-12-11",
+      "track": "高危权限诱导",
+      "platform": "macOS",
+      "subtypes": [
+        "M4"
+      ],
+      "wiki_page": "wiki/[高危权限诱导] Permission Inducement/[事件] Reversec Labs AWS Client VPN macOS特权助手XPC滥用提权CVE-2024-30165剖析.md",
+      "hop": "Hop 240A-240B"
+    },
+    {
+      "id": "hop240_08_macos",
+      "title": "Privacy protected folders in macOS 27.3 - The Eclectic Light Company",
+      "url": "https://eclecticlight.co/2026/11/18/privacy-protected-folders-in-macos-27-3/",
+      "domain": "eclecticlight.co",
+      "vendor": "The Eclectic Light Company",
+      "published_date": "2026-11-18",
+      "collected_date": "2026-12-11",
+      "track": "高危权限诱导",
+      "platform": "macOS",
+      "subtypes": [
+        "M1"
+      ],
+      "wiki_page": "wiki/[高危权限诱导] Permission Inducement/[事件] Eclectic Light macOS 27.3 Golden Gate细粒度完全磁盘访问与弹窗疲劳隐私边界演化.md",
+      "hop": "Hop 240A-240B"
+    },
+    {
+      "id": "hop240_09_macos",
+      "title": "Privacy: Files & Folders or Full Disk Access? - The Eclectic Light Company",
+      "url": "https://eclecticlight.co/2026/04/08/privacy-files-folders-or-full-disk-access/",
+      "domain": "eclecticlight.co",
+      "vendor": "The Eclectic Light Company",
+      "published_date": "2026-04-08",
+      "collected_date": "2026-12-11",
+      "track": "高危权限诱导",
+      "platform": "macOS",
+      "subtypes": [
+        "M1"
+      ],
+      "wiki_page": "wiki/[高危权限诱导] Permission Inducement/[事件] Eclectic Light macOS 26.4 Unified Log视角下文件与文件夹授权及完全磁盘访问TCC机理.md",
+      "hop": "Hop 240A-240B"
+    },
+    {
+      "id": "hop240_10_macos",
+      "title": "Explainer: Permissions, privacy and TCC - The Eclectic Light Company",
+      "url": "https://eclecticlight.co/2025/11/08/explainer-permissions-privacy-and-tcc/",
+      "domain": "eclecticlight.co",
+      "vendor": "The Eclectic Light Company",
+      "published_date": "2025-11-08",
+      "collected_date": "2026-12-11",
+      "track": "高危权限诱导",
+      "platform": "macOS",
+      "subtypes": [
+        "M1"
+      ],
+      "wiki_page": "wiki/[高危权限诱导] Permission Inducement/[事件] Eclectic Light macOS Tahoe权限体系ACL与TCC受保护目录边界解析.md",
+      "hop": "Hop 240A-240B"
+    },
+    {
+      "id": "hop240_11_macos",
+      "title": "Can you disable Gatekeeper and XProtect? - The Eclectic Light Company",
+      "url": "https://eclecticlight.co/2026/08/06/can-you-disable-gatekeeper-and-xprotect/",
+      "domain": "eclecticlight.co",
+      "vendor": "The Eclectic Light Company",
+      "published_date": "2026-08-06",
+      "collected_date": "2026-12-11",
+      "track": "高危权限诱导",
+      "platform": "macOS",
+      "subtypes": [
+        "M3"
+      ],
+      "wiki_page": "wiki/[高危权限诱导] Permission Inducement/[事件] Eclectic Light macOS Sequoia与Tahoe下Gatekeeper公证校验及XProtect绕过控制演化.md",
+      "hop": "Hop 240A-240B"
+    },
+    {
+      "id": "hop240_12_macos",
+      "title": "Quarantine, MACL and provenance: what are they up to? - The Eclectic Light Company",
+      "url": "https://eclecticlight.co/2025/12/05/quarantine-macl-and-provenance-what-are-they-up-to/",
+      "domain": "eclecticlight.co",
+      "vendor": "The Eclectic Light Company",
+      "published_date": "2025-12-05",
+      "collected_date": "2026-12-11",
+      "track": "高危权限诱导",
+      "platform": "macOS",
+      "subtypes": [
+        "M3",
+        "M1"
+      ],
+      "wiki_page": "wiki/[高危权限诱导] Permission Inducement/[事件] Eclectic Light macOS Quarantine与MACL及Provenance扩展属性隔离防线与剥离机制.md",
+      "hop": "Hop 240A-240B"
     }
   ],
   "samples": [
@@ -56936,7 +57135,7 @@
       "source_pool": "MalwareBazaar_Live_2026",
       "parent_page": "wiki/[密码框诱导] Credential Phishing/[事件] 2026巴西Itaú企业银行与S.A.C优化页借未知来源Session与单按钮向导诱开无障碍窃密案.md",
       "file_name": "[sample] Android_BankBot_2026Mar_8Perms_ZeroA11y_TurkishFotograf_8166dfba.md",
-      "note_path": "wiki/[高危权限诱导] Permission Inducement/Android/01_冷启动首屏直跳系统设置/冒充系统或官方安全组件话术/[sample] Android_BankBot_2026Mar_8Perms_ZeroA11y_TurkishFotograf_8166dfba.md",
+      "note_path": "wiki/[高危权限诱导] Permission Inducement/其他平台与跨端/Android非无障碍其他权限/[sample] Android_BankBot_2026Mar_8Perms_ZeroA11y_TurkishFotograf_8166dfba.md",
       "report_path": "corpus/samples/reports/[sample] Android_BankBot_2026Mar_8Perms_ZeroA11y_TurkishFotograf_8166dfba.md",
       "sample_on_disk": true,
       "local_sample_path": "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\8166dfba7fd0b4ad\\8166dfba7fd0b4ad44c8bc91cc0e98fa06b8912e3fca2093900eb58ba79d22d4.apk",
@@ -60645,7 +60844,7 @@
       "source_pool": "local_objective_see",
       "parent_page": "wiki/[高危权限诱导] Permission Inducement/[总览] macOS 权限与密码框诱骗全量样本行为链及鸿蒙PC复现总表.md",
       "file_name": "[sample] ElectrumStealer_IOHID_M2C-01_1c2aa370.md",
-      "note_path": "wiki/[高危权限诱导] Permission Inducement/macOS/01_冷启动首屏直跳系统设置/冒充系统或官方安全组件话术/[sample] ElectrumStealer_IOHID_M2C-01_1c2aa370.md",
+      "note_path": "wiki/[高危权限诱导] Permission Inducement/macOS/07_常规业务流按需单次引导跳设置/端内无话术或端外语音引导/[sample] ElectrumStealer_IOHID_M2C-01_1c2aa370.md",
       "report_path": "corpus/samples/reports/[sample] ElectrumStealer_IOHID_M2C-01_1c2aa370.md",
       "sample_on_disk": true,
       "local_sample_path": "c:\\\\my_huawei\\\\端安全检测智能体\\\\无障碍权限诱导攻击\\\\datasets\\\\mac\\\\malware\\\\objective_see\\\\ElectrumStealer.zip",
@@ -60902,7 +61101,7 @@
       "source_pool": "live_malwarebazaar",
       "parent_page": "wiki/[密码框诱导] Credential Phishing/[密码框诱导] Credential Phishing.md",
       "file_name": "[sample] FlutterShell_FlutterMacOS_M1B-02.md",
-      "note_path": "wiki/[密码框诱导] Credential Phishing/macOS/01_冷启动首屏弹框单次索密后退场/零系统指代中性短句或无话术裸框/[sample] FlutterShell_FlutterMacOS_M1B-02.md",
+      "note_path": "wiki/[密码框诱导] Credential Phishing/macOS/01_冷启动首屏弹框单次索密后退场/静态加密或原文未披露/[sample] FlutterShell_FlutterMacOS_M1B-02.md",
       "report_path": "corpus/samples/reports/[sample] FlutterShell_FlutterMacOS_M1B-02.md",
       "sample_on_disk": true,
       "local_sample_path": "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\objectivesee_flu\\inner_extracted\\ee86aa25_readme.txt",
@@ -62885,7 +63084,7 @@
       "source_pool": "MalwareBazaar_MacLocal",
       "parent_page": "wiki/[密码框诱导] Credential Phishing/[密码框诱导] Credential Phishing.md",
       "file_name": "[sample] macOS_AMOS_Odyssey_2025May_FileDMG_PairedBinary_15b17ef3.md",
-      "note_path": "wiki/[密码框诱导] Credential Phishing/macOS/01_冷启动首屏弹框单次索密后退场/静态加密或原文未披露/[sample] macOS_AMOS_Odyssey_2025May_FileDMG_PairedBinary_15b17ef3.md",
+      "note_path": "wiki/[密码框诱导] Credential Phishing/macOS/01_冷启动首屏弹框单次索密后退场/盗用系统图标与原生设置话术/[sample] macOS_AMOS_Odyssey_2025May_FileDMG_PairedBinary_15b17ef3.md",
       "report_path": "corpus/samples/reports/[sample] macOS_AMOS_Odyssey_2025May_FileDMG_PairedBinary_15b17ef3.md",
       "sample_on_disk": true,
       "local_sample_path": "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\15b17ef342a4f873\\15b17ef342a4f87309e096286e35409f3d1d19a745b0979b64e8a1c0d8e803d7.dmg",
@@ -63222,7 +63421,7 @@
       "source_pool": "live_malwarebazaar",
       "parent_page": "wiki/[高危权限诱导] Permission Inducement/[总览] macOS 权限与密码框诱骗全量样本行为链及鸿蒙PC复现总表.md",
       "file_name": "[sample] macOS_CGEventTap_Keylogger_M2C-02_1420302b.md",
-      "note_path": "wiki/[高危权限诱导] Permission Inducement/macOS/01_冷启动首屏直跳系统设置/冒充系统或官方安全组件话术/[sample] macOS_CGEventTap_Keylogger_M2C-02_1420302b.md",
+      "note_path": "wiki/[高危权限诱导] Permission Inducement/macOS/01_冷启动首屏直跳系统设置/静态加密或原文未披露/[sample] macOS_CGEventTap_Keylogger_M2C-02_1420302b.md",
       "report_path": "corpus/samples/reports/[sample] macOS_CGEventTap_Keylogger_M2C-02_1420302b.md",
       "sample_on_disk": true,
       "local_sample_path": "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\1420302b6b023e7a\\inner_extracted\\1420302b_1420302b6b023e7aa665bd421e6dc7808ed91f6c6689aeff35b80124fc04c10b.macho",
@@ -63687,7 +63886,7 @@
       "source_pool": "ObjectiveSee_Local",
       "parent_page": "wiki/[密码框诱导] Credential Phishing/[密码框诱导] Credential Phishing.md",
       "file_name": "[sample] macOS_KeySteal_RetypePwdXattr_410da392.md",
-      "note_path": "wiki/[密码框诱导] Credential Phishing/macOS/05_常规业务运行中按需单次弹框索密/零系统指代中性短句或无话术裸框/[事件] KeySteal伪装ChatGPT与免费签名工具诱导鉴权窃取钥匙串.md",
+      "note_path": "wiki/[密码框诱导] Credential Phishing/macOS/05_常规业务运行中按需单次弹框索密/静态加密或原文未披露/[事件] KeySteal伪装ChatGPT与免费签名工具诱导鉴权窃取钥匙串.md",
       "report_path": "corpus/samples/reports/[sample] macOS_KeySteal_RetypePwdXattr_410da392.md",
       "sample_on_disk": true,
       "local_sample_path": "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\410da3923ea30d5f\\ResignTool",
@@ -64680,7 +64879,7 @@
       "source_pool": "ObjectiveSee_Local",
       "parent_page": "wiki/[密码框诱导] Credential Phishing/[密码框诱导] Credential Phishing.md",
       "file_name": "[sample] macOS_SniperSpy_CredPromptKeylog_529a6592.md",
-      "note_path": "wiki/[密码框诱导] Credential Phishing/macOS/03_伪装双按钮但取消或输错无限重弹/零系统指代中性短句或无话术裸框/[sample] macOS_SniperSpy_CredPromptKeylog_529a6592.md",
+      "note_path": "wiki/[密码框诱导] Credential Phishing/macOS/03_伪装双按钮但取消或输错无限重弹/静态加密或原文未披露/[sample] macOS_SniperSpy_CredPromptKeylog_529a6592.md",
       "report_path": "corpus/samples/reports/[sample] macOS_SniperSpy_CredPromptKeylog_529a6592.md",
       "sample_on_disk": true,
       "local_sample_path": "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\529a659259e1a816\\SniperSpy",
@@ -65277,7 +65476,7 @@
       "source_pool": "live_malwarebazaar",
       "parent_page": "wiki/[密码框诱导] Credential Phishing/[密码框诱导] Credential Phishing.md",
       "file_name": "[sample] MacStealer_SafeguardLoader_6e4b8438.md",
-      "note_path": "wiki/[密码框诱导] Credential Phishing/macOS/01_冷启动首屏弹框单次索密后退场/静态加密或原文未披露/[sample] MacStealer_SafeguardLoader_6e4b8438.md",
+      "note_path": "wiki/[密码框诱导] Credential Phishing/macOS/01_冷启动首屏弹框单次索密后退场/盗用系统图标与原生设置话术/[sample] MacStealer_SafeguardLoader_6e4b8438.md",
       "report_path": "corpus/samples/reports/[sample] MacStealer_SafeguardLoader_6e4b8438.md",
       "sample_on_disk": true,
       "local_sample_path": "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\6e4b84389afb4683\\inner_extracted\\6e4b8438_6e4b84389afb4683e19f921ce3f54703fb6bb146fbdbffac3e398894074c0fa0.macho",
@@ -72204,7 +72403,7 @@
       "source_pool": "live_malwarebazaar",
       "parent_page": "wiki/[高危权限诱导] Permission Inducement/[事件] Anubis伪装工具应用上架商店诱开无障碍并劫持数百金融覆盖层.md",
       "file_name": "[sample] Android_202504_Anubis_TurkishCurrencyConverter_ZeroA11y_Dropper_FakeGoogleCert_7ce3d3aa.md",
-      "note_path": "wiki/[高危权限诱导] Permission Inducement/Android/01_冷启动首屏直跳系统设置/冒充系统或官方安全组件话术/[sample] Android_202504_Anubis_TurkishCurrencyConverter_ZeroA11y_Dropper_FakeGoogleCert_7ce3d3aa.md",
+      "note_path": "wiki/[高危权限诱导] Permission Inducement/其他平台与跨端/Android非无障碍其他权限/[sample] Android_202504_Anubis_TurkishCurrencyConverter_ZeroA11y_Dropper_FakeGoogleCert_7ce3d3aa.md",
       "report_path": "corpus/samples/reports/[sample] Android_202504_Anubis_TurkishCurrencyConverter_ZeroA11y_Dropper_FakeGoogleCert_7ce3d3aa.md",
       "sample_on_disk": true,
       "local_sample_path": "C:/my_huawei/端安全检测智能体/诱骗类调研wiki/corpus/samples/unpacked/7ce3d3aa76710a4d/7ce3d3aa76710a4d70d7dba0379fde70724f923e582381af4ae32365a9b9b516.apk",
@@ -79288,7 +79487,7 @@
       "source_pool": "ObjectiveSee_Local",
       "parent_page": "wiki/[密码框诱导] Credential Phishing/[密码框诱导] Credential Phishing.md",
       "file_name": "[sample] macOS_Covid_UPXFakeAppleTracker_78318061.md",
-      "note_path": "wiki/[密码框诱导] Credential Phishing/macOS/01_冷启动首屏弹框单次索密后退场/静态加密或原文未披露/[sample] macOS_Covid_UPXFakeAppleTracker_78318061.md",
+      "note_path": "wiki/[密码框诱导] Credential Phishing/macOS/01_冷启动首屏弹框单次索密后退场/盗用系统图标与原生设置话术/[sample] macOS_Covid_UPXFakeAppleTracker_78318061.md",
       "report_path": "corpus/samples/reports/[sample] macOS_Covid_UPXFakeAppleTracker_78318061.md",
       "sample_on_disk": true,
       "local_sample_path": "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\7831806172857a56\\covid",
@@ -80036,7 +80235,7 @@
       "source_pool": "ObjectiveSee_Local",
       "parent_page": "wiki/[高危权限诱导] Permission Inducement/[总览] macOS 权限与密码框诱骗全量样本行为链及鸿蒙PC复现总表.md",
       "file_name": "[sample] macOS_LazarusYort_DotHiddenFlash_ValidMacDevCert_e472ffb6.md",
-      "note_path": "wiki/[高危权限诱导] Permission Inducement/macOS/01_冷启动首屏直跳系统设置/冒充系统或官方安全组件话术/[sample] macOS_LazarusYort_DotHiddenFlash_ValidMacDevCert_e472ffb6.md",
+      "note_path": "wiki/[高危权限诱导] Permission Inducement/macOS/01_冷启动首屏直跳系统设置/静态加密或原文未披露/[sample] macOS_LazarusYort_DotHiddenFlash_ValidMacDevCert_e472ffb6.md",
       "report_path": "corpus/samples/reports/[sample] macOS_LazarusYort_DotHiddenFlash_ValidMacDevCert_e472ffb6.md",
       "sample_on_disk": true,
       "local_sample_path": "c:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\e472ffb6fb34a608\\Flash_Player",
@@ -80154,7 +80353,7 @@
       "source_pool": "MalwareBazaar_Live_2026",
       "parent_page": "wiki/[高危权限诱导] Permission Inducement/[事件] GhostClaw与MacSync滥用系统设置深链配合指引弹窗诱导开启完全磁盘访问案.md",
       "file_name": "[sample] macOS_MacSync_2026Sep_SingleBtnFDADialogLedgerTrojan_40392d80.md",
-      "note_path": "wiki/[高危权限诱导] Permission Inducement/macOS/04_常规页后强迫弹窗阻断索权/冒充系统或官方安全组件话术/[sample] macOS_MacSync_2026Sep_SingleBtnFDADialogLedgerTrojan_40392d80.md",
+      "note_path": "wiki/[高危权限诱导] Permission Inducement/macOS/01_冷启动首屏直跳系统设置/冒充系统或官方安全组件话术/[sample] macOS_MacSync_2026Sep_SingleBtnFDADialogLedgerTrojan_40392d80.md",
       "report_path": "corpus/samples/reports/[sample] macOS_MacSync_2026Sep_SingleBtnFDADialogLedgerTrojan_40392d80.md",
       "sample_on_disk": true,
       "local_sample_path": "C:\\my_huawei\\端安全检测智能体\\诱骗类调研wiki\\corpus\\samples\\unpacked\\40392d8068a37fad\\40392d8068a37fad28506ee4509f74ef9a469eb881636db68ee5de868ac48edd.applescript",

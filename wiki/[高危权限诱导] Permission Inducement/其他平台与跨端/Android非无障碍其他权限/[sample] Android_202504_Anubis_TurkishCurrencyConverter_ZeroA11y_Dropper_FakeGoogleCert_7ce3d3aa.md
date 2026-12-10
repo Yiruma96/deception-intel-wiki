@@ -22,7 +22,7 @@
   2. 当触发安装或更新流程时，诱导用户在系统设置中开启该应用的「允许安装未知应用（Allow from this source）」开关，完成二阶段核心 APK 的静默安装或动态 DEX 注入。
 * **真实诱骗原话 / 界面文案**：原文未披露本阶段具体话术。
 
-![阶段 2 实景（本机实拍 · 同序列机制参照）：两阶段释放器引导用户打开系统“Install unknown apps”并勾选“Allow from this source”开关，随后确认安装内嵌二阶段载荷并出现土耳其语“Erişilebilirlik İzni Gerekli”（需要无障碍权限）诱导界面](../../../../assets/samples/android/545fb5d571ca_utg_storyboard.png)
+![阶段 2 实景（本机实拍 · 同序列机制参照）：两阶段释放器引导用户打开系统“Install unknown apps”并勾选“Allow from this source”开关，随后确认安装内嵌二阶段载荷并出现土耳其语“Erişilebilirlik İzni Gerekli”（需要无障碍权限）诱导界面](../../../assets/samples/android/545fb5d571ca_utg_storyboard.png)
 
 #### 阶段 3：以金融安全核验为借口诱导系统级权限与无障碍接管
 
@@ -34,7 +34,7 @@
 > **【原文转述话术】**
 > * 以金融账户安全核验或系统安全防护为由，要求用户授予后台常驻及高危系统控制权限以继续使用。
 
-![阶段 3 实景（本机实拍 · 同序列机制参照）：9 步真机 UTG 授权流转，展示请求后台常驻与循环弹出“Permission required”提示框引导进入系统无障碍权限页的交互序列](../../../../assets/samples/android/21a682236b42_utg_storyboard.png)
+![阶段 3 实景（本机实拍 · 同序列机制参照）：9 步真机 UTG 授权流转，展示请求后台常驻与循环弹出“Permission required”提示框引导进入系统无障碍权限页的交互序列](../../../assets/samples/android/21a682236b42_utg_storyboard.png)
 
 #### 阶段 4：设备注册、锁屏检测与金融凭据窃取
 
