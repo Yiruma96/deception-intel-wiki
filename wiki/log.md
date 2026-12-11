@@ -1058,3 +1058,10 @@
   - Android（A1/A2/A4/A5/A7）：McAfee 印度水电缴费 WhatsApp 恐吓侧载与 4,918 条短信拦截、Cerberus MaaS 仿冒 Flash Player 无障碍与 30 家银行覆盖层、Android/LeifAccess.A 无障碍自动关闭 Play Protect 与刷评链、安卓 Chrome 网页通知权限诱导假病毒告警链、Google Project Zero 三星定制剪贴板在野三漏洞链（`CVE-2021-25337`）。
   - macOS（M1/M3/M4/M5）：SingCERT 披露 OCO-Server Apple MDM 接口 `CVE-2026-114611` 禁用 PKCS7 校验致伪造 `.mobileconfig` 劫持设备管理、Reversec Labs AWS Client VPN 特权助手 XPC 提权（`CVE-2024-30165`）、Eclectic Light 深度系列覆盖 macOS 27.3 Golden Gate 细粒度 FDA 与弹窗疲劳、macOS 26.4 TCC Unified Log 机理、macOS Tahoe 八大受保护目录与 ACL 边界、Sequoia/Tahoe Gatekeeper 与 XProtect 绕过控制及 Quarantine/MACL/Provenance 扩展属性剥离防线。
 - **里程碑**：达成 **连续 90 波（Hop 151–240）100% 零重复** 纪录。
+
+## 2026-12-12 — Hop 241A–241B (v9.7.5) 每日 RSI 权限诱导多跳测绘（第 91 波连续 100% 零重复）
+- **新增落盘**：`+10` 篇 `[事件]` 页面（Android `3` 篇 + macOS `7` 篇），全量归入 `wiki/[高危权限诱导] Permission Inducement/` 与 `corpus/manifest.json`（`track=高危权限诱导`）。
+- **核心覆盖**：
+  - macOS（M1/M2/M3/M4/M5）：Jamf Threat Labs 2026-12-08 首发披露全新 Rust 远控木马 **LawfulRAT**（伪装 TradingView `SystemInstall.app` 诱骗手动点击“仍要打开”绕过 Gatekeeper + 隐形虚拟桌面操控已登录浏览器绕过 MFA + LaunchAgent/`.zshrc`/全局 Git hooks 三重持久化）；Der Flounder 深度剖析 macOS Tahoe 26.2 PPPC 描述文件完全磁盘访问可见性演化、Sequoia `.mobileconfig` `EnableAssessment=false` 关闭 Gatekeeper 策略及 Golden Gate MDM Blueprints 单用户本地网络边界；Eclectic Light 剖析登录项/后台特权助手不透明与自恢复机制、Sequoia 屏幕录制/辅助功能/FDA 手动勾选边界及 Ventura BTM 架构。
+  - Android（A1/A2/A4/A5/A6/A7）：Lookout Q3 报告 BingoMod 覆盖层转账与 SpySolr 静默录屏监听；Dr.Web 2025 Q2/Q3 监测固件预置 `Android.Clipper.31` 篡改版 WhatsApp、木马化 Alpine Quest 间谍软件及 Banker/BankBot/SpyMax/HiddenAds 趋势。
+- **里程碑**：达成 **连续 91 波（Hop 151–241）100% 零重复** 纪录，并新增 `derflounder.wordpress.com` 独立域名进入情报源图谱。
