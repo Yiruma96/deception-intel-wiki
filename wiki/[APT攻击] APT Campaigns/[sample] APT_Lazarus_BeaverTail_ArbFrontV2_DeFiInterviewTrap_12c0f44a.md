@@ -73,7 +73,7 @@
 ### 来源清单（权威网页 + 真实样本归档）
 
 * **权威网页报告**：
-  * 原旧档案未附外部权威报告 URL（样本源自 `MalwareBazaar_MacLocal` 归档，关联父事件档案：[FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密](%5BAPT%5D%20FlexibleFerret%E4%B8%8EBeaverTail%E6%9C%9D%E9%B2%9C%E5%81%87%E9%9D%A2%E8%AF%95%E6%8A%A5%E9%94%99%E8%AF%B1%E8%A3%85macOS%E8%A7%86%E9%A2%91%E4%B8%8E%E6%9B%B4%E6%96%B0%E7%AA%83%E5%AF%86.md)）。
+  * 原旧档案未附外部权威报告 URL（样本源自 `MalwareBazaar_MacLocal` 归档，关联父事件档案：[FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密](./%5BAPT%5D%20FlexibleFerret%E4%B8%8EBeaverTail%E6%9C%9D%E9%B2%9C%E5%81%87%E9%9D%A2%E8%AF%95%E6%8A%A5%E9%94%99%E8%AF%B1%E8%A3%85macOS%E8%A7%86%E9%A2%91%E4%B8%8E%E6%9B%B4%E6%96%B0%E7%AA%83%E5%AF%86.md)）。
 * **真实下载样本**：
   * `arb_front_v2.zip`（标签：`BeaverTail, Lazarus, zip`）完整 SHA-256：`12c0f44a931b9d0d74a2892565363bedfa13bec8e48ff5cd2352dec968f407ee`
   * 内层核心窃密脚本 `arb_front_v2_done (1)/src/setupTests.js` SHA-256：`b833f40b2f3439f317cf95980b29bddd2245d2acc2d5c11e9690dd2fa4289585`

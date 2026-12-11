@@ -127,4 +127,4 @@
   * [样本 1 核验初始 C2 IOC 端点：http://67.229.35.227](http://67.229.35.227)
 * **权威网页报告与关联取证 IOC**：
 * [同形异义外部支付网关 IOC（已失效 / 报告披露硬编码网关）](https://www.0nlinepay.com)
-* 本地汇总剖析档案：[在野涉诈APK代码级逆向实证_FeiQQ与NHNCapital.md](%5B%E6%96%87%E7%8C%AE%E5%AE%9E%E8%AF%81%5D%20%E5%9C%A8%E9%87%8E%E6%B6%89%E8%AF%88APK%E4%BB%A3%E7%A0%81%E7%BA%A7%E9%80%86%E5%90%91%E5%AE%9E%E8%AF%81_FeiQQ%E4%B8%8ENHNCapital.md)（`com.capital.nhn.cap` 本机反编译目录 `C:\Users\admin\dec\com.capital.nhn.cap.*.java`，原 APK 暂未公开释放）
+* 本地汇总剖析档案：[在野涉诈APK代码级逆向实证_FeiQQ与NHNCapital.md](./%5B%E6%96%87%E7%8C%AE%E5%AE%9E%E8%AF%81%5D%20%E5%9C%A8%E9%87%8E%E6%B6%89%E8%AF%88APK%E4%BB%A3%E7%A0%81%E7%BA%A7%E9%80%86%E5%90%91%E5%AE%9E%E8%AF%81_FeiQQ%E4%B8%8ENHNCapital.md)（`com.capital.nhn.cap` 本机反编译目录 `C:\Users\admin\dec\com.capital.nhn.cap.*.java`，原 APK 暂未公开释放）

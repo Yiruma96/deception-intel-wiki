@@ -92,7 +92,7 @@
   * [Objective-See Blog (blog_0x57): DACLS Writeup（归档内 `readme.txt` 附带链接）](https://objective-see.com/blog/blog_0x57.html)
   * [VirusTotal 检测记录：TinkaOTP.dmg (`899e66ed...`)](https://www.virustotal.com/gui/file/899e66ede95686a06394f707dd09b7c29af68f95d22136f0a023bfd01390ad53/detection)
   * [VirusTotal 检测记录：SubMenu.nib (`846d8647...`)](https://www.virustotal.com/gui/file/846d8647d27a0d729df40b13a644f3bffdc95f6d0e600f2195c85628d59f1dc6/detection)
-  * 关联父事件档案：[朝鲜Lazarus与Slow Pisces跨代macOS行动（Dacls、WatchCat、GMERA、BotKing与RNStealer）](%5BAPT%5D%20%E6%9C%9D%E9%B2%9CLazarus%E4%B8%8ESlow%20Pisces%E8%B7%A8%E4%BB%A3macOS%E8%A1%8C%E5%8A%A8%EF%BC%88Dacls%E3%80%81WatchCat%E3%80%81GMERA%E3%80%81BotKing%E4%B8%8ERNStealer%EF%BC%89.md)
+  * 关联父事件档案：[朝鲜Lazarus与Slow Pisces跨代macOS行动（Dacls、WatchCat、GMERA、BotKing与RNStealer）](./%5BAPT%5D%20%E6%9C%9D%E9%B2%9CLazarus%E4%B8%8ESlow%20Pisces%E8%B7%A8%E4%BB%A3macOS%E8%A1%8C%E5%8A%A8%EF%BC%88Dacls%E3%80%81WatchCat%E3%80%81GMERA%E3%80%81BotKing%E4%B8%8ERNStealer%EF%BC%89.md)
 * **真实下载样本**：
   * `Dacls/TinkaOTP.dmg` 完整 SHA-256：`899e66ede95686a06394f707dd09b7c29af68f95d22136f0a023bfd01390ad53`
   * `Dacls/SubMenu.nib` 完整 SHA-256：`846d8647d27a0d729df40b13a644f3bffdc95f6d0e600f2195c85628d59f1dc6`

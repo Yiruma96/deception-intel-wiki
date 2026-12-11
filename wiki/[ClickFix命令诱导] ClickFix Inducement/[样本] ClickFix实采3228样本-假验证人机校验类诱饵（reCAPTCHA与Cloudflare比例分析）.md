@@ -36,12 +36,12 @@ tags:
 假人机验证占 ClickFix 明确可见诱饵的最大比例（40.5%）。端侧核心判据极其清晰：**任何真实 CAPTCHA 绝不会将命令行写入剪贴板并要求用户按下 `Win+R` / 打开终端粘贴回车**。结合“浏览器剪贴板写入高危命令 + 页面出现人机验证与分步快捷键图示”即可实现高召回、极低误报拦截。
 
 ## 4. 关联 `[事件]` 与本地一手数据源
-- [【APT】 朝鲜BlueNoroff假冒Zoom深度伪造音频故障与ClickFix入侵Web3案](%5BAPT%5D%20%E6%9C%9D%E9%B2%9CBlueNoroff%E5%81%87%E5%86%92Zoom%E6%B7%B1%E5%BA%A6%E4%BC%AA%E9%80%A0%E9%9F%B3%E9%A2%91%E6%95%85%E9%9A%9C%E4%B8%8EClickFix%E5%85%A5%E4%BE%B5Web3%E6%A1%88.md)
-- [【事件】 ClearFake 滥用BSC智能合约托管加密假Turnstile与ClickFix攻击](%5B%E4%BA%8B%E4%BB%B6%5D%20ClearFake%20%E6%BB%A5%E7%94%A8BSC%E6%99%BA%E8%83%BD%E5%90%88%E7%BA%A6%E6%89%98%E7%AE%A1%E5%8A%A0%E5%AF%86%E5%81%87Turnstile%E4%B8%8EClickFix%E6%94%BB%E5%87%BB.md)
-- [【事件】 ClickFix 假Booking.com酒店客服订单异常与住客二次盗刷攻击](%5B%E4%BA%8B%E4%BB%B6%5D%20ClickFix%20%E5%81%87Booking.com%E9%85%92%E5%BA%97%E5%AE%A2%E6%9C%8D%E8%AE%A2%E5%8D%95%E5%BC%82%E5%B8%B8%E4%B8%8E%E4%BD%8F%E5%AE%A2%E4%BA%8C%E6%AC%A1%E7%9B%97%E5%88%B7%E6%94%BB%E5%87%BB.md)
-- [【事件】 ClickFix 假Google Meet与Zoom麦克风音频故障修复命令窃密](%5B%E4%BA%8B%E4%BB%B6%5D%20ClickFix%20%E5%81%87Google%20Meet%E4%B8%8EZoom%E9%BA%A6%E5%85%8B%E9%A3%8E%E9%9F%B3%E9%A2%91%E6%95%85%E9%9A%9C%E4%BF%AE%E5%A4%8D%E5%91%BD%E4%BB%A4%E7%AA%83%E5%AF%86.md)
-- [【事件】 ErrTraffic与ClearFake链上合约跨系统自适应ClickFix分发框架](%5B%E4%BA%8B%E4%BB%B6%5D%20ErrTraffic%E4%B8%8EClearFake%E9%93%BE%E4%B8%8A%E5%90%88%E7%BA%A6%E8%B7%A8%E7%B3%BB%E7%BB%9F%E8%87%AA%E9%80%82%E5%BA%94ClickFix%E5%88%86%E5%8F%91%E6%A1%86%E6%9E%B6.md)
-- [【事件】 Latrodectus接班IcedID假版权投诉与WebDAV_MSI及ClickFix加载器](%5B%E4%BA%8B%E4%BB%B6%5D%20Latrodectus%E6%8E%A5%E7%8F%ADIcedID%E5%81%87%E7%89%88%E6%9D%83%E6%8A%95%E8%AF%89%E4%B8%8EWebDAV_MSI%E5%8F%8AClickFix%E5%8A%A0%E8%BD%BD%E5%99%A8.md)
+- [【APT】 朝鲜BlueNoroff假冒Zoom深度伪造音频故障与ClickFix入侵Web3案](./%5BAPT%5D%20%E6%9C%9D%E9%B2%9CBlueNoroff%E5%81%87%E5%86%92Zoom%E6%B7%B1%E5%BA%A6%E4%BC%AA%E9%80%A0%E9%9F%B3%E9%A2%91%E6%95%85%E9%9A%9C%E4%B8%8EClickFix%E5%85%A5%E4%BE%B5Web3%E6%A1%88.md)
+- [【事件】 ClearFake 滥用BSC智能合约托管加密假Turnstile与ClickFix攻击](./%5B%E4%BA%8B%E4%BB%B6%5D%20ClearFake%20%E6%BB%A5%E7%94%A8BSC%E6%99%BA%E8%83%BD%E5%90%88%E7%BA%A6%E6%89%98%E7%AE%A1%E5%8A%A0%E5%AF%86%E5%81%87Turnstile%E4%B8%8EClickFix%E6%94%BB%E5%87%BB.md)
+- [【事件】 ClickFix 假Booking.com酒店客服订单异常与住客二次盗刷攻击](./%5B%E4%BA%8B%E4%BB%B6%5D%20ClickFix%20%E5%81%87Booking.com%E9%85%92%E5%BA%97%E5%AE%A2%E6%9C%8D%E8%AE%A2%E5%8D%95%E5%BC%82%E5%B8%B8%E4%B8%8E%E4%BD%8F%E5%AE%A2%E4%BA%8C%E6%AC%A1%E7%9B%97%E5%88%B7%E6%94%BB%E5%87%BB.md)
+- [【事件】 ClickFix 假Google Meet与Zoom麦克风音频故障修复命令窃密](./%5B%E4%BA%8B%E4%BB%B6%5D%20ClickFix%20%E5%81%87Google%20Meet%E4%B8%8EZoom%E9%BA%A6%E5%85%8B%E9%A3%8E%E9%9F%B3%E9%A2%91%E6%95%85%E9%9A%9C%E4%BF%AE%E5%A4%8D%E5%91%BD%E4%BB%A4%E7%AA%83%E5%AF%86.md)
+- [【事件】 ErrTraffic与ClearFake链上合约跨系统自适应ClickFix分发框架](./%5B%E4%BA%8B%E4%BB%B6%5D%20ErrTraffic%E4%B8%8EClearFake%E9%93%BE%E4%B8%8A%E5%90%88%E7%BA%A6%E8%B7%A8%E7%B3%BB%E7%BB%9F%E8%87%AA%E9%80%82%E5%BA%94ClickFix%E5%88%86%E5%8F%91%E6%A1%86%E6%9E%B6.md)
+- [【事件】 Latrodectus接班IcedID假版权投诉与WebDAV_MSI及ClickFix加载器](./%5B%E4%BA%8B%E4%BB%B6%5D%20Latrodectus%E6%8E%A5%E7%8F%ADIcedID%E5%81%87%E7%89%88%E6%9D%83%E6%8A%95%E8%AF%89%E4%B8%8EWebDAV_MSI%E5%8F%8AClickFix%E5%8A%A0%E8%BD%BD%E5%99%A8.md)
 - 本地一手数据源：`clickfix-detector/docs/黑样本诱导话术分类/分类结果.csv`（3,228 条）
 
 ## 5. 3,228 实采库语种与来源分布补充（跨端泛化依据）

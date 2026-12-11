@@ -60,6 +60,6 @@
 
 ### 来源清单（权威网页 + 真实样本归档）
 
-* **权威网页报告**：无专门针对本单样本的公开网页报告（同家族远程模板/RTF 漏洞链机制参见：[SideWinder 南亚海事国防与核能 DOCX 远程模板注入 RTF 漏洞链](%5BAPT%5D%20SideWinder%20%E5%8D%97%E4%BA%9A%E6%B5%B7%E4%BA%8B%E5%9B%BD%E9%98%B2%E4%B8%8E%E6%A0%B8%E8%83%BDDOCX%E8%BF%9C%E7%A8%8B%E6%A8%A1%E6%9D%BF%E6%B3%A8%E5%85%A5RTF%E6%BC%8F%E6%B4%9E%E9%93%BE.md)）
+* **权威网页报告**：无专门针对本单样本的公开网页报告（同家族远程模板/RTF 漏洞链机制参见：[SideWinder 南亚海事国防与核能 DOCX 远程模板注入 RTF 漏洞链](./%5BAPT%5D%20SideWinder%20%E5%8D%97%E4%BA%9A%E6%B5%B7%E4%BA%8B%E5%9B%BD%E9%98%B2%E4%B8%8E%E6%A0%B8%E8%83%BDDOCX%E8%BF%9C%E7%A8%8B%E6%A8%A1%E6%9D%BF%E6%B3%A8%E5%85%A5RTF%E6%BC%8F%E6%B4%9E%E9%93%BE.md)）
 * **真实下载样本**（来源池：MalwareBazaar）：
   * `SideWinder_(Rattlesnake)` | SHA-256: `15cf5271c7b9b8ad22c4c96bc8674d9835e8d419fc1a6077f3b59fbd7e59d112` | 本地样本总库：`样本总库_All_Samples/05_APT与其他_APT_and_Other/Windows/malicious_samples/raw_archives/SideWinder_(Rattlesnake)_15cf5271c7b9_15cf5271c7b9b8ad22c4c96bc8674d9835e8d419fc1a6077f3b59fbd7e59d112.zip`、`样本总库_All_Samples/05_APT与其他_APT_and_Other/Windows/malicious_samples/payloads/SideWinder_(Rattlesnake)_15cf5271c7b9b8ad.docx`

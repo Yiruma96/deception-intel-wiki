@@ -92,6 +92,6 @@
 
 ### 来源清单（权威网页 + 真实样本归档）
 
-* **权威网页报告**：无专门公开网页报告（本篇为基于在野样本的独立静态逆向分析档案；关联事件综述：[外交与军政主题 HTML 滥用 search 协议重定向远程 SMB 共享窃密与诱点执行链](%5BAPT%5D%20%E5%A4%96%E4%BA%A4%E4%B8%8E%E5%86%9B%E6%94%BF%E4%B8%BB%E9%A2%98HTML%E6%BB%A5%E7%94%A8search%E5%8D%8F%E8%AE%AE%E9%87%8D%E5%AE%9A%E5%90%91%E8%BF%9C%E7%A8%8BSMB%E5%85%B1%E4%BA%AB%E7%AA%83%E5%AF%86%E4%B8%8E%E8%AF%B1%E7%82%B9%E6%89%A7%E8%A1%8C%E9%93%BE.md)）
+* **权威网页报告**：无专门公开网页报告（本篇为基于在野样本的独立静态逆向分析档案；关联事件综述：[外交与军政主题 HTML 滥用 search 协议重定向远程 SMB 共享窃密与诱点执行链](./%5BAPT%5D%20%E5%A4%96%E4%BA%A4%E4%B8%8E%E5%86%9B%E6%94%BF%E4%B8%BB%E9%A2%98HTML%E6%BB%A5%E7%94%A8search%E5%8D%8F%E8%AE%AE%E9%87%8D%E5%AE%9A%E5%90%91%E8%BF%9C%E7%A8%8BSMB%E5%85%B1%E4%BA%AB%E7%AA%83%E5%AF%86%E4%B8%8E%E8%AF%B1%E7%82%B9%E6%89%A7%E8%A1%8C%E9%93%BE.md)）
 * **真实下载样本**（来源池：MalwareBazaar）：
   * `APT-SearchURISMB` | SHA-256: `0336851d92948169ecd1e2499c21ab87299055af61e55fe1c1e1e7d83d3d1278` | 本地样本总库：`样本总库_All_Samples/05_APT与其他_APT_and_Other/Web/malicious_samples/raw_archives/APT-SearchURISMB_0336851d9294_0336851d92948169ecd1e2499c21ab87299055af61e55fe1c1e1e7d83d3d1278.zip`、`样本总库_All_Samples/05_APT与其他_APT_and_Other/Web/malicious_samples/payloads/APT-SearchURISMB_0336851d92948169.html`

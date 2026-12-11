@@ -92,7 +92,7 @@
 ### 来源清单（权威网页 + 真实样本归档）
 
 * **权威网页报告**：
-  * 无外部权威网页报告链接（本档案为 MalwareBazaar 在野捕获离线样本逆向分析归档；关联母事件：[滥用SharePoint与DocuSign合法域名托管受限文档绕过网关钓鱼](%5B%E4%BA%8B%E4%BB%B6%5D%20%E6%BB%A5%E7%94%A8SharePoint%E4%B8%8EDocuSign%E5%90%88%E6%B3%95%E5%9F%9F%E5%90%8D%E6%89%98%E7%AE%A1%E5%8F%97%E9%99%90%E6%96%87%E6%A1%A3%E7%BB%95%E8%BF%87%E7%BD%91%E5%85%B3%E9%92%93%E9%B1%BC.md)）
+  * 无外部权威网页报告链接（本档案为 MalwareBazaar 在野捕获离线样本逆向分析归档；关联母事件：[滥用SharePoint与DocuSign合法域名托管受限文档绕过网关钓鱼](./%5B%E4%BA%8B%E4%BB%B6%5D%20%E6%BB%A5%E7%94%A8SharePoint%E4%B8%8EDocuSign%E5%90%88%E6%B3%95%E5%9F%9F%E5%90%8D%E6%89%98%E7%AE%A1%E5%8F%97%E9%99%90%E6%96%87%E6%A1%A3%E7%BB%95%E8%BF%87%E7%BD%91%E5%85%B3%E9%92%93%E9%B1%BC.md)）
 * **真实下载样本**：
   * 样本池：`MalwareBazaar_Live`（捕获日期 `2025-10-21`）
   * SHA-256：`a7184bef39523bef32683ef7af440a5b2235e83e7fb83c6b7ee5f08286731892`

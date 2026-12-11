@@ -65,7 +65,7 @@
 ### 来源清单（权威网页 + 真实样本归档）
 
 * **权威网页报告**：
-  * 本篇为 MalwareBazaar 捕获样本本地独立逆向档案，原始档案未附外部网页报告 URL（归属事件参考：[Octo2借仿冒Chrome与NordVPN叠加Zombinder诱装plugin插件黑屏远控](../../Android/03_%E8%AE%BE%E7%BD%AE%E9%A1%B5%E5%90%8C%E5%B1%8F%E8%B7%A8%E7%AA%97%E6%82%AC%E6%B5%AE%E6%9D%A1%E6%88%96%E9%80%9A%E7%9F%A5%E5%BC%95%E5%AF%BC/%E5%86%92%E5%85%85%E7%B3%BB%E7%BB%9F%E6%88%96%E5%AE%98%E6%96%B9%E5%AE%89%E5%85%A8%E7%BB%84%E4%BB%B6%E8%AF%9D%E6%9C%AF/%5B%E4%BA%8B%E4%BB%B6%5D%20Octo2%E5%80%9F%E4%BB%BF%E5%86%92Chrome%E4%B8%8ENordVPN%E5%8F%A0%E5%8A%A0Zombinder%E8%AF%B1%E8%A3%85plugin%E6%8F%92%E4%BB%B6%E9%BB%91%E5%B1%8F%E8%BF%9C%E6%8E%A7.md)）
+  * 本篇为 MalwareBazaar 捕获样本本地独立逆向档案，原始档案未附外部网页报告 URL（归属事件参考：[Octo2借仿冒Chrome与NordVPN叠加Zombinder诱装plugin插件黑屏远控](../../Android/03_%E8%AE%BE%E7%BD%AE%E9%A1%B5%E5%90%8C%E5%B1%8F%E8%B7%A8%E7%AA%97%E6%82%AC%E6%B5%AE%E9%81%AE%E7%BD%A9%E5%BC%95%E5%AF%BC/%E5%86%92%E5%85%85%E7%B3%BB%E7%BB%9F%E6%88%96%E5%AE%98%E6%96%B9%E5%AE%89%E5%85%A8%E7%BB%84%E4%BB%B6%E8%AF%9D%E6%9C%AF/%5B%E4%BA%8B%E4%BB%B6%5D%20Octo2%E5%80%9F%E4%BB%BF%E5%86%92Chrome%E4%B8%8ENordVPN%E5%8F%A0%E5%8A%A0Zombinder%E8%AF%B1%E8%A3%85plugin%E6%8F%92%E4%BB%B6%E9%BB%91%E5%B1%8F%E8%BF%9C%E6%8E%A7.md)）
 * **真实下载样本**：
   * 主样本完整 SHA-256：`6316ca685bcf327e12bd0494395315c2a30d12c3031ba0cabe6f75bdb1a4ac0b`
   * 主样本总库路径（加密归档包，密码 `infected`）：`样本总库_All_Samples/01_高危权限诱导_Permission_Inducement/Android/malicious_samples/raw_archives/Octo_Coper_6316ca685bcf_6316ca685bcf327e12bd0494395315c2a30d12c3031ba0cabe6f75bdb1a4ac0b.zip`

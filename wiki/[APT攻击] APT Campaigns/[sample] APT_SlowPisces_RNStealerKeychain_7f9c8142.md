@@ -112,6 +112,6 @@
 ### 来源清单（权威网页 + 真实样本归档）
 
 * **权威网页报告**：
-  * [Slow Pisces: New Custom Malware Targeting Software Developers - Palo Alto Networks Unit 42](https://unit42.paloaltonetworks.com/slow-pisces-new-custom-malware/)（引用自归档内 `RNStealer/readme.txt` 原文；关联事件综述：[朝鲜 Lazarus 与 Slow Pisces 跨代 macOS 行动](%5BAPT%5D%20%E6%9C%9D%E9%B2%9CLazarus%E4%B8%8ESlow%20Pisces%E8%B7%A8%E4%BB%A3macOS%E8%A1%8C%E5%8A%A8%EF%BC%88Dacls%E3%80%81WatchCat%E3%80%81GMERA%E3%80%81BotKing%E4%B8%8ERNStealer%EF%BC%89.md)）
+  * [Slow Pisces: New Custom Malware Targeting Software Developers - Palo Alto Networks Unit 42](https://unit42.paloaltonetworks.com/slow-pisces-new-custom-malware/)（引用自归档内 `RNStealer/readme.txt` 原文；关联事件综述：[朝鲜 Lazarus 与 Slow Pisces 跨代 macOS 行动](./%5BAPT%5D%20%E6%9C%9D%E9%B2%9CLazarus%E4%B8%8ESlow%20Pisces%E8%B7%A8%E4%BB%A3macOS%E8%A1%8C%E5%8A%A8%EF%BC%88Dacls%E3%80%81WatchCat%E3%80%81GMERA%E3%80%81BotKing%E4%B8%8ERNStealer%EF%BC%89.md)）
 * **真实下载样本**（来源池：Objective-See）：
   * `RNStealer`（`RNStealer.zip`）| SHA-256: `7f9c81421c34f1b8603e422f9ee78bcf48b1ddb91a6e702de1b759fb8e9a475d` | 本地样本总库：`样本总库_All_Samples/05_APT与其他_APT_and_Other/macOS/malicious_samples/raw_archives/RNStealer_7f9c81421c34_RNStealer.zip`

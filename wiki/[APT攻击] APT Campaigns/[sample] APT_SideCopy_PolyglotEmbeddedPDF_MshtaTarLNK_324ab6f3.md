@@ -81,6 +81,6 @@
 
 ### 来源清单（权威网页 + 真实样本归档）
 
-* **权威网页报告**：无专门针对本单样本的公开网页报告（同家族攻击脉络与关联事件参见：[SideCopy 利用虚构社交账号与防务公文快捷方式诱导双击植入 ActionRAT 远控案](%5BAPT%5D%20SideCopy%E5%88%A9%E7%94%A8%E8%99%9A%E6%9E%84%E7%A4%BE%E4%BA%A4%E8%B4%A6%E5%8F%B7%E4%B8%8E%E9%98%B2%E5%8A%A1%E5%85%AC%E6%96%87%E5%BF%AB%E6%8D%B7%E6%96%B9%E5%BC%8F%E8%AF%B1%E5%AF%BC%E5%8F%8C%E5%87%BB%E6%A4%8D%E5%85%A5ActionRAT%E8%BF%9C%E6%8E%A7%E6%A1%88.md)）
+* **权威网页报告**：无专门针对本单样本的公开网页报告（同家族攻击脉络与关联事件参见：[SideCopy 利用虚构社交账号与防务公文快捷方式诱导双击植入 ActionRAT 远控案](./%5BAPT%5D%20SideCopy%E5%88%A9%E7%94%A8%E8%99%9A%E6%9E%84%E7%A4%BE%E4%BA%A4%E8%B4%A6%E5%8F%B7%E4%B8%8E%E9%98%B2%E5%8A%A1%E5%85%AC%E6%96%87%E5%BF%AB%E6%8D%B7%E6%96%B9%E5%BC%8F%E8%AF%B1%E5%AF%BC%E5%8F%8C%E5%87%BB%E6%A4%8D%E5%85%A5ActionRAT%E8%BF%9C%E6%8E%A7%E6%A1%88.md)）
 * **真实下载样本**（来源池：MalwareBazaar）：
   * `SideCopy-APT`（`Homosexuality - Reforms pdf.lnk`）| SHA-256: `324ab6f36d61a5a89992a267271f2b433e1cd595a54e262e04f91c0230c4be23` | 本地样本总库：`样本总库_All_Samples/05_APT与其他_APT_and_Other/Windows/malicious_samples/raw_archives/SideCopy-APT_324ab6f36d61_324ab6f36d61a5a89992a267271f2b433e1cd595a54e262e04f91c0230c4be23.zip`、`样本总库_All_Samples/05_APT与其他_APT_and_Other/Windows/malicious_samples/payloads/SideCopy-APT_324ab6f36d61a5a8.lnk`

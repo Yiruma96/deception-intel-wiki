@@ -72,7 +72,7 @@
 ### 来源清单（权威网页 + 真实样本归档）
 
 * **权威网页报告**：
-  * 原旧档案未附外部权威报告 URL（样本源自 `MalwareBazaar_MacLocal` 归档，关联父事件档案：[FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密](%5BAPT%5D%20FlexibleFerret%E4%B8%8EBeaverTail%E6%9C%9D%E9%B2%9C%E5%81%87%E9%9D%A2%E8%AF%95%E6%8A%A5%E9%94%99%E8%AF%B1%E8%A3%85macOS%E8%A7%86%E9%A2%91%E4%B8%8E%E6%9B%B4%E6%96%B0%E7%AA%83%E5%AF%86.md)）。
+  * 原旧档案未附外部权威报告 URL（样本源自 `MalwareBazaar_MacLocal` 归档，关联父事件档案：[FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密](./%5BAPT%5D%20FlexibleFerret%E4%B8%8EBeaverTail%E6%9C%9D%E9%B2%9C%E5%81%87%E9%9D%A2%E8%AF%95%E6%8A%A5%E9%94%99%E8%AF%B1%E8%A3%85macOS%E8%A7%86%E9%A2%91%E4%B8%8E%E6%9B%B4%E6%96%B0%E7%AA%83%E5%AF%86.md)）。
 * **真实下载样本**：
   * 外层项目归档 `Shared with you ICO.zip.crx`（标签：`BeaverTail, Lazarus, zip`）SHA-256：`1c905fa3a108f4c9bc0578882ce7af9682760b80af5232f130aa4f6463156b25`（`archive_sha256`：`fdb1dc4a336bef559ea431bacdf1a7a42faf31bbf6d7cca9a2eb16fe88e27359`）
   * 内层核心窃密文件 `src/config.js` SHA-256：`40645f9052e03fed3a33a7e0f58bc2c263eeae02cbc855b9308511f5dc134797`

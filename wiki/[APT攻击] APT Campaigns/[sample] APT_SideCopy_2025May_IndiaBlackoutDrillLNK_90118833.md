@@ -63,6 +63,6 @@
 
 ### 来源清单（权威网页 + 真实样本归档）
 
-* **权威网页报告**：无专门针对本单样本的公开网页报告（同家族攻击脉络与关联事件参见：[SideCopy 仿冒防务通知借双扩展名文档图标 LNK 投放远控木马](%5BAPT%5D%20SideCopy%E4%BB%BF%E5%86%92%E9%98%B2%E5%8A%A1%E9%80%9A%E7%9F%A5%E5%80%9F%E5%8F%8C%E6%89%A9%E5%B1%95%E5%90%8D%E6%96%87%E6%A1%A3%E5%9B%BE%E6%A0%87LNK%E6%8A%95%E6%94%BE%E8%BF%9C%E6%8E%A7%E6%9C%A8%E9%A9%AC.md)）
+* **权威网页报告**：无专门针对本单样本的公开网页报告（同家族攻击脉络与关联事件参见：[SideCopy 仿冒防务通知借双扩展名文档图标 LNK 投放远控木马](./%5BAPT%5D%20SideCopy%E4%BB%BF%E5%86%92%E9%98%B2%E5%8A%A1%E9%80%9A%E7%9F%A5%E5%80%9F%E5%8F%8C%E6%89%A9%E5%B1%95%E5%90%8D%E6%96%87%E6%A1%A3%E5%9B%BE%E6%A0%87LNK%E6%8A%95%E6%94%BE%E8%BF%9C%E6%8E%A7%E6%9C%A8%E9%A9%AC.md)）
 * **真实下载样本**（来源池：MalwareBazaar）：
   * `SideCopy-APT`（`Blackout-Rehearsal-Plan.pdf.lnk`）| SHA-256: `9011883354aecb42135e1793f2b7f4329e97a4df84e072769301c13fb310464e` | 本地样本总库：`样本总库_All_Samples/05_APT与其他_APT_and_Other/Windows/malicious_samples/raw_archives/SideCopy-APT_9011883354ae_9011883354aecb42135e1793f2b7f4329e97a4df84e072769301c13fb310464e.zip`、`样本总库_All_Samples/05_APT与其他_APT_and_Other/Windows/malicious_samples/payloads/SideCopy-APT_9011883354aecb42.lnk`

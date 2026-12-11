@@ -62,7 +62,7 @@
 ### 来源清单（权威网页 + 真实样本归档）
 
 * **权威网页报告**：
-  * 无外部权威网页报告链接（本档案为 MalwareBazaar 在野捕获离线样本逆向分析归档；关联母事件：[企业语音留言与DocuSign电子签SVG走私钓鱼及假MDM静默纳管](%5B%E4%BA%8B%E4%BB%B6%5D%20%E4%BC%81%E4%B8%9A%E8%AF%AD%E9%9F%B3%E7%95%99%E8%A8%80%E4%B8%8EDocuSign%E7%94%B5%E5%AD%90%E7%AD%BESVG%E8%B5%B0%E7%A7%81%E9%92%93%E9%B1%BC%E5%8F%8A%E5%81%87MDM%E9%9D%99%E9%BB%98%E7%BA%B3%E7%AE%A1.md)）
+  * 无外部权威网页报告链接（本档案为 MalwareBazaar 在野捕获离线样本逆向分析归档；关联母事件：[企业语音留言与DocuSign电子签SVG走私钓鱼及假MDM静默纳管](./%5B%E4%BA%8B%E4%BB%B6%5D%20%E4%BC%81%E4%B8%9A%E8%AF%AD%E9%9F%B3%E7%95%99%E8%A8%80%E4%B8%8EDocuSign%E7%94%B5%E5%AD%90%E7%AD%BESVG%E8%B5%B0%E7%A7%81%E9%92%93%E9%B1%BC%E5%8F%8A%E5%81%87MDM%E9%9D%99%E9%BB%98%E7%BA%B3%E7%AE%A1.md)）
 * **真实下载样本**：
   * 样本池：`MalwareBazaar_Live`（捕获日期 `2026-02-10`）
   * SHA-256：`9966344d07d7e6363260d0b8330d67fedc108efc79d462ab9919bbfdbce71622`

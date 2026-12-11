@@ -75,7 +75,7 @@
 ### 来源清单（权威网页 + 真实样本归档）
 
 * **权威网页报告**：
-  * 原旧档案未附外部权威报告 URL（样本源自 `local_malwarebazaar_mac` 归档，关联父事件档案：[FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密](%5BAPT%5D%20FlexibleFerret%E4%B8%8EBeaverTail%E6%9C%9D%E9%B2%9C%E5%81%87%E9%9D%A2%E8%AF%95%E6%8A%A5%E9%94%99%E8%AF%B1%E8%A3%85macOS%E8%A7%86%E9%A2%91%E4%B8%8E%E6%9B%B4%E6%96%B0%E7%AA%83%E5%AF%86.md)）。
+  * 原旧档案未附外部权威报告 URL（样本源自 `local_malwarebazaar_mac` 归档，关联父事件档案：[FlexibleFerret与BeaverTail朝鲜假面试报错诱装macOS视频与更新窃密](./%5BAPT%5D%20FlexibleFerret%E4%B8%8EBeaverTail%E6%9C%9D%E9%B2%9C%E5%81%87%E9%9D%A2%E8%AF%95%E6%8A%A5%E9%94%99%E8%AF%B1%E8%A3%85macOS%E8%A7%86%E9%A2%91%E4%B8%8E%E6%9B%B4%E6%96%B0%E7%AA%83%E5%AF%86.md)）。
 * **真实下载样本**：
   * `sandwich_bot (1).zip` 完整 SHA-256：`104926c2c937b4597ea3493bccb7683ae812ef3c62c93a8fb008cfd64e05df59`（`archive_sha256`：`cefe3ecdaa56dcb38f86389413cbc788541d02687f917ebced8421110c725e73`）
   * 内层核心组件哈希：`configurationR.js`（`9867f99a66e64f6bce0cfca18b124194a683b8e4cb0ced44f7cb09386e1b528d`）、`index.html`（`b3000f3f8f631e7a1d635e95290373d1d29e202ca7594d5b85a27f7d07b114ad`）

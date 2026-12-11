@@ -84,7 +84,7 @@
 ### 来源清单（权威网页 + 真实样本归档）
 
 * **权威网页报告**：
-  * 原旧档案未附外部权威报告 URL（样本源自 `ObjectiveSee_Local` 公开归档 `Lamadai (Olyx, PubSab, SabPub).zip`，正文参考 ESET 2012 年对 `OSX.Lamadai/Olyx` 家族的公开披露；关联父事件档案：[APT28 OSX.Komplex与定向监控CDDS及CallMe针对macOS外交与社会活动人士的间谍行动](%5BAPT%5D%20APT28%20OSX.Komplex%E4%B8%8E%E5%AE%9A%E5%90%91%E7%9B%91%E6%8E%A7CDDS%E5%8F%8ACallMe%E9%92%88%E5%AF%B9macOS%E5%A4%96%E4%BA%A4%E4%B8%8E%E7%A4%BE%E4%BC%9A%E6%B4%BB%E5%8A%A8%E4%BA%BA%E5%A3%AB%E7%9A%84%E9%97%B4%E8%B0%8D%E8%A1%8C%E5%8A%A8.md)）。
+  * 原旧档案未附外部权威报告 URL（样本源自 `ObjectiveSee_Local` 公开归档 `Lamadai (Olyx, PubSab, SabPub).zip`，正文参考 ESET 2012 年对 `OSX.Lamadai/Olyx` 家族的公开披露；关联父事件档案：[APT28 OSX.Komplex与定向监控CDDS及CallMe针对macOS外交与社会活动人士的间谍行动](./%5BAPT%5D%20APT28%20OSX.Komplex%E4%B8%8E%E5%AE%9A%E5%90%91%E7%9B%91%E6%8E%A7CDDS%E5%8F%8ACallMe%E9%92%88%E5%AF%B9macOS%E5%A4%96%E4%BA%A4%E4%B8%8E%E7%A4%BE%E4%BC%9A%E6%B4%BB%E5%8A%A8%E4%BA%BA%E5%A3%AB%E7%9A%84%E9%97%B4%E8%B0%8D%E8%A1%8C%E5%8A%A8.md)）。
 * **真实下载样本**：
   * 核心载荷 `Lamadai (Olyx, PubSab, SabPub)/Olyx.C/Olyx` SHA-256：`7331ec8d56f500d8255ceca46c3df1839b58671b54f8c5aed5597065ae3547b0`（外层归档 `Lamadai (Olyx, PubSab, SabPub).zip` SHA-256：`aeeaf28c483980943e89fe59ef6d1104fbf4022b228bb701d1a6ae915f0da7fe`）
   * 本地样本总库路径：`样本总库_All_Samples/05_APT与其他_APT_and_Other/macOS/malicious_samples/raw_archives/Lamadai-SabPub-APT_7331ec8d56f5_Lamadai (Olyx, PubSab, SabPub).zip`、`样本总库_All_Samples/05_APT与其他_APT_and_Other/macOS/malicious_samples/payloads/Lamadai-SabPub-APT_7331ec8d56f500d8.bin`
